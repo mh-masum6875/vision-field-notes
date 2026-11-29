@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Improve Your Computer Vision Skills After the Tutorials</title>
+<meta name="description" content="Finished the courses and still feel stuck? Seven habits that build real computer vision skill: your own data, failure review, reading library code and more.">
+<link rel="canonical" href="https://blog.mhmasum.dev/posts/improve-computer-vision-skills/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Improve Your Computer Vision Skills After the Tutorials"><meta property="og:description" content="Finished the courses and still feel stuck? Seven habits that build real computer vision skill: your own data, failure review, reading library code and more.">
+<meta property="og:url" content="https://blog.mhmasum.dev/posts/improve-computer-vision-skills/"><meta property="og:site_name" content="Vision Field Notes"><meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-11-29"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Career and Freelancing"><meta property="article:tag" content="career"><meta property="article:tag" content="learning"><meta property="article:tag" content="computer-vision"><meta property="article:tag" content="skills"><meta property="article:tag" content="practice">
+<link rel="alternate" type="application/atom+xml" title="Vision Field Notes" href="https://blog.mhmasum.dev/feed.xml">
+
+<meta property="og:image" content="https://blog.mhmasum.dev/images/improve-computer-vision-skills-loop.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6b5c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='white'/%3E%3C/svg%3E">
+
+<meta name="google-site-verification" content="B1rDBY5iKrbjTB8G4hetNb5K8bocBC1Rum9hT_1gCEc">
+<style>
+:root{--bg:#fbfbf9;--fg:#1c1f23;--mut:#5b6470;--line:#e3e4df;--card:#fff;--acc:#0b6b5c;--acc2:#e8f3f0;--code:#f1f2ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101315;--fg:#e6e8e6;--mut:#9aa3aa;--line:#262b2f;--card:#171b1e;--acc:#5fd0b9;--acc2:#16282a;--code:#1b2023}}
+:root[data-theme=dark]{--bg:#101315;--fg:#e6e8e6;--mut:#9aa3aa;--line:#262b2f;--card:#171b1e;--acc:#5fd0b9;--acc2:#16282a;--code:#1b2023}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+header.site .wrap{display:flex;align-items:center;gap:20px;min-height:58px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;color:var(--fg);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--acc)}
+nav.main{display:flex;gap:16px;flex:1;flex-wrap:wrap}
+nav.main a{color:var(--mut);text-decoration:none;font-size:15px}nav.main a:hover{color:var(--fg)}
+.search{position:relative}
+.search input{font:inherit;font-size:15px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);width:210px;max-width:100%}
+#results{position:absolute;right:0;top:42px;width:min(420px,92vw);background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.12);display:none;max-height:60vh;overflow:auto}
+#results a{display:block;padding:10px 14px;text-decoration:none;color:var(--fg);border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+#results a small{display:block;color:var(--mut)}#results a:last-child{border:0}#results a:hover{background:var(--acc2)}
+.hero{padding:56px 0 30px}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0 0 14px;letter-spacing:-.025em}
+.hero p{font-size:19px;color:var(--mut);max-width:640px;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 8px}
+.chips a{font-size:14px;padding:6px 13px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--fg);background:var(--card)}
+.chips a:hover{border-color:var(--acc);color:var(--acc)}
+h2.sec{font-size:22px;margin:42px 0 16px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;text-decoration:none;color:var(--fg);transition:border-color .15s}
+.card:hover{border-color:var(--acc)}
+.card .cat{font-size:12.5px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+.card h3{font-size:18px;line-height:1.3;margin:8px 0 8px}
+.card p{font-size:15px;color:var(--mut);margin:0 0 10px;line-height:1.55}
+.card .meta{font-size:13px;color:var(--mut)}
+article{max-width:720px;margin:0 auto;padding:40px 20px 30px}
+article h1{font-size:clamp(28px,4.4vw,40px);line-height:1.15;margin:8px 0 14px;letter-spacing:-.025em}
+.byline{color:var(--mut);font-size:14.5px;margin-bottom:26px}
+.crumb{font-size:14px;color:var(--mut)}.crumb a{color:var(--mut)}
+article h2{font-size:25px;margin:2.1em 0 .5em;line-height:1.25;letter-spacing:-.015em}
+article h3{font-size:20px;margin:1.7em 0 .4em}
+article p,article li{margin:0 0 1em}article ul,article ol{padding-left:1.3em}
+article img{max-width:100%}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:14.5px;line-height:1.55}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--code);padding:.1em .35em;border-radius:5px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:1.2em 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}th{background:var(--acc2)}
+blockquote{margin:1.2em 0;padding:.2em 1.1em;border-left:3px solid var(--acc);color:var(--mut)}
+.toc{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 18px;margin:0 0 28px;font-size:15px}
+.toc b{display:block;margin-bottom:4px}.toc ul{margin:0;padding-left:1.1em}.toc li{margin:2px 0}
+.note{background:var(--acc2);border-radius:10px;padding:11px 15px;font-size:14.5px;margin:0 0 26px;color:var(--fg)}
+.ad{margin:30px 0;min-height:90px;text-align:center}
+.related{max-width:1040px;margin:10px auto 0;padding:0 20px}
+footer.site{margin-top:70px;border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);font-size:14.5px}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer.site a{color:var(--mut)}
+.cookie{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.15);display:none;z-index:9}
+.cookie button{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;margin-right:8px}
+.cookie button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.comments{margin:40px 0 0}.comments h2{margin:0 0 4px}.comments .hint{color:var(--mut);font-size:14.5px;margin:0 0 14px}
+.author{margin:40px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15.5px}
+.author p{margin:6px 0 0}
+figure{margin:1.8em 0}figure img,figure video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.5}
+form.contact{display:grid;gap:14px;max-width:560px;margin:10px 0 26px}
+form.contact label{display:grid;gap:5px;font-size:15px;font-weight:600}
+form.contact input,form.contact select,form.contact textarea{font:inherit;font-weight:400;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+form.contact button{justify-self:start;font:inherit;font-weight:600;padding:9px 20px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+form.contact button:disabled{opacity:.6}.form-status{margin:0;font-size:15px}.hp{display:none}
+.pager{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}
+@media (max-width:700px){body{font-size:16.5px}header.site{position:static}header.site .wrap{gap:8px 14px;padding-top:10px;padding-bottom:10px}
+.search{order:2;flex:1;min-width:140px}.search input{width:100%}nav.main{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px;padding-bottom:2px;scrollbar-width:none}
+nav.main a{white-space:nowrap}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "How to Improve Your Computer Vision Skills After the Tutorials", "description": "Finished the courses and still feel stuck? Seven habits that build real computer vision skill: your own data, failure review, reading library code and more.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875"]}, "inLanguage": "en", "wordCount": 1197, "publisher": {"@type": "Organization", "name": "Vision Field Notes"}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/improve-computer-vision-skills/", "image": "https://blog.mhmasum.dev/images/improve-computer-vision-skills-loop.png", "articleSection": "Career and Freelancing", "keywords": "career, learning, computer-vision, skills, practice"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Career and Freelancing", "item": "https://blog.mhmasum.dev/category/career-and-freelancing/"}, {"@type": "ListItem", "position": 3, "name": "How to Improve Your Computer Vision Skills After the Tutorials"}]}]</script>
+</head><body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">Vision <span>Field Notes</span></a>
+<nav class="main"><a href="/category/yolo-and-detection-basics/">YOLO Basics</a><a href="/category/datasets-and-training/">Training</a><a href="/category/edge-hardware-and-deployment/">Edge</a><a href="/category/video-analytics/">Video</a><a href="/category/tools-and-workflow/">Tools</a><a href="/category/career-and-freelancing/">Career</a><a href="/start-here/">Start here</a><a href="/about/">About</a></nav>
+<div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
+</div></header>
+<main><article><div class="crumb"><a href="/">Home</a> / <a href="/category/career-and-freelancing/">Career and Freelancing</a></div><h1>How to Improve Your Computer Vision Skills After the Tutorials</h1><div class="byline">By Maidul Hasan Masum · 2026-11-29 · 5 min read</div><nav class="toc"><b>In this article</b><ul><li><a href="#1-do-one-small-project-on-data-you-collected-yourself">1. Do one small project on data you collected yourself</a></li><li><a href="#2-look-at-failures-not-at-the-score">2. Look at failures, not at the score</a></li><li><a href="#3-read-the-code-of-the-library-you-use">3. Read the code of the library you use</a></li><li><a href="#4-fix-one-small-thing-upstream">4. Fix one small thing upstream</a></li><li><a href="#5-reproduce-a-number">5. Reproduce a number</a></li><li><a href="#6-run-it-under-a-real-constraint">6. Run it under a real constraint</a></li><li><a href="#7-write-down-what-you-found">7. Write down what you found</a></li><li><a href="#what-i-would-skip">What I would skip</a></li><li><a href="#a-plan-for-the-next-month">A plan for the next month</a></li></ul></nav><p>There is a point where another course stops helping. You can train a detector by following a notebook, you know what mAP is, and you still do not feel able to take a vague problem and deliver something that works. That gap is normal, and more tutorials will not close it. Tutorials remove exactly the parts of the job that build skill: the unclear goal, the messy data and the result that is wrong for no obvious reason.</p>
+<p>These are the habits that moved me forward, in roughly the order I would try them. If you are still choosing what to study first, read <a href="/posts/computer-vision-engineer-roadmap/">Computer Vision Engineer Roadmap: What to Learn First</a> before this.</p>
+<h2 id="1-do-one-small-project-on-data-you-collected-yourself">1. Do one small project on data you collected yourself</h2>
+<p>Public datasets are clean, balanced and already split. Your own data is none of those, and dealing with that is the skill.</p>
+<p>Pick something you can film or photograph in an afternoon: cars passing your window, items on a desk, people entering a room. Collect a few hundred images, label them yourself, train, and test on footage from a different day. You will meet every real problem in miniature: what counts as an object, how to label a half-hidden one, why the model that scored well fails when the light changes.</p>
+<p>Labelling a few hundred images by hand is tedious and worth it once. It changes how you read every dataset afterwards. See <a href="/posts/annotation-mistakes-that-hurt-models/">Annotation Mistakes That Quietly Ruin Your Model</a>.</p>
+<h2 id="2-look-at-failures-not-at-the-score">2. Look at failures, not at the score</h2>
+<p>Beginners retrain when the number is low. Practitioners open the images.</p>
+<p>After each training run, collect the worst results: missed objects, false detections, boxes in the wrong place. Sort them into groups by cause. Usually two or three causes account for most of the errors, and they are rarely about the model. Small objects, one camera angle missing from the training set, a class that was labelled two different ways.</p>
+<p>This one habit will improve your results faster than any change of architecture. It also gives you something concrete to say when a client asks why the system missed an event. <a href="/posts/what-map-hides/">What mAP Hides: Seven Things a Single Score Won't Tell You</a> explains why the single number is not enough.</p>
+<figure><img alt="A loop of four steps: train, look at the failures, group them by cause, fix the data or the setup, then train again. A note says most gains come from the third and fourth steps." src="/images/improve-computer-vision-skills-loop.png" width="1765" height="922" loading="lazy"><figcaption>Caption: Improvement comes from the loop, and most of it from the steps that do not involve the model.</figcaption></figure>
+<h2 id="3-read-the-code-of-the-library-you-use">3. Read the code of the library you use</h2>
+<p>At some point the documentation runs out and the only answer is in the source. Being comfortable there is a large part of what separates someone who uses a library from someone who can fix a problem with it.</p>
+<p>Start small. Pick one function you call often, such as the one that loads labels or applies non-maximum suppression, and read it until you could explain it. Then follow one call it makes. You do not need to understand the whole project.</p>
+<p>Two things happen. You stop being surprised by behaviour that is, in fact, written down in the code. And you start noticing small things that are wrong.</p>
+<h2 id="4-fix-one-small-thing-upstream">4. Fix one small thing upstream</h2>
+<p>When you find one of those small things, report it or fix it. My first contributions to vision libraries were not clever. They were a wrong edge case, a file read with the wrong encoding, a parser that crashed on a blank line.</p>
+<p>What you learn has little to do with the size of the fix:</p>
+<ul>
+<li>how to reproduce a bug in the smallest possible example,</li>
+<li>how to write a test that fails before your change and passes after,</li>
+<li>how to explain a change to a maintainer who has never heard of you,</li>
+<li>how to take a review without arguing.</li>
+</ul>
+<p>Those are the same skills a paying project needs. A merged fix is also evidence that someone else checked your work, which a personal project cannot give you.</p>
+<h2 id="5-reproduce-a-number">5. Reproduce a number</h2>
+<p>Take a result someone else reported, such as the accuracy of a small model on a public dataset, and try to get the same figure yourself. It is harder than it sounds. Image size, confidence threshold, the exact split and the version of the evaluation tool all move the result.</p>
+<p>Getting within a small margin, and understanding the reasons for the rest, teaches you how fragile comparisons are. After that you will read benchmark tables differently, and you will write down your own settings without being asked. <a href="/posts/comparing-two-detectors-fairly/">Comparing Two Detectors Fairly</a> covers the method.</p>
+<h2 id="6-run-it-under-a-real-constraint">6. Run it under a real constraint</h2>
+<p>A model in a notebook has no constraints. Give yours one: it must run on a Raspberry Pi, or on a CPU with no GPU, or on a live camera stream for a full day without stopping.</p>
+<p>Constraints force you to learn the parts that tutorials skip: export formats, measuring speed honestly, what happens when the camera drops its connection, memory that grows slowly until the process dies. This is where most of the work is on a real deployment, and very few learners practise it. Try <a href="/posts/yolo-on-raspberry-pi-5/">Running YOLO on a Raspberry Pi 5</a> or <a href="/posts/handling-rtsp-dropouts-and-reconnects/">Handling RTSP Dropouts: Reconnects and Health Checks</a>.</p>
+<h2 id="7-write-down-what-you-found">7. Write down what you found</h2>
+<p>After each project, write a page: what the goal was, what you tried, what the numbers were, what failed and why. Do it even if nobody reads it.</p>
+<p>Writing exposes what you do not understand. If you cannot explain why the second model was better, you do not yet know. A set of these write-ups also becomes a portfolio that shows how you think, which is what a client or employer is trying to find out. See <a href="/posts/computer-vision-portfolio-that-gets-clients/">A Computer Vision Portfolio That Gets Clients</a>.</p>
+<h2 id="what-i-would-skip">What I would skip</h2>
+<ul>
+<li><strong>Collecting certificates.</strong> One finished project with honest results says more than five course badges.</li>
+<li><strong>Chasing each new model release.</strong> Know what changed and when it matters. You do not need to retrain everything every few months.</li>
+<li><strong>Starting with a huge project.</strong> A small thing finished teaches more than a large thing abandoned.</li>
+<li><strong>Tuning hyperparameters early.</strong> Fix the data first. It is almost always the bigger gain.</li>
+</ul>
+<h2 id="a-plan-for-the-next-month">A plan for the next month</h2>
+<ul>
+<li>Week 1: collect and label a small dataset of your own. Train a baseline.</li>
+<li>Week 2: review failures, group them, fix the top cause, retrain.</li>
+<li>Week 3: export the model and run it under one real constraint. Measure speed properly.</li>
+<li>Week 4: write it up. Along the way, read one function in the library you used, and note anything that looks wrong.</li>
+</ul>
+<p>Then do it again with a different problem. Skill in this field comes from the number of times you have been round that loop, not from the number of hours of video you have watched.</p><aside class="author"><b>About the author</b><p>Maidul Hasan Masum is a computer vision engineer who builds and runs video analytics on live camera feeds. Try his <a href="https://mhmasum.dev/cv-test-bench/">CV Test Bench</a> demo in your browser, or <a href="https://mhmasum.dev">get in touch</a> about a project.</p></aside><section class="comments"><h2>Comments</h2><p class="hint">Sign in with GitHub to leave a comment or a question.</p><script src="https://giscus.app/client.js" data-repo="mh-masum6875/vision-field-notes" data-repo-id="R_kgDOVWFgTQ" data-category="Announcements" data-category-id="DIC_kwDOVWFgTc4DLvHo" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script></section></article><div class="related"><h2 class="sec">Related articles</h2><div class="grid"><a class="card" href="/posts/computer-vision-engineer-roadmap/"><div class="cat">Career and Freelancing</div><h3>Computer Vision Engineer Roadmap: What to Learn First</h3><p>A realistic computer vision roadmap from Python and OpenCV to training detectors, edge deployment and video analytics, with projects for each stage.</p><div class="meta">7 min read</div></a><a class="card" href="/posts/books-and-courses-for-computer-vision/"><div class="cat">Career and Freelancing</div><h3>Best Books and Courses for Learning Computer Vision</h3><p>How to choose books and courses for learning computer vision by level, with honest pros and cons of each format and a plan that mixes study with projects.</p><div class="meta">6 min read</div></a><a class="card" href="/posts/turning-down-a-computer-vision-project/"><div class="cat">Career and Freelancing</div><h3>Turning Down a Computer Vision Project (and Offering Something Better)</h3><p>Some vision projects should not be accepted as asked. How to spot them, say no without losing the client, and offer a version that works.</p><div class="meta">6 min read</div></a></div></div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Maidul Hasan Masum. <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/disclosure/">Affiliate disclosure</a> · <a href="/feed.xml">Feed</a></div>
+<div><a href="https://mhmasum.dev">Portfolio</a> · <a href="https://github.com/mh-masum6875">GitHub</a></div>
+</div></footer>
+
+<script>window.BP="";
+(function(){var i=document.getElementById('q'),r=document.getElementById('results'),d=null;
+function load(){if(d)return Promise.resolve(d);return fetch(window.BP+'/search.json').then(function(x){return x.json()}).then(function(j){d=j;return j})}
+i.addEventListener('focus',load);
+i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();if(q.length<2){r.style.display='none';return}
+load().then(function(a){var t=q.split(/\s+/);var m=a.map(function(p){var h=(p.t+' '+p.d+' '+p.g).toLowerCase(),s=0;t.forEach(function(w){if(p.t.toLowerCase().indexOf(w)>-1)s+=3;if(h.indexOf(w)>-1)s+=1;else s-=10});return[s,p]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]}).slice(0,8);
+r.innerHTML=m.length?m.map(function(x){return'<a href="'+window.BP+'/posts/'+x[1].s+'/">'+x[1].t+'<small>'+x[1].c+'</small></a>'}).join(''):'<a>No matches</a>';r.style.display='block'})});
+document.addEventListener('click',function(e){if(!e.target.closest('.search'))r.style.display='none'})})();
+</script>
+<script data-goatcounter="https://mhmasum6875.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+</body></html>

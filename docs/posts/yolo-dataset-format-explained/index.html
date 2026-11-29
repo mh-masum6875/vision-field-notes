@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YOLO Dataset Format Explained: Labels, data.yaml and Common Mistakes</title>
+<meta name="description" content="The YOLO dataset format in full: label files, normalised boxes, folder layout and data.yaml, plus the mistakes that quietly ruin training and a script to catch them.">
+<link rel="canonical" href="https://blog.mhmasum.dev/posts/yolo-dataset-format-explained/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="YOLO Dataset Format Explained: Labels, data.yaml and Common Mistakes"><meta property="og:description" content="The YOLO dataset format in full: label files, normalised boxes, folder layout and data.yaml, plus the mistakes that quietly ruin training and a script to catch them.">
+<meta property="og:url" content="https://blog.mhmasum.dev/posts/yolo-dataset-format-explained/"><meta property="og:site_name" content="Vision Field Notes"><meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-11-29"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Datasets and Training"><meta property="article:tag" content="yolo"><meta property="article:tag" content="datasets"><meta property="article:tag" content="labels"><meta property="article:tag" content="annotation"><meta property="article:tag" content="training">
+<link rel="alternate" type="application/atom+xml" title="Vision Field Notes" href="https://blog.mhmasum.dev/feed.xml">
+
+<meta property="og:image" content="https://blog.mhmasum.dev/images/yolo-dataset-format-explained-box.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6b5c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='white'/%3E%3C/svg%3E">
+
+<meta name="google-site-verification" content="B1rDBY5iKrbjTB8G4hetNb5K8bocBC1Rum9hT_1gCEc">
+<style>
+:root{--bg:#fbfbf9;--fg:#1c1f23;--mut:#5b6470;--line:#e3e4df;--card:#fff;--acc:#0b6b5c;--acc2:#e8f3f0;--code:#f1f2ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101315;--fg:#e6e8e6;--mut:#9aa3aa;--line:#262b2f;--card:#171b1e;--acc:#5fd0b9;--acc2:#16282a;--code:#1b2023}}
+:root[data-theme=dark]{--bg:#101315;--fg:#e6e8e6;--mut:#9aa3aa;--line:#262b2f;--card:#171b1e;--acc:#5fd0b9;--acc2:#16282a;--code:#1b2023}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+header.site .wrap{display:flex;align-items:center;gap:20px;min-height:58px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;color:var(--fg);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--acc)}
+nav.main{display:flex;gap:16px;flex:1;flex-wrap:wrap}
+nav.main a{color:var(--mut);text-decoration:none;font-size:15px}nav.main a:hover{color:var(--fg)}
+.search{position:relative}
+.search input{font:inherit;font-size:15px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);width:210px;max-width:100%}
+#results{position:absolute;right:0;top:42px;width:min(420px,92vw);background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.12);display:none;max-height:60vh;overflow:auto}
+#results a{display:block;padding:10px 14px;text-decoration:none;color:var(--fg);border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+#results a small{display:block;color:var(--mut)}#results a:last-child{border:0}#results a:hover{background:var(--acc2)}
+.hero{padding:56px 0 30px}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0 0 14px;letter-spacing:-.025em}
+.hero p{font-size:19px;color:var(--mut);max-width:640px;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 8px}
+.chips a{font-size:14px;padding:6px 13px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--fg);background:var(--card)}
+.chips a:hover{border-color:var(--acc);color:var(--acc)}
+h2.sec{font-size:22px;margin:42px 0 16px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;text-decoration:none;color:var(--fg);transition:border-color .15s}
+.card:hover{border-color:var(--acc)}
+.card .cat{font-size:12.5px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+.card h3{font-size:18px;line-height:1.3;margin:8px 0 8px}
+.card p{font-size:15px;color:var(--mut);margin:0 0 10px;line-height:1.55}
+.card .meta{font-size:13px;color:var(--mut)}
+article{max-width:720px;margin:0 auto;padding:40px 20px 30px}
+article h1{font-size:clamp(28px,4.4vw,40px);line-height:1.15;margin:8px 0 14px;letter-spacing:-.025em}
+.byline{color:var(--mut);font-size:14.5px;margin-bottom:26px}
+.crumb{font-size:14px;color:var(--mut)}.crumb a{color:var(--mut)}
+article h2{font-size:25px;margin:2.1em 0 .5em;line-height:1.25;letter-spacing:-.015em}
+article h3{font-size:20px;margin:1.7em 0 .4em}
+article p,article li{margin:0 0 1em}article ul,article ol{padding-left:1.3em}
+article img{max-width:100%}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:14.5px;line-height:1.55}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--code);padding:.1em .35em;border-radius:5px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:1.2em 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}th{background:var(--acc2)}
+blockquote{margin:1.2em 0;padding:.2em 1.1em;border-left:3px solid var(--acc);color:var(--mut)}
+.toc{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 18px;margin:0 0 28px;font-size:15px}
+.toc b{display:block;margin-bottom:4px}.toc ul{margin:0;padding-left:1.1em}.toc li{margin:2px 0}
+.note{background:var(--acc2);border-radius:10px;padding:11px 15px;font-size:14.5px;margin:0 0 26px;color:var(--fg)}
+.ad{margin:30px 0;min-height:90px;text-align:center}
+.related{max-width:1040px;margin:10px auto 0;padding:0 20px}
+footer.site{margin-top:70px;border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);font-size:14.5px}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer.site a{color:var(--mut)}
+.cookie{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.15);display:none;z-index:9}
+.cookie button{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;margin-right:8px}
+.cookie button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.comments{margin:40px 0 0}.comments h2{margin:0 0 4px}.comments .hint{color:var(--mut);font-size:14.5px;margin:0 0 14px}
+.author{margin:40px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15.5px}
+.author p{margin:6px 0 0}
+figure{margin:1.8em 0}figure img,figure video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.5}
+form.contact{display:grid;gap:14px;max-width:560px;margin:10px 0 26px}
+form.contact label{display:grid;gap:5px;font-size:15px;font-weight:600}
+form.contact input,form.contact select,form.contact textarea{font:inherit;font-weight:400;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+form.contact button{justify-self:start;font:inherit;font-weight:600;padding:9px 20px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+form.contact button:disabled{opacity:.6}.form-status{margin:0;font-size:15px}.hp{display:none}
+.pager{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}
+@media (max-width:700px){body{font-size:16.5px}header.site{position:static}header.site .wrap{gap:8px 14px;padding-top:10px;padding-bottom:10px}
+.search{order:2;flex:1;min-width:140px}.search input{width:100%}nav.main{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px;padding-bottom:2px;scrollbar-width:none}
+nav.main a{white-space:nowrap}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "YOLO Dataset Format Explained: Labels, data.yaml and Common Mistakes", "description": "The YOLO dataset format in full: label files, normalised boxes, folder layout and data.yaml, plus the mistakes that quietly ruin training and a script to catch them.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875"]}, "inLanguage": "en", "wordCount": 1227, "publisher": {"@type": "Organization", "name": "Vision Field Notes"}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/yolo-dataset-format-explained/", "image": "https://blog.mhmasum.dev/images/yolo-dataset-format-explained-box.png", "articleSection": "Datasets and Training", "keywords": "yolo, datasets, labels, annotation, training"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Datasets and Training", "item": "https://blog.mhmasum.dev/category/datasets-and-training/"}, {"@type": "ListItem", "position": 3, "name": "YOLO Dataset Format Explained: Labels, data.yaml and Common Mistakes"}]}]</script>
+</head><body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">Vision <span>Field Notes</span></a>
+<nav class="main"><a href="/category/yolo-and-detection-basics/">YOLO Basics</a><a href="/category/datasets-and-training/">Training</a><a href="/category/edge-hardware-and-deployment/">Edge</a><a href="/category/video-analytics/">Video</a><a href="/category/tools-and-workflow/">Tools</a><a href="/category/career-and-freelancing/">Career</a><a href="/start-here/">Start here</a><a href="/about/">About</a></nav>
+<div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
+</div></header>
+<main><article><div class="crumb"><a href="/">Home</a> / <a href="/category/datasets-and-training/">Datasets and Training</a></div><h1>YOLO Dataset Format Explained: Labels, data.yaml and Common Mistakes</h1><div class="byline">By Maidul Hasan Masum · 2026-11-29 · 6 min read</div><nav class="toc"><b>In this article</b><ul><li><a href="#one-text-file-per-image">One text file per image</a></li><li><a href="#folder-layout">Folder layout</a></li><li><a href="#the-datayaml-file">The data.yaml file</a></li><li><a href="#segmentation-uses-the-same-idea">Segmentation uses the same idea</a></li><li><a href="#mistakes-that-still-train">Mistakes that still train</a></li><li><a href="#a-script-to-check-a-dataset">A script to check a dataset</a></li><li><a href="#checklist">Checklist</a></li></ul></nav><p>The YOLO dataset format is short enough to describe in a paragraph, and that is the problem. Because it is only text files and folders, nothing stops you from writing it slightly wrong, and a slightly wrong dataset often still trains. You get a model that is worse than it should be and no error to explain why.</p>
+<p>This article describes the format exactly, then lists the mistakes I see most often, with a small script that catches them before you spend GPU hours.</p>
+<h2 id="one-text-file-per-image">One text file per image</h2>
+<p>Each image has a label file with the same name and a <code>.txt</code> extension. Each line in that file is one object:</p>
+<pre><code>class x_center y_center width height
+</code></pre>
+<p>For example:</p>
+<pre><code>0 0.481 0.634 0.210 0.452
+2 0.127 0.300 0.080 0.115
+</code></pre>
+<p>The rules:</p>
+<ul>
+<li><code>class</code> is an integer index, starting at 0.</li>
+<li>The four box values are <strong>normalised</strong>: divided by the image size so they fall between 0 and 1. Divide <code>x_center</code> and <code>width</code> by the image width, and <code>y_center</code> and <code>height</code> by the image height.</li>
+<li>The position is the <strong>centre</strong> of the box, not the top-left corner.</li>
+<li>Values are separated by whitespace.</li>
+<li>An image with no objects needs no label file at all. It is then used as a background image.</li>
+</ul>
+<figure><img alt="An image with one box. The box centre is marked with x_center and y_center measured from the top-left corner, and width and height span the box. Below it, the label line reads: class, x_center, y_center, width, height, all divided by the image size." src="/images/yolo-dataset-format-explained-box.png" width="1765" height="1076" loading="lazy"><figcaption>Caption: The four numbers describe the box centre and size as fractions of the image, so the same label stays valid when the image is resized.</figcaption></figure>
+<p>Normalising is what lets the trainer resize images freely. It is also the source of the most common mistake, covered below.</p>
+<p>One detail from the Ultralytics documentation that is easy to miss: coordinates refer to the image as a viewer displays it, with its EXIF orientation applied. Phone photos are often stored sideways with a rotation flag. If your labelling tool ignored that flag and your trainer respects it, every box on those images is in the wrong place.</p>
+<h2 id="folder-layout">Folder layout</h2>
+<p>Keep images and labels in two parallel folders with the same structure inside:</p>
+<pre><code>dataset/
+  images/
+    train/
+      cam1_0001.jpg
+    val/
+      cam1_0900.jpg
+  labels/
+    train/
+      cam1_0001.txt
+    val/
+      cam1_0900.txt
+</code></pre>
+<p>The trainer finds the label for an image by taking the image path, swapping <code>images</code> for <code>labels</code>, and changing the extension to <code>.txt</code>. So the folder really does have to be called <code>images</code>, the two trees have to match, and the file names have to be identical apart from the extension. Putting the <code>.txt</code> files next to the images can cause labels to be missed.</p>
+<h2 id="the-datayaml-file">The data.yaml file</h2>
+<p>One YAML file tells the trainer where everything is and what the classes are called:</p>
+<pre><code class="language-yaml">path: /data/helmets      # dataset root
+train: images/train      # relative to path
+val: images/val
+test: images/test        # optional
+
+names:
+  0: person
+  1: helmet
+  2: vest
+</code></pre>
+<p><code>train</code>, <code>val</code> and <code>test</code> can each be a folder, a list of folders, or a text file with one image path per line. The text-file form is useful when you want to define splits without moving files, which matters for video data where frames from one clip must stay on one side of the split (<a href="/posts/train-val-test-split-video-frames/">Train/Validation Split for Video Frames: Avoid Data Leakage</a>).</p>
+<p>The order of <code>names</code> defines what each class index means. Index 1 in every label file is whatever <code>names</code> says index 1 is. Nothing else connects the two.</p>
+<h2 id="segmentation-uses-the-same-idea">Segmentation uses the same idea</h2>
+<p>For instance segmentation, each line is a class index followed by a polygon:</p>
+<pre><code>class x1 y1 x2 y2 x3 y3 ...
+</code></pre>
+<p>The points are normalised in the same way, each object needs at least three points, and lines can have different lengths. A segmentation dataset needs a polygon for every object. You cannot mix box-only lines into it.</p>
+<h2 id="mistakes-that-still-train">Mistakes that still train</h2>
+<p>These are ordered roughly by how often I meet them.</p>
+<p><strong>Pixel coordinates instead of normalised ones.</strong> A line like <code>0 320 240 100 80</code> is a box in pixels. Depending on the tool and version, such labels are rejected, clipped, or dropped with a warning that scrolls past. If your box count at the start of training is lower than your label count, look here first.</p>
+<p><strong>Corner format instead of centre format.</strong> Exporting <code>x_min y_min width height</code> (the COCO convention) into a YOLO file gives numbers that are all between 0 and 1 and look fine. Every box is shifted down and to the right by half its size. The model learns something, which makes this hard to notice. Draw the labels on a few images before training. It takes two minutes.</p>
+<p><strong>Class indices that do not match <code>names</code>.</strong> This happens after merging two datasets, deleting a class, or re-exporting from a labelling tool that renumbered the classes alphabetically. Training runs normally and the model confidently calls helmets "vest". Count objects per class index and compare with what you expect.</p>
+<p><strong>An index outside the list.</strong> Three names and a label with class 3. Zero-based indexing means the valid values are 0, 1 and 2.</p>
+<p><strong>Labels without images, images without labels.</strong> A renamed file or a different extension case breaks the pairing. An image whose label is not found is silently treated as background, which teaches the model that those objects are not objects.</p>
+<p><strong>Duplicate lines.</strong> Some export paths write the same box twice. It skews the loss towards those objects.</p>
+<p><strong>Boxes that cross the image edge.</strong> A centre near the edge with a large width describes a box partly outside the image. Clip boxes to the image when you export.</p>
+<p><strong>Encoding and whitespace.</strong> I have fixed several import bugs of this kind in open-source dataset tools, and they follow a pattern. Class names with non-ASCII characters break on Windows when a file is read with the system default encoding instead of UTF-8. A blank line at the end of a label file, or tabs instead of single spaces, crashes a parser that expected exactly one space. Save every file as UTF-8, and if you write your own reader, split on any whitespace and skip empty lines.</p>
+<p>For label problems that are about judgement instead of format, such as loose boxes and inconsistent rules, see <a href="/posts/annotation-mistakes-that-hurt-models/">Annotation Mistakes That Quietly Ruin Your Model</a>.</p>
+<h2 id="a-script-to-check-a-dataset">A script to check a dataset</h2>
+<p>This checks the detection format for the mistakes above. It reads the layout shown earlier, uses only the standard library, and prints every problem with the file and line number.</p>
+<pre><code class="language-python">from pathlib import Path
+import sys
+
+IMAGE_EXTS = {&quot;.jpg&quot;, &quot;.jpeg&quot;, &quot;.png&quot;, &quot;.bmp&quot;, &quot;.webp&quot;}
+
+
+def check(root, num_classes):
+    root = Path(root)
+    problems = []
+    images = [p for p in (root / &quot;images&quot;).rglob(&quot;*&quot;) if p.suffix.lower() in IMAGE_EXTS]
+    for img in images:
+        label = root / &quot;labels&quot; / img.relative_to(root / &quot;images&quot;).with_suffix(&quot;.txt&quot;)
+        if not label.exists():
+            continue  # no file means a background image
+        seen = set()
+        for n, line in enumerate(label.read_text(encoding=&quot;utf-8&quot;).splitlines(), 1):
+            parts = line.split()
+            if not parts:
+                continue  # blank line
+            where = f&quot;{label}:{n}&quot;
+            if len(parts) != 5:
+                problems.append(f&quot;{where} has {len(parts)} fields, expected 5&quot;)
+                continue
+            try:
+                cls = int(parts[0])
+                x, y, w, h = map(float, parts[1:])
+            except ValueError:
+                problems.append(f&quot;{where} has a value that is not a number&quot;)
+                continue
+            if not 0 &lt;= cls &lt; num_classes:
+                problems.append(f&quot;{where} class {cls} is outside 0..{num_classes - 1}&quot;)
+            if not all(0 &lt;= v &lt;= 1 for v in (x, y, w, h)):
+                problems.append(f&quot;{where} has a value outside 0..1&quot;)
+            elif w &lt;= 0 or h &lt;= 0:
+                problems.append(f&quot;{where} has zero width or height&quot;)
+            elif x - w / 2 &lt; -1e-6 or x + w / 2 &gt; 1 + 1e-6 or y - h / 2 &lt; -1e-6 or y + h / 2 &gt; 1 + 1e-6:
+                problems.append(f&quot;{where} box extends outside the image&quot;)
+            if tuple(parts) in seen:
+                problems.append(f&quot;{where} is a duplicate line&quot;)
+            seen.add(tuple(parts))
+    orphans = [
+        p for p in (root / &quot;labels&quot;).rglob(&quot;*.txt&quot;)
+        if not any((root / &quot;images&quot; / p.relative_to(root / &quot;labels&quot;)).with_suffix(e).exists() for e in IMAGE_EXTS)
+    ]
+    for p in orphans:
+        problems.append(f&quot;{p} has no matching image&quot;)
+    return len(images), problems
+
+
+if __name__ == &quot;__main__&quot;:
+    count, problems = check(sys.argv[1], int(sys.argv[2]))
+    print(f&quot;{count} images checked, {len(problems)} problems&quot;)
+    for p in problems:
+        print(p)
+</code></pre>
+<p>Run it with the dataset folder and the number of classes:</p>
+<pre><code>python check_labels.py /data/helmets 3
+</code></pre>
+<p>A script cannot tell you that a box is in the wrong place or carries the wrong class. For that, draw the labels on a random sample of images and look at them. Do both before every training run on a new or re-exported dataset.</p>
+<h2 id="checklist">Checklist</h2>
+<ul>
+<li>One <code>.txt</code> per image, same name, in a parallel <code>labels</code> folder.</li>
+<li>Each line: class index, then centre x, centre y, width, height, all between 0 and 1.</li>
+<li>Class indices start at 0 and match the order of <code>names</code>.</li>
+<li>No label file for images without objects.</li>
+<li>Files saved as UTF-8.</li>
+<li>Run a format check, then look at drawn labels, before training.</li>
+</ul>
+<p>Next steps: train on the result with <a href="/posts/train-yolo-on-a-custom-dataset/">Train YOLO on a Custom Dataset: A Step-by-Step Guide</a>, and estimate how much data you need in <a href="/posts/how-many-images-do-you-need/">How Many Images Do You Need to Train a Detector?</a>.</p><aside class="author"><b>About the author</b><p>Maidul Hasan Masum is a computer vision engineer who builds and runs video analytics on live camera feeds. Try his <a href="https://mhmasum.dev/cv-test-bench/">CV Test Bench</a> demo in your browser, or <a href="https://mhmasum.dev">get in touch</a> about a project.</p></aside><section class="comments"><h2>Comments</h2><p class="hint">Sign in with GitHub to leave a comment or a question.</p><script src="https://giscus.app/client.js" data-repo="mh-masum6875/vision-field-notes" data-repo-id="R_kgDOVWFgTQ" data-category="Announcements" data-category-id="DIC_kwDOVWFgTc4DLvHo" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script></section></article><div class="related"><h2 class="sec">Related articles</h2><div class="grid"><a class="card" href="/posts/pseudo-labelling-with-a-larger-model/"><div class="cat">Datasets and Training</div><h3>Pseudo-Labelling with a Larger Model: Time Saver or Data Poison?</h3><p>Using a big model to pre-label images can cut annotation time, or quietly copy its mistakes into your dataset. How to use pseudo-labels safely.</p><div class="meta">5 min read</div></a><a class="card" href="/posts/reading-yolo-training-curves/"><div class="cat">Datasets and Training</div><h3>Reading YOLO Training Curves: When to Stop and What to Change</h3><p>What YOLO loss and metric curves tell you, the shapes of overfitting and under-training, and the quirks in the curves that are not problems.</p><div class="meta">6 min read</div></a><a class="card" href="/posts/measuring-label-quality-annotator-agreement/"><div class="cat">Datasets and Training</div><h3>Measuring Label Quality with Annotator Agreement</h3><p>Double-label a sample, match the boxes and count disagreements. How to measure label quality, what it means for small objects, and what to do next.</p><div class="meta">5 min read</div></a></div></div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Maidul Hasan Masum. <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/disclosure/">Affiliate disclosure</a> · <a href="/feed.xml">Feed</a></div>
+<div><a href="https://mhmasum.dev">Portfolio</a> · <a href="https://github.com/mh-masum6875">GitHub</a></div>
+</div></footer>
+
+<script>window.BP="";
+(function(){var i=document.getElementById('q'),r=document.getElementById('results'),d=null;
+function load(){if(d)return Promise.resolve(d);return fetch(window.BP+'/search.json').then(function(x){return x.json()}).then(function(j){d=j;return j})}
+i.addEventListener('focus',load);
+i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();if(q.length<2){r.style.display='none';return}
+load().then(function(a){var t=q.split(/\s+/);var m=a.map(function(p){var h=(p.t+' '+p.d+' '+p.g).toLowerCase(),s=0;t.forEach(function(w){if(p.t.toLowerCase().indexOf(w)>-1)s+=3;if(h.indexOf(w)>-1)s+=1;else s-=10});return[s,p]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]}).slice(0,8);
+r.innerHTML=m.length?m.map(function(x){return'<a href="'+window.BP+'/posts/'+x[1].s+'/">'+x[1].t+'<small>'+x[1].c+'</small></a>'}).join(''):'<a>No matches</a>';r.style.display='block'})});
+document.addEventListener('click',function(e){if(!e.target.closest('.search'))r.style.display='none'})})();
+</script>
+<script data-goatcounter="https://mhmasum6875.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+</body></html>

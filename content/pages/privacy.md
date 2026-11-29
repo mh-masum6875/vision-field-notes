@@ -26,6 +26,10 @@ Where required by law, such as in the European Economic Area and the United King
 
 Comments on articles are provided by [giscus](https://giscus.app), which stores them as GitHub Discussions. The comment box loads from giscus.app. To post a comment you sign in with your GitHub account, and your comment and GitHub username are then public. You can read the articles without loading or using the comments.
 
+## Listening to articles
+
+The Listen button on articles uses the speech feature built into your browser. This site does not record or receive anything when you use it. Some browsers produce speech with an online voice service from the browser's maker, in which case the text being read is sent to that service.
+
 ## Affiliate links
 
 Some links on this site are affiliate links. See the [affiliate disclosure](page:disclosure) for details.

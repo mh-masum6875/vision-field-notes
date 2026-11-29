@@ -7,7 +7,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="OpenVINO vs ONNX Runtime: Getting the Most from CPU-Only Inference"><meta property="og:description" content="OpenVINO or ONNX Runtime on a CPU with no GPU? How to choose a runtime, export, tune threads, pick input size and precision, and measure capacity.">
 <meta property="og:url" content="https://blog.mhmasum.dev/posts/cpu-only-inference-openvino-onnx-runtime/"><meta property="og:site_name" content="Vision Field Notes"><meta property="og:locale" content="en_US">
-<meta property="article:published_time" content="2026-11-23"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Edge Hardware and Deployment"><meta property="article:tag" content="cpu"><meta property="article:tag" content="openvino"><meta property="article:tag" content="onnx-runtime"><meta property="article:tag" content="inference"><meta property="article:tag" content="edge-ai">
+<meta property="article:published_time" content="2026-11-23"><meta property="article:modified_time" content="2026-11-29"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Edge Hardware and Deployment"><meta property="article:tag" content="cpu"><meta property="article:tag" content="openvino"><meta property="article:tag" content="onnx-runtime"><meta property="article:tag" content="inference"><meta property="article:tag" content="edge-ai">
 <link rel="alternate" type="application/atom+xml" title="Vision Field Notes" href="https://blog.mhmasum.dev/feed.xml">
 
 <meta property="og:image" content="https://blog.mhmasum.dev/images/cpu-only-inference-openvino-onnx-runtime-input-size-cost.png"><meta name="twitter:card" content="summary_large_image">
@@ -86,14 +86,14 @@ form.contact button:disabled{opacity:.6}.form-status{margin:0;font-size:15px}.hp
 .search{order:2;flex:1;min-width:140px}.search input{width:100%}nav.main{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px;padding-bottom:2px;scrollbar-width:none}
 nav.main a{white-space:nowrap}}
 </style>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "OpenVINO vs ONNX Runtime: Getting the Most from CPU-Only Inference", "description": "OpenVINO or ONNX Runtime on a CPU with no GPU? How to choose a runtime, export, tune threads, pick input size and precision, and measure capacity.", "datePublished": "2026-11-23", "dateModified": "2026-11-23", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875"]}, "inLanguage": "en", "wordCount": 1358, "publisher": {"@type": "Organization", "name": "Vision Field Notes"}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/cpu-only-inference-openvino-onnx-runtime/", "image": "https://blog.mhmasum.dev/images/cpu-only-inference-openvino-onnx-runtime-input-size-cost.png", "articleSection": "Edge Hardware and Deployment", "keywords": "cpu, openvino, onnx-runtime, inference, edge-ai"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Edge Hardware and Deployment", "item": "https://blog.mhmasum.dev/category/edge-hardware-and-deployment/"}, {"@type": "ListItem", "position": 3, "name": "OpenVINO vs ONNX Runtime: Getting the Most from CPU-Only Inference"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "OpenVINO vs ONNX Runtime: Getting the Most from CPU-Only Inference", "description": "OpenVINO or ONNX Runtime on a CPU with no GPU? How to choose a runtime, export, tune threads, pick input size and precision, and measure capacity.", "datePublished": "2026-11-23", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875"]}, "inLanguage": "en", "wordCount": 1547, "publisher": {"@type": "Organization", "name": "Vision Field Notes"}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/cpu-only-inference-openvino-onnx-runtime/", "image": "https://blog.mhmasum.dev/images/cpu-only-inference-openvino-onnx-runtime-input-size-cost.png", "articleSection": "Edge Hardware and Deployment", "keywords": "cpu, openvino, onnx-runtime, inference, edge-ai"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Edge Hardware and Deployment", "item": "https://blog.mhmasum.dev/category/edge-hardware-and-deployment/"}, {"@type": "ListItem", "position": 3, "name": "OpenVINO vs ONNX Runtime: Getting the Most from CPU-Only Inference"}]}]</script>
 </head><body>
 <header class="site"><div class="wrap">
 <a class="brand" href="/">Vision <span>Field Notes</span></a>
 <nav class="main"><a href="/category/yolo-and-detection-basics/">YOLO Basics</a><a href="/category/datasets-and-training/">Training</a><a href="/category/edge-hardware-and-deployment/">Edge</a><a href="/category/video-analytics/">Video</a><a href="/category/tools-and-workflow/">Tools</a><a href="/category/career-and-freelancing/">Career</a><a href="/start-here/">Start here</a><a href="/about/">About</a></nav>
 <div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
 </div></header>
-<main><article><div class="crumb"><a href="/">Home</a> / <a href="/category/edge-hardware-and-deployment/">Edge Hardware and Deployment</a></div><h1>OpenVINO vs ONNX Runtime: Getting the Most from CPU-Only Inference</h1><div class="byline">By Maidul Hasan Masum · 2026-11-23 · 6 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
+<main><article><div class="crumb"><a href="/">Home</a> / <a href="/category/edge-hardware-and-deployment/">Edge Hardware and Deployment</a></div><h1>OpenVINO vs ONNX Runtime: Getting the Most from CPU-Only Inference</h1><div class="byline">By Maidul Hasan Masum · 2026-11-23 · 7 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
 <script>
 (function(){var S=window.speechSynthesis,box=document.getElementById('listen');
 if(!box||!S||!window.SpeechSynthesisUtterance)return;
@@ -126,8 +126,51 @@ else{state='playing';label();speak()}});
 stop.addEventListener('click',function(){state='idle';S.cancel();reset()});
 window.addEventListener('pagehide',function(){S.cancel()});
 S.cancel();box.hidden=false})();
-</script><nav class="toc"><b>In this article</b><ul><li><a href="#pick-the-right-runtime">Pick the right runtime</a></li><li><a href="#choose-the-model-and-input-size-for-the-cpu">Choose the model and input size for the CPU</a></li><li><a href="#tune-threads">Tune threads</a></li><li><a href="#precision-fp32-int8">Precision: FP32, INT8</a></li><li><a href="#do-not-let-pre-processing-eat-the-cpu">Do not let pre-processing eat the CPU</a></li><li><a href="#measure-capacity-honestly">Measure capacity honestly</a></li><li><a href="#when-a-cpu-is-not-enough">When a CPU is not enough</a></li><li><a href="#checklist">Checklist</a></li></ul></nav><p>Not every site has a GPU, and not every project can justify one. Many deployments end up on an industrial PC, a small-form-factor office machine or an existing server, with nothing but an x86 CPU. Detectors can run there, and for a modest number of cameras at sensible frame rates they often run well enough. But the gap between a naive setup and a tuned one is large.</p>
+</script><nav class="toc"><b>In this article</b><ul><li><a href="#openvino-vs-onnx-runtime-at-a-glance">OpenVINO vs ONNX Runtime at a glance</a></li><li><a href="#pick-the-right-runtime">Pick the right runtime</a></li><li><a href="#choose-the-model-and-input-size-for-the-cpu">Choose the model and input size for the CPU</a></li><li><a href="#tune-threads">Tune threads</a></li><li><a href="#precision-fp32-int8">Precision: FP32, INT8</a></li><li><a href="#do-not-let-pre-processing-eat-the-cpu">Do not let pre-processing eat the CPU</a></li><li><a href="#measure-capacity-honestly">Measure capacity honestly</a></li><li><a href="#when-a-cpu-is-not-enough">When a CPU is not enough</a></li><li><a href="#checklist">Checklist</a></li></ul></nav><p>Not every site has a GPU, and not every project can justify one. Many deployments end up on an industrial PC, a small-form-factor office machine or an existing server, with nothing but an x86 CPU. Detectors can run there, and for a modest number of cameras at sensible frame rates they often run well enough. But the gap between a naive setup and a tuned one is large.</p>
 <p>This article covers the practical steps for CPU-only detection: choosing a runtime, exporting the model, tuning threads, choosing input size and precision, and measuring capacity honestly.</p>
+<h2 id="openvino-vs-onnx-runtime-at-a-glance">OpenVINO vs ONNX Runtime at a glance</h2>
+<p>Both run a trained model without the training framework. They differ in what they are built for.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>OpenVINO</th>
+<th>ONNX Runtime</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Made by</td>
+<td>Intel</td>
+<td>Microsoft</td>
+</tr>
+<tr>
+<td>Built for</td>
+<td>Intel hardware: CPUs, integrated GPUs and NPUs</td>
+<td>Many platforms and chips, through pluggable "execution providers"</td>
+</tr>
+<tr>
+<td>Model format</td>
+<td>Its own format (an <code>.xml</code> and a <code>.bin</code> file); it can also read ONNX files</td>
+<td>ONNX (<code>.onnx</code>)</td>
+</tr>
+<tr>
+<td>Ultralytics export</td>
+<td><code>format="openvino"</code></td>
+<td><code>format="onnx"</code></td>
+</tr>
+<tr>
+<td>Good first choice when</td>
+<td>Every target machine has an Intel CPU</td>
+<td>Machines vary, or you want one model file for all of them</td>
+</tr>
+</tbody>
+</table>
+<p>Two points clear up most of the confusion:</p>
+<ul>
+<li><strong>It is not strictly either/or.</strong> ONNX Runtime has an OpenVINO execution provider, so you can keep the ONNX Runtime API and still use OpenVINO underneath on Intel hardware.</li>
+<li><strong>Neither is faster in general.</strong> Which one wins depends on the CPU, the model, the input size and the thread settings. On Intel CPUs OpenVINO is the first thing to test, because that is the hardware it is tuned for. On anything else, start with ONNX Runtime. Then measure both on the real machine before deciding.</li>
+</ul>
 <h2 id="pick-the-right-runtime">Pick the right runtime</h2>
 <p>Running inference through a training framework on a CPU works but is rarely the fastest option. Two inference runtimes are common choices:</p>
 <ul>

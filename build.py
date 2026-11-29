@@ -49,6 +49,36 @@ def read_size(path):
             i += 2 + length
     return None
 
+def video_duration(name):
+    """Length of an mp4 in seconds, read from its own mvhd atom.
+
+    Parsed here rather than shelled out to ffprobe so the build keeps working
+    on a runner that has no ffmpeg installed.
+    """
+    path = ROOT / "content" / "videos" / name
+    if not path.exists():
+        return None
+    data = path.read_bytes()
+    i = data.find(b"mvhd")
+    if i < 0:
+        return None
+    if data[i + 4] == 1:          # 64-bit times
+        scale = int.from_bytes(data[i + 24:i + 28], "big")
+        count = int.from_bytes(data[i + 28:i + 36], "big")
+    else:
+        scale = int.from_bytes(data[i + 16:i + 20], "big")
+        count = int.from_bytes(data[i + 20:i + 24], "big")
+    return count / scale if scale else None
+
+def iso_duration(seconds):
+    """Seconds as an ISO 8601 duration, which is what schema.org wants."""
+    s = max(1, round(seconds))
+    return f"PT{s // 60}M{s % 60}S" if s >= 60 else f"PT{s}S"
+
+# what each clip is called and what it shows, filled in as the figures are
+# built and read again when the post's structured data is written
+_video_meta = {}
+
 def video_figure(alt, src, caption):
     """A short clip that loops silently, with the still as its poster.
 
@@ -56,6 +86,7 @@ def video_figure(alt, src, caption):
     before the video loads and nothing on the page jumps.
     """
     stem = src.rsplit("/", 1)[-1].rsplit(".", 1)[0]
+    _video_meta[stem] = {"alt": alt, "caption": caption}
     poster = f"{BP}/images/{stem}-poster.png"
     wh = dims(f"{stem}-poster.png")
     has_poster = (ROOT / "content" / "images" / f"{stem}-poster.png").exists()
@@ -416,7 +447,32 @@ for p in posts:
                      "mainEntityOfPage": f'{BASE}/posts/{p["slug"]}/',
                      "image": f"{BASE}/images/{p['images'][0]}" if p["images"] else None,
                      "articleSection": p["category"], "keywords": ", ".join(map(str, p.get("tags", [])))})
-    ld = ld[:-1] + ',"@graph":[]}' if False else json.dumps([json.loads(ld), crumb])
+    # a clip on the page needs its own VideoObject, or Google indexes no video
+    # at all: it will not infer one from a <video> tag and a poster
+    clips = []
+    for v in p.get("videos", []):
+        stem = v.rsplit(".", 1)[0]
+        meta = _video_meta.get(stem, {})
+        text = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
+        cap, shows = text(meta.get("caption")), text(meta.get("alt"))
+        # the post's title reads as a title; the caption is a note about the
+        # figure, so it only earns a place when one post carries several clips
+        name = p["title"]
+        if len(p["videos"]) > 1 and cap:
+            name = f'{name}: {cap.split(". ")[0].rstrip(".")}'
+        clip = {"@context": "https://schema.org", "@type": "VideoObject",
+                "name": name[:110],
+                "description": shows or cap or p["description"],
+                "thumbnailUrl": f"{BASE}/images/{stem}-poster.png",
+                "uploadDate": str(p["date"]),
+                "contentUrl": f"{BASE}/videos/{v}",
+                "embedUrl": f'{BASE}/posts/{p["slug"]}/',
+                "isFamilyFriendly": True}
+        secs = video_duration(v)
+        if secs:
+            clip["duration"] = iso_duration(secs)
+        clips.append(clip)
+    ld = json.dumps([json.loads(ld), crumb] + clips)
     og = f"{BASE}/images/{p['images'][0]}" if p["images"] else None
     page(f"posts/{p['slug']}/index.html", p["title"], p["description"], content, f"/posts/{p['slug']}/", True, ld, og,
          pub=p["date"], mod=str(p.get("updated", p["date"])), section=p["category"], tags=list(map(str, p.get("tags", []))))

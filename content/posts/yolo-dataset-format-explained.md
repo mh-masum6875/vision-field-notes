@@ -2,7 +2,7 @@
 title: "YOLO Dataset Format Explained: Labels, data.yaml and Common Mistakes"
 description: "The YOLO dataset format in full: label files, normalised boxes, folder layout and data.yaml, plus the mistakes that quietly ruin training and a script to catch them."
 category: "Datasets and Training"
-date: 2026-11-30
+date: 2026-11-29
 tags: [yolo, datasets, labels, annotation, training]
 ---
 

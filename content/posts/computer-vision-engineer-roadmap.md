@@ -3,6 +3,7 @@ title: "Computer Vision Engineer Roadmap: What to Learn First"
 description: "A realistic computer vision roadmap from Python and OpenCV to training detectors, edge deployment and video analytics, with projects for each stage."
 category: "Career and Freelancing"
 date: 2026-10-24
+updated: 2026-11-29
 tags: [career, roadmap, learning, computer-vision, deployment]
 ---
 
@@ -130,4 +131,4 @@ A good book or course can give structure, but they do not replace projects. See 
 - Engineering habits: testing, logging, tracking, licences, privacy.
 - One finished project per stage.
 
-Next steps: [best books and courses for learning computer vision](post:books-and-courses-for-computer-vision), [building a portfolio that gets clients](post:computer-vision-portfolio-that-gets-clients).
+Next steps: [how to improve your computer vision skills after the tutorials](post:improve-computer-vision-skills), [best books and courses for learning computer vision](post:books-and-courses-for-computer-vision), [building a portfolio that gets clients](post:computer-vision-portfolio-that-gets-clients).

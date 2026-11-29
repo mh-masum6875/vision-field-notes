@@ -1,8 +1,9 @@
 ---
-title: "Freelancing in Computer Vision: Winning Your First Jobs"
+title: "Freelancing in Computer Vision: Tips for Winning Your First Jobs"
 description: "How to start freelancing in computer vision: positioning, scoping projects, choosing a pricing model, writing proposals and avoiding low-value work."
 category: "Career and Freelancing"
 date: 2026-10-24
+updated: 2026-11-29
 tags: [freelancing, career, scoping, pricing, clients]
 ---
 
@@ -122,4 +123,4 @@ What keeps clients and brings referrals is usually not the model. It is the reli
 - Check licences and privacy constraints.
 - Deliver code, documentation and a reproducible setup.
 
-Next steps: [build a computer vision portfolio that gets clients](post:computer-vision-portfolio-that-gets-clients), [computer vision engineer roadmap](post:computer-vision-engineer-roadmap).
+Next steps: [how to improve your computer vision skills after the tutorials](post:improve-computer-vision-skills), [build a computer vision portfolio that gets clients](post:computer-vision-portfolio-that-gets-clients), [computer vision engineer roadmap](post:computer-vision-engineer-roadmap).

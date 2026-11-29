@@ -1,14 +1,23 @@
 ---
-title: "YOLO27 Announced: What to Check Before You Switch"
-description: "Ultralytics announced YOLO27 in September 2026. What was actually said, what is still unknown, and how to evaluate it on your own data when it ships."
+title: "YOLO27 Release Date: What We Know and What to Check Before You Switch"
+description: "Is YOLO27 out yet? Not as of late November 2026, and no release date is set. What Ultralytics has published so far, and how to evaluate it when it ships."
 category: "YOLO and Detection Basics"
 date: 2026-11-05
+updated: 2026-11-29
 tags: [news, yolo27, ultralytics, model-selection, yolo]
 ---
 
 Ultralytics announced YOLO27 at its YOLO Vision 2026 event on 13 September 2026. Every new YOLO generation brings the same question from clients and colleagues: should we switch? This post summarises what was announced, separates claims from things that are still unknown, and sets out how to decide once the models are actually available.
 
-This is written as of early November 2026. Details may change before release, so check the sources at the end.
+Last checked on 29 November 2026. Details may change before release, so check the sources at the end.
+
+## Is YOLO27 released, and what is the release date?
+
+Not yet. As of 29 November 2026, YOLO27 has not been released and Ultralytics has not given a release date.
+
+The Ultralytics documentation now has a YOLO27 page marked "Coming Soon". It says the models are in final R&D with a launch "anticipated later this year", that no launch date has been set, and that model weights, configurations and code are not being released at this time. The code examples on that page will not run with the current public package. The latest `ultralytics` releases on GitHub do not mention YOLO27, and the documentation still calls YOLO26 the latest release and recommends it for current projects.
+
+So if you see `yolo27n.pt` in a tutorial today, it is a planned file name, not something you can download. There is a waitlist on the Ultralytics site if you want to be told when it ships. I will update this post when that changes.
 
 ## What was announced
 
@@ -16,18 +25,18 @@ According to Ultralytics' own summary of the event:
 
 - **Four model sizes:** n and s for edge devices, m for demanding detection tasks that still need real-time speed, and l for high-precision work. There is no x size this time.
 - **Seven tasks:** object detection, instance segmentation, semantic segmentation, depth estimation, classification, pose estimation and oriented object detection, giving 28 models in total.
-- **An accuracy claim:** YOLO27l is described as the first Ultralytics model to pass 60 mAP on COCO. No full benchmark table or evaluation settings were published in the summary.
+- **An accuracy claim:** YOLO27l is described as the first Ultralytics model to pass 60 mAP on COCO. The event summary gave no benchmark table. The documentation page has since added one, labelled preliminary: 42.6, 50.1, 56.4 and 60.5 mAP50-95 on COCO at 640 pixels for the n, s, m and l detection models.
 - **YOLOE-27:** a new generation of the open-vocabulary models, which detect and segment objects from text or visual prompts.
 - **Domain models:** "YOLO27 Enterprise" variants pretrained for retail, warehousing, security and aerial imagery.
-- **Timing:** release "later this year", with a waitlist. At the time of writing, I have not found a general release.
+- **Timing:** release "later this year", with a waitlist. See the section above for the current status.
 
-The previous generation, YOLO26, released in January 2026, introduced an end-to-end head that can run without NMS and removed the distribution focal loss from the detection head, partly to make export simpler. The YOLO27 announcement does not describe its architecture in detail.
+The previous generation, YOLO26, released in January 2026, introduced an end-to-end head that can run without NMS and removed the distribution focal loss from the detection head, partly to make export simpler. The YOLO27 announcement did not describe its architecture in detail. The documentation page now describes two designs: the n and s models keep a CNN head, and the m and l models use a query-based decoder that needs no NMS.
 
 ## What is still unknown
 
 Before any decision, these are the questions that matter, and none of them is answered by the announcement:
 
-- **Licence.** YOLO26's code and models are offered under AGPL-3.0 and an enterprise licence. The YOLO27 announcement does not state a licence. For commercial products this is often the deciding factor; see [YOLO Licenses Explained](post:yolo-licenses-explained).
+- **Licence.** YOLO26's code and models are offered under AGPL-3.0 and an enterprise licence. The YOLO27 announcement does not state a licence, and I did not find one on the documentation page either. For commercial products this is often the deciding factor; see [YOLO Licenses Explained](post:yolo-licenses-explained).
 - **Speed on your hardware.** A higher COCO score from the largest model says nothing about the n or s model on a Jetson, a Hailo accelerator or a CPU.
 - **Export and runtime support.** New architectures sometimes use operations that a particular export path, compiler or accelerator toolchain does not support yet. Edge toolchains often lag behind new model releases.
 - **Small-object and night performance.** COCO is mostly daylight photos. It does not represent overhead security cameras or infrared night images. See [What mAP Hides](post:what-map-hides).
@@ -61,6 +70,8 @@ Two parts of the announcement may be more interesting for production work than t
 ## Sources
 
 - Ultralytics, "Key highlights from Ultralytics YOLO Vision 2026" (15 September 2026): [ultralytics.com/blog/key-highlights-from-ultralytics-yolo-vision-2026](https://www.ultralytics.com/blog/key-highlights-from-ultralytics-yolo-vision-2026)
+- Ultralytics YOLO27 documentation (status, planned models, preliminary benchmarks): [docs.ultralytics.com/models/yolo27](https://docs.ultralytics.com/models/yolo27/)
+- Ultralytics releases on GitHub: [github.com/ultralytics/ultralytics/releases](https://github.com/ultralytics/ultralytics/releases)
 - Ultralytics YOLO26 documentation: [docs.ultralytics.com/models/yolo26](https://docs.ultralytics.com/models/yolo26/)
 - Ultralytics YOLO Vision 2026 event page: [ultralytics.com/events/yolovision](https://www.ultralytics.com/events/yolovision)
 

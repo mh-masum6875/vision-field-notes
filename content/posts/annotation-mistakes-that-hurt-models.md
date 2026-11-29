@@ -3,6 +3,7 @@ title: "Annotation Mistakes That Quietly Ruin Your Model"
 description: "Common detection annotation mistakes, from loose boxes to missing labels and inconsistent classes, and a practical way to audit and fix your dataset."
 category: "Datasets and Training"
 date: 2026-10-24
+updated: 2026-11-29
 tags: [annotation, dataset, labels, object-detection]
 ---
 
@@ -100,5 +101,7 @@ Also make sure the split avoids leakage between near-identical frames. See [Trai
 - Read the confusion matrix for ill-defined classes.
 - Review every validation label by hand.
 - Re-audit after each large new batch.
+
+For mistakes in the file format itself, such as pixel coordinates or class numbers that do not match, see [YOLO Dataset Format Explained: Labels, data.yaml and Common Mistakes](post:yolo-dataset-format-explained).
 
 Next steps: compare tools that support review workflows in [CVAT vs Label Studio vs Roboflow: Choosing an Annotation Tool](post:cvat-vs-label-studio-vs-roboflow), and learn to read the results afterwards in [mAP, Precision and Recall: How to Read Detection Results](post:map-precision-recall-explained).

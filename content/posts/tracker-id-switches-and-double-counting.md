@@ -98,4 +98,4 @@ For deeper analysis, label tracks on a short clip and compute standard multi-obj
 - Scale tracker memory with the frame rate.
 - Measure counts against manual counts per interval, day and night.
 
-Next steps: [People Counting with Line Crossing: A Practical Tutorial](post:people-counting-line-crossing) and [Measuring Video Analytics by Events, Not Frames](post:evaluate-video-analytics-by-events).
+Next steps: [BoT-SORT vs ByteTrack: Choosing a Tracker in Ultralytics](post:botsort-vs-bytetrack), [People Counting with Line Crossing: A Practical Tutorial](post:people-counting-line-crossing) and [Measuring Video Analytics by Events, Not Frames](post:evaluate-video-analytics-by-events).

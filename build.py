@@ -125,6 +125,8 @@ for f in sorted((ROOT / "content/posts").glob("*.md")):
     fm["slug"] = f.stem
     fm["body"] = body
     fm["date"] = str(fm["date"])
+    if fm.get("updated"):
+        fm["updated"] = str(fm["updated"])
     posts.append(fm)
     slugs.add(f.stem)
 by_slug = {p["slug"]: p for p in posts}

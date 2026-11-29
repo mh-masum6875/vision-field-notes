@@ -3,6 +3,7 @@ title: "Export YOLO to ONNX and Run It with ONNX Runtime"
 description: "Export a YOLO model to ONNX with Ultralytics and run it on CPU with ONNX Runtime, including pre-processing, output decoding and NMS differences."
 category: "Edge Hardware and Deployment"
 date: 2026-10-24
+updated: 2026-11-29
 tags: [onnx, onnxruntime, yolo, export, deployment]
 ---
 
@@ -169,4 +170,4 @@ Do not assume the exported model equals the original. Run your validation set th
 
 ## Next steps
 
-Continue with [TensorRT for YOLO](post:tensorrt-speedup-guide) if you have an NVIDIA GPU, or [INT8 Quantization for Detectors](post:int8-quantization-explained) to shrink the model further.
+Continue with [TensorRT for YOLO](post:tensorrt-speedup-guide) if you have an NVIDIA GPU, [OpenVINO vs ONNX Runtime](post:cpu-only-inference-openvino-onnx-runtime) if you only have a CPU, or [INT8 Quantization for Detectors](post:int8-quantization-explained) to shrink the model further.

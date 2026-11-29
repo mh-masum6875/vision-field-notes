@@ -3,6 +3,7 @@ title: "Object Tracking Explained: SORT, ByteTrack and Friends"
 description: "Learn how object trackers like SORT and ByteTrack link detections across video frames, why ID switches happen, and how to tune a tracker with Ultralytics."
 category: "Video Analytics"
 date: 2026-10-24
+updated: 2026-11-29
 tags: [tracking, bytetrack, sort, yolo, video-analytics]
 ---
 
@@ -121,5 +122,7 @@ To evaluate a tracker, compare against hand-labelled sequences and look at ident
 - Draw IDs on a clip and review failures by eye.
 - Keep the detector strong, since tracking depends on it.
 - Design downstream logic to tolerate ID switches.
+
+Not sure which tracker to pick? See [BoT-SORT vs ByteTrack: Choosing a Tracker in Ultralytics](post:botsort-vs-bytetrack).
 
 Next steps: apply tracks to counting in [People Counting with Line Crossing: A Practical Tutorial](post:people-counting-line-crossing) and to areas in [Zone Intrusion and Dwell Time Alerts](post:zone-intrusion-and-dwell-time).

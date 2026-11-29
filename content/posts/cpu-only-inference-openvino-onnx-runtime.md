@@ -3,12 +3,30 @@ title: "OpenVINO vs ONNX Runtime: Getting the Most from CPU-Only Inference"
 description: "OpenVINO or ONNX Runtime on a CPU with no GPU? How to choose a runtime, export, tune threads, pick input size and precision, and measure capacity."
 category: "Edge Hardware and Deployment"
 date: 2026-11-23
+updated: 2026-11-29
 tags: [cpu, openvino, onnx-runtime, inference, edge-ai]
 ---
 
 Not every site has a GPU, and not every project can justify one. Many deployments end up on an industrial PC, a small-form-factor office machine or an existing server, with nothing but an x86 CPU. Detectors can run there, and for a modest number of cameras at sensible frame rates they often run well enough. But the gap between a naive setup and a tuned one is large.
 
 This article covers the practical steps for CPU-only detection: choosing a runtime, exporting the model, tuning threads, choosing input size and precision, and measuring capacity honestly.
+
+## OpenVINO vs ONNX Runtime at a glance
+
+Both run a trained model without the training framework. They differ in what they are built for.
+
+| | OpenVINO | ONNX Runtime |
+| --- | --- | --- |
+| Made by | Intel | Microsoft |
+| Built for | Intel hardware: CPUs, integrated GPUs and NPUs | Many platforms and chips, through pluggable "execution providers" |
+| Model format | Its own format (an `.xml` and a `.bin` file); it can also read ONNX files | ONNX (`.onnx`) |
+| Ultralytics export | `format="openvino"` | `format="onnx"` |
+| Good first choice when | Every target machine has an Intel CPU | Machines vary, or you want one model file for all of them |
+
+Two points clear up most of the confusion:
+
+- **It is not strictly either/or.** ONNX Runtime has an OpenVINO execution provider, so you can keep the ONNX Runtime API and still use OpenVINO underneath on Intel hardware.
+- **Neither is faster in general.** Which one wins depends on the CPU, the model, the input size and the thread settings. On Intel CPUs OpenVINO is the first thing to test, because that is the hardware it is tuned for. On anything else, start with ONNX Runtime. Then measure both on the real machine before deciding.
 
 ## Pick the right runtime
 

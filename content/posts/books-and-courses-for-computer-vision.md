@@ -3,6 +3,7 @@ title: "Best Books and Courses for Learning Computer Vision"
 description: "How to choose books and courses for learning computer vision by level, with honest pros and cons of each format and a plan that mixes study with projects."
 category: "Career and Freelancing"
 date: 2026-10-24
+updated: 2026-11-29
 tags: [learning, books, courses, career, computer-vision]
 ---
 
@@ -125,4 +126,4 @@ Whatever you study, turn the output into evidence of your ability: a repository,
 - Check current prices and refund terms before buying.
 - Turn each finished project into a portfolio item.
 
-Next steps: [computer vision engineer roadmap](post:computer-vision-engineer-roadmap), [build a computer vision portfolio that gets clients](post:computer-vision-portfolio-that-gets-clients).
+Next steps: [how to improve your computer vision skills after the tutorials](post:improve-computer-vision-skills), [computer vision engineer roadmap](post:computer-vision-engineer-roadmap), [build a computer vision portfolio that gets clients](post:computer-vision-portfolio-that-gets-clients).

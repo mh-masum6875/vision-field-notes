@@ -3,6 +3,7 @@ title: "Train YOLO on a Custom Dataset: A Step-by-Step Guide"
 description: "Train YOLO on a custom dataset with Ultralytics: folder layout, data.yaml, the training command, reading results and the first improvements to try."
 category: "Datasets and Training"
 date: 2026-10-24
+updated: 2026-11-29
 tags: [yolo, ultralytics, training, custom-dataset]
 ---
 
@@ -77,7 +78,7 @@ names:
   1: vest
 ```
 
-The `path` is the dataset root, `train` and `val` are relative to it, and `names` maps class ids to names. The ids must match the numbers used in your label files.
+The `path` is the dataset root, `train` and `val` are relative to it, and `names` maps class ids to names. The ids must match the numbers used in your label files. For the full format and a script that checks a dataset for the usual errors, see [YOLO Dataset Format Explained: Labels, data.yaml and Common Mistakes](post:yolo-dataset-format-explained).
 
 ## Step 6: Run training
 

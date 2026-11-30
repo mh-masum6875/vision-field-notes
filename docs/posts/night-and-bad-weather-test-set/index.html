@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Building a Night and Bad-Weather Test Set | Vision Field Notes</title>
+<meta name="description" content="Average scores hide night, rain and glare. How to collect, label and use a dedicated test set for hard conditions so weaknesses show early.">
+<link rel="canonical" href="https://blog.mhmasum.dev/posts/night-and-bad-weather-test-set/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Building a Night and Bad-Weather Test Set | Vision Field Notes"><meta property="og:description" content="Average scores hide night, rain and glare. How to collect, label and use a dedicated test set for hard conditions so weaknesses show early.">
+<meta property="og:url" content="https://blog.mhmasum.dev/posts/night-and-bad-weather-test-set/"><meta property="og:site_name" content="Vision Field Notes"><meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-11-30"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Datasets and Training"><meta property="article:tag" content="test-set"><meta property="article:tag" content="night"><meta property="article:tag" content="weather"><meta property="article:tag" content="evaluation"><meta property="article:tag" content="datasets">
+<link rel="alternate" type="application/atom+xml" title="Vision Field Notes" href="https://blog.mhmasum.dev/feed.xml">
+
+<meta property="og:image" content="https://blog.mhmasum.dev/images/night-and-bad-weather-test-set-dilution.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6b5c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='white'/%3E%3C/svg%3E">
+
+<meta name="google-site-verification" content="B1rDBY5iKrbjTB8G4hetNb5K8bocBC1Rum9hT_1gCEc">
+<style>
+:root{--bg:#fbfbf9;--fg:#1c1f23;--mut:#5b6470;--line:#e3e4df;--card:#fff;--acc:#0b6b5c;--acc2:#e8f3f0;--code:#f1f2ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101315;--fg:#e6e8e6;--mut:#9aa3aa;--line:#262b2f;--card:#171b1e;--acc:#5fd0b9;--acc2:#16282a;--code:#1b2023}}
+:root[data-theme=dark]{--bg:#101315;--fg:#e6e8e6;--mut:#9aa3aa;--line:#262b2f;--card:#171b1e;--acc:#5fd0b9;--acc2:#16282a;--code:#1b2023}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+header.site .wrap{display:flex;align-items:center;gap:20px;min-height:58px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;color:var(--fg);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--acc)}
+nav.main{display:flex;gap:16px;flex:1;flex-wrap:wrap}
+nav.main a{color:var(--mut);text-decoration:none;font-size:15px}nav.main a:hover{color:var(--fg)}
+.search{position:relative}
+.search input{font:inherit;font-size:15px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);width:210px;max-width:100%}
+#results{position:absolute;right:0;top:42px;width:min(420px,92vw);background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.12);display:none;max-height:60vh;overflow:auto}
+#results a{display:block;padding:10px 14px;text-decoration:none;color:var(--fg);border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+#results a small{display:block;color:var(--mut)}#results a:last-child{border:0}#results a:hover{background:var(--acc2)}
+.hero{padding:56px 0 30px}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0 0 14px;letter-spacing:-.025em}
+.hero p{font-size:19px;color:var(--mut);max-width:640px;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 8px}
+.chips a{font-size:14px;padding:6px 13px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--fg);background:var(--card)}
+.chips a:hover{border-color:var(--acc);color:var(--acc)}
+h2.sec{font-size:22px;margin:42px 0 16px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;text-decoration:none;color:var(--fg);transition:border-color .15s}
+.card:hover{border-color:var(--acc)}
+.card .cat{font-size:12.5px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+.card h3{font-size:18px;line-height:1.3;margin:8px 0 8px}
+.card p{font-size:15px;color:var(--mut);margin:0 0 10px;line-height:1.55}
+.card .meta{font-size:13px;color:var(--mut)}
+article{max-width:720px;margin:0 auto;padding:40px 20px 30px}
+article h1{font-size:clamp(28px,4.4vw,40px);line-height:1.15;margin:8px 0 14px;letter-spacing:-.025em}
+.byline{color:var(--mut);font-size:14.5px;margin-bottom:26px}
+.crumb{font-size:14px;color:var(--mut)}.crumb a{color:var(--mut)}
+article h2{font-size:25px;margin:2.1em 0 .5em;line-height:1.25;letter-spacing:-.015em}
+article h3{font-size:20px;margin:1.7em 0 .4em}
+article p,article li{margin:0 0 1em}article ul,article ol{padding-left:1.3em}
+article img{max-width:100%}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:14.5px;line-height:1.55}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--code);padding:.1em .35em;border-radius:5px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:1.2em 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}th{background:var(--acc2)}
+blockquote{margin:1.2em 0;padding:.2em 1.1em;border-left:3px solid var(--acc);color:var(--mut)}
+.toc{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 18px;margin:0 0 28px;font-size:15px}
+.toc b{display:block;margin-bottom:4px}.toc ul{margin:0;padding-left:1.1em}.toc li{margin:2px 0}
+.note{background:var(--acc2);border-radius:10px;padding:11px 15px;font-size:14.5px;margin:0 0 26px;color:var(--fg)}
+.ad{margin:30px 0;min-height:90px;text-align:center}
+.related{max-width:1040px;margin:10px auto 0;padding:0 20px}
+footer.site{margin-top:70px;border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);font-size:14.5px}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer.site a{color:var(--mut)}
+.cookie{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.15);display:none;z-index:9}
+.cookie button{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;margin-right:8px}
+.cookie button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.listen{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-10px 0 26px}.listen[hidden],.listen [hidden]{display:none}.listen button{font:inherit;font-size:14.5px;padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}.listen button:hover{border-color:var(--acc)}.listen button.p{background:var(--acc);border-color:var(--acc);color:var(--bg)}.listen-note{color:var(--mut);font-size:13.5px}
+.comments{margin:40px 0 0}.comments h2{margin:0 0 4px}.comments .hint{color:var(--mut);font-size:14.5px;margin:0 0 14px}
+.author{margin:40px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15.5px}
+.author p{margin:6px 0 0}
+figure{margin:1.8em 0}figure img,figure video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.5}
+form.contact{display:grid;gap:14px;max-width:560px;margin:10px 0 26px}
+form.contact label{display:grid;gap:5px;font-size:15px;font-weight:600}
+form.contact input,form.contact select,form.contact textarea{font:inherit;font-weight:400;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+form.contact button{justify-self:start;font:inherit;font-weight:600;padding:9px 20px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+form.contact button:disabled{opacity:.6}.form-status{margin:0;font-size:15px}.hp{display:none}
+.pager{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}
+@media (max-width:700px){body{font-size:16.5px}header.site{position:static}header.site .wrap{gap:8px 14px;padding-top:10px;padding-bottom:10px}
+.search{order:2;flex:1;min-width:140px}.search input{width:100%}nav.main{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px;padding-bottom:2px;scrollbar-width:none}
+nav.main a{white-space:nowrap}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Building a Night and Bad-Weather Test Set", "description": "Average scores hide night, rain and glare. How to collect, label and use a dedicated test set for hard conditions so weaknesses show early.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875"]}, "inLanguage": "en", "wordCount": 1218, "publisher": {"@type": "Organization", "name": "Vision Field Notes"}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/night-and-bad-weather-test-set/", "image": "https://blog.mhmasum.dev/images/night-and-bad-weather-test-set-dilution.png", "articleSection": "Datasets and Training", "keywords": "test-set, night, weather, evaluation, datasets"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Datasets and Training", "item": "https://blog.mhmasum.dev/category/datasets-and-training/"}, {"@type": "ListItem", "position": 3, "name": "Building a Night and Bad-Weather Test Set"}]}]</script>
+</head><body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">Vision <span>Field Notes</span></a>
+<nav class="main"><a href="/category/yolo-and-detection-basics/">YOLO Basics</a><a href="/category/datasets-and-training/">Training</a><a href="/category/edge-hardware-and-deployment/">Edge</a><a href="/category/video-analytics/">Video</a><a href="/category/tools-and-workflow/">Tools</a><a href="/category/career-and-freelancing/">Career</a><a href="/start-here/">Start here</a><a href="/about/">About</a></nav>
+<div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
+</div></header>
+<main><article><div class="crumb"><a href="/">Home</a> / <a href="/category/datasets-and-training/">Datasets and Training</a></div><h1>Building a Night and Bad-Weather Test Set</h1><div class="byline">By Maidul Hasan Masum · 2026-11-30 · 6 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
+<script>
+(function(){var S=window.speechSynthesis,box=document.getElementById('listen');
+if(!box||!S||!window.SpeechSynthesisUtterance)return;
+var play=document.getElementById('listen-play'),stop=document.getElementById('listen-stop'),note=document.getElementById('listen-note');
+var parts=[],i=0,state='idle',SKIP='.toc,.author,.comments,.note,.ad,.crumb,.byline,.listen,.related,pre,table,script';
+function collect(){var a=box.closest('article'),out=[],h=a.querySelector('h1');
+if(h)out.push(h.textContent.trim()+'.');
+a.querySelectorAll('h2,h3,p,li,figcaption').forEach(function(el){
+if(el.closest(SKIP))return;
+if(el.tagName==='P'&&el.closest('li'))return;
+if(el.tagName==='LI'&&el.parentElement.closest('li'))return;
+var c=el.cloneNode(true);c.querySelectorAll('pre,table,script').forEach(function(x){x.remove()});
+var t=c.textContent.replace(/\s+/g,' ').trim();if(!t)return;
+if(/^H[23]$/.test(el.tagName)){out.push(t+'.');return}
+t.replace(/([.!?]["')\]]*)\s+(?=[A-Z0-9"'(])/g,'$1|~|').split('|~|').forEach(function(x){x=x.trim();if(x)out.push(x)})});
+return out}
+function label(){play.innerHTML=state==='playing'?'&#10073;&#10073; Pause':state==='paused'?'&#9654; Resume':'&#9654; Listen to this article';
+stop.hidden=state==='idle';
+note.textContent=state==='idle'?'':"Read by your device's voice. Code and tables are skipped."}
+function reset(){state='idle';i=0;label()}
+function speak(){if(state!=='playing')return;if(i>=parts.length){reset();return}
+var u=new SpeechSynthesisUtterance(parts[i]);u.lang=document.documentElement.lang||'en';
+u.onend=function(){if(state!=='playing')return;i++;speak()};
+u.onerror=function(e){if(state!=='playing'||e.error==='interrupted'||e.error==='canceled')return;reset()};
+S.speak(u)}
+play.addEventListener('click',function(){
+if(state==='idle'){S.cancel();parts=collect();i=0;state='playing';label();speak()}
+else if(state==='playing'){state='paused';S.cancel();label()}
+else{state='playing';label();speak()}});
+stop.addEventListener('click',function(){state='idle';S.cancel();reset()});
+window.addEventListener('pagehide',function(){S.cancel()});
+S.cancel();box.hidden=false})();
+</script><nav class="toc"><b>In this article</b><ul><li><a href="#why-a-separate-set">Why a separate set</a></li><li><a href="#what-to-include">What to include</a></li><li><a href="#collecting-it">Collecting it</a></li><li><a href="#how-many-images">How many images</a></li><li><a href="#labelling-hard-images">Labelling hard images</a></li><li><a href="#using-it">Using it</a></li><li><a href="#keep-it-current">Keep it current</a></li><li><a href="#checklist">Checklist</a></li></ul></nav><p>Most test sets are dominated by daytime footage in good weather, because that is what is easiest to collect and label. A model can score well on such a set and still be weak for the many hours a day the cameras spend in infrared night mode, in rain or in low sun. The overall number averages the weakness away.</p>
+<p>A dedicated test set for hard conditions makes the weakness visible and measurable. This article covers what to put in one, how to collect it, how to label it, and how to use it.</p>
+<h2 id="why-a-separate-set">Why a separate set</h2>
+<p>Two reasons.</p>
+<p><strong>Visibility.</strong> If night images are 10% of your test set, a large drop in night performance moves the overall score by a small amount. On a separate night set, the same drop is the headline.</p>
+<figure><img alt="Two panels. The left plots the number you report against recall on night images, with day recall fixed at 92%. A dashed line shows the night set itself falling one for one. Three shallower lines show the overall score when night is 10%, 25% and 50% of the test set. At 45% night recall the 10% line still reads 87% overall. The right panel compares how far each reported number falls for that same failure: the night set falls 47 points, the overall score falls 4.7 points when night is a tenth of the set, 11.7 points at a quarter and 23.5 points at a half." src="/images/night-and-bad-weather-test-set-dilution.png" width="2523" height="1121" loading="lazy"><figcaption>Arithmetic, with day recall held at 92%. Overall equals one minus the night share times day, plus the night share times night.</figcaption></figure>
+<p>Put numbers on it. Night recall collapsing from 92% to 45% is a <strong>47-point</strong> failure — more than half the events missed, every night, on every camera. Reported as an overall figure with night at a tenth of the set, it is a <strong>4.7-point</strong> dip, from 92% to 87%.</p>
+<p>Nobody investigates a five-point dip. It looks like noise between training runs, and it is indistinguishable from one on that chart. The averaging is not hiding the problem by accident; it is doing exactly what an average does.</p>
+<p><strong>Stability.</strong> Hard conditions vary a lot, so you need enough examples of each to get a number that does not jump around between versions. A dedicated set lets you collect enough without distorting the main test set's proportions.</p>
+<p>Keep the main test set representative of reality, and report the hard-conditions set alongside it, not merged into it. See <a href="/posts/why-your-test-set-flatters-you/">Why Your Test Set Flatters You</a>.</p>
+<h2 id="what-to-include">What to include</h2>
+<p>Start from the conditions your sites actually have, not a generic list:</p>
+<ul>
+<li><strong>Night with infrared.</strong> Monochrome images, illuminator fall-off, overexposed near objects. See <a href="/posts/day-night-switching-ir-cut-filter/">Day/Night Switching</a>.</li>
+<li><strong>Night with artificial light.</strong> Colour images with strong shadows, light pools and sodium or LED colour casts.</li>
+<li><strong>Dusk and dawn.</strong> Mode switches and mixed light.</li>
+<li><strong>Rain.</strong> Drops on the lens, reflections on wet ground, umbrellas and rain gear changing people's shapes.</li>
+<li><strong>Fog, haze or smoke,</strong> where relevant.</li>
+<li><strong>Low sun and glare.</strong> Long shadows, lens flare, people silhouetted against bright doorways.</li>
+<li><strong>Headlights and flashing beacons</strong> at night.</li>
+<li><strong>Heat shimmer</strong> on long outdoor views in hot climates.</li>
+<li><strong>Dirty or wet lenses,</strong> if they occur in practice. See <a href="/posts/detect-dirty-blocked-moved-camera/">Detecting a Dirty, Blocked or Moved Camera</a>.</li>
+</ul>
+<p>Tag every image with its conditions. One image can be "night, IR, rain". The tags are what let you report results per condition.</p>
+<h2 id="collecting-it">Collecting it</h2>
+<p>Hard conditions are, by nature, not always available. Some practical ways:</p>
+<ul>
+<li><strong>Record continuously for a period and select later.</strong> Weather is unpredictable; recordings let you pick the rainy hours afterwards.</li>
+<li><strong>Ask the site.</strong> Staff know when the low sun hits the loading bay and which nights the yard floods.</li>
+<li><strong>Use more than one season</strong> where seasons differ. A set collected in one month misses the others.</li>
+<li><strong>Stage what you can.</strong> People walking through the area at night at agreed times gives you labelled events in exactly the conditions you need.</li>
+<li><strong>Cover several cameras.</strong> Night performance differs a lot between cameras with different illuminators and lenses.</li>
+</ul>
+<p>Keep these images out of training data. If you also want hard-condition data for training, collect it from different days or cameras, so the test set stays independent.</p>
+<h2 id="how-many-images">How many images</h2>
+<p>Enough per condition to make the result meaningful. As a rough guide, aim for at least a few hundred labelled objects per condition you report separately, more for rare classes. With fewer, the per-condition numbers are noisy; see <a href="/posts/comparing-two-detectors-fairly/">Comparing Two Detectors Fairly</a> for how noisy.</p>
+<p>If some conditions are hard to collect in quantity, report them anyway with their counts, and treat the numbers as indicative.</p>
+<h2 id="labelling-hard-images">Labelling hard images</h2>
+<p>Hard images are hard for labellers too. Expect:</p>
+<ul>
+<li>More uncertain objects. Use ignore regions for objects nobody can identify confidently, rather than forcing a guess.</li>
+<li>More disagreement between labellers. Double-label a sample and resolve differences, especially for the test set. See <a href="/posts/measuring-label-quality-annotator-agreement/">Measuring Label Quality with Annotator Agreement</a>.</li>
+<li>More time per image. Budget for it.</li>
+</ul>
+<p>Labellers should work on the image at full resolution, with the brightness adjusted for viewing if the tool allows it, but labels must be drawn on the original image the model will see.</p>
+<h2 id="using-it">Using it</h2>
+<p>Report, for every model version:</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th style="text-align: right;">Images</th>
+<th style="text-align: right;">Objects</th>
+<th style="text-align: right;">Recall at operating threshold</th>
+<th style="text-align: right;">False positives per image</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Day, clear</td>
+<td style="text-align: right;">...</td>
+<td style="text-align: right;">...</td>
+<td style="text-align: right;">...</td>
+<td style="text-align: right;">...</td>
+</tr>
+<tr>
+<td>Night, IR</td>
+<td style="text-align: right;">...</td>
+<td style="text-align: right;">...</td>
+<td style="text-align: right;">...</td>
+<td style="text-align: right;">...</td>
+</tr>
+<tr>
+<td>Rain</td>
+<td style="text-align: right;">...</td>
+<td style="text-align: right;">...</td>
+<td style="text-align: right;">...</td>
+<td style="text-align: right;">...</td>
+</tr>
+<tr>
+<td>Low sun</td>
+<td style="text-align: right;">...</td>
+<td style="text-align: right;">...</td>
+<td style="text-align: right;">...</td>
+<td style="text-align: right;">...</td>
+</tr>
+</tbody>
+</table>
+<p>Then use the table to decide:</p>
+<ul>
+<li><strong>Where to collect training data next.</strong> The weakest condition with a meaningful share of operating hours is usually the best investment.</li>
+<li><strong>Whether per-condition settings are justified,</strong> such as a different threshold in night mode. See <a href="/posts/detector-confidence-is-not-a-probability/">Why a Detector's Confidence Is Not a Probability</a>.</li>
+<li><strong>What to tell the client.</strong> If night recall at the far end is weak, say so, with the number. See <a href="/posts/writing-results-reports-for-clients/">Writing a Results Report a Non-Technical Client Will Read</a>.</li>
+<li><strong>Whether a camera or lighting change would help more</strong> than model work.</li>
+</ul>
+<p>Also run the event-level replay set in the same conditions, since temporal filtering can hide or amplify frame-level weaknesses. See <a href="/posts/building-a-replay-set/">Building a Replay Set of Recorded Footage</a>.</p>
+<h2 id="keep-it-current">Keep it current</h2>
+<p>Add new hard conditions as you meet them: a new site with fog, a camera with a new illuminator, a client complaint about a particular weather pattern. Version the set and report results only on matching versions. See <a href="/posts/versioning-datasets-and-models/">Versioning Datasets and Models Together</a>.</p>
+<h2 id="checklist">Checklist</h2>
+<ul>
+<li>Separate hard-conditions set, reported alongside the main test set.</li>
+<li>Conditions chosen from your real sites, tagged per image.</li>
+<li>Collected over time and seasons, from several cameras, with staged events where needed.</li>
+<li>Independent of training data.</li>
+<li>Enough labelled objects per reported condition.</li>
+<li>Ignore regions and double-labelling for uncertain cases.</li>
+<li>Results reported per condition, with counts.</li>
+<li>Used to direct data collection, settings and client communication.</li>
+</ul>
+<p>Next steps: <a href="/posts/day-night-switching-ir-cut-filter/">Day/Night Switching: Why Detections Change When the IR Filter Flips</a> and <a href="/posts/data-augmentation-for-detection/">Data Augmentation for Object Detection</a>.</p><aside class="author"><b>About the author</b><p>Maidul Hasan Masum is a computer vision engineer who builds and runs video analytics on live camera feeds. Try his <a href="https://mhmasum.dev/cv-test-bench/">CV Test Bench</a> demo in your browser, or <a href="https://mhmasum.dev">get in touch</a> about a project.</p></aside><section class="comments"><h2>Comments</h2><p class="hint">Sign in with GitHub to leave a comment or a question.</p><script src="https://giscus.app/client.js" data-repo="mh-masum6875/vision-field-notes" data-repo-id="R_kgDOVWFgTQ" data-category="Announcements" data-category-id="DIC_kwDOVWFgTc4DLvHo" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script></section></article><div class="related"><h2 class="sec">Related articles</h2><div class="grid"><a class="card" href="/posts/why-your-test-set-flatters-you/"><div class="cat">Datasets and Training</div><h3>Why Your Test Set Flatters You</h3><p>Test scores often come out higher than live performance. The usual causes are leakage, selective sampling, missing empty frames and a reused test set.</p><div class="meta">6 min read</div></a><a class="card" href="/posts/measuring-label-quality-annotator-agreement/"><div class="cat">Datasets and Training</div><h3>Measuring Label Quality with Annotator Agreement</h3><p>Double-label a sample, match the boxes and count disagreements. How to measure label quality, what it means for small objects, and what to do next.</p><div class="meta">5 min read</div></a><a class="card" href="/posts/yolo-dataset-format-explained/"><div class="cat">Datasets and Training</div><h3>YOLO Dataset Format Explained: Labels, data.yaml and Common Mistakes</h3><p>The YOLO dataset format in full: label files, normalised boxes, folder layout and data.yaml, plus the mistakes that quietly ruin training and a script to catch them.</p><div class="meta">6 min read</div></a></div></div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Maidul Hasan Masum. <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/disclosure/">Affiliate disclosure</a> · <a href="/feed.xml">Feed</a></div>
+<div><a href="https://mhmasum.dev">Portfolio</a> · <a href="https://github.com/mh-masum6875">GitHub</a></div>
+</div></footer>
+
+<script>window.BP="";
+(function(){var i=document.getElementById('q'),r=document.getElementById('results'),d=null;
+function load(){if(d)return Promise.resolve(d);return fetch(window.BP+'/search.json').then(function(x){return x.json()}).then(function(j){d=j;return j})}
+i.addEventListener('focus',load);
+i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();if(q.length<2){r.style.display='none';return}
+load().then(function(a){var t=q.split(/\s+/);var m=a.map(function(p){var h=(p.t+' '+p.d+' '+p.g).toLowerCase(),s=0;t.forEach(function(w){if(p.t.toLowerCase().indexOf(w)>-1)s+=3;if(h.indexOf(w)>-1)s+=1;else s-=10});return[s,p]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]}).slice(0,8);
+r.innerHTML=m.length?m.map(function(x){return'<a href="'+window.BP+'/posts/'+x[1].s+'/">'+x[1].t+'<small>'+x[1].c+'</small></a>'}).join(''):'<a>No matches</a>';r.style.display='block'})});
+document.addEventListener('click',function(e){if(!e.target.closest('.search'))r.style.display='none'})})();
+</script>
+<script data-goatcounter="https://mhmasum6875.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+</body></html>

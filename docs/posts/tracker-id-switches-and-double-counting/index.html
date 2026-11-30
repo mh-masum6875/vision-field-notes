@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tracker ID Switches and Double Counting: Diagnosing Count Errors</title>
+<meta name="description" content="When counts drift high or low, the tracker is often to blame. Why IDs switch, how a switch becomes a double count, and counting rules that tolerate it.">
+<link rel="canonical" href="https://blog.mhmasum.dev/posts/tracker-id-switches-and-double-counting/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tracker ID Switches and Double Counting: Diagnosing Count Errors"><meta property="og:description" content="When counts drift high or low, the tracker is often to blame. Why IDs switch, how a switch becomes a double count, and counting rules that tolerate it.">
+<meta property="og:url" content="https://blog.mhmasum.dev/posts/tracker-id-switches-and-double-counting/"><meta property="og:site_name" content="Vision Field Notes"><meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-11-30"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Video Analytics"><meta property="article:tag" content="tracking"><meta property="article:tag" content="counting"><meta property="article:tag" content="bytetrack"><meta property="article:tag" content="id-switch"><meta property="article:tag" content="video-analytics">
+<link rel="alternate" type="application/atom+xml" title="Vision Field Notes" href="https://blog.mhmasum.dev/feed.xml">
+
+<meta property="og:image" content="https://blog.mhmasum.dev/images/tracker-id-switches-and-double-counting-double-count.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6b5c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='white'/%3E%3C/svg%3E">
+
+<meta name="google-site-verification" content="B1rDBY5iKrbjTB8G4hetNb5K8bocBC1Rum9hT_1gCEc">
+<style>
+:root{--bg:#fbfbf9;--fg:#1c1f23;--mut:#5b6470;--line:#e3e4df;--card:#fff;--acc:#0b6b5c;--acc2:#e8f3f0;--code:#f1f2ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101315;--fg:#e6e8e6;--mut:#9aa3aa;--line:#262b2f;--card:#171b1e;--acc:#5fd0b9;--acc2:#16282a;--code:#1b2023}}
+:root[data-theme=dark]{--bg:#101315;--fg:#e6e8e6;--mut:#9aa3aa;--line:#262b2f;--card:#171b1e;--acc:#5fd0b9;--acc2:#16282a;--code:#1b2023}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+header.site .wrap{display:flex;align-items:center;gap:20px;min-height:58px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;color:var(--fg);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--acc)}
+nav.main{display:flex;gap:16px;flex:1;flex-wrap:wrap}
+nav.main a{color:var(--mut);text-decoration:none;font-size:15px}nav.main a:hover{color:var(--fg)}
+.search{position:relative}
+.search input{font:inherit;font-size:15px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);width:210px;max-width:100%}
+#results{position:absolute;right:0;top:42px;width:min(420px,92vw);background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.12);display:none;max-height:60vh;overflow:auto}
+#results a{display:block;padding:10px 14px;text-decoration:none;color:var(--fg);border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+#results a small{display:block;color:var(--mut)}#results a:last-child{border:0}#results a:hover{background:var(--acc2)}
+.hero{padding:56px 0 30px}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0 0 14px;letter-spacing:-.025em}
+.hero p{font-size:19px;color:var(--mut);max-width:640px;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 8px}
+.chips a{font-size:14px;padding:6px 13px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--fg);background:var(--card)}
+.chips a:hover{border-color:var(--acc);color:var(--acc)}
+h2.sec{font-size:22px;margin:42px 0 16px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;text-decoration:none;color:var(--fg);transition:border-color .15s}
+.card:hover{border-color:var(--acc)}
+.card .cat{font-size:12.5px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+.card h3{font-size:18px;line-height:1.3;margin:8px 0 8px}
+.card p{font-size:15px;color:var(--mut);margin:0 0 10px;line-height:1.55}
+.card .meta{font-size:13px;color:var(--mut)}
+article{max-width:720px;margin:0 auto;padding:40px 20px 30px}
+article h1{font-size:clamp(28px,4.4vw,40px);line-height:1.15;margin:8px 0 14px;letter-spacing:-.025em}
+.byline{color:var(--mut);font-size:14.5px;margin-bottom:26px}
+.crumb{font-size:14px;color:var(--mut)}.crumb a{color:var(--mut)}
+article h2{font-size:25px;margin:2.1em 0 .5em;line-height:1.25;letter-spacing:-.015em}
+article h3{font-size:20px;margin:1.7em 0 .4em}
+article p,article li{margin:0 0 1em}article ul,article ol{padding-left:1.3em}
+article img{max-width:100%}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:14.5px;line-height:1.55}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--code);padding:.1em .35em;border-radius:5px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:1.2em 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}th{background:var(--acc2)}
+blockquote{margin:1.2em 0;padding:.2em 1.1em;border-left:3px solid var(--acc);color:var(--mut)}
+.toc{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 18px;margin:0 0 28px;font-size:15px}
+.toc b{display:block;margin-bottom:4px}.toc ul{margin:0;padding-left:1.1em}.toc li{margin:2px 0}
+.note{background:var(--acc2);border-radius:10px;padding:11px 15px;font-size:14.5px;margin:0 0 26px;color:var(--fg)}
+.ad{margin:30px 0;min-height:90px;text-align:center}
+.related{max-width:1040px;margin:10px auto 0;padding:0 20px}
+footer.site{margin-top:70px;border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);font-size:14.5px}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer.site a{color:var(--mut)}
+.cookie{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.15);display:none;z-index:9}
+.cookie button{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;margin-right:8px}
+.cookie button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.listen{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-10px 0 26px}.listen[hidden],.listen [hidden]{display:none}.listen button{font:inherit;font-size:14.5px;padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}.listen button:hover{border-color:var(--acc)}.listen button.p{background:var(--acc);border-color:var(--acc);color:var(--bg)}.listen-note{color:var(--mut);font-size:13.5px}
+.comments{margin:40px 0 0}.comments h2{margin:0 0 4px}.comments .hint{color:var(--mut);font-size:14.5px;margin:0 0 14px}
+.author{margin:40px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15.5px}
+.author p{margin:6px 0 0}
+figure{margin:1.8em 0}figure img,figure video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.5}
+form.contact{display:grid;gap:14px;max-width:560px;margin:10px 0 26px}
+form.contact label{display:grid;gap:5px;font-size:15px;font-weight:600}
+form.contact input,form.contact select,form.contact textarea{font:inherit;font-weight:400;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+form.contact button{justify-self:start;font:inherit;font-weight:600;padding:9px 20px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+form.contact button:disabled{opacity:.6}.form-status{margin:0;font-size:15px}.hp{display:none}
+.pager{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}
+@media (max-width:700px){body{font-size:16.5px}header.site{position:static}header.site .wrap{gap:8px 14px;padding-top:10px;padding-bottom:10px}
+.search{order:2;flex:1;min-width:140px}.search input{width:100%}nav.main{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px;padding-bottom:2px;scrollbar-width:none}
+nav.main a{white-space:nowrap}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Tracker ID Switches and Double Counting: Diagnosing Count Errors", "description": "When counts drift high or low, the tracker is often to blame. Why IDs switch, how a switch becomes a double count, and counting rules that tolerate it.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875"]}, "inLanguage": "en", "wordCount": 1492, "publisher": {"@type": "Organization", "name": "Vision Field Notes"}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/tracker-id-switches-and-double-counting/", "image": "https://blog.mhmasum.dev/images/tracker-id-switches-and-double-counting-double-count.png", "articleSection": "Video Analytics", "keywords": "tracking, counting, bytetrack, id-switch, video-analytics"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Video Analytics", "item": "https://blog.mhmasum.dev/category/video-analytics/"}, {"@type": "ListItem", "position": 3, "name": "Tracker ID Switches and Double Counting: Diagnosing Count Errors"}]}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "Tracker ID Switches and Double Counting: Diagnosing Count Errors", "description": "A schematic corridor. A green person walks left to right and a purple person walks right to left. At first the green person has a blue box labelled ID 1 and the purple person an orange box labelled ID 2. As they pass, the two boxes merge into a single dashed box marked one blob, two claims. When they separate, the blue ID 1 box is on the purple person and the orange ID 2 box is on the green person. A note says every per-ID timer now belongs to the other person.", "thumbnailUrl": "https://blog.mhmasum.dev/images/tracker-id-swap-poster.png", "uploadDate": "2026-11-30", "contentUrl": "https://blog.mhmasum.dev/videos/tracker-id-swap.mp4", "embedUrl": "https://blog.mhmasum.dev/posts/tracker-id-switches-and-double-counting/", "isFamilyFriendly": true, "duration": "PT8S"}]</script>
+</head><body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">Vision <span>Field Notes</span></a>
+<nav class="main"><a href="/category/yolo-and-detection-basics/">YOLO Basics</a><a href="/category/datasets-and-training/">Training</a><a href="/category/edge-hardware-and-deployment/">Edge</a><a href="/category/video-analytics/">Video</a><a href="/category/tools-and-workflow/">Tools</a><a href="/category/career-and-freelancing/">Career</a><a href="/start-here/">Start here</a><a href="/about/">About</a></nav>
+<div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
+</div></header>
+<main><article><div class="crumb"><a href="/">Home</a> / <a href="/category/video-analytics/">Video Analytics</a></div><h1>Tracker ID Switches and Double Counting: Diagnosing Count Errors</h1><div class="byline">By Maidul Hasan Masum · 2026-11-30 · 7 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
+<script>
+(function(){var S=window.speechSynthesis,box=document.getElementById('listen');
+if(!box||!S||!window.SpeechSynthesisUtterance)return;
+var play=document.getElementById('listen-play'),stop=document.getElementById('listen-stop'),note=document.getElementById('listen-note');
+var parts=[],i=0,state='idle',SKIP='.toc,.author,.comments,.note,.ad,.crumb,.byline,.listen,.related,pre,table,script';
+function collect(){var a=box.closest('article'),out=[],h=a.querySelector('h1');
+if(h)out.push(h.textContent.trim()+'.');
+a.querySelectorAll('h2,h3,p,li,figcaption').forEach(function(el){
+if(el.closest(SKIP))return;
+if(el.tagName==='P'&&el.closest('li'))return;
+if(el.tagName==='LI'&&el.parentElement.closest('li'))return;
+var c=el.cloneNode(true);c.querySelectorAll('pre,table,script').forEach(function(x){x.remove()});
+var t=c.textContent.replace(/\s+/g,' ').trim();if(!t)return;
+if(/^H[23]$/.test(el.tagName)){out.push(t+'.');return}
+t.replace(/([.!?]["')\]]*)\s+(?=[A-Z0-9"'(])/g,'$1|~|').split('|~|').forEach(function(x){x=x.trim();if(x)out.push(x)})});
+return out}
+function label(){play.innerHTML=state==='playing'?'&#10073;&#10073; Pause':state==='paused'?'&#9654; Resume':'&#9654; Listen to this article';
+stop.hidden=state==='idle';
+note.textContent=state==='idle'?'':"Read by your device's voice. Code and tables are skipped."}
+function reset(){state='idle';i=0;label()}
+function speak(){if(state!=='playing')return;if(i>=parts.length){reset();return}
+var u=new SpeechSynthesisUtterance(parts[i]);u.lang=document.documentElement.lang||'en';
+u.onend=function(){if(state!=='playing')return;i++;speak()};
+u.onerror=function(e){if(state!=='playing'||e.error==='interrupted'||e.error==='canceled')return;reset()};
+S.speak(u)}
+play.addEventListener('click',function(){
+if(state==='idle'){S.cancel();parts=collect();i=0;state='playing';label();speak()}
+else if(state==='playing'){state='paused';S.cancel();label()}
+else{state='playing';label();speak()}});
+stop.addEventListener('click',function(){state='idle';S.cancel();reset()});
+window.addEventListener('pagehide',function(){S.cancel()});
+S.cancel();box.hidden=false})();
+</script><nav class="toc"><b>In this article</b><ul><li><a href="#what-an-id-switch-is">What an ID switch is</a></li><li><a href="#why-ids-switch">Why IDs switch</a></li><li><a href="#how-a-switch-becomes-a-count-error">How a switch becomes a count error</a></li><li><a href="#counting-rules-that-tolerate-switches">Counting rules that tolerate switches</a></li><li><a href="#re-linking-fragments">Re-linking fragments</a></li><li><a href="#measure-it">Measure it</a></li><li><a href="#fix-in-this-order">Fix in this order</a></li><li><a href="#checklist">Checklist</a></li></ul></nav><p>A people counter reports 1,340 entries for a day when the door staff are sure it was nearer 1,100. The detector finds people reliably. The problem is in what happens next: the tracker gives one person two IDs, and the counting rule counts each ID. Or it merges two people into one ID, and the count falls short.</p>
+<p>This article explains why trackers switch IDs, how switches turn into count errors, how to measure them, and how to design counting rules that survive them. The basics of tracking are covered in <a href="/posts/object-tracking-bytetrack-explained/">Object Tracking Explained: SORT, ByteTrack and Friends</a>; this article is about what goes wrong in production.</p>
+<h2 id="what-an-id-switch-is">What an ID switch is</h2>
+<p>A tracker links detections across frames into tracks, each with an ID. An ID switch happens when the same physical object ends up with a different ID, or when an ID moves from one object to another. Common forms:</p>
+<ul>
+<li><strong>Fragmentation:</strong> a track is lost and the object reappears with a new ID.</li>
+<li><strong>Swap:</strong> two objects cross, and their IDs exchange.</li>
+</ul>
+<figure><video src="/videos/tracker-id-swap.mp4" width="640" height="360" poster="/images/tracker-id-swap-poster.png" autoplay muted loop playsinline controls preload="metadata" aria-label="A schematic corridor. A green person walks left to right and a purple person walks right to left. At first the green person has a blue box labelled ID 1 and the purple person an orange box labelled ID 2. As they pass, the two boxes merge into a single dashed box marked one blob, two claims. When they separate, the blue ID 1 box is on the purple person and the orange ID 2 box is on the green person. A note says every per-ID timer now belongs to the other person."><p>A schematic corridor. A green person walks left to right and a purple person walks right to left. At first the green person has a blue box labelled ID 1 and the purple person an orange box labelled ID 2. As they pass, the two boxes merge into a single dashed box marked one blob, two claims. When they separate, the blue ID 1 box is on the purple person and the orange ID 2 box is on the green person. A note says every per-ID timer now belongs to the other person.</p></video><figcaption>Schematic, not footage. The people keep their colours throughout; only the boxes change hands.</figcaption></figure>
+<p>The people in that clip never change. Green walks left to right from start to finish, purple the other way. What changes is which body the blue box is attached to, and it changes during the two seconds when there is one blob on screen and two tracks both claiming it.</p>
+<p>This is the form that does the most damage quietly. A fragmentation at least produces an obviously broken track. A swap produces two perfectly healthy-looking tracks that have exchanged people, and every per-ID quantity you have accumulated — dwell time, path, entry point, zone history — silently moves to the wrong person.
+- <strong>Merge:</strong> two objects close together are followed as one track for a while.</p>
+<p>For counting, fragmentation causes over-counting and merges cause under-counting. Swaps can do either, depending on the rule.</p>
+<h2 id="why-ids-switch">Why IDs switch</h2>
+<h3 id="occlusion-longer-than-the-trackers-memory">Occlusion longer than the tracker's memory</h3>
+<p>When a person passes behind a pillar, a shelf or another person, detections stop. The tracker keeps the lost track for a while, predicting where it should be, and re-links it if a matching detection appears in time. If the gap is longer than that memory, a new track starts. In many trackers the memory is set in frames (for example <code>track_buffer</code> in Ultralytics' ByteTrack configuration), so it also depends on the frame rate.</p>
+<h3 id="detection-gaps">Detection gaps</h3>
+<p>A detector that misses a person for several frames in a row, in shadow, at the edge of the frame, or at low confidence, creates the same effect as an occlusion. Better detection in those conditions reduces switches more than any tracker setting.</p>
+<h3 id="motion-between-frames">Motion between frames</h3>
+<p>Trackers like SORT and ByteTrack match detections to tracks mainly by box overlap with the predicted position. If objects move far between analysed frames, because they are fast or because the analysis frame rate is low, predictions and detections stop overlapping and matching fails. See <a href="/posts/how-many-fps-does-analytics-need/">How Many Frames per Second Does Your Analytics Need?</a>.</p>
+<h3 id="crowds">Crowds</h3>
+<p>When people walk close together, boxes overlap heavily. Matching by overlap alone becomes ambiguous, and swaps and merges increase. Trackers that also use appearance features help, at a cost in compute.</p>
+<h3 id="frame-rate-changes">Frame-rate changes</h3>
+<p>If the camera drops its frame rate at night, frame-based tracker settings change meaning, and switches can increase at night without any other cause. See <a href="/posts/variable-frame-rate-at-night/">When the Camera Changes Its Frame Rate at Night</a>.</p>
+<h2 id="how-a-switch-becomes-a-count-error">How a switch becomes a count error</h2>
+<figure><img alt="Two panels showing a person walking left to right past a counting line and then behind a pillar. Top: with a rule that counts every new ID seen past the line, the person is counted as ID 7 at the line and again as ID 12 when they reappear after the pillar. Bottom: with a rule that counts a track only when it crosses the line, plus a short window that re-links the reappearing person to ID 7, the person is counted once." src="/images/tracker-id-switches-and-double-counting-double-count.png" width="2186" height="1066" loading="lazy"><figcaption>A constructed scenario, no tracker was run. The same ID switch causes a double count under one rule and no error under another.</figcaption></figure>
+<p>The counting rule determines how harmful a switch is. A rule that counts "new IDs that appear in an area" counts every fragment. A rule that counts "tracks that cross a line from one side to the other" only counts a fragment if the switch happens right at the line. So the first defence is the rule, not the tracker.</p>
+<h2 id="counting-rules-that-tolerate-switches">Counting rules that tolerate switches</h2>
+<ul>
+<li><strong>Count crossings, not appearances.</strong> Require a track to be seen on one side of the line and then the other. A track that starts on the far side of the line does not count.</li>
+<li><strong>Count each ID at most once per direction,</strong> and keep a short memory of recently counted IDs.</li>
+<li><strong>Require a stable track before counting.</strong> Ignore tracks younger than a few frames or shorter than a minimum distance travelled; brief fragments are often noise.</li>
+<li><strong>Use a band, not a thin line.</strong> Require the track to go from clearly before a band to clearly after it. Jitter around a single line no longer produces back-and-forth crossings.</li>
+<li><strong>Place the line well.</strong> Put it where people are fully visible and not occluded, away from pillars and doorframes, and where people walk straight across rather than standing.</li>
+<li><strong>Use the bottom-centre of the box</strong> (roughly the feet) for line and zone tests. It is more stable than the box centre and matches where people actually are on the floor.</li>
+</ul>
+<p><a href="/posts/people-counting-line-crossing/">People Counting with Line Crossing</a> shows the basic implementation; these refinements make it robust.</p>
+<h2 id="re-linking-fragments">Re-linking fragments</h2>
+<p>When a new track starts close in time and space to where an old track was lost, they are probably the same person. A simple re-link step joins them: if a track was lost within the last couple of seconds near this position, moving in a consistent direction, give the new track the old ID. Some trackers have this built in through a longer memory or appearance matching. Keep the window short, or you will start merging different people.</p>
+<h2 id="measure-it">Measure it</h2>
+<p>Count accuracy is easy to state and easy to measure:</p>
+<ol>
+<li>Record a few hours at each counting location, at busy and quiet times, day and night.</li>
+<li>Count manually from the video, ideally two people independently for the busiest periods.</li>
+<li>Compare the system's count per time interval, for example per 15 minutes, with the manual count.</li>
+<li>Look at the error by interval. Over-counting in busy periods points to fragmentation; under-counting in busy periods points to merges or missed detections.</li>
+</ol>
+<p>For deeper analysis, label tracks on a short clip and compute standard multi-object tracking metrics, such as the number of ID switches and IDF1, which measures how consistently identities are kept. Tools exist for this, but for a counting system the interval comparison usually tells you enough. Keep these clips in your replay set; see <a href="/posts/building-a-replay-set/">Building a Replay Set of Recorded Footage</a>.</p>
+<h2 id="fix-in-this-order">Fix in this order</h2>
+<ol>
+<li>Fix the counting rule: crossings, bands, stable tracks, good line placement.</li>
+<li>Fix detection gaps in the problem areas: more data, better camera position, lighting.</li>
+<li>Make tracker settings time-based and suited to the frame rate.</li>
+<li>Raise the analysis frame rate for fast or crowded locations.</li>
+<li>Add re-linking or an appearance-based tracker where occlusions are unavoidable.</li>
+</ol>
+<h2 id="checklist">Checklist</h2>
+<ul>
+<li>Know which switch type you have: fragmentation, swap or merge.</li>
+<li>Count line crossings with a band, not new IDs in an area.</li>
+<li>Require stable tracks and count each ID once per direction.</li>
+<li>Place lines away from occluders, using the bottom-centre of boxes.</li>
+<li>Re-link short fragments within a brief time and distance window.</li>
+<li>Scale tracker memory with the frame rate.</li>
+<li>Measure counts against manual counts per interval, day and night.</li>
+</ul>
+<p>Next steps: <a href="/posts/botsort-vs-bytetrack/">BoT-SORT vs ByteTrack: Choosing a Tracker in Ultralytics</a>, <a href="/posts/people-counting-line-crossing/">People Counting with Line Crossing: A Practical Tutorial</a> and <a href="/posts/evaluate-video-analytics-by-events/">Measuring Video Analytics by Events, Not Frames</a>.</p><aside class="author"><b>About the author</b><p>Maidul Hasan Masum is a computer vision engineer who builds and runs video analytics on live camera feeds. Try his <a href="https://mhmasum.dev/cv-test-bench/">CV Test Bench</a> demo in your browser, or <a href="https://mhmasum.dev">get in touch</a> about a project.</p></aside><section class="comments"><h2>Comments</h2><p class="hint">Sign in with GitHub to leave a comment or a question.</p><script src="https://giscus.app/client.js" data-repo="mh-masum6875/vision-field-notes" data-repo-id="R_kgDOVWFgTQ" data-category="Announcements" data-category-id="DIC_kwDOVWFgTc4DLvHo" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script></section></article><div class="related"><h2 class="sec">Related articles</h2><div class="grid"><a class="card" href="/posts/botsort-vs-bytetrack/"><div class="cat">Video Analytics</div><h3>BoT-SORT vs ByteTrack: Choosing a Tracker in Ultralytics</h3><p>ByteTrack or BoT-SORT? What each tracker adds, when camera motion compensation and ReID are worth the cost, and how to switch and tune them in Ultralytics.</p><div class="meta">6 min read</div></a><a class="card" href="/posts/object-tracking-bytetrack-explained/"><div class="cat">Video Analytics</div><h3>Object Tracking Explained: SORT, ByteTrack and Friends</h3><p>Learn how object trackers like SORT and ByteTrack link detections across video frames, why ID switches happen, and how to tune a tracker with Ultralytics.</p><div class="meta">7 min read</div></a><a class="card" href="/posts/how-many-fps-does-analytics-need/"><div class="cat">Video Analytics</div><h3>How Many Frames per Second Does Your Analytics Need?</h3><p>Analysing every frame is rarely necessary. How to pick an analysis frame rate from object speed, view size, filters and trackers, and test it.</p><div class="meta">5 min read</div></a></div></div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Maidul Hasan Masum. <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/disclosure/">Affiliate disclosure</a> · <a href="/feed.xml">Feed</a></div>
+<div><a href="https://mhmasum.dev">Portfolio</a> · <a href="https://github.com/mh-masum6875">GitHub</a></div>
+</div></footer>
+
+<script>window.BP="";
+(function(){var i=document.getElementById('q'),r=document.getElementById('results'),d=null;
+function load(){if(d)return Promise.resolve(d);return fetch(window.BP+'/search.json').then(function(x){return x.json()}).then(function(j){d=j;return j})}
+i.addEventListener('focus',load);
+i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();if(q.length<2){r.style.display='none';return}
+load().then(function(a){var t=q.split(/\s+/);var m=a.map(function(p){var h=(p.t+' '+p.d+' '+p.g).toLowerCase(),s=0;t.forEach(function(w){if(p.t.toLowerCase().indexOf(w)>-1)s+=3;if(h.indexOf(w)>-1)s+=1;else s-=10});return[s,p]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]}).slice(0,8);
+r.innerHTML=m.length?m.map(function(x){return'<a href="'+window.BP+'/posts/'+x[1].s+'/">'+x[1].t+'<small>'+x[1].c+'</small></a>'}).join(''):'<a>No matches</a>';r.style.display='block'})});
+document.addEventListener('click',function(e){if(!e.target.closest('.search'))r.style.display='none'})})();
+</script>
+<script data-goatcounter="https://mhmasum6875.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+</body></html>

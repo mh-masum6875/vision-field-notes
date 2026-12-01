@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://blog.mhmasum.dev/</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/category/yolo-and-detection-basics/</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/category/datasets-and-training/</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/category/edge-hardware-and-deployment/</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/category/video-analytics/</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/category/tools-and-workflow/</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/category/career-and-freelancing/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/category/yolo-and-detection-basics/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/category/datasets-and-training/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/category/edge-hardware-and-deployment/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/category/video-analytics/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/category/tools-and-workflow/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/category/career-and-freelancing/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/tracker-id-switches-and-double-counting/</loc><lastmod>2026-11-30</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/how-many-pixels-on-target-camera-distance-and-lens/</loc><lastmod>2026-11-30</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/lightdecision-1-open-weight-decision-model/</loc><lastmod>2026-11-30</lastmod></url>
@@ -111,9 +111,9 @@
 <url><loc>https://blog.mhmasum.dev/posts/annotation-mistakes-that-hurt-models/</loc><lastmod>2026-11-29</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/anchor-free-vs-anchor-based-detectors/</loc><lastmod>2026-10-24</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/pre-deployment-testing-checklist/</loc><lastmod>2026-10-24</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/about/</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/contact/</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/disclosure/</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/privacy/</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/start-here/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/about/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/contact/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/disclosure/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/privacy/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/start-here/</loc><lastmod>2026-12-01</lastmod></url>
 </urlset>

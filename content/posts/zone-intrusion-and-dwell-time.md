@@ -57,6 +57,8 @@ Add a short confirmation requirement. Instead of alerting on the first frame ins
 
 ## Dwell time
 
+For how to measure dwell time over many visits, handle gaps in a track and report it as a distribution, see [Dwell Time in Video Analytics](post:dwell-time-in-video-analytics).
+
 Dwell alerts answer "how long has this object been in the zone?". The implementation is a dictionary of timers:
 
 ```python

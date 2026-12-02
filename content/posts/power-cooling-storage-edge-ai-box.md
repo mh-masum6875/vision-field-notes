@@ -14,6 +14,8 @@ The examples use Raspberry Pi hardware because it is common, but the principles 
 
 ### Use a proper supply
 
+To work out how big that supply needs to be, and how to check the cable and the PoE budget, see [Edge AI Device Power Supply: How to Size It](post:size-a-power-supply-for-an-edge-ai-device).
+
 Small boards are sensitive to supply quality. A cheap charger or thin cable can drop voltage under load, especially when the board is busy with inference and USB devices. The result may be random crashes, corrupted files or throttled performance.
 
 Practical rules:

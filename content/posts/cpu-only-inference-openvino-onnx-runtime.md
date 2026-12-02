@@ -1,6 +1,6 @@
 ---
-title: "OpenVINO vs ONNX Runtime: Getting the Most from CPU-Only Inference"
-description: "OpenVINO or ONNX Runtime on a CPU with no GPU? How to choose a runtime, export, tune threads, pick input size and precision, and measure capacity."
+title: "ONNX Runtime vs OpenVINO on CPU: Which to Use and How to Tune It"
+description: "ONNX vs OpenVINO for CPU-only detection: what each one is for, how to export for both, thread and precision settings, and how to measure which is faster on your machine."
 category: "Edge Hardware and Deployment"
 date: 2026-11-23
 updated: 2026-11-29

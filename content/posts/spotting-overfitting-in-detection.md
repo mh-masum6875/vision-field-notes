@@ -8,6 +8,8 @@ tags: [overfitting, training, validation, object-detection]
 
 An overfit detector has memorised its training images instead of learning the task. It looks excellent on data it has seen and disappoints on anything new. In a detection project this usually shows up as a model that scores well in the lab and fails on the first real camera.
 
+<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/Huu_ep3pCW8" title="Watch: how to spot overfitting" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: how to spot overfitting. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a> or <a href="https://www.facebook.com/easiesttech/">follow Easiest Tech on Facebook</a></figcaption></figure>
+
 This article explains what overfitting looks like in detection, how to read the curves a training run produces, and what to do about it.
 
 ## What overfitting means here

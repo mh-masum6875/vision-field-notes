@@ -8,6 +8,8 @@ tags: [camera-health, tamper-detection, monitoring, video-analytics, production]
 
 A camera that is blind produces no detections. So does a camera watching an empty room. From inside the analytics, the two look the same. A lens covered in dust, a camera knocked a few degrees by a cleaner, or a spider web lit by infrared at night can all leave the stream running while the results quietly stop meaning anything.
 
+<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/deLqHF0rdvU" title="Watch: is your camera still looking right" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: is your camera still looking right. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a> or <a href="https://www.facebook.com/easiesttech/">follow Easiest Tech on Facebook</a></figcaption></figure>
+
 Dead and frozen feeds are covered in [Handling RTSP Dropouts](post:handling-rtsp-dropouts-and-reconnects). This article is about the harder case: the stream is fine, the picture is not. It gives three cheap checks, explains why fixed thresholds fail, and shows how to run them without creating a new source of false alarms.
 
 ## What goes wrong with the picture

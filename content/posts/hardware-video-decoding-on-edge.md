@@ -8,6 +8,8 @@ tags: [video-decoding, gstreamer, jetson, raspberry-pi, performance]
 
 You add an accelerator, the model runs in a few milliseconds, and the box still handles only a handful of cameras. The CPU sits near 100% while the accelerator idles. The model was never the bottleneck. Video decoding was.
 
+<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/9iEHRL-M0Y8" title="Watch: slow analytics? check decoding" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: slow analytics? check decoding. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a> or <a href="https://www.facebook.com/easiesttech/">follow Easiest Tech on Facebook</a></figcaption></figure>
+
 This article explains why decoding is so expensive, how to tell whether it limits you, and how to move it to the hardware decoders that most edge platforms include.
 
 ## Why decoding costs so much

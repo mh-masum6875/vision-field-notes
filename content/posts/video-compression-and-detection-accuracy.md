@@ -8,6 +8,8 @@ tags: [compression, codec, bitrate, accuracy, cameras]
 
 Everyone tunes the model. Far fewer people tune the stream feeding it, and the stream is often where the accuracy went.
 
+<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/0X0e_tdD_yg" title="Watch: how compression hurts detection" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: how compression hurts detection. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a> or <a href="https://www.facebook.com/easiesttech/">follow Easiest Tech on Facebook</a></figcaption></figure>
+
 A detector does not see what the camera sensor saw. It sees what survived H.264 or H.265 encoding at whatever bitrate the installer left configured, decoded on your machine. On a static scene that loss is nearly invisible to a human and still invisible to the model. On a scene with motion, it is neither.
 
 ## Where the loss actually lands

@@ -8,6 +8,8 @@ tags: [thermal, throttling, raspberry-pi, jetson, edge-ai]
 
 An edge box that runs at full speed on the desk can run slower in the field. Small boards protect themselves from heat by lowering clock speeds, and when the clocks drop, inference takes longer. If the pipeline was sized for the desk number, frames start to queue or drop, and nothing in the application log says why.
 
+<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/QpIhMhdZ35U" title="Watch: edge box slowing down from heat" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: edge box slowing down from heat. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a> or <a href="https://www.facebook.com/easiesttech/">follow Easiest Tech on Facebook</a></figcaption></figure>
+
 This article explains how throttling shows up, how to detect it on a Raspberry Pi and on NVIDIA Jetson, and how to test and size a device so it does not catch you out.
 
 ## What throttling looks like from the application

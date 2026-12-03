@@ -8,6 +8,8 @@ tags: [tracking, frame-skipping, vid-stride, compute, video-analytics]
 
 When a pipeline cannot keep up with the camera, the easiest fix is to process only every second or third frame. Ultralytics exposes this as the `vid_stride` argument: the docs describe it as the frame stride for video inputs, which skips frames to speed up processing at the cost of temporal resolution, and the default of 1 processes every frame. Other tools have the same idea.
 
+<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/SgkXvCZYBTg" title="Watch: what skipping frames does to tracking" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: what skipping frames does to tracking. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a> or <a href="https://www.facebook.com/easiesttech/">follow Easiest Tech on Facebook</a></figcaption></figure>
+
 For plain detection this is often harmless. For tracking and counting it changes the maths the tracker relies on, and the damage depends on how fast things move. This post shows why with simple geometry, so you can estimate a safe stride before testing on real footage.
 
 ## What the tracker needs

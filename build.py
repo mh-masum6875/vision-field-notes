@@ -483,7 +483,7 @@ for p in posts:
     ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": p["title"],
                      "description": p["description"], "datePublished": p["date"], "dateModified": p.get("updated", p["date"]),
                      "author": AUTHOR_LD, "inLanguage": "en", "wordCount": p["words"],
-                     "publisher": {"@type": "Organization", "name": S["name"]},
+                     "publisher": {"@type": "Organization", "name": S["name"], "url": BASE + "/", "sameAs": S.get("same_as", [])},
                      "mainEntityOfPage": f'{BASE}/posts/{p["slug"]}/',
                      "image": f"{BASE}/images/{p['images'][0]}" if p["images"] else None,
                      "articleSection": p["category"], "keywords": ", ".join(map(str, p.get("tags", [])))})
@@ -512,6 +512,11 @@ for p in posts:
         if secs:
             clip["duration"] = iso_duration(secs)
         clips.append(clip)
+    for yid, ytitle in re.findall(r'youtube-nocookie\.com/embed/([\w-]{11})" title="([^"]*)"', p["html"]):
+        clips.append({"@context": "https://schema.org", "@type": "VideoObject", "name": html.unescape(ytitle)[:110],
+                      "description": p["description"], "thumbnailUrl": f"https://i.ytimg.com/vi/{yid}/hqdefault.jpg",
+                      "uploadDate": str(p.get("updated", p["date"])), "embedUrl": f"https://www.youtube.com/embed/{yid}",
+                      "contentUrl": f"https://www.youtube.com/shorts/{yid}", "isFamilyFriendly": True})
     ld = json.dumps([json.loads(ld), crumb] + clips)
     og = f"{BASE}/images/{p['images'][0]}" if p["images"] else None
     page(f"posts/{p['slug']}/index.html", p["title"], p["description"], content, f"/posts/{p['slug']}/", True, ld, og,

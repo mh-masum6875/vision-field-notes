@@ -285,6 +285,33 @@ form.contact button:disabled{opacity:.6}.form-status{margin:0;font-size:15px}.hp
 @media (max-width:700px){body{font-size:16.5px}header.site{position:static}header.site .wrap{gap:8px 14px;padding-top:10px;padding-bottom:10px}
 .search{order:2;flex:1;min-width:140px}.search input{width:100%}nav.main{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px;padding-bottom:2px;scrollbar-width:none}
 nav.main a{white-space:nowrap}}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:20}.skip:focus{left:8px}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+h2[id],h3[id]{scroll-margin-top:76px}
+.tools{display:flex;gap:8px;align-items:center}
+.iconbtn{font:inherit;font-size:14px;line-height:1;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}
+.iconbtn:hover{border-color:var(--acc)}.menubtn{display:none}
+.hero .lead{font-size:20px;color:var(--fg);max-width:680px;margin:0 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--fg)}
+.tile:hover{border-color:var(--acc)}.tile b{display:block;font-size:17px}.tile span{color:var(--mut);font-size:14px}
+.featured{display:block;background:var(--acc2);border:1px solid var(--line);border-radius:14px;padding:24px 26px;text-decoration:none;color:var(--fg)}
+.featured:hover{border-color:var(--acc)}.featured h3{font-size:26px;line-height:1.2;margin:8px 0;letter-spacing:-.015em}.featured p{margin:0 0 8px;color:var(--mut)}
+.path{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.path li{counter-increment:p;margin:0}.path a{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--fg);line-height:1.4;height:100%}
+.path a:hover{border-color:var(--acc)}.path a:before{content:counter(p);flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--bg);font-weight:700;font-size:14px;display:grid;place-items:center}
+.byline a{color:var(--mut)}
+.toc summary{cursor:pointer;font-weight:700}.toc details[open] summary{margin-bottom:6px}.featured .cat{font-size:12.5px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}.featured .meta{font-size:13px;color:var(--mut)}
+.author{display:flex;gap:16px;align-items:flex-start}.author .av{flex:none;width:48px;height:48px;border-radius:50%;background:var(--acc);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:18px}
+.author p{margin:4px 0 0}
+.prevnext{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 0}
+.prevnext a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--fg);background:var(--card);font-size:15px;line-height:1.4}
+.prevnext a:hover{border-color:var(--acc)}.prevnext small{display:block;color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}.prevnext .nx{text-align:right;grid-column:2}
+.footgrid{display:flex;flex-wrap:wrap;gap:6px 18px}
+@media (max-width:700px){.menubtn{display:inline-block}nav.main{display:none!important}nav.main.open{display:flex!important;flex-direction:column;flex-basis:100%;gap:0;order:5;overflow:visible}
+nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px}.tools{margin-left:auto}.search{order:4}.prevnext{grid-template-columns:1fr}.prevnext .nx{grid-column:1;text-align:left}
+.featured{padding:18px}.featured h3{font-size:22px}}
 """
 
 JS_SEARCH = """
@@ -322,22 +349,28 @@ LAYOUT = """<!doctype html>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6b5c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='white'/%3E%3C/svg%3E">
 {% if s.adsense_publisher_id %}<meta name="google-adsense-account" content="ca-pub-{{ s.adsense_publisher_id }}">{% endif %}
 {% if s.google_site_verification %}<meta name="google-site-verification" content="{{ s.google_site_verification }}">{% endif %}
+<script>try{var t=localStorage.getItem("vfn-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>{{ css|safe }}</style>
 {% if jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endif %}
 </head><body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="brand" href="{{ bp }}/">Vision <span>Field Notes</span></a>
-<nav class="main">{% for c in cats %}<a href="{{ bp }}/category/{{ c.slug }}/">{{ c.short }}</a>{% endfor %}<a href="{{ bp }}/start-here/">Start here</a><a href="{{ bp }}/about/">About</a></nav>
+<nav class="main" id="mainnav" aria-label="Main">{% for c in cats %}<a href="{{ bp }}/category/{{ c.slug }}/">{{ c.short }}</a>{% endfor %}<a href="{{ bp }}/start-here/">Start here</a><a href="{{ bp }}/about/">About</a></nav>
+<div class="tools"><button class="iconbtn menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button><button class="iconbtn" id="themebtn" type="button" aria-label="Switch between light and dark mode">Theme</button></div>
 <div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
 </div></header>
-<main>{{ content|safe }}</main>
+<main id="main">{{ content|safe }}</main>
 <footer class="site"><div class="wrap">
-<div>© {{ year }} {{ s.author }}. <a href="{{ bp }}/about/">About</a> · <a href="{{ bp }}/contact/">Contact</a> · <a href="{{ bp }}/privacy/">Privacy</a> · <a href="{{ bp }}/disclosure/">Affiliate disclosure</a> · <a href="{{ bp }}/feed.xml">Feed</a></div>
+<div><div>© {{ year }} {{ s.author }}</div><nav class="footgrid" aria-label="Site information"><a href="{{ bp }}/about/">About</a><a href="{{ bp }}/contact/">Contact</a><a href="{{ bp }}/editorial-policy/">Editorial policy</a><a href="{{ bp }}/privacy/">Privacy policy</a><a href="{{ bp }}/disclaimer/">Disclaimer</a><a href="{{ bp }}/disclosure/">Affiliate disclosure</a><a href="{{ bp }}/feed.xml">Feed</a></nav></div>
 <div><a href="{{ s.author_url }}">Portfolio</a> · <a href="{{ s.github }}">GitHub</a></div>
 </div></footer>
 {% if s.adsense_client %}<div class="cookie" id="cookie" role="dialog" aria-label="Cookie notice"><p style="margin:0 0 10px">This site uses cookies for advertising. You can accept or decline. <a href="{{ bp }}/privacy/">Privacy policy</a></p><button class="p">Accept</button><button class="n">Decline</button></div>
 <script>window.ADS="{{ s.adsense_client }}";{{ js_consent|safe }}</script>{% endif %}
-<script>window.BP="{{ bp }}";{{ js_search|safe }}</script>
+<script>window.BP="{{ bp }}";{{ js_search|safe }}
+(function(){var m=document.getElementById('menubtn'),n=document.getElementById('mainnav'),t=document.getElementById('themebtn');
+m.addEventListener('click',function(){var o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)});
+t.addEventListener('click',function(){var d=document.documentElement,c=d.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),x=c==='dark'?'light':'dark';d.setAttribute('data-theme',x);try{localStorage.setItem('vfn-theme',x)}catch(e){}})})();</script>
 {% if s.goatcounter_code %}<script data-goatcounter="https://{{ s.goatcounter_code }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>{% endif %}
 {% if s.ga_measurement_id %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ s.ga_measurement_id }}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ s.ga_measurement_id }}');</script>{% endif %}
@@ -367,9 +400,10 @@ def page(path, title, desc, content, canon_path, is_post=False, jsonld=None, og_
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(out)
 
-AUTHOR_BOX = (f'<aside class="author"><b>About the author</b><p>{html.escape(S["author"])} is a computer vision engineer who builds and runs '
-              f'video analytics on live camera feeds. Try his <a href="{S["author_url"]}/cv-test-bench/">CV Test Bench</a> demo in your browser, '
-              f'or <a href="{S["author_url"]}">get in touch</a> about a project.</p></aside>')
+AUTHOR_BOX = (f'<aside class="author"><div class="av" aria-hidden="true">MM</div><div><b>About the author</b>'
+              f'<p><a href="{S["author_url"]}">{html.escape(S["author"])}</a> is an AI engineer who builds and runs computer vision on live camera feeds. '
+              f'He writes this blog from that work. Read more <a href="{BP}/about/">about him</a> and how articles are written in the '
+              f'<a href="{BP}/editorial-policy/">editorial policy</a>, or see his <a href="{S["author_url"]}">portfolio</a>.</p></div></aside>')
 
 # "Listen" button: reads the article with the browser's own speech engine, so there
 # are no audio files to make or keep in step with the text. Hidden where unsupported.
@@ -433,16 +467,21 @@ if (ROOT / "content/videos").exists():
     shutil.copytree(ROOT / "content/videos", OUT / "videos")
 
 # home
-chips = "".join(f'<a href="{BP}/category/{c["slug"]}/">{html.escape(c["name"])}</a>' for c in catlist)
+START = ["what-is-yolo", "iou-and-nms-explained", "map-precision-recall-explained",
+         "how-many-images-do-you-need", "train-yolo-on-a-custom-dataset", "export-yolo-to-onnx"]
+start_posts = [by_slug[x] for x in START if x in by_slug]
+feat = posts[0]
+tiles = "".join(f'<a class="tile" href="{BP}/category/{c["slug"]}/"><b>{html.escape(c["name"])}</b><span>{len(cats[c["name"]])} articles</span></a>' for c in catlist)
+path = "".join(f'<li><a href="{BP}/posts/{q["slug"]}/"><span>{html.escape(q["title"])}</span></a></li>' for q in start_posts)
 home = (f'<div class="wrap"><section class="hero"><h1>{html.escape(S["tagline"])}</h1>'
-        f'<p>Guides on training detectors, running them on small devices and keeping video analytics reliable. Written by a computer vision engineer, with no hype.</p>'
-        f'<div class="chips">{chips}</div></section>')
-home += '<h2 class="sec">Latest articles</h2><div class="grid">' + "".join(card(p) for p in posts[:9]) + "</div>"
-for c in catlist:
-    cp = cats[c["name"]]
-    home += f'<h2 class="sec">{html.escape(c["name"])}</h2><div class="grid">' + "".join(card(p) for p in cp[:3]) + "</div>"
-    home += f'<p><a href="{BP}/category/{c["slug"]}/">All {len(cp)} articles in {html.escape(c["name"])}</a></p>'
-home += "</div>"
+        f'<p class="lead">Guides on training object detectors, running them on small devices and keeping video analytics reliable on real cameras.</p>'
+        f'<p>Written by {html.escape(S["author"])}, an AI engineer. Every article is something I have built, measured or fixed, with the numbers I can stand behind.</p></section>'
+        f'<h2 class="sec">Newest article</h2><a class="featured" href="{BP}/posts/{feat["slug"]}/"><div class="cat card-cat">{html.escape(feat["category"])}</div>'
+        f'<h3>{html.escape(feat["title"])}</h3><p>{html.escape(feat["description"])}</p><div class="meta">{feat["minutes"]} min read</div></a>'
+        f'<h2 class="sec">Start here</h2><p style="margin-top:-6px;color:var(--mut)">New to this? Read these six in order. <a href="{BP}/start-here/">More reading paths</a></p><ol class="path">{path}</ol>'
+        f'<h2 class="sec">Browse by topic</h2><div class="tiles">{tiles}</div>')
+home += '<h2 class="sec">Latest articles</h2><div class="grid">' + "".join(card(q) for q in posts[1:10]) + "</div>"
+home += f'<p style="margin-top:20px"><a href="{BP}/start-here/">Reading paths</a> · <a href="{BP}/about/">About the author</a> · <a href="{BP}/editorial-policy/">How articles are written</a></p></div>'
 home_ld = json.dumps([
     {"@context": "https://schema.org", "@type": "WebSite", "name": S["name"], "url": BASE + "/",
      "description": S["tagline"], "inLanguage": "en", "author": AUTHOR_LD, "publisher": AUTHOR_LD},
@@ -468,13 +507,23 @@ for p in posts:
     toc = ""
     if len([t for t in p["toc"]]) >= 3:
         items = "".join(f'<li><a href="#{t["id"]}">{html.escape(t["name"])}</a></li>' for t in p["toc"])
-        toc = f'<nav class="toc"><b>In this article</b><ul>{items}</ul></nav>'
+        toc = f'<nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul>{items}</ul></details></nav>'
     note = (f'<div class="note">This article contains affiliate links. If you buy through them I may earn a commission at no extra cost to you. <a href="{BP}/disclosure/">Details</a></div>'
             if p["has_aff"] else "")
     ad = ('<div class="ad"><ins class="adsbygoogle" style="display:block" data-ad-client="%s" data-ad-format="auto" data-full-width-responsive="true"></ins></div>' % S["adsense_client"]) if S["adsense_client"] else ""
-    content = (f'<article><div class="crumb"><a href="{BP}/">Home</a> / <a href="{BP}/category/{slugify(p["category"])}/">{html.escape(p["category"])}</a></div>'
-               f'<h1>{html.escape(p["title"])}</h1><div class="byline">By {html.escape(S["author"])} · {p["date"]} · {p["minutes"]} min read</div>{LISTEN}'
-               f'{note}{toc}{p["html"]}{ad}{AUTHOR_BOX}{COMMENTS}</article>'
+    upd = (f' · <time datetime="{p["updated"]}">Updated {p["updated"]}</time>' if p.get("updated") and p["updated"] != p["date"] else "")
+    k = posts.index(p)
+    pn = ""
+    if k + 1 < len(posts):
+        o = posts[k + 1]
+        pn += f'<a href="{BP}/posts/{o["slug"]}/"><small>Previous</small>{html.escape(o["title"])}</a>'
+    if k > 0:
+        n = posts[k - 1]
+        pn += f'<a class="nx" href="{BP}/posts/{n["slug"]}/"><small>Next</small>{html.escape(n["title"])}</a>'
+    pn = f'<nav class="prevnext" aria-label="More articles">{pn}</nav>' if pn else ""
+    content = (f'<article><nav class="crumb" aria-label="Breadcrumb"><a href="{BP}/">Home</a> / <a href="{BP}/category/{slugify(p["category"])}/">{html.escape(p["category"])}</a> / <span aria-current="page">{html.escape(p["title"])}</span></nav>'
+               f'<h1>{html.escape(p["title"])}</h1><div class="byline">By <a href="{BP}/about/">{html.escape(S["author"])}</a> · <time datetime="{p["date"]}">Published {p["date"]}</time>{upd} · {p["minutes"]} min read</div>{LISTEN}'
+               f'{note}{toc}{p["html"]}{ad}{AUTHOR_BOX}{pn}{COMMENTS}</article>'
                f'<div class="related"><h2 class="sec">Related articles</h2><div class="grid">{"".join(card(q) for q in rel)}</div></div>')
     crumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},

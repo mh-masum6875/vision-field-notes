@@ -3,24 +3,31 @@ title: "Privacy Policy"
 description: "How Vision Field Notes handles data, cookies, analytics and advertising."
 ---
 
-Last updated: 22 October 2026.
+Last updated: 8 December 2026.
 
 ## What this site collects
 
-Vision Field Notes is a static website. It has no accounts and no comment system, and it does not ask you for personal information. The site search runs entirely in your browser.
+Vision Field Notes is a static website. It has no accounts and does not ask you for personal information. The site search runs entirely in your browser. The only personal data I receive is what you choose to send through the contact form or by email, which I use to reply to you and do not share or sell.
 
 ## Hosting and logs
 
 The site is hosted on GitHub Pages. GitHub may collect technical information such as your IP address when you visit, as described in the [GitHub privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 
-## Cookies, advertising and analytics
+## Analytics
 
-If advertising or analytics are enabled on this site, third-party providers may set cookies or similar technologies:
+The site uses [GoatCounter](https://www.goatcounter.com/help/privacy), a privacy-friendly analytics service. It counts page views and records the page, referrer, browser and country, without cookies and without storing a personal profile of you. I use it only to see which articles are read.
 
-- **Google AdSense and Google advertising partners** may use cookies to serve ads based on your visits to this and other websites. You can opt out of personalised advertising at [Google Ads Settings](https://adssettings.google.com), and learn how Google uses data from partner sites at [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).
-- **Analytics tools**, if enabled, collect aggregated information about how visitors use the site.
+## Advertising and cookies
 
-Where required by law, such as in the European Economic Area and the United Kingdom, a consent notice is shown before non-essential cookies are used.
+Ads are not shown on every version of the site. If they are switched on, Google AdSense and Google's advertising partners may use cookies or similar technologies to show ads based on your visits to this and other websites. Before any ad script loads, a notice asks you to accept or decline, and nothing from Google's ad network loads if you decline. You can opt out of personalised advertising in [Google Ads Settings](https://adssettings.google.com), and read how Google uses data from partner sites at [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).
+
+## What is stored in your browser
+
+The site stores two small items in your browser's local storage, only on your device: your light or dark mode choice, and your answer to the cookie notice. Neither is sent to me.
+
+## Contact form
+
+Messages sent through the contact form are delivered to me by the Web3Forms service. The service receives your name, email address and message so it can pass them on.
 
 ## Comments
 

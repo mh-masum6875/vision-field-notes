@@ -8,6 +8,8 @@ tags: [dwell-time, tracking, retail-analytics, metrics, video-analytics]
 
 Dwell time is how long a person or object stays in an area. Shops use it to see how long customers stand at a display, sites use it to spot loitering, and queue systems use it to estimate waiting. It sounds like a single subtraction, exit time minus entry time, and the first version of it usually looks right on a demo clip.
 
+<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/z4jRcYavfXs" title="Watch: a dwell-time alert in 20 seconds" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: a dwell-time alert in 20 seconds. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a></figcaption></figure>
+
 On real footage the number is much less stable than it looks. This article covers how to define a visit, which errors move the number most, and how to report it so a decision can rest on it. For the zone and alert mechanics, see [Zone Intrusion and Dwell Time Alerts](post:zone-intrusion-and-dwell-time). This post is about the measurement itself.
 
 ## Define a visit first

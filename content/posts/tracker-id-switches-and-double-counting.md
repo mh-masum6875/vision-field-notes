@@ -8,6 +8,8 @@ tags: [tracking, counting, bytetrack, id-switch, video-analytics]
 
 A people counter reports 1,340 entries for a day when the door staff are sure it was nearer 1,100. The detector finds people reliably. The problem is in what happens next: the tracker gives one person two IDs, and the counting rule counts each ID. Or it merges two people into one ID, and the count falls short.
 
+<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/_WW8e7vyjg8" title="Watch: how an ID switch becomes a double count" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: how an ID switch becomes a double count. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a></figcaption></figure>
+
 This article explains why trackers switch IDs, how switches turn into count errors, how to measure them, and how to design counting rules that survive them. The basics of tracking are covered in [Object Tracking Explained: SORT, ByteTrack and Friends](post:object-tracking-bytetrack-explained); this article is about what goes wrong in production.
 
 ## What an ID switch is

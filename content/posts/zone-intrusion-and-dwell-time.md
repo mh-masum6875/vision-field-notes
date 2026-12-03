@@ -9,6 +9,8 @@ tags: [zones, dwell-time, intrusion-detection, opencv, alerts]
 
 Zone rules are the workhorse of video analytics. "Alert if a person enters this area." "Alert if a vehicle stays here longer than ten minutes." "Alert if nobody is at the station." In workplace safety, traffic, retail and waste management, many requirements reduce to these ideas: an object, a region, and sometimes a time. The geometry is easy. The reliability comes from handling the details.
 
+<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/PVHRGIYk79w" title="Watch: a zone alert fires when someone steps inside" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: a zone alert fires when someone steps inside. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a></figcaption></figure>
+
 ## Define zones as polygons
 
 A zone is a polygon in image coordinates: a list of points in order around the area. Draw zones on a real frame from the actual camera, not on a guess. Store them in a config file together with the image size they were drawn at, because if the stream resolution changes your coordinates are wrong unless you scale them. Storing normalised coordinates (0 to 1 of width and height) avoids this problem.

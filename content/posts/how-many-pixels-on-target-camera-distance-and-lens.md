@@ -8,6 +8,8 @@ tags: [cameras, lens, resolution, small-objects, planning]
 
 "Will it detect a person at 20 metres?" is one of the most common questions before an installation, and it has no answer until you know how many pixels that person will cover. A detector does not see metres. It sees a patch of pixels, and below some size the patch is too small to recognise.
 
+<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/OKzLV_PHiu8" title="Watch: pixels on target in 20 seconds" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: pixels on target in 20 seconds. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a></figcaption></figure>
+
 The good news is that the number is easy to estimate with one formula, before you buy anything.
 
 ## The formula

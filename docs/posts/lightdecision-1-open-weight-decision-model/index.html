@@ -130,7 +130,7 @@ S.cancel();box.hidden=false})();
 <h2 id="what-it-does">What it does</h2>
 <p>You give it three things: a state (the paper says text, images or video frames), a query, and a set of candidate answers or actions. The number of options and their wording can change from one request to the next. The output is a probability for every option, produced in a single forward pass rather than by generating text one token at a time.</p>
 <p>A typical request might look like this: a frame from a camera, the question "what should the robot do next?", and the options "wait", "move left", "pick up the box". The model scores all three at once.</p>
-<figure><img alt="A diagram. An image, a question and a list of written options go into the model. A single forward pass produces one probability per option, shown as four bars that add up to one." src="/images/lightdecision-1-open-weight-decision-model-one-pass.png" width="1793" height="768" loading="lazy"><figcaption>Caption: The model scores every written option at once instead of generating an answer token by token.</figcaption></figure>
+<figure><img alt="A diagram. An image, a question and a list of written options go into the model. A single forward pass produces one probability per option, shown as four bars that add up to one." src="/images/lightdecision-1-open-weight-decision-model-one-pass.png" width="3600" height="1536" loading="lazy"><figcaption>Caption: The model scores every written option at once instead of generating an answer token by token.</figcaption></figure>
 <h2 id="how-it-is-built">How it is built</h2>
 <p>According to the paper:</p>
 <ul>

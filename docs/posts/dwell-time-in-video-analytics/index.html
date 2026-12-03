@@ -142,7 +142,7 @@ S.cancel();box.hidden=false})();
 <h3 id="1-gaps-in-the-track">1. Gaps in the track</h3>
 <p>People walk behind shelves, other people and pillars. The tracker loses them for a few seconds and then finds them again. If your code ends the visit the moment a track disappears, one long visit becomes two short ones, and the average falls.</p>
 <p>A grace period fixes most of this: when a track disappears, keep the visit open for a set number of seconds, and close it only if the track does not come back.</p>
-<figure><img alt="One 50-second visit split into two by a short gap, and merged again with a grace period" src="/images/dwell-time-in-video-analytics-grace-period.png" width="1797" height="912" loading="lazy"></figure>
+<figure><img alt="One 50-second visit split into two by a short gap, and merged again with a grace period" src="/images/dwell-time-in-video-analytics-grace-period.png" width="3609" height="1824" loading="lazy"></figure>
 <p>Choose the grace period from your footage, not from a guess. Too short and visits split. Too long and two different people who pass through the same spot get merged.</p>
 <h3 id="2-id-switches">2. ID switches</h3>
 <p>When the tracker gives the same person a new ID, the new ID looks like a new visit that starts in the middle of the zone. One long visit again becomes two short ones. This is covered in <a href="/posts/tracker-id-switches-and-double-counting/">Tracker ID Switches and Double Counting</a>. A cheap safeguard is to treat a track that starts inside the zone, far from any entrance, as a continuation of a recent track that ended nearby, rather than a new arrival.</p>

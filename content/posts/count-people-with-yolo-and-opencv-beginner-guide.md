@@ -6,6 +6,8 @@ date: 2026-12-05
 tags: [people-counting, yolo, opencv, tracking, beginner, video-analytics]
 ---
 
+<figure style="max-width:640px;margin:1.5rem auto;text-align:center"><iframe width="640" height="360" src="https://www.youtube-nocookie.com/embed/hE_aXAX1y9k" title="CV Test Bench demo: people counting, dwell time, zone alerts and bottle counting" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%;aspect-ratio:16/9;height:auto"></iframe><figcaption>Video: free CV Test Bench demo with people counting, dwell time and zone alerts on AI-generated sample footage. <a href="https://www.youtube.com/watch?v=hE_aXAX1y9k">Watch on YouTube</a>.</figcaption></figure>
+
 People counting is the first video analytics project most people try, and it is a good one. It touches every important idea: detection, tracking, geometry and the gap between a demo that looks right and a count you can trust. This guide walks through the pieces in order, without assuming you have built a pipeline before.
 
 If you only want the line-crossing logic in depth, read [People Counting with Line Crossing](post:people-counting-line-crossing). This article is the wider beginner map.

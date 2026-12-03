@@ -8,6 +8,8 @@ tags: [power, edge-ai, poe, raspberry-pi, jetson, reliability]
 
 A box that runs perfectly on the desk and reboots at the customer's site is very often a power problem. The detector is fine. The supply cannot hold the voltage when the model, the video decoder and the network all peak at the same moment.
 
+<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/-u0uczviYQo" title="Watch: sizing a power supply for an edge AI box" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: sizing a power supply for an edge AI box. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a> or <a href="https://www.facebook.com/easiesttech/">follow Easiest Tech on Facebook</a></figcaption></figure>
+
 This article shows how to size a power supply for an edge AI device, how to check the cable and the PoE budget, and how to test it before you leave the site. For the wider checklist of power, cooling and storage, see [Power, Cooling and Storage for an Edge AI Box](post:power-cooling-storage-edge-ai-box).
 
 ## Why detection workloads are hard on a supply

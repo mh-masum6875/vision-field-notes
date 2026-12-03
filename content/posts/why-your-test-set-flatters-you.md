@@ -8,6 +8,8 @@ tags: [evaluation, test-set, data-leakage, datasets]
 
 A model scores well on the test set, goes live, and does noticeably worse. Usually nobody cheated. The test set was simply easier, or more familiar, than the cameras the model now faces. The score was honest about the test set and misleading about everything else.
 
+<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/27dRHgkUBL4" title="Watch: why your test score beats real life" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: why your test score beats real life. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a> or <a href="https://www.facebook.com/easiesttech/">follow Easiest Tech on Facebook</a></figcaption></figure>
+
 This article lists the common ways a test set flatters a model, roughly in order of how much they matter, and what to do about each.
 
 ## 1. The test set has seen the training set

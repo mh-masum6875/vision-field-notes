@@ -8,6 +8,8 @@ tags: [rtsp, frame-rate, timestamps, video-analytics, night]
 
 A dwell-time alert works perfectly during the day. At night it fires late, or not at all. Nothing in the code changed. What changed is the camera: in low light it lengthened its exposure, and to do that it lowered its frame rate. Every rule that counts frames now counts a different length of time.
 
+<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/y3IdkTHZgnU" title="Watch: why IP cameras drop frame rate at night" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: why IP cameras drop frame rate at night. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a> or <a href="https://www.facebook.com/easiesttech/">follow Easiest Tech on Facebook</a></figcaption></figure>
+
 This article explains why cameras do this, how it breaks a pipeline, how to detect it, and how to write the pipeline so it does not care.
 
 ## Why cameras slow down in the dark

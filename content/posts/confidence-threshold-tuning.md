@@ -8,6 +8,8 @@ tags: [confidence-threshold, false-alarms, precision-recall, yolo]
 
 Almost every detector has a setting called the confidence threshold. Detections with a score below it are discarded. It looks like a minor option. In practice it decides whether your system sends useful alerts or noise, and many projects leave it at the default and wonder why users complain.
 
+<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/AKhBHcg6DVY" title="Watch: confidence is a score, not a probability" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: confidence is a score, not a probability. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a> or <a href="https://www.facebook.com/easiesttech/">follow Easiest Tech on Facebook</a></figcaption></figure>
+
 This article shows how to pick a threshold with evidence, how to tune it per class, and what to do when a threshold alone cannot fix the problem.
 
 ## What the threshold does

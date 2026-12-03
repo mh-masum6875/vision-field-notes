@@ -8,6 +8,8 @@ tags: [frame-rate, performance, tracking, video-analytics, scaling]
 
 Cameras typically send 15 to 30 frames per second, and the default instinct is to analyse all of them. On a box with many cameras that is often the main reason the hardware is too small. Many use cases work just as well at a fraction of the frame rate, and some do not work at all if you drop too far.
 
+<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/rEbt_wuaYqs" title="Watch: how many FPS analytics really needs" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: how many FPS analytics really needs. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a> or <a href="https://www.facebook.com/easiesttech/">follow Easiest Tech on Facebook</a></figcaption></figure>
+
 This article shows how to work out the frame rate your analytics actually needs, why it depends on the use case, and how to test the choice on recorded footage.
 
 ## Start from what must be seen

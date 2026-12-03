@@ -3,7 +3,7 @@ title: "Privacy Policy"
 description: "How Vision Field Notes handles data, cookies, analytics and advertising."
 ---
 
-Last updated: 8 December 2026.
+Last updated: 3 December 2026.
 
 ## What this site collects
 

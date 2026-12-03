@@ -3,7 +3,7 @@ title: "Disclaimer"
 description: "Limits of the information on Vision Field Notes: educational content, no warranty, external links and results that vary."
 ---
 
-Last updated: 8 December 2026.
+Last updated: 3 December 2026.
 
 ## Educational information
 

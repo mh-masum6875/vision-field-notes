@@ -18,7 +18,7 @@ According to the Ultralytics documentation, RT-DETR is a vision-transformer-base
 - IoU-aware query selection, which chooses the initial object queries for the decoder.
 - A DETR-style decoder that turns queries into boxes and confidence scores.
 
-The feature most people notice is that it is **NMS-free**. A classic detector produces many overlapping boxes and then runs non-maximum suppression to remove duplicates (see post:iou-and-nms-explained). RT-DETR, like other DETR-style models, predicts a fixed set of boxes directly, so that step is not needed.
+The feature most people notice is that it is **NMS-free**. A classic detector produces many overlapping boxes and then runs non-maximum suppression to remove duplicates (see [IoU and Non-Maximum Suppression, Explained with Examples](post:iou-and-nms-explained)). RT-DETR, like other DETR-style models, predicts a fixed set of boxes directly, so that step is not needed.
 
 The documentation lists detection as the only supported task, and pretrained weights for two sizes, `rtdetr-l` and `rtdetr-x`.
 
@@ -49,13 +49,13 @@ These come from different pages and different setups, so do not subtract one fro
 
 ## What to test on your own footage
 
-A fair comparison uses your data and your hardware (see post:comparing-two-detectors-fairly):
+A fair comparison uses your data and your hardware (see [Comparing Two Detectors Fairly](post:comparing-two-detectors-fairly)):
 
-1. **Same data.** Run both on the same held-out video, split by video and not by frame (see post:train-val-test-split-video-frames).
-2. **Same input size and settings.** Set `imgsz` and confidence thresholds the same way, and remember that confidence scores are not directly comparable between models (see post:detector-confidence-is-not-a-probability).
-3. **Your target hardware.** Measure latency on the device you will deploy to (see post:measuring-fps-and-latency-correctly), not only on a desktop GPU.
-4. **Your metric.** Compare event-level results, such as missed alerts and false alarms, and not only mAP (see post:evaluate-video-analytics-by-events).
-5. **Export and runtime.** Check that your export path supports the model on your platform (see post:export-yolo-to-onnx).
+1. **Same data.** Run both on the same held-out video, split by video and not by frame (see [Train/Validation Split for Video Frames: Stop Data Leakage](post:train-val-test-split-video-frames)).
+2. **Same input size and settings.** Set `imgsz` and confidence thresholds the same way, and remember that confidence scores are not directly comparable between models (see [Why a Detector's Confidence Is Not a Probability](post:detector-confidence-is-not-a-probability)).
+3. **Your target hardware.** Measure latency on the device you will deploy to (see [Measuring FPS and Latency Correctly](post:measuring-fps-and-latency-correctly)), not only on a desktop GPU.
+4. **Your metric.** Compare event-level results, such as missed alerts and false alarms, and not only mAP (see [Measuring Video Analytics by Events, Not Frames](post:evaluate-video-analytics-by-events)).
+5. **Export and runtime.** Check that your export path supports the model on your platform (see [Export YOLO to ONNX and Run It with ONNX Runtime](post:export-yolo-to-onnx)).
 
 ## Which should you pick?
 

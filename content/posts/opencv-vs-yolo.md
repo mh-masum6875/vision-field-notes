@@ -12,13 +12,13 @@ This article explains what each one is for, where they overlap, and how to decid
 
 ## What OpenCV is
 
-OpenCV is a general computer vision library. It reads and writes images, opens cameras and video files, resizes and crops frames, converts colours, draws boxes and text, and applies classic image operations such as blurring, thresholding, edge detection and contour finding. Its `cv2.VideoCapture` is how many Python projects read a webcam, a file or an RTSP stream (see post:read-rtsp-streams-with-opencv).
+OpenCV is a general computer vision library. It reads and writes images, opens cameras and video files, resizes and crops frames, converts colours, draws boxes and text, and applies classic image operations such as blurring, thresholding, edge detection and contour finding. Its `cv2.VideoCapture` is how many Python projects read a webcam, a file or an RTSP stream (see [Reading RTSP Streams with OpenCV and FFmpeg](post:read-rtsp-streams-with-opencv)).
 
 OpenCV also contains some detection methods that do not use deep learning, such as Haar cascades and HOG people detectors, and a `dnn` module that can run neural networks exported to formats such as ONNX. So OpenCV *can* run a YOLO model, but the model itself comes from somewhere else.
 
 ## What YOLO is
 
-YOLO ("You Only Look Once") is a family of object detection models. You give a model an image and it returns boxes, class labels and confidence scores. A detector has to be trained on labelled examples, so you either use a pretrained model (for example one trained on the COCO dataset) or train your own on your data (see post:train-yolo-on-a-custom-dataset).
+YOLO ("You Only Look Once") is a family of object detection models. You give a model an image and it returns boxes, class labels and confidence scores. A detector has to be trained on labelled examples, so you either use a pretrained model (for example one trained on the COCO dataset) or train your own on your data (see [Train YOLO on a Custom Dataset: A Step-by-Step Guide](post:train-yolo-on-a-custom-dataset)).
 
 With the Ultralytics package, running a detector takes a few lines:
 
@@ -29,7 +29,7 @@ model = YOLO("yolo26n.pt")
 results = model("street.jpg")
 ```
 
-Model names change with each release; see post:yolov5-vs-yolov8-vs-yolo11 for how to compare versions.
+Model names change with each release; see [YOLOv5 vs YOLOv8 vs YOLO11: Which Should You Use?](post:yolov5-vs-yolov8-vs-yolo11) for how to compare versions.
 
 ## The short comparison
 
@@ -61,7 +61,7 @@ Use a trained detector when the objects vary in appearance, size or position: pe
 In a typical video analytics system the roles split cleanly:
 
 1. **OpenCV** opens the stream and grabs frames.
-2. It resizes or crops the frame, for example to a region of interest (see post:crop-to-roi-before-inference).
+2. It resizes or crops the frame, for example to a region of interest (see [Cropping to a Region of Interest Before Inference: Gains and Pitfalls](post:crop-to-roi-before-inference)).
 3. **YOLO** detects objects in the frame.
 4. A tracker links detections across frames to give each object an ID.
 5. **OpenCV** draws the boxes, zones and labels, and writes the output video.
@@ -95,9 +95,9 @@ Ask three questions:
 
 1. **Does the thing I need to find look the same every time?** If yes and the scene is controlled, try OpenCV rules first.
 2. **Does it vary, or is the scene busy?** Use a trained detector.
-3. **Do I need to count, time or alert on it?** Add tracking and rules on top of detections (see post:tracker-id-switches-and-double-counting).
+3. **Do I need to count, time or alert on it?** Add tracking and rules on top of detections (see [Tracker ID Switches and Double Counting: Diagnosing Count Errors](post:tracker-id-switches-and-double-counting)).
 
-If you are new to this, learn the OpenCV basics first (see post:opencv-essentials-for-cv-engineers), because you will use them with every detector.
+If you are new to this, learn the OpenCV basics first (see [OpenCV Essentials Every Computer Vision Engineer Needs](post:opencv-essentials-for-cv-engineers)), because you will use them with every detector.
 
 ## Common mistakes
 

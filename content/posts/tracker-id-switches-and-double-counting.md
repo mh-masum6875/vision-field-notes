@@ -6,6 +6,8 @@ date: 2026-11-30
 tags: [tracking, counting, bytetrack, id-switch, video-analytics]
 ---
 
+<figure style="max-width:640px;margin:1.5rem auto;text-align:center"><iframe width="640" height="360" src="https://www.youtube-nocookie.com/embed/hUN3gqFmYE4" title="Why AI miscounts people: tracking, line crossing and double counting explained" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%;aspect-ratio:16/9;height:auto"></iframe><figcaption>Video: why AI miscounts people, and how tracking and line crossing fix it. <a href="https://www.youtube.com/watch?v=hUN3gqFmYE4">Watch on YouTube</a>.</figcaption></figure>
+
 A people counter reports 1,340 entries for a day when the door staff are sure it was nearer 1,100. The detector finds people reliably. The problem is in what happens next: the tracker gives one person two IDs, and the counting rule counts each ID. Or it merges two people into one ID, and the count falls short.
 
 <figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/_WW8e7vyjg8" title="Watch: how an ID switch becomes a double count" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: how an ID switch becomes a double count. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a></figcaption></figure>

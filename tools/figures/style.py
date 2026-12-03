@@ -26,6 +26,6 @@ plt.rcParams.update({
 def save(fig, name):
     """Save as PNG at 2x for sharp display. name like 'iou-overlap.png'."""
     OUT.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT / name, dpi=200, bbox_inches="tight", pad_inches=0.15)
+    fig.savefig(OUT / name, dpi=400, bbox_inches="tight", pad_inches=0.15)
     plt.close(fig)
     return OUT / name

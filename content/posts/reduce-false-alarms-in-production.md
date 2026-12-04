@@ -12,6 +12,8 @@ A detector that scores well on a validation set can still be unusable on a live 
 
 This article lists the practical levers for reducing false alarms, roughly in the order that gives the best return.
 
+<figure style="max-width:640px;margin:1.5rem auto;text-align:center"><iframe width="640" height="360" src="https://www.youtube-nocookie.com/embed/jZY-vrv1hrs" title="Reduce false alarms in camera analytics: dwell time, zones and privacy explained" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%;aspect-ratio:16/9;height:auto"></iframe><figcaption>Video: false alarms, dwell time, zones and privacy in about five minutes. <a href="https://www.youtube.com/watch?v=jZY-vrv1hrs">Watch on YouTube</a>.</figcaption></figure>
+
 ## Start by classifying your false alarms
 
 Do not tune blindly. Collect a sample of false alerts (save the frame, the detection, the confidence, the camera, and the time) and sort them into causes. Typical groups:
@@ -32,6 +34,8 @@ The cheapest change is raising the confidence threshold. It trades missed detect
 
 - Use different thresholds per class. A rare, high-risk class may justify a lower threshold than a common one.
 - Allow per-camera overrides. A camera with difficult lighting may need stricter settings than one in a controlled room.
+
+<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/bSbEF8ZjNns" title="Why your camera alerts fire falsely: the temporal filter fix" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: the temporal filter that stops one-frame false alarms. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a></figcaption></figure>
 
 ## Lever 2: temporal filtering
 

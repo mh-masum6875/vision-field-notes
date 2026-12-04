@@ -587,7 +587,6 @@ urls = [("/", today)] + [(f"/category/{c['slug']}/", today) for c in catlist] + 
     "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{m}</lastmod></url>\n" for u, m in urls) + "</urlset>\n")
 if S.get("indexnow_key"):
     (OUT / f"{S['indexnow_key']}.txt").write_text(S["indexnow_key"])
-(OUT / "61a89b287e8bfa3a252114b69baff544.txt").write_text("61a89b287e8bfa3a252114b69baff544")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
 (OUT / ".nojekyll").write_text("")
 

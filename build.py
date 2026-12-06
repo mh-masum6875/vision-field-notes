@@ -349,6 +349,7 @@ LAYOUT = """<!doctype html>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6b5c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='white'/%3E%3C/svg%3E">
 {% if s.adsense_publisher_id %}<meta name="google-adsense-account" content="ca-pub-{{ s.adsense_publisher_id }}">{% endif %}
 {% if s.google_site_verification %}<meta name="google-site-verification" content="{{ s.google_site_verification }}">{% endif %}
+{% if s.bing_site_verification %}<meta name="msvalidate.01" content="{{ s.bing_site_verification }}">{% endif %}
 <script>try{var t=localStorage.getItem("vfn-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>{{ css|safe }}</style>
 {% if jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endif %}

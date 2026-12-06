@@ -363,7 +363,7 @@ LAYOUT = """<!doctype html>
 <main id="main">{{ content|safe }}</main>
 <footer class="site"><div class="wrap">
 <div><div>© {{ year }} {{ s.author }}</div><nav class="footgrid" aria-label="Site information"><a href="{{ bp }}/about/">About</a><a href="{{ bp }}/contact/">Contact</a><a href="{{ bp }}/editorial-policy/">Editorial policy</a><a href="{{ bp }}/privacy/">Privacy policy</a><a href="{{ bp }}/disclaimer/">Disclaimer</a><a href="{{ bp }}/disclosure/">Affiliate disclosure</a><a href="{{ bp }}/feed.xml">Feed</a></nav></div>
-<div><a href="{{ s.author_url }}">Portfolio</a> · <a href="{{ s.github }}">GitHub</a></div>
+<div><a href="{{ s.author_url }}">Portfolio</a> · <a href="{{ s.github }}">GitHub</a> · <a href="https://easiesttech.tech">Easiest Tech</a> · <a href="https://www.youtube.com/@easiesttech6875" rel="me">YouTube</a> · <a href="https://www.instagram.com/easiesttech/" rel="me">Instagram</a> · <a href="https://www.tiktok.com/@easiesttech" rel="me">TikTok</a> · <a href="https://www.facebook.com/easiesttech/" rel="me">Facebook</a></div>
 </div></footer>
 {% if s.adsense_client %}<div class="cookie" id="cookie" role="dialog" aria-label="Cookie notice"><p style="margin:0 0 10px">This site uses cookies for advertising. You can accept or decline. <a href="{{ bp }}/privacy/">Privacy policy</a></p><button class="p">Accept</button><button class="n">Decline</button></div>
 <script>window.ADS="{{ s.adsense_client }}";{{ js_consent|safe }}</script>{% endif %}

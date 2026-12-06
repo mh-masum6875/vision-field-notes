@@ -1,10 +1,12 @@
 ---
-title: "YOLOv5 vs YOLOv8 vs YOLO11: Which Should You Use?"
-description: "YOLOv5 vs YOLOv8 vs YOLO11 compared in practice: workflow, accuracy and speed trade-offs, export support and licence, plus a simple way to decide."
+title: "YOLOv5 vs YOLOv8 vs YOLO11 vs YOLO26: Which Should You Use?"
+description: "YOLOv5 vs YOLOv8 vs YOLO11 (and where YOLO26 fits) compared in practice: workflow, accuracy and speed trade-offs, export support and licence, plus a simple way to decide."
 category: "YOLO and Detection Basics"
 date: 2026-10-24
 tags: [yolo, yolov8, yolo11, ultralytics, comparison]
 ---
+
+**Update, 6 December 2026:** Ultralytics now lists YOLO26 as its newest family. This article compares the three older generations, which many projects still run. For what changed in the newest one, read [YOLO11 vs YOLO26: What Changed](post:yolo11-vs-yolo26-what-changed), and check the Ultralytics docs for current export options before you follow any export step here.
 
 Three Ultralytics model generations are in wide use: YOLOv5, YOLOv8 and YOLO11. People ask which one to pick. The honest answer is that for a new project the newest supported generation is usually a sensible default, and the differences matter less than your data. This article explains what actually differs, so you can decide without chasing leaderboard numbers.
 

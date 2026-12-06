@@ -90,3 +90,5 @@ This catches everything above at once, at the cost of some review time. When sha
 - Run a shadow-mode period before going live.
 
 Next steps: [Building a Night and Bad-Weather Test Set](post:night-and-bad-weather-test-set) and [What mAP Hides](post:what-map-hides).
+
+If you want to check your own dataset for shared or near-identical images between splits, the script [yolo-dataset-audit](https://github.com/mh-masum6875/yolo-dataset-audit) does that and lists the pairs it finds.

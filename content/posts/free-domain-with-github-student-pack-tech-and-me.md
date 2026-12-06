@@ -8,6 +8,8 @@ tags: [free-domain, github-student-pack, github-pages, tech-domain, students, fr
 
 A custom domain makes a portfolio look like a real business. The official GitHub Student Developer Pack lists two domain offers: a standard .TECH domain free for one year, and a .me domain for one year with a free SSL certificate through a partner. Which one is available can change, so check the pack page. *Last checked 6 December 2026.*
 
+<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/mEZvIJIZxdI" title="Free domain name for students" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: Free domain name for students. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a></figcaption></figure>
+
 ## What "free" means
 
 - Free for the first year only. After that you pay the normal renewal price, which is often much higher than the first year.

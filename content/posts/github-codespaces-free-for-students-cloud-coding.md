@@ -8,6 +8,8 @@ tags: [github-codespaces, github-student-pack, cloud-ide, free-ai-tools, student
 
 Codespaces gives you a code editor in your browser with a real Linux machine behind it. You open a repository, wait a minute, and you are coding with the tools installed. The student pack page lists free Pro-level access to Codespaces while you are a student. Monthly limits apply and can change, so read the current numbers in your GitHub billing page. *Last checked 6 December 2026.*
 
+<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/aW6hxWYM6cw" title="Code in your browser with Codespaces" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: Code in your browser with Codespaces. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a></figcaption></figure>
+
 ## Why it helps
 
 - Your laptop can be slow, old or a tablet and it still works.

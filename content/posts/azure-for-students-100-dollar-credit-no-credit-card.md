@@ -8,6 +8,8 @@ tags: [azure-for-students, github-student-pack, free-cloud, cloud-credit, studen
 
 Cloud credit is one of the most useful student perks, because a real deployment teaches more than a tutorial. The official GitHub Student Developer Pack page lists Azure for Students as free access to 25+ Azure services plus $100 in credit, for students aged 18 or over, with no credit card needed. There is also a separate Azure offer for students aged 13 to 17 with free access to some services. Check the current terms before you plan, because they change. *Last checked 6 December 2026.*
 
+<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/fXs54znEfqY" title="Azure for Students: free credit, no card" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: Azure for Students: free credit, no card. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a></figcaption></figure>
+
 ## Get it
 
 1. Be verified for the [GitHub Student Developer Pack](post:github-student-developer-pack-what-you-actually-get), or verify through Microsoft with your school email.

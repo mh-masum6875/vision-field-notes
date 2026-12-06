@@ -10,6 +10,8 @@ Many LLM providers let you call a model for free. It is enough to learn, build a
 
 Numbers change often and different sites quote different figures, so I describe the shape of each limit and send you to the official page for exact values. *Last checked 6 December 2026.*
 
+<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/OS5mbrB7sz8" title="Free LLM APIs: what to expect" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: Free LLM APIs: what to expect. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a></figcaption></figure>
+
 ## The common providers
 
 **Google AI Studio (Gemini API).** Google gives a free tier for its smaller and faster models, with limits per project that you can see in the console. Its terms say content sent on the free tier may be used to improve Google's products, so do not send private data.

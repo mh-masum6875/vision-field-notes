@@ -10,6 +10,8 @@ Search for free AI tools for students and you will find many posts with old offe
 
 *Last checked 6 December 2026.*
 
+<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/8bJbWjaayYE" title="Google AI Pro free for students: the deadline and the catch" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: Google AI Pro free for students: the deadline and the catch. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a></figcaption></figure>
+
 ## Offers that exist right now
 
 **Google AI Pro for students.** Google has run a free year of its AI Pro plan for eligible college students. Reports say US students aged 18 or over can claim it until **31 December 2026**, and that many other countries get a lower plan, Google AI Plus, instead. Verification goes through a third party. It costs money after the free year, so set a reminder before it renews. Start on the [official student page](https://one.google.com/ai-student), because the country list and the deadline are what matter.

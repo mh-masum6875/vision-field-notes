@@ -8,6 +8,8 @@ tags: [free-tokens, free-llm-api, openrouter, mistral, gemini-api, free-ai-tools
 
 Headlines say you can get billions of free AI tokens a month. Some of that is real, and some is a trick of adding things up. Here is how to read the claims. *Last checked 6 December 2026.*
 
+<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/YaoxBf0rWwU" title="Billions of free AI tokens: what is real" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: Billions of free AI tokens: what is real. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a></figcaption></figure>
+
 ## How the big numbers are made
 
 - **Adding many providers.** One GitHub project describes combining dozens of free tiers behind one endpoint and quotes a very large monthly total. It also says it is for personal experimentation only. Another tracker, counting only providers that publish token pools, gets a much smaller figure. The total depends on how you count tiers limited by requests.

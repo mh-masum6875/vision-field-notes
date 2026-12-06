@@ -8,6 +8,8 @@ tags: [mongodb-atlas, github-student-pack, database, free-ai-tools, students, da
 
 Most computer vision projects stop at a video with boxes on it. A project that stores its results and shows them is far more convincing. The official pack page lists MongoDB Atlas credit ($50 at the time of checking), plus access to MongoDB University courses and a certification voucher. Offers change, so confirm on the pack page. *Last checked 6 December 2026.*
 
+<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/A8h3XKmX7Ps" title="Free MongoDB Atlas credit for students" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: Free MongoDB Atlas credit for students. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a></figcaption></figure>
+
 ## Claim it
 
 1. Get verified for the [GitHub Student Developer Pack](post:github-student-developer-pack-what-you-actually-get).

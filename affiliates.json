@@ -1,6 +1,6 @@
 {
   "_help": "For each key: 'name' is the label, 'url' is a plain product page (used when no affiliate link), 'aff_url' is your affiliate link. If 'aff_url' is set it is used and marked as sponsored. If both are empty the text is shown without a link.",
-  "rpi5":            {"name": "Raspberry Pi 5", "url": "https://www.raspberrypi.com/products/raspberry-pi-5/", "aff_url": ""},
+  "rpi5":            {"name": "Raspberry Pi 5", "url": "https://www.raspberrypi.com/products/raspberry-pi-5/", "aff_url": "https://s.lazada.com.my/s.ZIEVxw?t=n&sub_aff_id=blog"},
   "rpi_ai_kit":      {"name": "Raspberry Pi AI Kit", "url": "https://www.raspberrypi.com/products/ai-kit/", "aff_url": ""},
   "rpi_camera":      {"name": "Raspberry Pi camera module", "url": "https://www.raspberrypi.com/products/camera-module-3/", "aff_url": ""},
   "rpi_cooler":      {"name": "Raspberry Pi Active Cooler", "url": "https://www.raspberrypi.com/products/active-cooler/", "aff_url": ""},

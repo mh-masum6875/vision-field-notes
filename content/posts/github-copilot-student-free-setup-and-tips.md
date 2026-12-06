@@ -8,7 +8,7 @@ tags: [github-copilot, github-student-pack, free-ai-tools, vs-code, students, co
 
 GitHub Copilot is an AI assistant inside your code editor. It suggests the next line, explains code and answers questions in a chat panel. A paid plan costs money, but the GitHub Student Developer Pack lists Copilot Student as a free benefit while you are a verified student. Allowances and models change, so read the plan page on GitHub for today's limits. *Last checked 6 December 2026.*
 
-<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/l3xig9yCRMA" title="Get GitHub Copilot free as a student: step by step" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: Get GitHub Copilot free as a student: step by step. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a></figcaption></figure>
+<figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/nsRdV9YS2ak" title="Get GitHub Copilot free as a student: step by step" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: Get GitHub Copilot free as a student: step by step. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a></figcaption></figure>
 
 ## What you need before you start
 

@@ -1,7 +1,7 @@
 ---
 title: "GitHub Copilot Student: How to Get It Free and Set It Up"
 description: "How to get GitHub Copilot free as a verified student, how to turn it on in VS Code, and how to use it for AI and computer vision code without trusting it blindly."
-category: "Free AI Tools"
+category: "AI Tools"
 date: 2026-12-07
 tags: [github-copilot, github-student-pack, free-ai-tools, vs-code, students, coding-assistant]
 ---

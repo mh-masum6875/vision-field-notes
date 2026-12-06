@@ -382,10 +382,10 @@ layout = env.from_string(LAYOUT)
 
 SHORT = {"YOLO and Detection Basics": "YOLO Basics", "Datasets and Training": "Training",
          "Edge Hardware and Deployment": "Edge", "Video Analytics": "Video",
-         "Tools and Workflow": "Tools", "Career and Freelancing": "Career"}
+         "Tools and Workflow": "Tools", "Career and Freelancing": "Career", "AI Tools": "AI Tools"}
 catlist = [{"name": c, "slug": slugify(c), "short": SHORT.get(c, c)} for c in
            ["YOLO and Detection Basics", "Datasets and Training", "Edge Hardware and Deployment",
-            "Video Analytics", "Tools and Workflow", "Career and Freelancing"] if c in cats]
+            "Video Analytics", "Tools and Workflow", "AI Tools", "Career and Freelancing"] if c in cats]
 
 DEFAULT_OG = f"{BASE}/images/og-default.png" if (ROOT / "content/images/og-default.png").exists() else None
 

@@ -1,7 +1,7 @@
 ---
 title: "Free Domain Name with the GitHub Student Pack: .TECH and .me Explained"
 description: "How to claim a free domain with the GitHub Student Developer Pack, what is free and what is not, how to point it at GitHub Pages, and how to avoid surprise renewal charges."
-category: "Free AI Tools"
+category: "AI Tools"
 date: 2026-12-08
 tags: [free-domain, github-student-pack, github-pages, tech-domain, students, free-ai-tools]
 ---

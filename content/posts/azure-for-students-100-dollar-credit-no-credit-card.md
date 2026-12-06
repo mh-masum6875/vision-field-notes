@@ -1,7 +1,7 @@
 ---
 title: "Azure for Students: $100 Credit and Free Services Without a Credit Card"
 description: "What Azure for Students gives you through the GitHub Student Developer Pack: reported $100 credit, free services, no credit card, and ideas for using it on a computer vision project."
-category: "Free AI Tools"
+category: "AI Tools"
 date: 2026-12-07
 tags: [azure-for-students, github-student-pack, free-cloud, cloud-credit, students, free-ai-tools]
 ---

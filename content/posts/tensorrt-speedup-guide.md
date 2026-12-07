@@ -1,8 +1,9 @@
 ---
-title: "TensorRT for YOLO: When and How to Use It"
+title: "TensorRT for YOLO: Export Commands, FP16, INT8 and Jetson"
 description: "TensorRT for YOLO explained: what it optimises, how to build an engine, FP16 and INT8 modes, portability limits and a safe workflow for NVIDIA GPUs."
 category: "Edge Hardware and Deployment"
 date: 2026-10-24
+updated: 2026-12-07
 tags: [tensorrt, nvidia, yolo, optimization, jetson]
 ---
 
@@ -58,14 +59,30 @@ Ultralytics wraps the process:
 from ultralytics import YOLO
 
 model = YOLO("best.pt")
-model.export(format="engine", half=True, imgsz=640)
+model.export(format="engine", quantize=16, imgsz=640)
 ```
+
+Or from the command line:
+
+```bash
+yolo export model=best.pt format=engine quantize=16                       # FP16
+yolo export model=best.pt format=engine quantize=8 data=data.yaml         # INT8
+```
+
+Older guides use `half=True` and `int8=True`; the current documentation marks both as deprecated.
 
 This produces a `.engine` file you can load again with `YOLO("best.engine")`. The export needs TensorRT installed in your environment, and it needs an NVIDIA GPU. On Jetson, TensorRT comes with JetPack, so you usually do not install it separately.
 
-Other export arguments exist, such as `int8=True` with calibration data, `dynamic`, `batch` and `workspace`. Names and defaults can change between versions, so check the current Ultralytics export documentation instead of copying flags from old posts.
+Other export arguments exist, such as `data` for INT8 calibration, `dynamic`, `batch` and `workspace`. Names and defaults can change between versions, so check the current Ultralytics export documentation instead of copying flags from old posts.
 
 You can also use NVIDIA's `trtexec` command-line tool, which ships with TensorRT, to build an engine directly from an ONNX file. It is useful when you want fine control or you work outside Ultralytics.
+
+## Notes for Jetson
+
+From the [Ultralytics TensorRT page](https://docs.ultralytics.com/integrations/tensorrt/), as read on 7 December 2026:
+
+- Run the export on the Jetson itself, so the engine matches the TensorRT version that came with JetPack. Rebuild after a JetPack upgrade.
+- On JetPack 6 with TensorRT 10.3.0, INT8 export with `nms=True` fails. Check the page before planning around INT8 on that combination.
 
 ## Precision modes
 

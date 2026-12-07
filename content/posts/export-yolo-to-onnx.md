@@ -1,9 +1,9 @@
 ---
-title: "Export YOLO to ONNX and Run It with ONNX Runtime"
-description: "Export a YOLO model to ONNX with Ultralytics and run it on CPU with ONNX Runtime, including pre-processing, output decoding and NMS differences."
+title: "Export YOLO to ONNX: Commands, Output Shape and Running It"
+description: "Export YOLO to ONNX with Ultralytics: the commands for dynamic, opset and INT8, what the output shape means, and how to run it with ONNX Runtime."
 category: "Edge Hardware and Deployment"
 date: 2026-10-24
-updated: 2026-11-29
+updated: 2026-12-07
 tags: [onnx, onnxruntime, yolo, export, deployment]
 ---
 
@@ -30,12 +30,22 @@ model = YOLO("best.pt")          # your trained weights
 model.export(format="onnx", imgsz=640)
 ```
 
-This writes `best.onnx` next to the weights. A few export options are worth knowing:
+This writes `best.onnx` next to the weights. The same thing from the command line, with the options people ask about most:
+
+```bash
+yolo export model=best.pt format=onnx                      # FP32, fixed 640
+yolo export model=best.pt format=onnx dynamic=True         # variable batch and image size
+yolo export model=best.pt format=onnx opset=17             # older runtimes
+yolo export model=best.pt format=onnx quantize=8 data=data.yaml   # INT8, writes *_int8.onnx
+```
+
+For INT8, point `data` at your own dataset. Ultralytics warns if the calibration split has fewer than 300 images, and its own ONNX page reports INT8 running slower than FP32 in its benchmarks, so time it before you keep it. A few export options are worth knowing:
 
 - `imgsz` sets the input size baked into the graph. Use the same size you trained and validated with.
 - `dynamic=True` allows variable input sizes. It is flexible, but fixed shapes are often simpler and can run better on some runtimes.
 - `simplify=True` runs a graph simplifier. It is commonly on by default for ONNX export, but check the current Ultralytics docs for the defaults in your version.
-- `half=True` exports in FP16, which is only useful on hardware that benefits from it. For CPU use, stay with FP32.
+- `quantize=16` exports in FP16, which is only useful on hardware that benefits from it. For CPU use, stay with FP32. Older guides use `half=True` and `int8=True`; the current documentation marks both as deprecated.
+- `opset` is chosen for you from your PyTorch version. Set it only if your runtime rejects the file.
 
 If you are not sure about a flag in your version, check the Ultralytics documentation rather than guessing.
 
@@ -58,6 +68,10 @@ For a standard Ultralytics detection model at 640 input, you typically see an in
 ![Diagram of the output tensor as a wide rectangle: 4 box rows (cx, cy, w, h) on top of 80 class score rows, with 8400 columns split into 6400 columns from the 80 by 80 grid, 1600 from the 40 by 40 grid and 400 from the 20 by 20 grid.](img:export-yolo-to-onnx-output-layout.png "Each of the 8400 columns is one candidate box with a score for every class. Most candidates come from the finest 80 by 80 grid. Box rows are drawn taller than scale so they stay readable.")
 
 Note that this layout applies to the recent anchor-free Ultralytics detection models. Older YOLOv5 exports differ: they include an objectness value per prediction. Always print your own model's output shape and do not assume.
+
+### If your output is (1, 1000, 6)
+
+YOLO26 can also be exported with a different output. With `nms=False` (the NMS-free head) or `nms=True` (NMS built into the graph), the output is one row per detection: `x1, y1, x2, y2, score, class`, in input-image pixels. The number of rows follows `max_det`. In that case, skip the transpose and NMS in step 5: keep rows above your score threshold, then undo the letterbox. The decoding code below is for the default export (`nms` unset). The [Ultralytics end-to-end guide](https://docs.ultralytics.com/guides/end2end-detection/) describes both.
 
 ## Step 3: pre-processing
 

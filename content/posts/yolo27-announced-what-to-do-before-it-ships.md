@@ -1,21 +1,21 @@
 ---
-title: "YOLO27 Release Date: What We Know and What to Check Before You Switch"
-description: "Is YOLO27 out yet? Not as of late November 2026, and no release date is set. What Ultralytics has published so far, and how to evaluate it when it ships."
+title: "YOLO27 Release Date: Now Expected in Early 2027"
+description: "Is YOLO27 out yet? No. As of December 2026 Ultralytics expects it in early 2027, with no exact date. What is published so far and how to evaluate it."
 category: "YOLO and Detection Basics"
 date: 2026-11-05
-updated: 2026-11-29
+updated: 2026-12-07
 tags: [news, yolo27, ultralytics, model-selection, yolo]
 ---
 
 Ultralytics announced YOLO27 at its YOLO Vision 2026 event on 13 September 2026. Every new YOLO generation brings the same question from clients and colleagues: should we switch? This post summarises what was announced, separates claims from things that are still unknown, and sets out how to decide once the models are actually available.
 
-Last checked on 29 November 2026. Details may change before release, so check the sources at the end.
+Last checked on 7 December 2026. Details may change before release, so check the sources at the end.
 
 ## Is YOLO27 released, and what is the release date?
 
-Not yet. As of 29 November 2026, YOLO27 has not been released and Ultralytics has not given a release date.
+Not yet. As of 7 December 2026, YOLO27 has not been released. Ultralytics now says it expects to launch in early 2027, and no exact date has been set.
 
-The Ultralytics documentation now has a YOLO27 page marked "Coming Soon". It says the models are in final R&D with a launch "anticipated later this year", that no launch date has been set, and that model weights, configurations and code are not being released at this time. The code examples on that page will not run with the current public package. The latest `ultralytics` releases on GitHub do not mention YOLO27, and the documentation still calls YOLO26 the latest release and recommends it for current projects.
+The Ultralytics documentation now has a YOLO27 page marked "Coming Soon". It says the models are in final R&D with a launch "anticipated in early 2027" (in late November it still said "later this year"), that no launch date has been set, and that model weights, configurations and code are not being released at this time. The code examples on that page will not run with the current public package. The latest `ultralytics` releases on GitHub do not mention YOLO27, and the documentation still calls YOLO26 the latest release and recommends it for current projects.
 
 So if you see `yolo27n.pt` in a tutorial today, it is a planned file name, not something you can download. There is a waitlist on the Ultralytics site if you want to be told when it ships. I will update this post when that changes.
 
@@ -28,7 +28,7 @@ According to Ultralytics' own summary of the event:
 - **An accuracy claim:** YOLO27l is described as the first Ultralytics model to pass 60 mAP on COCO. The event summary gave no benchmark table. The documentation page has since added one, labelled preliminary: 42.6, 50.1, 56.4 and 60.5 mAP50-95 on COCO at 640 pixels for the n, s, m and l detection models.
 - **YOLOE-27:** a new generation of the open-vocabulary models, which detect and segment objects from text or visual prompts.
 - **Domain models:** "YOLO27 Enterprise" variants pretrained for retail, warehousing, security and aerial imagery.
-- **Timing:** release "later this year", with a waitlist. See the section above for the current status.
+- **Timing:** announced as "later this year", since moved to early 2027, with a waitlist. See the section above for the current status.
 
 The previous generation, YOLO26, released in January 2026, introduced an end-to-end head that can run without NMS and removed the distribution focal loss from the detection head, partly to make export simpler. The YOLO27 announcement did not describe its architecture in detail. The documentation page now describes two designs: the n and s models keep a CNN head, and the m and l models use a query-based decoder that needs no NMS.
 

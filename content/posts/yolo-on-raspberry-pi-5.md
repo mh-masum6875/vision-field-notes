@@ -1,14 +1,27 @@
 ---
-title: "Running YOLO on a Raspberry Pi 5: What to Expect"
-description: "Running YOLO on a Raspberry Pi 5: setup, model choices, export formats, thread tuning and realistic expectations, with a way to measure speed yourself."
+title: "YOLO26 on Raspberry Pi 5: FPS by Export Format and Setup"
+description: "How fast is YOLO on a Raspberry Pi 5? Published YOLO26 timings for NCNN, ONNX, OpenVINO and PyTorch, plus setup, cooling and how to measure your own FPS."
 category: "Edge Hardware and Deployment"
 date: 2026-10-24
+updated: 2026-12-07
 tags: [raspberry-pi, yolo, edge-ai, deployment]
 ---
 
 The [Raspberry Pi 5](aff:rpi5) is a capable small board and a popular first step into edge AI. It can run YOLO detection on its CPU. Whether that is fast enough depends on the model, the input size, the export format and what else the board is doing. This article sets realistic expectations, walks through a sensible setup, and shows how to measure performance yourself rather than relying on someone else's numbers.
 
-I will not quote frame-rate figures here. They depend on the model variant, the resolution, the runtime, the cooling and the software version, and published numbers go out of date quickly. Measure on your own board.
+## YOLO26 speed on a Raspberry Pi 5: the published figures
+
+Ultralytics publishes these in its [Raspberry Pi guide](https://docs.ultralytics.com/guides/raspberry-pi/): 640 pixel input, FP32, Ultralytics 8.4.108, inference time only (no pre- or post-processing). I read them on 7 December 2026. They are not my measurements.
+
+| Format | YOLO26n (ms per image) | Inferences per second | YOLO26s (ms per image) |
+|---|---|---|---|
+| NCNN | 67.03 | about 15 | 172.88 |
+| MNN | 91.87 | about 11 | 237.24 |
+| OpenVINO | 104.55 | about 10 | 281.78 |
+| ONNX | 125.99 | about 8 | 355.69 |
+| PyTorch | 299.09 | about 3 | 848.65 |
+
+The "per second" column is just 1000 divided by the time, so treat it as a ceiling. A real camera loop also decodes, resizes and post-processes each frame, and will be slower. The main lesson holds anyway: on this board the export format changes speed by more than four times. Use these numbers to plan, then measure on your own board.
 
 ## What the Pi 5 is, and is not
 

@@ -3,6 +3,7 @@ title: "Raspberry Pi vs Jetson Orin Nano for Object Detection"
 description: "Raspberry Pi vs Jetson Orin Nano for object detection: how GPU, software stack, power, price and ecosystem should decide which board fits your project."
 category: "Edge Hardware and Deployment"
 date: 2026-10-24
+updated: 2026-12-07
 tags: [raspberry-pi, jetson, edge-ai, object-detection]
 ---
 
@@ -31,6 +32,20 @@ So the real question is: do you need GPU-class throughput and the CUDA ecosystem
 | Multi-stream capacity | Limited | Much better suited |
 
 Treat the table as direction, not as a promise. Check current specs and prices on the vendor pages before you buy.
+
+## Published YOLO26 timings on both boards
+
+Milliseconds per image at 640 pixels, inference only, from the Ultralytics [Raspberry Pi](https://docs.ultralytics.com/guides/raspberry-pi/) and [Jetson](https://docs.ultralytics.com/guides/nvidia-jetson/) guides, read on 7 December 2026. These are the vendor's numbers, measured with different library versions (8.4.108 on the Pi, 8.4.33 on the Jetson), so use them for scale and not for fine comparison.
+
+| Board and format | YOLO26n | YOLO26s |
+|---|---|---|
+| Raspberry Pi 5, ONNX (FP32) | 125.99 | 355.69 |
+| Raspberry Pi 5, NCNN (FP32) | 67.03 | 172.88 |
+| Jetson Orin Nano Super, PyTorch | 15.60 | 22.83 |
+| Jetson Orin Nano Super, TensorRT FP16 | 4.57 | 7.17 |
+| Jetson Orin Nano Super, TensorRT INT8 | 3.80 | 5.25 |
+
+INT8 is faster still, but the same guide shows lower accuracy for it. A Pi with an accelerator is a third option that this table does not cover; see [Raspberry Pi AI Kit and Hailo](post:raspberry-pi-ai-kit-hailo).
 
 ## When a Raspberry Pi is enough
 

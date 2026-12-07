@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sharing One Accelerator Across Many Streams | Vision Field Notes</title>
+<meta name="description" content="One GPU or NPU serving many cameras needs scheduling: one shared model, latest-frame queues, batching across streams and fair turns.">
+<link rel="canonical" href="https://blog.mhmasum.dev/posts/sharing-one-accelerator-across-streams/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sharing One Accelerator Across Many Streams | Vision Field Notes"><meta property="og:description" content="One GPU or NPU serving many cameras needs scheduling: one shared model, latest-frame queues, batching across streams and fair turns.">
+<meta property="og:url" content="https://blog.mhmasum.dev/posts/sharing-one-accelerator-across-streams/"><meta property="og:site_name" content="Vision Field Notes"><meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-07"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Edge Hardware and Deployment"><meta property="article:tag" content="scaling"><meta property="article:tag" content="gpu"><meta property="article:tag" content="batching"><meta property="article:tag" content="scheduling"><meta property="article:tag" content="edge-ai">
+<link rel="alternate" type="application/atom+xml" title="Vision Field Notes" href="https://blog.mhmasum.dev/feed.xml">
+
+<meta property="og:image" content="https://blog.mhmasum.dev/images/sharing-one-accelerator-across-streams-cameras-vs-fps.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6b5c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='white'/%3E%3C/svg%3E">
+<meta name="google-adsense-account" content="ca-pub-8216694597567079">
+<meta name="google-site-verification" content="B1rDBY5iKrbjTB8G4hetNb5K8bocBC1Rum9hT_1gCEc">
+<meta name="msvalidate.01" content="BA0AE5B7490FE459B84FB28AE503E3D1">
+<script>try{var t=localStorage.getItem("vfn-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+:root{--bg:#fbfbf9;--fg:#1c1f23;--mut:#5b6470;--line:#e3e4df;--card:#fff;--acc:#0b6b5c;--acc2:#e8f3f0;--code:#f1f2ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101315;--fg:#e6e8e6;--mut:#9aa3aa;--line:#262b2f;--card:#171b1e;--acc:#5fd0b9;--acc2:#16282a;--code:#1b2023}}
+:root[data-theme=dark]{--bg:#101315;--fg:#e6e8e6;--mut:#9aa3aa;--line:#262b2f;--card:#171b1e;--acc:#5fd0b9;--acc2:#16282a;--code:#1b2023}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+header.site .wrap{display:flex;align-items:center;gap:20px;min-height:58px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;color:var(--fg);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--acc)}
+nav.main{display:flex;gap:16px;flex:1;flex-wrap:wrap}
+nav.main a{color:var(--mut);text-decoration:none;font-size:15px}nav.main a:hover{color:var(--fg)}
+.search{position:relative}
+.search input{font:inherit;font-size:15px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);width:210px;max-width:100%}
+#results{position:absolute;right:0;top:42px;width:min(420px,92vw);background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.12);display:none;max-height:60vh;overflow:auto}
+#results a{display:block;padding:10px 14px;text-decoration:none;color:var(--fg);border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+#results a small{display:block;color:var(--mut)}#results a:last-child{border:0}#results a:hover{background:var(--acc2)}
+.hero{padding:56px 0 30px}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0 0 14px;letter-spacing:-.025em}
+.hero p{font-size:19px;color:var(--mut);max-width:640px;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 8px}
+.chips a{font-size:14px;padding:6px 13px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--fg);background:var(--card)}
+.chips a:hover{border-color:var(--acc);color:var(--acc)}
+h2.sec{font-size:22px;margin:42px 0 16px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;text-decoration:none;color:var(--fg);transition:border-color .15s}
+.card:hover{border-color:var(--acc)}
+.card .cat{font-size:12.5px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+.card h3{font-size:18px;line-height:1.3;margin:8px 0 8px}
+.card p{font-size:15px;color:var(--mut);margin:0 0 10px;line-height:1.55}
+.card .meta{font-size:13px;color:var(--mut)}
+article{max-width:720px;margin:0 auto;padding:40px 20px 30px}
+article h1{font-size:clamp(28px,4.4vw,40px);line-height:1.15;margin:8px 0 14px;letter-spacing:-.025em}
+.byline{color:var(--mut);font-size:14.5px;margin-bottom:26px}
+.crumb{font-size:14px;color:var(--mut)}.crumb a{color:var(--mut)}
+article h2{font-size:25px;margin:2.1em 0 .5em;line-height:1.25;letter-spacing:-.015em}
+article h3{font-size:20px;margin:1.7em 0 .4em}
+article p,article li{margin:0 0 1em}article ul,article ol{padding-left:1.3em}
+article img{max-width:100%}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:14.5px;line-height:1.55}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--code);padding:.1em .35em;border-radius:5px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:1.2em 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}th{background:var(--acc2)}
+blockquote{margin:1.2em 0;padding:.2em 1.1em;border-left:3px solid var(--acc);color:var(--mut)}
+.toc{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 18px;margin:0 0 28px;font-size:15px}
+.toc b{display:block;margin-bottom:4px}.toc ul{margin:0;padding-left:1.1em}.toc li{margin:2px 0}
+.note{background:var(--acc2);border-radius:10px;padding:11px 15px;font-size:14.5px;margin:0 0 26px;color:var(--fg)}
+.ad{margin:30px 0;min-height:90px;text-align:center}
+.related{max-width:1040px;margin:10px auto 0;padding:0 20px}
+footer.site{margin-top:70px;border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);font-size:14.5px}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer.site a{color:var(--mut)}
+.cookie{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.15);display:none;z-index:9}
+.cookie button{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;margin-right:8px}
+.cookie button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.listen{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-10px 0 26px}.listen[hidden],.listen [hidden]{display:none}.listen button{font:inherit;font-size:14.5px;padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}.listen button:hover{border-color:var(--acc)}.listen button.p{background:var(--acc);border-color:var(--acc);color:var(--bg)}.listen-note{color:var(--mut);font-size:13.5px}
+.comments{margin:40px 0 0}.comments h2{margin:0 0 4px}.comments .hint{color:var(--mut);font-size:14.5px;margin:0 0 14px}
+.author{margin:40px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15.5px}
+.author p{margin:6px 0 0}
+figure{margin:1.8em 0}figure img,figure video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.5}
+form.contact{display:grid;gap:14px;max-width:560px;margin:10px 0 26px}
+form.contact label{display:grid;gap:5px;font-size:15px;font-weight:600}
+form.contact input,form.contact select,form.contact textarea{font:inherit;font-weight:400;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+form.contact button{justify-self:start;font:inherit;font-weight:600;padding:9px 20px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+form.contact button:disabled{opacity:.6}.form-status{margin:0;font-size:15px}.hp{display:none}
+.pager{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}
+@media (max-width:700px){body{font-size:16.5px}header.site{position:static}header.site .wrap{gap:8px 14px;padding-top:10px;padding-bottom:10px}
+.search{order:2;flex:1;min-width:140px}.search input{width:100%}nav.main{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px;padding-bottom:2px;scrollbar-width:none}
+nav.main a{white-space:nowrap}}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:20}.skip:focus{left:8px}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+h2[id],h3[id]{scroll-margin-top:76px}
+.tools{display:flex;gap:8px;align-items:center}
+.iconbtn{font:inherit;font-size:14px;line-height:1;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}
+.iconbtn:hover{border-color:var(--acc)}.menubtn{display:none}
+.hero .lead{font-size:20px;color:var(--fg);max-width:680px;margin:0 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--fg)}
+.tile:hover{border-color:var(--acc)}.tile b{display:block;font-size:17px}.tile span{color:var(--mut);font-size:14px}
+.featured{display:block;background:var(--acc2);border:1px solid var(--line);border-radius:14px;padding:24px 26px;text-decoration:none;color:var(--fg)}
+.featured:hover{border-color:var(--acc)}.featured h3{font-size:26px;line-height:1.2;margin:8px 0;letter-spacing:-.015em}.featured p{margin:0 0 8px;color:var(--mut)}
+.path{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.path li{counter-increment:p;margin:0}.path a{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--fg);line-height:1.4;height:100%}
+.path a:hover{border-color:var(--acc)}.path a:before{content:counter(p);flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--bg);font-weight:700;font-size:14px;display:grid;place-items:center}
+.byline a{color:var(--mut)}
+.toc summary{cursor:pointer;font-weight:700}.toc details[open] summary{margin-bottom:6px}.featured .cat{font-size:12.5px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}.featured .meta{font-size:13px;color:var(--mut)}
+.author{display:flex;gap:16px;align-items:flex-start}.author .av{flex:none;width:48px;height:48px;border-radius:50%;background:var(--acc);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:18px}
+.author p{margin:4px 0 0}
+.prevnext{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 0}
+.prevnext a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--fg);background:var(--card);font-size:15px;line-height:1.4}
+.prevnext a:hover{border-color:var(--acc)}.prevnext small{display:block;color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}.prevnext .nx{text-align:right;grid-column:2}
+.footgrid{display:flex;flex-wrap:wrap;gap:6px 18px}
+@media (max-width:700px){.menubtn{display:inline-block}nav.main{display:none!important}nav.main.open{display:flex!important;flex-direction:column;flex-basis:100%;gap:0;order:5;overflow:visible}
+nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px}.tools{margin-left:auto}.search{order:4}.prevnext{grid-template-columns:1fr}.prevnext .nx{grid-column:1;text-align:left}
+.featured{padding:18px}.featured h3{font-size:22px}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Sharing One Accelerator Across Many Streams", "description": "One GPU or NPU serving many cameras needs scheduling: one shared model, latest-frame queues, batching across streams and fair turns.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1121, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/sharing-one-accelerator-across-streams/", "image": "https://blog.mhmasum.dev/images/sharing-one-accelerator-across-streams-cameras-vs-fps.png", "articleSection": "Edge Hardware and Deployment", "keywords": "scaling, gpu, batching, scheduling, edge-ai"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Edge Hardware and Deployment", "item": "https://blog.mhmasum.dev/category/edge-hardware-and-deployment/"}, {"@type": "ListItem", "position": 3, "name": "Sharing One Accelerator Across Many Streams"}]}]</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">Vision <span>Field Notes</span></a>
+<nav class="main" id="mainnav" aria-label="Main"><a href="/category/yolo-and-detection-basics/">YOLO Basics</a><a href="/category/datasets-and-training/">Training</a><a href="/category/edge-hardware-and-deployment/">Edge</a><a href="/category/video-analytics/">Video</a><a href="/category/tools-and-workflow/">Tools</a><a href="/category/ai-tools/">AI Tools</a><a href="/category/career-and-freelancing/">Career</a><a href="/start-here/">Start here</a><a href="/about/">About</a></nav>
+<div class="tools"><button class="iconbtn menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button><button class="iconbtn" id="themebtn" type="button" aria-label="Switch between light and dark mode">Theme</button></div>
+<div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
+</div></header>
+<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/edge-hardware-and-deployment/">Edge Hardware and Deployment</a> / <span aria-current="page">Sharing One Accelerator Across Many Streams</span></nav><h1>Sharing One Accelerator Across Many Streams</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-12-07">Published 2026-12-07</time> · 5 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
+<script>
+(function(){var S=window.speechSynthesis,box=document.getElementById('listen');
+if(!box||!S||!window.SpeechSynthesisUtterance)return;
+var play=document.getElementById('listen-play'),stop=document.getElementById('listen-stop'),note=document.getElementById('listen-note');
+var parts=[],i=0,state='idle',SKIP='.toc,.author,.comments,.note,.ad,.crumb,.byline,.listen,.related,pre,table,script';
+function collect(){var a=box.closest('article'),out=[],h=a.querySelector('h1');
+if(h)out.push(h.textContent.trim()+'.');
+a.querySelectorAll('h2,h3,p,li,figcaption').forEach(function(el){
+if(el.closest(SKIP))return;
+if(el.tagName==='P'&&el.closest('li'))return;
+if(el.tagName==='LI'&&el.parentElement.closest('li'))return;
+var c=el.cloneNode(true);c.querySelectorAll('pre,table,script').forEach(function(x){x.remove()});
+var t=c.textContent.replace(/\s+/g,' ').trim();if(!t)return;
+if(/^H[23]$/.test(el.tagName)){out.push(t+'.');return}
+t.replace(/([.!?]["')\]]*)\s+(?=[A-Z0-9"'(])/g,'$1|~|').split('|~|').forEach(function(x){x=x.trim();if(x)out.push(x)})});
+return out}
+function label(){play.innerHTML=state==='playing'?'&#10073;&#10073; Pause':state==='paused'?'&#9654; Resume':'&#9654; Listen to this article';
+stop.hidden=state==='idle';
+note.textContent=state==='idle'?'':"Read by your device's voice. Code and tables are skipped."}
+function reset(){state='idle';i=0;label()}
+function speak(){if(state!=='playing')return;if(i>=parts.length){reset();return}
+var u=new SpeechSynthesisUtterance(parts[i]);u.lang=document.documentElement.lang||'en';
+u.onend=function(){if(state!=='playing')return;i++;speak()};
+u.onerror=function(e){if(state!=='playing'||e.error==='interrupted'||e.error==='canceled')return;reset()};
+S.speak(u)}
+play.addEventListener('click',function(){
+if(state==='idle'){S.cancel();parts=collect();i=0;state='playing';label();speak()}
+else if(state==='playing'){state='paused';S.cancel();label()}
+else{state='playing';label();speak()}});
+stop.addEventListener('click',function(){state='idle';S.cancel();reset()});
+window.addEventListener('pagehide',function(){S.cancel()});
+S.cancel();box.hidden=false})();
+</script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#plan-capacity-in-inferences-per-second">Plan capacity in inferences per second</a></li><li><a href="#one-model-many-cameras">One model, many cameras</a></li><li><a href="#latest-frame-not-every-frame">Latest frame, not every frame</a></li><li><a href="#batching-across-streams">Batching across streams</a></li><li><a href="#fairness-and-priorities">Fairness and priorities</a></li><li><a href="#several-models-on-one-device">Several models on one device</a></li><li><a href="#failure-isolation">Failure isolation</a></li><li><a href="#checklist">Checklist</a></li></ul></details></nav><p>The simplest multi-camera pipeline starts one process per camera, each loading its own copy of the model. It works for two cameras. At ten it runs out of accelerator memory, the cameras compete for the device in an uncontrolled way, and latency on some cameras grows while others run fine.</p>
+<p>An accelerator, whether a GPU, an NPU or a dedicated AI chip, is a shared resource, and it works best when it is shared deliberately. This article covers how to plan capacity, how to structure the pipeline around one shared model, and how to keep every camera served fairly.</p>
+<h2 id="plan-capacity-in-inferences-per-second">Plan capacity in inferences per second</h2>
+<p>Start with arithmetic. The accelerator can sustain some number of inferences per second for your model at your input size and precision; measure it on the device with the method in <a href="/posts/measuring-fps-and-latency-correctly/">Measuring FPS and Latency Correctly</a>. Each camera needs as many inferences per second as its analysis frame rate. So:</p>
+<p>cameras ≈ (capacity × planned load) / analysis frame rate</p>
+<figure><img alt="Bar chart of how many cameras one accelerator can serve against the analysis frame rate per camera, for an example capacity of 200 inferences per second planned at 70% load: 140 cameras at 1 frame per second, 70 at 2, 46 at 3, 28 at 5, 17 at 8, 14 at 10, 9 at 15 and 5 at 25." src="/images/sharing-one-accelerator-across-streams-cameras-vs-fps.png" width="1736" height="912" loading="lazy"><figcaption>Arithmetic with an example capacity, not a benchmark. Analysis frame rate is the strongest lever: halving it doubles the cameras a device can serve.</figcaption></figure>
+<p>Plan for a load well below 100%, because traffic is bursty, other work shares the device, and thermal limits may reduce capacity over time. See <a href="/posts/thermal-throttling-on-edge-devices/">Thermal Throttling on Edge Devices</a>. And remember the accelerator is only one stage: decoding and pre-processing must keep up too. See <a href="/posts/hardware-video-decoding-on-edge/">Hardware Video Decoding on Edge Devices</a>.</p>
+<h2 id="one-model-many-cameras">One model, many cameras</h2>
+<p>Load the model once and send frames from all cameras to it. Separate model copies per camera waste memory, compete for the device without coordination, and cannot batch together.</p>
+<p>A common structure:</p>
+<ol>
+<li><strong>Capture workers</strong>, one per camera or a pool, decode frames and keep only the latest frame per camera.</li>
+<li><strong>A scheduler</strong> decides which cameras' frames go to the model next and groups them into a batch.</li>
+<li><strong>One inference worker</strong> owns the model and runs batches.</li>
+<li><strong>Post-processing workers</strong> apply NMS, tracking and rules per camera, since these are per-camera state.</li>
+</ol>
+<p>Keep tracking and rules per camera. Only inference is shared.</p>
+<h2 id="latest-frame-not-every-frame">Latest frame, not every frame</h2>
+<p>For live analytics, an old frame is worth less than a new one. Each camera should hold only its most recent frame (or a very short queue). When the scheduler picks a camera, it takes that latest frame and discards anything older. This keeps latency bounded even when the device is temporarily overloaded: the system analyses fewer frames per second rather than falling further and further behind.</p>
+<p>Record how many frames were dropped per camera; it is the first sign that capacity is running out. See <a href="/posts/metrics-and-logging-for-vision-services/">Metrics and Logging for a Vision Service</a>.</p>
+<h2 id="batching-across-streams">Batching across streams</h2>
+<p>Accelerators are usually more efficient with batches than with single images, because a batch uses the hardware more fully. Frames from several cameras can be stacked into one batch.</p>
+<p>Two cautions:</p>
+<ul>
+<li><strong>Batching adds waiting time.</strong> A frame may wait for others to fill the batch. Use a maximum wait: send the batch when it is full or when the oldest frame has waited a few milliseconds, whichever comes first. This is often called dynamic batching. Inference servers such as NVIDIA Triton provide it, and NVIDIA DeepStream batches multiple streams through its stream muxer.</li>
+<li><strong>Batch size must be supported by the model.</strong> Exported models and engines often have fixed or limited batch sizes. Export with dynamic batch dimensions or a fixed size you will fill, and check the throughput at different batch sizes on your device; the benefit varies and sometimes flattens early.</li>
+</ul>
+<p>Measure throughput and latency for batch sizes of 1, 2, 4 and 8 on the target device before choosing.</p>
+<h2 id="fairness-and-priorities">Fairness and priorities</h2>
+<p>Without a scheduler, cameras that deliver frames slightly faster, or whose capture thread wins the race, get more inferences, and others starve. A simple fair scheme:</p>
+<ul>
+<li><strong>Round robin:</strong> each scheduling round takes one frame from each camera that has a new frame due, according to its target analysis rate.</li>
+<li><strong>Per-camera target rates:</strong> a doorway counter may need 10 fps while a yard camera needs 2. The scheduler serves each at its own rate.</li>
+<li><strong>Priorities under overload:</strong> if capacity runs short, decide in advance which cameras keep their rate and which are slowed down. Safety-critical cameras first.</li>
+</ul>
+<p>Time-based scheduling also protects you when cameras change frame rate at night. See <a href="/posts/variable-frame-rate-at-night/">When the Camera Changes Its Frame Rate at Night</a>.</p>
+<h2 id="several-models-on-one-device">Several models on one device</h2>
+<p>Many systems run more than one model: a detector plus a crop classifier, or different detectors for different cameras. Options:</p>
+<ul>
+<li>Run them sequentially in the same inference worker, which is simple and predictable.</li>
+<li>Run them in separate workers that share the device, which can improve utilisation but makes timing harder to reason about.</li>
+</ul>
+<p>Second-stage models often run on far fewer inputs than the detector, only on detected crops, so batch their inputs across cameras too. Measure the combined load, not each model alone. See <a href="/posts/merge-or-split-detection-classes/">Single-Class or Multi-Class</a> for when a second stage is worth it.</p>
+<h2 id="failure-isolation">Failure isolation</h2>
+<p>One shared model means one shared failure point. If the inference worker crashes, every camera stops. Make sure:</p>
+<ul>
+<li>The inference worker restarts quickly and capture workers survive the restart.</li>
+<li>A single bad frame (corrupt, wrong size) cannot crash the batch; validate inputs before batching.</li>
+<li>Health checks cover the inference worker specifically. See <a href="/posts/watchdogs-for-unattended-edge-boxes/">Watchdogs and Self-Recovery for Unattended Edge Boxes</a>.</li>
+</ul>
+<h2 id="checklist">Checklist</h2>
+<ul>
+<li>Measure the device's sustained inferences per second for your model.</li>
+<li>Plan cameras from analysis frame rates, with a load margin.</li>
+<li>Load the model once; keep tracking and rules per camera.</li>
+<li>Keep only the latest frame per camera; count dropped frames.</li>
+<li>Use dynamic batching with a maximum wait; measure batch sizes on the device.</li>
+<li>Schedule fairly with per-camera target rates and overload priorities.</li>
+<li>Measure combined load when running several models.</li>
+<li>Isolate failures and health-check the inference worker.</li>
+</ul>
+<p>Next steps: <a href="/posts/scaling-to-hundreds-of-camera-streams/">Scaling Video Analytics to Hundreds of Camera Streams</a> and <a href="/posts/cpu-only-inference-openvino-onnx-runtime/">CPU-Only Inference</a>.</p><aside class="author"><div class="av" aria-hidden="true">MM</div><div><b>About the author</b><p><a href="https://mhmasum.dev">Maidul Hasan Masum</a> is an AI engineer who builds and runs computer vision on live camera feeds. He writes this blog from that work. Read more <a href="/about/">about him</a> and how articles are written in the <a href="/editorial-policy/">editorial policy</a>, or see his <a href="https://mhmasum.dev">portfolio</a>.</p></div></aside><nav class="prevnext" aria-label="More articles"><a href="/posts/github-copilot-student-free-setup-and-tips/"><small>Previous</small>GitHub Copilot Student: How to Get It Free and Set It Up</a></nav><section class="comments"><h2>Comments</h2><p class="hint">Sign in with GitHub to leave a comment or a question.</p><script src="https://giscus.app/client.js" data-repo="mh-masum6875/vision-field-notes" data-repo-id="R_kgDOVWFgTQ" data-category="Announcements" data-category-id="DIC_kwDOVWFgTc4DLvHo" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script></section></article><div class="related"><h2 class="sec">Related articles</h2><div class="grid"><a class="card" href="/posts/scaling-to-hundreds-of-camera-streams/"><div class="cat">Video Analytics</div><h3>Scaling Video Analytics to Hundreds of Camera Streams</h3><p>Architecture patterns for scaling video analytics to hundreds of camera streams: decoding, batching, frame skipping, queues, GPU sharing and monitoring.</p><div class="meta">7 min read</div></a><a class="card" href="/posts/onnx-vs-openvino/"><div class="cat">Edge Hardware and Deployment</div><h3>ONNX vs OpenVINO: What Each One Is and Which to Use for Detection</h3><p>ONNX vs OpenVINO is a comparison of two different things: a model format and an inference toolkit. What each one is, how they work together, which hardware favours which, and how to choose for YOLO detection.</p><div class="meta">4 min read</div></a><a class="card" href="/posts/size-a-power-supply-for-an-edge-ai-device/"><div class="cat">Edge Hardware and Deployment</div><h3>Edge AI Device Power Supply: How to Size It So the Box Doesn&#x27;t Reboot</h3><p>How to work out the power supply an edge AI device needs: add up peak loads, leave headroom, check cables and PoE budgets, and test under full load.</p><div class="meta">5 min read</div></a></div></div></main>
+<footer class="site"><div class="wrap">
+<div><div>© 2026 Maidul Hasan Masum</div><nav class="footgrid" aria-label="Site information"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/editorial-policy/">Editorial policy</a><a href="/privacy/">Privacy policy</a><a href="/disclaimer/">Disclaimer</a><a href="/disclosure/">Affiliate disclosure</a><a href="/feed.xml">Feed</a></nav></div>
+<div><a href="https://mhmasum.dev">Portfolio</a> · <a href="https://github.com/mh-masum6875">GitHub</a> · <a href="https://easiesttech.tech">Easiest Tech</a> · <a href="https://www.youtube.com/@easiesttech6875" rel="me">YouTube</a> · <a href="https://www.instagram.com/easiesttech/" rel="me">Instagram</a> · <a href="https://www.tiktok.com/@easiesttech" rel="me">TikTok</a> · <a href="https://www.facebook.com/easiesttech/" rel="me">Facebook</a></div>
+</div></footer>
+
+<script>window.BP="";
+(function(){var i=document.getElementById('q'),r=document.getElementById('results'),d=null;
+function load(){if(d)return Promise.resolve(d);return fetch(window.BP+'/search.json').then(function(x){return x.json()}).then(function(j){d=j;return j})}
+i.addEventListener('focus',load);
+i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();if(q.length<2){r.style.display='none';return}
+load().then(function(a){var t=q.split(/\s+/);var m=a.map(function(p){var h=(p.t+' '+p.d+' '+p.g).toLowerCase(),s=0;t.forEach(function(w){if(p.t.toLowerCase().indexOf(w)>-1)s+=3;if(h.indexOf(w)>-1)s+=1;else s-=10});return[s,p]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]}).slice(0,8);
+r.innerHTML=m.length?m.map(function(x){return'<a href="'+window.BP+'/posts/'+x[1].s+'/">'+x[1].t+'<small>'+x[1].c+'</small></a>'}).join(''):'<a>No matches</a>';r.style.display='block'})});
+document.addEventListener('click',function(e){if(!e.target.closest('.search'))r.style.display='none'})})();
+
+(function(){var m=document.getElementById('menubtn'),n=document.getElementById('mainnav'),t=document.getElementById('themebtn');
+m.addEventListener('click',function(){var o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)});
+t.addEventListener('click',function(){var d=document.documentElement,c=d.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),x=c==='dark'?'light':'dark';d.setAttribute('data-theme',x);try{localStorage.setItem('vfn-theme',x)}catch(e){}})})();</script>
+<script data-goatcounter="https://mhmasum6875.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+</body></html>

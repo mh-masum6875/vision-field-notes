@@ -45,6 +45,8 @@ For the nano model exported to ONNX, the docs list 38.9 ms for YOLO26n against 5
 
 Both models use the same Ultralytics export tooling, so moving between them is mostly a matter of loading a different weights file. Licensing is the same for both: AGPL-3.0 by default, or an Enterprise licence for closed-source products. If that is new to you, read [YOLO Licenses Explained](post:yolo-licenses-explained).
 
+If you are also weighing a transformer detector, see [YOLO26 vs RF-DETR](post:yolo26-vs-rf-detr).
+
 ## Should you switch?
 
 Switch to YOLO26 if:

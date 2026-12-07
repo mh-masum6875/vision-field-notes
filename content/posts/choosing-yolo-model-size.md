@@ -1,12 +1,27 @@
 ---
-title: "Nano, Small, Medium: How to Choose a YOLO Model Size"
-description: "Choosing a YOLO model size and input resolution: a method that starts from your hardware budget and accuracy needs, not a guess at nano, small or medium."
+title: "YOLO n, s, m, l, x: Which Model Size Should You Use?"
+description: "YOLO nano, small, medium, large and extra large compared: official YOLO26 accuracy, speed and parameter figures, plus a method for choosing size and resolution."
 category: "YOLO and Detection Basics"
 date: 2026-10-24
+updated: 2026-12-07
 tags: [yolo, model-size, input-resolution, edge-ai]
 ---
 
 YOLO models come in sizes, usually called nano, small, medium, large and extra large (n, s, m, l, x). Picking one feels like a guess: bigger is more accurate, smaller is faster, so where do you land? A guess works badly. A short method works better. This article gives you one, built around a budget and a test, and does not rely on published speed numbers that will not match your hardware.
+
+## YOLO26 sizes at a glance
+
+Ultralytics publishes these figures for YOLO26 detection on COCO at 640 pixels ([model page](https://docs.ultralytics.com/models/yolo26/), read 7 December 2026). They are the vendor's numbers, not my measurements.
+
+| Size | mAP50-95 | CPU ONNX (ms) | T4 TensorRT (ms) | Params (M) | FLOPs (B) |
+|---|---|---|---|---|---|
+| n | 40.9 | 38.9 | 1.7 | 2.4 | 5.5 |
+| s | 48.6 | 87.2 | 2.5 | 9.5 | 20.9 |
+| m | 53.1 | 220.0 | 4.7 | 20.4 | 68.4 |
+| l | 55.0 | 286.2 | 6.2 | 24.8 | 86.8 |
+| x | 57.5 | 525.8 | 11.8 | 55.7 | 194.4 |
+
+Read it from the top down. Nano to small adds 7.7 points of mAP for a little over twice the CPU time. Large to extra large adds 2.5 points and nearly doubles it again. For a comparison with another family, see [YOLO26 vs RF-DETR](post:yolo26-vs-rf-detr).
 
 ## What the size letters change
 

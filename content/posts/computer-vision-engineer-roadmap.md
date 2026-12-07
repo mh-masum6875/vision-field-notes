@@ -1,9 +1,9 @@
 ---
-title: "Computer Vision Roadmap: What to Learn First, Stage by Stage"
+title: "Computer Vision Engineer Roadmap 2026: 8 Stages, 8 Projects"
 description: "A computer vision engineer roadmap in 8 stages, from Python and OpenCV to detectors, edge deployment and video analytics, with a project to build at each stage."
 category: "Career and Freelancing"
 date: 2026-10-24
-updated: 2026-11-29
+updated: 2026-12-07
 tags: [career, roadmap, learning, computer-vision, deployment]
 ---
 

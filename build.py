@@ -338,7 +338,7 @@ LAYOUT = """<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ title }}</title>
 <meta name="description" content="{{ desc }}">
-<link rel="canonical" href="{{ canon }}">
+{% if not is404 %}<link rel="canonical" href="{{ canon }}">{% endif %}
 <meta property="og:type" content="{{ 'article' if is_post else 'website' }}">
 <meta property="og:title" content="{{ title }}"><meta property="og:description" content="{{ desc }}">
 <meta property="og:url" content="{{ canon }}"><meta property="og:site_name" content="{{ s.name }}"><meta property="og:locale" content="en_US">
@@ -372,6 +372,7 @@ LAYOUT = """<!doctype html>
 (function(){var m=document.getElementById('menubtn'),n=document.getElementById('mainnav'),t=document.getElementById('themebtn');
 m.addEventListener('click',function(){var o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)});
 t.addEventListener('click',function(){var d=document.documentElement,c=d.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),x=c==='dark'?'light':'dark';d.setAttribute('data-theme',x);try{localStorage.setItem('vfn-theme',x)}catch(e){}})})();</script>
+{% if is404 %}<script>window.goatcounter={path:function(){return "/404"+location.pathname},title:"404"}</script>{% endif %}
 {% if s.goatcounter_code %}<script data-goatcounter="https://{{ s.goatcounter_code }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>{% endif %}
 {% if s.ga_measurement_id %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ s.ga_measurement_id }}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ s.ga_measurement_id }}');</script>{% endif %}
@@ -396,7 +397,7 @@ def page(path, title, desc, content, canon_path, is_post=False, jsonld=None, og_
     out = layout.render(s=S, bp=BP, cats=catlist, css=CSS, js_search=JS_SEARCH, js_consent=JS_CONSENT,
                         title=full_title, desc=desc, canon=BASE + canon_path, content=content,
                         is_post=is_post, jsonld=jsonld, og_image=og_image or DEFAULT_OG, year=date.today().year,
-                        pub=pub, mod=mod, section=section, tags=tags, noindex=noindex)
+                        pub=pub, mod=mod, section=section, tags=tags, noindex=noindex, is404=canon_path == "/404.html")
     f = OUT / path
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(out)
@@ -579,6 +580,14 @@ for k, v in pages.items():
 page("404.html", "Page not found", "Page not found.",
      f'<article><h1>Page not found</h1><p>That page does not exist. <a href="{BP}/">Go to the home page</a> or use the search box.</p></article>', "/404.html",
      noindex=True)
+
+# old addresses that were live once
+for old, new in {"category/free-ai-tools": "/category/ai-tools/"}.items():
+    f = OUT / old / "index.html"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(f'<!doctype html><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex">'
+                 f'<meta http-equiv="refresh" content="0; url={BP}{new}"><link rel="canonical" href="{BASE}{new}">'
+                 f'<a href="{BP}{new}">This page moved.</a>')
 
 # machine files
 today = TODAY.isoformat()

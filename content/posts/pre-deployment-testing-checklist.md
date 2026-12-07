@@ -1,8 +1,9 @@
 ---
-title: "A Pre-Deployment Testing Checklist for Vision Models"
+title: "Computer Vision Testing Checklist Before You Deploy"
 description: "A pre-deployment testing checklist for computer vision models: real footage, edge cases, day and night, latency, alerts, monitoring and rollback."
 category: "Tools and Workflow"
 date: 2026-10-24
+updated: 2026-12-07
 tags: [testing, deployment, checklist, video-analytics, production]
 ---
 

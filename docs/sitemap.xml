@@ -1,13 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://blog.mhmasum.dev/</loc><lastmod>2026-12-07</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/category/yolo-and-detection-basics/</loc><lastmod>2026-12-07</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/category/datasets-and-training/</loc><lastmod>2026-12-07</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/category/edge-hardware-and-deployment/</loc><lastmod>2026-12-07</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/category/video-analytics/</loc><lastmod>2026-12-07</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/category/tools-and-workflow/</loc><lastmod>2026-12-07</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/category/ai-tools/</loc><lastmod>2026-12-07</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/category/career-and-freelancing/</loc><lastmod>2026-12-07</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/category/yolo-and-detection-basics/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/category/datasets-and-training/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/category/edge-hardware-and-deployment/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/category/video-analytics/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/category/tools-and-workflow/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/category/ai-tools/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/category/career-and-freelancing/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/posts/yolo11-vs-yolo26-what-changed/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/posts/rf-detr-1-13-release-test-time-augmentation/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/posts/gemini-cli-and-ai-studio-free-for-coding/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/posts/free-domain-with-github-student-pack-tech-and-me/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/ultralytics-max-det-1000-retina-masks-default-change/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/sharing-one-accelerator-across-streams/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/github-copilot-student-free-setup-and-tips/</loc><lastmod>2026-12-07</lastmod></url>
@@ -130,11 +134,11 @@
 <url><loc>https://blog.mhmasum.dev/posts/annotation-mistakes-that-hurt-models/</loc><lastmod>2026-11-29</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/anchor-free-vs-anchor-based-detectors/</loc><lastmod>2026-10-24</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/pre-deployment-testing-checklist/</loc><lastmod>2026-10-24</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/about/</loc><lastmod>2026-12-07</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/contact/</loc><lastmod>2026-12-07</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/disclaimer/</loc><lastmod>2026-12-07</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/disclosure/</loc><lastmod>2026-12-07</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/editorial-policy/</loc><lastmod>2026-12-07</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/privacy/</loc><lastmod>2026-12-07</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/start-here/</loc><lastmod>2026-12-07</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/about/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/contact/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/disclaimer/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/disclosure/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/editorial-policy/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/privacy/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/start-here/</loc><lastmod>2026-12-08</lastmod></url>
 </urlset>

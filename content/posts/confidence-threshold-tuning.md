@@ -3,6 +3,7 @@ title: "Confidence Thresholds: Tuning a Detector to Cut False Alarms"
 description: "Tuning a confidence threshold for a detector: read the precision-recall curve, tune per class, and cut false alarms without missing real events."
 category: "YOLO and Detection Basics"
 date: 2026-10-24
+updated: 2026-12-07
 tags: [confidence-threshold, false-alarms, precision-recall, yolo]
 ---
 
@@ -13,6 +14,8 @@ Almost every detector has a setting called the confidence threshold. Detections 
 This article shows how to pick a threshold with evidence, how to tune it per class, and what to do when a threshold alone cannot fix the problem.
 
 ## What the threshold does
+
+In Ultralytics prediction the default confidence threshold is 0.25, and you change it with the `conf` argument, for example `yolo predict model=best.pt source=video.mp4 conf=0.4`.
 
 Each detection comes with a confidence score between 0 and 1. The threshold is a cut-off:
 

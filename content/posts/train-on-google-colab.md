@@ -135,4 +135,4 @@ A reasonable path is to prototype on Colab, then move to a rented or local GPU o
 - Pin package versions when you need repeatable results.
 - Move off Colab when disconnects and caps cost more time than they save.
 
-Next steps: [cloud GPUs for model training](post:cloud-gpus-for-training-compared), [train YOLO on a custom dataset](post:train-yolo-on-a-custom-dataset).
+Next steps: [train YOLO without an NVIDIA GPU](post:train-yolo-without-an-nvidia-gpu), [cloud GPUs for model training](post:cloud-gpus-for-training-compared), [train YOLO on a custom dataset](post:train-yolo-on-a-custom-dataset).

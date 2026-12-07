@@ -2,13 +2,13 @@
 title: "RF-DETR 1.13.0: Test-Time Augmentation, No transformers, Upright Photos"
 description: "RF-DETR 1.13.0 adds opt-in TTA, drops transformers from the core install and reads rotated photos upright. What to check before upgrading."
 category: "YOLO and Detection Basics"
-date: 2026-12-08
+date: 2026-12-07
 tags: [news, rf-detr, detection, inference, training]
 ---
 
 RF-DETR 1.13.0, released on 4 December 2026, changes three things most users will notice. You can now switch on test-time augmentation (TTA) at prediction time. A plain `pip install rfdetr` no longer pulls in `transformers`. And photos with a camera orientation tag are now read upright. The last two can affect code or labels you already have, so read them before you upgrade.
 
-*Last checked 8 December 2026.*
+*Last checked 7 December 2026.*
 
 The details below come from the [official release notes](https://github.com/roboflow/rf-detr/releases/tag/1.13.0) and the project's [TTA documentation](https://rfdetr.roboflow.com/latest/learn/tta/).
 

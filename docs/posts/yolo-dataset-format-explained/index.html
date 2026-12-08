@@ -115,7 +115,7 @@ h2[id],h3[id]{scroll-margin-top:76px}
 nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px}.tools{margin-left:auto}.search{order:4}.prevnext{grid-template-columns:1fr}.prevnext .nx{grid-column:1;text-align:left}
 .featured{padding:18px}.featured h3{font-size:22px}}
 </style>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "YOLO Dataset Format: Labels, data.yaml and Common Mistakes", "description": "The YOLO dataset format in full: label files, normalised boxes, folder layout and data.yaml, plus the mistakes that quietly ruin training and a script to catch them.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1239, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/yolo-dataset-format-explained/", "image": "https://blog.mhmasum.dev/images/yolo-dataset-format-explained-box.png", "articleSection": "Datasets and Training", "keywords": "yolo, datasets, labels, annotation, training"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Datasets and Training", "item": "https://blog.mhmasum.dev/category/datasets-and-training/"}, {"@type": "ListItem", "position": 3, "name": "YOLO Dataset Format: Labels, data.yaml and Common Mistakes"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "YOLO Dataset Format: Labels, data.yaml and Common Mistakes", "description": "The YOLO dataset format in full: label files, normalised boxes, folder layout and data.yaml, plus the mistakes that quietly ruin training and a script to catch them.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1258, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/yolo-dataset-format-explained/", "image": "https://blog.mhmasum.dev/images/yolo-dataset-format-explained-box.png", "articleSection": "Datasets and Training", "keywords": "yolo, datasets, labels, annotation, training"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Datasets and Training", "item": "https://blog.mhmasum.dev/category/datasets-and-training/"}, {"@type": "ListItem", "position": 3, "name": "YOLO Dataset Format: Labels, data.yaml and Common Mistakes"}]}]</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
@@ -192,7 +192,7 @@ S.cancel();box.hidden=false})();
     val/
       cam1_0900.txt
 </code></pre>
-<p>The trainer finds the label for an image by taking the image path, swapping <code>images</code> for <code>labels</code>, and changing the extension to <code>.txt</code>. So the folder really does have to be called <code>images</code>, the two trees have to match, and the file names have to be identical apart from the extension. Putting the <code>.txt</code> files next to the images can cause labels to be missed.</p>
+<p>The trainer finds the label for an image by taking the image path, swapping <code>images</code> for <code>labels</code>, and changing the extension to <code>.txt</code>. So for the <code>labels</code> tree to be found, the folder really does have to be called <code>images</code>, the two trees have to match, and the file names have to be identical apart from the extension. Putting the <code>.txt</code> files next to the images can cause labels to be missed.</p>
 <h2 id="the-datayaml-file">The data.yaml file</h2>
 <p>One YAML file tells the trainer where everything is and what the classes are called:</p>
 <pre><code class="language-yaml">path: /data/helmets      # dataset root
@@ -215,11 +215,11 @@ names:
 <h2 id="mistakes-that-still-train">Mistakes that still train</h2>
 <p>These are ordered roughly by how often I meet them.</p>
 <p><strong>Pixel coordinates instead of normalised ones.</strong> A line like <code>0 320 240 100 80</code> is a box in pixels. Depending on the tool and version, such labels are rejected, clipped, or dropped with a warning that scrolls past. If your box count at the start of training is lower than your label count, look here first.</p>
-<p><strong>Corner format instead of centre format.</strong> Exporting <code>x_min y_min width height</code> (the COCO convention) into a YOLO file gives numbers that are all between 0 and 1 and look fine. Every box is shifted down and to the right by half its size. The model learns something, which makes this hard to notice. Draw the labels on a few images before training. It takes two minutes.</p>
+<p><strong>Corner format instead of centre format.</strong> Exporting <code>x_min y_min width height</code> (the COCO convention) into a YOLO file gives numbers that are all between 0 and 1 and look fine. Every box is shifted up and to the left by half its size. The model learns something, which makes this hard to notice. Draw the labels on a few images before training. It takes two minutes.</p>
 <p><strong>Class indices that do not match <code>names</code>.</strong> This happens after merging two datasets, deleting a class, or re-exporting from a labelling tool that renumbered the classes alphabetically. Training runs normally and the model confidently calls helmets "vest". Count objects per class index and compare with what you expect.</p>
 <p><strong>An index outside the list.</strong> Three names and a label with class 3. Zero-based indexing means the valid values are 0, 1 and 2.</p>
 <p><strong>Labels without images, images without labels.</strong> A renamed file or a different extension case breaks the pairing. An image whose label is not found is silently treated as background, which teaches the model that those objects are not objects.</p>
-<p><strong>Duplicate lines.</strong> Some export paths write the same box twice. It skews the loss towards those objects.</p>
+<p><strong>Duplicate lines.</strong> Some export paths write the same box twice. Ultralytics removes exact duplicates with a warning, but a loader that keeps them skews the loss towards those objects.</p>
 <p><strong>Boxes that cross the image edge.</strong> A centre near the edge with a large width describes a box partly outside the image. Clip boxes to the image when you export.</p>
 <p><strong>Encoding and whitespace.</strong> I have fixed several import bugs of this kind in open-source dataset tools, and they follow a pattern. Class names with non-ASCII characters break on Windows when a file is read with the system default encoding instead of UTF-8. A blank line at the end of a label file, or tabs instead of single spaces, crashes a parser that expected exactly one space. Save every file as UTF-8, and if you write your own reader, split on any whitespace and skip empty lines.</p>
 <p>For label problems that are about judgement instead of format, such as loose boxes and inconsistent rules, see <a href="/posts/annotation-mistakes-that-hurt-models/">Annotation Mistakes That Quietly Ruin Your Model</a>.</p>
@@ -235,6 +235,8 @@ def check(root, num_classes):
     root = Path(root)
     problems = []
     images = [p for p in (root / &quot;images&quot;).rglob(&quot;*&quot;) if p.suffix.lower() in IMAGE_EXTS]
+    if not images:
+        problems.append(f&quot;no images found under {root / 'images'}&quot;)
     for img in images:
         label = root / &quot;labels&quot; / img.relative_to(root / &quot;images&quot;).with_suffix(&quot;.txt&quot;)
         if not label.exists():
@@ -265,9 +267,10 @@ def check(root, num_classes):
             if tuple(parts) in seen:
                 problems.append(f&quot;{where} is a duplicate line&quot;)
             seen.add(tuple(parts))
+    stems = {p.relative_to(root / &quot;images&quot;).with_suffix(&quot;&quot;) for p in images}
     orphans = [
         p for p in (root / &quot;labels&quot;).rglob(&quot;*.txt&quot;)
-        if not any((root / &quot;images&quot; / p.relative_to(root / &quot;labels&quot;)).with_suffix(e).exists() for e in IMAGE_EXTS)
+        if p.relative_to(root / &quot;labels&quot;).with_suffix(&quot;&quot;) not in stems
     ]
     for p in orphans:
         problems.append(f&quot;{p} has no matching image&quot;)

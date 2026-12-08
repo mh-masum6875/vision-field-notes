@@ -144,3 +144,5 @@ On large deployments, keep the checks out of the inference path: a separate low-
 - Test the checks on recorded faults and on normal footage before relying on them.
 
 Next steps: [Handling RTSP Dropouts: Reconnects and Health Checks](post:handling-rtsp-dropouts-and-reconnects) and [Reducing False Alarms in Production Video Analytics](post:reduce-false-alarms-in-production).
+
+Primary reference: [OpenCV Laplace operator tutorial](https://github.com/opencv/opencv/blob/4.x/doc/tutorials/imgproc/imgtrans/laplace_operator/laplace_operator.markdown).

@@ -18,9 +18,9 @@ First, long events dominate. A person who stands in a zone for five minutes cont
 
 Second, frame metrics ignore what happens after the detector. In a real system, detections go through a tracker, a temporal filter and alert rules. A detector that finds a person in only half of the frames, scattered through the event, can still produce one clean alert. A brief false detection that the filter removes costs nothing. A false object that persists for three seconds produces a false alert even though it is a tiny share of frames.
 
-![Constructed two-minute timeline. Top row: five true events, four green (found) and one short red event (missed). Middle row: flickering per-frame detections inside the events, a brief blip at 44 seconds and a solid three-second false detection at 80 seconds. Bottom row: seven alert markers, six green and one red at 81 seconds.](img:evaluate-video-analytics-by-events-timeline.png "A constructed example, not footage. Frame recall is only 0.53 because detections flicker, yet four of five events produce an alert. The brief blip is filtered out, but the persistent false object becomes a false alert. The long third event also produced two alerts.")
+![Constructed two-minute timeline. Top row: five true events, four green (found) and one short red event (missed). Middle row: flickering per-frame detections inside the events, a brief blip at 44 seconds and a solid three-second false detection at 80 seconds. Bottom row: seven alert markers, six green and one red at 81 seconds.](img:evaluate-video-analytics-by-events-timeline.png "A constructed example, not footage. Frame recall is only 0.53 because detections flicker, yet four of five events produce an alert. The brief blip is filtered out, but the persistent false object becomes a false alert. The third and fifth events each produced two alerts.")
 
-In the constructed example above, frame recall is 0.53, which sounds poor. But four of the five events were caught. The fifth, a two-second event, was missed completely, which frame recall barely registers. And the long event produced a second alert after the cooldown, which an operator may count as a duplicate. None of these facts appear in a frame-level score.
+In the constructed example above, frame recall is 0.53, which sounds poor. But four of the five events were caught. The fifth, a two-second event, was missed completely, which frame recall barely registers. And two of the long events each produced a second alert, which an operator may count as a duplicate. None of these facts appear in a frame-level score.
 
 ## Define the event and the ground truth
 
@@ -61,17 +61,21 @@ The matching logic fits in a few lines:
 ```python
 def score(events, alerts, max_delay=10.0, early=2.0, late=3.0):
     """events: list of (start, end); alerts: sorted list of times, same camera and type."""
-    used, matched, duplicates = set(), 0, 0
-    for start, end in events:
-        hits = [i for i, t in enumerate(alerts)
-                if start - early <= t <= min(end + late, start + max_delay)]
-        if any(i not in used for i in hits):
-            matched += 1
-        later = [i for i, t in enumerate(alerts) if start - early <= t <= end + late]
-        duplicates += max(0, len([i for i in later if i not in used]) - 1)
-        used.update(later)
-    false_alerts = len([i for i in range(len(alerts)) if i not in used])
-    return {"recall": matched / len(events) if events else None,
+    used, matched = set(), []
+    for start, end in sorted(events):
+        for i, t in enumerate(alerts):
+            if i not in used and start - early <= t <= min(end + late, start + max_delay):
+                used.add(i)
+                matched.append((start, end))
+                break
+
+    def inside(t, spans):
+        return any(s - early <= t <= e + late for s, e in spans)
+
+    rest = [t for i, t in enumerate(alerts) if i not in used]
+    duplicates = sum(inside(t, matched) for t in rest)
+    false_alerts = sum(not inside(t, events) for t in rest)
+    return {"recall": len(matched) / len(events) if events else None,
             "false_alerts": false_alerts, "duplicates": duplicates}
 ```
 
@@ -105,3 +109,5 @@ Keep frame-level metrics for what they are good at: comparing detectors during t
 - Tune filters and thresholds against event scores.
 
 Next steps: [Designing Alert Rules: Schedules, Cooldowns and Escalation](post:designing-alert-rules) and [Tracker ID Switches and Double Counting](post:tracker-id-switches-and-double-counting).
+
+Primary reference: [NIST Activities in Extended Video (ActEV) evaluation](https://actev.nist.gov/).

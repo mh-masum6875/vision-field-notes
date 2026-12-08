@@ -79,3 +79,5 @@ Write down the interval, the cameras, the date range and the rule you used for e
 - Add mined frames from model errors on top of the even sample.
 - Split by clip or day before you build the test set.
 - Write down the sampling plan with the dataset version.
+
+Primary reference: [PyAV documentation on time and timestamps](https://pyav.basswood.io/docs/stable/api/time.html).

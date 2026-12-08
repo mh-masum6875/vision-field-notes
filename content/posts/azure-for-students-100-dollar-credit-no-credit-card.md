@@ -6,7 +6,7 @@ date: 2026-12-07
 tags: [azure-for-students, github-student-pack, free-cloud, cloud-credit, students, free-ai-tools]
 ---
 
-Cloud credit is one of the most useful student perks, because a real deployment teaches more than a tutorial. The official GitHub Student Developer Pack page lists Azure for Students as free access to 25+ Azure services plus $100 in credit, for students aged 18 or over, with no credit card needed. There is also a separate Azure offer for students aged 13 to 17 with free access to some services. Check the current terms before you plan, because they change. *Last checked 6 December 2026.*
+Cloud credit is one of the most useful student perks, because a real deployment teaches more than a tutorial. The official GitHub Student Developer Pack page lists Azure for Students as free access to 25+ Azure services plus $100 in credit, for students aged 18 or over, with no credit card needed. Microsoft's own page describes it as for full-time university students, with the credit to use within 12 months. There is also a separate Azure offer for students aged 13 to 17 with free access to some services. Check the current terms before you plan, because they change. *Last checked 6 December 2026.*
 
 <figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/fXs54znEfqY" title="Azure for Students: free credit, no card" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: Azure for Students: free credit, no card. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a></figcaption></figure>
 
@@ -35,3 +35,5 @@ For a free place to host a static demo, see [Host CV Demos Free on GitHub Pages]
 ## Be honest in your portfolio
 
 Write what you built, which services it used and what it cost. "Deployed a people counter on Azure for under $5 a month" is a stronger line than a list of buzzwords. For how to turn projects into paid work, read [Freelancing in Computer Vision](post:freelancing-in-computer-vision).
+
+Primary reference: [Azure for Students](https://azure.microsoft.com/en-us/free/students).

@@ -56,9 +56,11 @@ count_out = 0
 def update(tid, point, frame_idx, a, b, cooldown=60):
     global count_in, count_out
     s = side(a, b, point)
+    if s == 0:        # exactly on the line: keep the last known side
+        return
     prev = last_side.get(tid)
     last_side[tid] = s
-    if prev is None or prev == 0 or s == 0:
+    if prev is None:
         return
     if (prev > 0) != (s > 0):
         if frame_idx - counted.get(tid, -10**9) < cooldown:

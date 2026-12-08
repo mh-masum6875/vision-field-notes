@@ -114,3 +114,5 @@ If ByteTrack gives the right counts, stop there. If it does not, switch on one B
 - Compare on your own footage with counts, not by eye.
 
 Next steps: put tracks to work in [People Counting with Line Crossing: A Practical Tutorial](post:people-counting-line-crossing) and [Zone Intrusion and Dwell Time Alerts](post:zone-intrusion-and-dwell-time).
+
+Primary reference: [Ultralytics tracking documentation](https://docs.ultralytics.com/modes/track/).

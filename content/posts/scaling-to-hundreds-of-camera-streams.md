@@ -116,3 +116,5 @@ Dashboards plus alerts on these (not just on detections) give you a system that 
 - Roll out changes gradually with a rollback path.
 
 Next steps: tune what your rules do with the output in [Designing Alert Rules: Schedules, Cooldowns and Escalation](post:designing-alert-rules), and review [Privacy and Ethics in Camera Analytics](post:privacy-and-ethics-camera-analytics) before scaling out.
+
+Primary reference: [NVIDIA Triton Inference Server documentation](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/index.html).

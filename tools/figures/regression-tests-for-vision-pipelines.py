@@ -22,11 +22,11 @@ fig, ax = plt.subplots(figsize=(11, 5.8))
 ax.set_xlim(0, 11); ax.set_ylim(0, len(layers) * 1.1 + 0.6); ax.axis("off")
 for i, (name, what, when, col) in enumerate(layers):
     y = i * 1.1 + 0.2
-    inset = (len(layers) - 1 - i) * 0.0 + i * 0.35
+    inset = (len(layers) - 1 - i) * 0.0 + i * 0.15
     box(ax, inset, y, 7.2 - 2 * inset + 3.0, 0.9, col)
     ax.text(inset + 0.25, y + 0.6, name, fontsize=12.5, weight="bold", va="center")
     ax.text(inset + 0.25, y + 0.26, what, fontsize=11.5, color=INK2, va="center")
-    ax.text(10.2 - inset, y + 0.45, when, fontsize=11.5, color=INK2, va="center", ha="right")
+    ax.text(9.95 - inset, y + 0.45, when, fontsize=11.5, color=INK2, va="center", ha="right")
 ax.text(0, len(layers) * 1.1 + 0.45, "Cheap, fast tests at the bottom; slow, realistic ones at the top",
         fontsize=14, weight="bold", va="center")
 save(fig, f"{SLUG}-layers.png")

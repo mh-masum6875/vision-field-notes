@@ -16,7 +16,7 @@ Three settings control most of what the model gets: exposure time, gain, and ape
 
 **Gain** amplifies the signal after it is collected. A higher gain gives a brighter image without a longer exposure. The cost is noise, which looks like grain and washes out fine detail.
 
-**Aperture** is how wide the lens opens. A wider opening lets in more light, which allows a shorter exposure. The cost is a shallower depth of focus, and on many fixed security cameras you cannot change it.
+**Aperture** is how wide the lens opens. A wider opening lets in more light, which allows a shorter exposure. The cost is a shallower depth of field, and on many fixed security cameras you cannot change it.
 
 In low light you cannot have everything. Auto exposure usually lengthens the exposure first, because that gives a cleaner picture to the eye. For a moving subject, that is the wrong trade.
 
@@ -42,7 +42,7 @@ For moving subjects, the usual approach is:
 
 1. **Set a maximum exposure time** the camera is allowed to use. Many IP cameras let you cap the shutter, so auto exposure cannot lengthen it past your limit.
 2. **Let gain rise** to make up the brightness, up to the point where noise starts to hurt. Look at a night frame at full size, not the web preview.
-3. **Add light** if the image is still too dark. Light is the only option that improves both blur and noise. Even modest extra lighting at a doorway or gate often helps more than a better model.
+3. **Add light** if the image is still too dark. More light helps both blur and noise, without giving up depth of field. Even modest extra lighting at a doorway or gate often helps more than a better model.
 
 If the scene is slow, such as a parked-vehicle check or a sleeping-area monitor, you can allow a longer exposure and keep the noise down. The right setting depends on the speed of what you need to detect.
 
@@ -74,3 +74,5 @@ Run the same test again after a firmware update, because defaults can change.
 ## Next steps
 
 Build night and bad-weather clips into your test set so setting changes are measured, not guessed: [Night and Bad-Weather Test Set](post:night-and-bad-weather-test-set).
+
+Primary reference: [Axis troubleshooting guide for image quality](https://help.axis.com/troubleshooting-image-quality).

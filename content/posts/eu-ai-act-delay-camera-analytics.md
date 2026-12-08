@@ -16,12 +16,12 @@ The amending regulation is Regulation (EU) 2026/1744, dated 8 July 2026, and in 
 
 - **High-risk systems listed in Annex III** must meet the high-risk requirements from **2 December 2027** instead of 2 August 2026. Annex III covers, among other areas, biometrics, critical infrastructure, education and employment.
 - **High-risk systems that are safety components of products** regulated under Annex I follow from **2 August 2028**.
-- **Simplified documentation and quality management** are allowed for SMEs and some small mid-cap companies, and fine caps are adjusted for them.
+- **Simplified technical documentation** is allowed for SMEs and small mid-cap companies. A simplified quality management system is open to SMEs without partner or linked enterprises, and fine caps are adjusted for small mid-caps.
 - **The AI literacy obligation** is reworded towards supporting AI literacy among staff, rather than requiring a set level.
 
 ![A timeline from 2025 to 2029. Above the line, in red and marked not delayed: Article 5 prohibitions apply from 2 February 2025, covering scraped face databases, emotion recognition at work and live biometric identification; and new prohibitions on non-consensual intimate imagery and CSAM from 2 December 2026. Below the line, in amber and marked delayed by the omnibus: Annex III high-risk duties covering biometrics, critical infrastructure, education and employment, moved from 2 August 2026 to 2 December 2027, a delay of 16 months; and Annex I high-risk duties for safety components of regulated products from 2 August 2028. A dashed line marks today, in November 2026.](img:eu-ai-act-delay-camera-analytics-timeline.png "Dates from the AI Act and from Regulation (EU) 2026/1744, in force 27 July 2026. Not legal advice.")
 
-The shape of that picture is the whole answer to "has the AI Act been delayed?" Everything above the line was already in force and stayed there. Only the amber items below moved, and the one that moved is the one most teams were working towards: Annex III, pushed 16 months to December 2027.
+The shape of that picture is the whole answer to "has the AI Act been delayed?" The original prohibitions above the line were already in force and stayed there, and the new ones are additions. Only the amber items below moved, and the one that moved is the one most teams were working towards: Annex III, pushed 16 months to December 2027.
 
 Note where today sits. The prohibitions on the left have applied for over a year and a half already.
 
@@ -42,9 +42,9 @@ Data protection law, such as the GDPR, applies to camera footage of people regar
 
 Most object-level analytics, such as counting people, detecting vehicles in a zone or spotting a missing hard hat without identifying anyone, is not listed as high-risk by itself. But a few common product directions come close to the lines:
 
-- **Identifying individuals** from video is remote biometric identification, which is listed in Annex III and, in some law-enforcement uses, prohibited.
+- **Identifying individuals** from video by their faces or other biometric data is remote biometric identification, which is listed in Annex III and, in some law-enforcement uses, prohibited.
 - **Monitoring and evaluating workers.** Annex III includes AI systems intended to monitor and evaluate the performance and behaviour of people in work relationships. A PPE compliance system that only raises safety alerts is different from one that scores individual workers, but where exactly the line falls for a given product is a legal question.
-- **Emotion or attention detection** on staff is prohibited in workplaces except for medical or safety reasons.
+- **Emotion detection** on staff from biometric data is prohibited in workplaces except for medical or safety reasons. The Act's recitals say this does not cover physical states such as fatigue, so check carefully what an "attention" feature actually infers.
 
 Design choices matter here. A system that counts and alerts without identifying people, keeps footage briefly and aggregates results is in a very different position from one that tracks named individuals over time. See [Privacy and Ethics in Camera Analytics](post:privacy-and-ethics-camera-analytics).
 

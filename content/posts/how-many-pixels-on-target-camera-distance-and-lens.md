@@ -37,7 +37,7 @@ These numbers are only an illustration of the formula, not a measurement. Take a
 - **Wide lens, 90 degree HFOV.** focal_px = 960 / tan(45 degrees) = 960. At 20 m the person covers about 960 x 0.5 / 20 = 24 pixels. At 10 m, about 48 pixels.
 - **Narrower lens, 60 degree HFOV.** focal_px = 960 / tan(30 degrees), about 1663. At 20 m the person covers about 42 pixels.
 
-![Line chart of the width of a 0.5 metre wide person in pixels against distance from the camera, for a 90 degree and a 60 degree lens on a 1920 pixel wide image. The narrower lens gives larger objects at every distance, and both curves fall quickly as distance grows.](img:how-many-pixels-on-target-camera-distance-and-lens-width-vs-distance.png "Computed with the formula above for a 0.5 m wide object. The narrower lens roughly doubles the pixels at the same distance but sees less of the scene.")
+![Line chart of the width of a 0.5 metre wide person in pixels against distance from the camera, for a 90 degree and a 60 degree lens on a 1920 pixel wide image. The narrower lens gives larger objects at every distance, and both curves fall quickly as distance grows.](img:how-many-pixels-on-target-camera-distance-and-lens-width-vs-distance.png "Computed with the formula above for a 0.5 m wide object. The narrower lens gives about 1.7 times the pixels at the same distance but sees less of the scene.")
 
 The narrower lens gives more pixels on the person, but it also sees a smaller part of the scene. That trade is the whole lens decision: coverage against detail.
 

@@ -87,7 +87,7 @@ Writing a log line per frame, saving images synchronously, or sending network re
 
 ### Threads and the GIL
 
-Python threads cannot run Python code in parallel, because of the global interpreter lock. Many OpenCV and NumPy operations release the lock while they work, so threads can still help for decoding and some pre-processing. But a pipeline doing a lot of pure Python per frame across many cameras may need multiple processes. Profile before redesigning; the change is significant.
+In the standard Python build, threads cannot run Python code in parallel, because of the global interpreter lock. A separate free-threaded build, available since Python 3.13, can run without the lock. Many OpenCV and NumPy operations release the lock while they work, so threads can still help for decoding and some pre-processing. But a pipeline doing a lot of pure Python per frame across many cameras may need multiple processes. Profile before redesigning; the change is significant.
 
 ### Library thread settings
 
@@ -110,3 +110,5 @@ After each change, re-run the end-to-end measurement from step 1 and the stage t
 - Re-measure after every change.
 
 Next steps: [Hardware Video Decoding on Edge Devices](post:hardware-video-decoding-on-edge) and [Preprocessing Mismatches That Silently Cost Accuracy](post:preprocessing-mismatches-that-cost-accuracy).
+
+Primary reference: [Python documentation on profilers](https://docs.python.org/3/library/profile.html).

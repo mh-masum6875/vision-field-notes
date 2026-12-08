@@ -107,3 +107,5 @@ Before deployment, many organisations carry out a data protection impact assessm
 - Guard against function creep and document limits.
 
 Next steps: apply minimisation to a concrete task in [People Counting with Line Crossing: A Practical Tutorial](post:people-counting-line-crossing), and see how data volume and design interact in [Scaling Video Analytics to Hundreds of Camera Streams](post:scaling-to-hundreds-of-camera-streams).
+
+Primary reference: [EDPB Guidelines 3/2019 on processing of personal data through video devices](https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-32019-processing-personal-data-through-video_en).

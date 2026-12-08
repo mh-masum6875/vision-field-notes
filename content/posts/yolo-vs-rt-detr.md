@@ -43,7 +43,7 @@ The Ultralytics pages give these figures, each with its own test conditions:
 |---|---|---|
 | RT-DETR-L | 53.0% AP, 114 FPS | COCO val2017, T4 GPU |
 | RT-DETR-X | 54.8% AP, 74 FPS | COCO val2017, T4 GPU |
-| YOLO26 family | 40.9 to 57.5 mAP with NMS across n to x | COCO, 640 px; T4 TensorRT latency 1.7 to 11.8 ms |
+| YOLO26 family | 40.9 to 57.5 mAP with NMS across n to x | COCO, 640 px; T4 TensorRT latency 1.7 to 11.8 ms, measured without NMS (`nms=False`, 40.1 to 56.9 mAP) |
 
 These come from different pages and different setups, so do not subtract one from the other. The RT-DETR page also notes it performs best on accelerated backends such as CUDA with TensorRT, which matters if your target is a CPU or a small edge board.
 
@@ -68,3 +68,5 @@ A fair comparison uses your data and your hardware (see [Comparing Two Detectors
 YOLO and RT-DETR are no longer separated by one clear difference: both now offer paths without NMS. Read the model page for the exact version, compare on your own video and hardware, and pick the one with the better error counts at the latency you can afford.
 
 For the newer pairing with published numbers side by side, see [YOLO26 vs RF-DETR](post:yolo26-vs-rf-detr).
+
+Primary reference: [Ultralytics RT-DETR page](https://docs.ultralytics.com/models/rtdetr/).

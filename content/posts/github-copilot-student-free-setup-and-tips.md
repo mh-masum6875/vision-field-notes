@@ -25,15 +25,15 @@ GitHub Copilot is an AI assistant inside your code editor. It suggests the next 
 2. **Verify you are a student.** Add your school email, or upload your proof. Use a sharp, well-lit photo where the name, school and dates are readable. Do not crop the edges.
 3. **Wait for approval.** Many people are approved within a few days, and some need more than one try. You will get an email.
 4. **Find Copilot in your settings.** Open your GitHub settings and go to the Copilot section. If you are approved, it offers the student plan. Turn it on and accept the terms.
-5. **Install the extension.** In VS Code, install the GitHub Copilot extension and sign in with the same GitHub account. The official [VS Code setup guide](https://code.visualstudio.com/docs/copilot/setup) shows each screen.
+5. **Sign in from VS Code.** Recent versions have Copilot built in, so there is no extension to install. Sign in with the same GitHub account. The official [VS Code setup guide](https://code.visualstudio.com/docs/copilot/setup) shows each screen.
 6. **Test it.** Open a file, type a comment such as "function that counts people in a list of detections", and see if a grey suggestion appears.
 
 ## If something goes wrong
 
-- **The Copilot student option is missing.** Approval may still be processing. Check that your Pro status shows as active, then wait a day and try again.
+- **The Copilot student option is missing.** Approval may still be processing. Check that your Pro status shows as active, then wait a few days and try again.
 - **Your application was rejected.** Read the reason. Common causes are a blurry document, a name that does not match your GitHub profile, a school email that is not recognised, or a blocked location. Fix one thing and apply again.
 - **Sign-in in VS Code fails.** Make sure you use the same GitHub account that holds the student plan, and sign out and in again.
-- **It worked and then stopped.** Student access ends when you are no longer verified, so renew each year while you study.
+- **It worked and then stopped.** Student access ends when you are no longer verified, so renew when your verification expires, while you still study.
 
 Plan prices and allowances change, so read the Copilot plan page on GitHub for the current limits.
 
@@ -62,4 +62,4 @@ Poor jobs: choosing thresholds, judging whether your results are good, or anythi
 
 ## If you lose access
 
-Student access ends when you are no longer verified. Renew your student status each year, and keep a free alternative ready, such as the free tiers in [Free LLM APIs for Developers](post:free-llm-apis-for-developers-and-their-limits).
+Student access ends when you are no longer verified. Renew your student status when it expires, and keep a free alternative ready, such as the free tiers in [Free LLM APIs for Developers](post:free-llm-apis-for-developers-and-their-limits).

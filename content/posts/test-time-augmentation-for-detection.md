@@ -83,3 +83,5 @@ If TTA wins on accuracy per unit of compute for your use, use it. If a larger mo
 - Compare against a larger model or input at the same cost.
 
 Next steps: [Nano, Small, Medium: How to Choose a YOLO Model Size](post:choosing-yolo-model-size) and [Comparing Two Detectors Fairly](post:comparing-two-detectors-fairly).
+
+Primary reference: [Ultralytics test-time augmentation source code](https://github.com/ultralytics/ultralytics/blob/main/ultralytics/nn/tasks.py).

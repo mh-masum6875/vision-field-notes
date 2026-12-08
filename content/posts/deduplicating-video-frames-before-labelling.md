@@ -20,7 +20,7 @@ They also cause leakage if they end up on both sides of a train/test split. That
 
 The simplest approach is one frame every N seconds. It is easy and unbiased in time, which is exactly the problem: most time is boring. A loading bay is empty most of the day. Fixed sampling spends most of the budget on empty frames and gets a handful of frames from each busy period.
 
-![A synthetic 60 second clip at 5 frames per second. A line shows the mean absolute difference from the last kept frame, flat near 0.7 when the scene is static and rising above a dashed keep threshold during two shaded periods when something moves. Below, orange ticks show 68 frames kept by a change rule, nearly all inside the moving periods, and grey ticks show 30 frames kept by sampling every 2 seconds, spread evenly.](img:deduplicating-video-frames-before-labelling-selection.png "Computed on a synthetic clip, not camera footage. Change-based selection concentrates labels where the scene changes; fixed-interval sampling spends most of them on a static scene.")
+![A synthetic 60 second clip at 5 frames per second. A line shows the mean absolute difference from the last kept frame, flat near 0.7 when the scene is static and rising above a dashed keep threshold during two shaded periods when something moves. Below, orange ticks show 20 frames kept by a change rule, 17 of them inside the moving periods, and grey ticks show 30 frames kept by sampling every 2 seconds, spread evenly.](img:deduplicating-video-frames-before-labelling-selection.png "Computed on a synthetic clip, not camera footage, with the select() rule below at threshold 2.0 and a 1 second gap. Change-based selection concentrates labels where the scene changes; fixed-interval sampling spends most of them on a static scene.")
 
 ## Method 1: keep a frame when it differs enough
 
@@ -98,3 +98,5 @@ Store the selection method, thresholds and the list of kept frames with their so
 Next steps: [How Many Images Do You Need to Train an Object Detector?](post:how-many-images-do-you-need) and [Writing an Annotation Guide Labellers Can Follow](post:annotation-guide-labellers-can-follow).
 
 How densely to sample in the first place is covered in [choosing a frame sampling interval](post:choosing-a-frame-sampling-interval-for-datasets).
+
+Primary reference: [OpenCV img_hash module](https://github.com/opencv/opencv_contrib/tree/4.x/modules/img_hash).

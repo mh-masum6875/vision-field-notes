@@ -107,3 +107,5 @@ For mistakes in the file format itself, such as pixel coordinates or class numbe
 Next steps: compare tools that support review workflows in [CVAT vs Label Studio vs Roboflow: Choosing an Annotation Tool](post:cvat-vs-label-studio-vs-roboflow), and learn to read the results afterwards in [mAP, Precision and Recall: How to Read Detection Results](post:map-precision-recall-explained).
 
 To find these mistakes in an existing set, [let a trained model point at the disagreements](post:find-label-errors-with-model-disagreements). Class design matters too: [merge or split](post:merge-or-split-detection-classes).
+
+Primary reference: [Ultralytics data collection and annotation guide](https://docs.ultralytics.com/guides/data-collection-and-annotation/).

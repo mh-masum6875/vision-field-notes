@@ -108,3 +108,5 @@ A guide that is written once and never updated drifts away from what labellers a
 - Versioned, with a change log.
 
 Next steps: [Measuring Label Quality with Annotator Agreement](post:measuring-label-quality-annotator-agreement) and [Annotation Mistakes That Quietly Ruin Your Model](post:annotation-mistakes-that-hurt-models).
+
+Primary reference: [Ultralytics data collection and annotation guide](https://docs.ultralytics.com/guides/data-collection-and-annotation/).

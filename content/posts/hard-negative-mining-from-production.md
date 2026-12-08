@@ -101,3 +101,5 @@ Not every false alarm source should be fixed with data. A television showing peo
 - Actively look for misses as well.
 
 Next steps: [Reducing False Alarms in Production Video Analytics](post:reduce-false-alarms-in-production) and [Pseudo-Labelling with a Larger Model](post:pseudo-labelling-with-a-larger-model).
+
+Primary reference: [Ultralytics model training tips](https://docs.ultralytics.com/guides/model-training-tips/).

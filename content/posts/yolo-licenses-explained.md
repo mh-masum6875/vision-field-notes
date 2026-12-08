@@ -15,7 +15,7 @@ One clear disclaimer first. I am an engineer, not a lawyer, and this is not lega
 | Project | Licence (as commonly published) | Notes |
 |---|---|---|
 | YOLOv5 (Ultralytics) | AGPL-3.0 | Commercial licence available from Ultralytics |
-| YOLOv8 and YOLO11 (Ultralytics) | AGPL-3.0 | Commercial licence available from Ultralytics |
+| YOLOv8, YOLO11 and YOLO26 (Ultralytics) | AGPL-3.0 | Commercial licence available from Ultralytics |
 | YOLOv7 | GPL-3.0 | Check the repository for any other licensing options |
 
 Licences can change and forks can differ. Always check the repository you actually use, at the version you actually use.
@@ -46,7 +46,7 @@ What counts as "modified", what counts as a "work based on" the code, and how fa
 When you use the Ultralytics package in your application, you are using AGPL-licensed code. Typical situations:
 
 - **Research, study, personal projects.** Usually low risk. You are not distributing a product.
-- **An internal tool used only inside your company.** Often treated differently from a public product, but this is a question to confirm, not assume.
+- **An internal tool used only inside your company.** It can look different from a public product, but Ultralytics' licence page says internal business tools need its Enterprise licence unless you open-source the project. Confirm, do not assume.
 - **A product you sell or ship to customers**, such as a device with the model on it, or software that includes the library. Distribution is likely involved. This is the case where you need to decide how to comply.
 - **A web service or API built on the library.** The network clause may apply. Take advice.
 
@@ -101,3 +101,5 @@ I will not tell you whether your specific use is allowed. The answer depends on 
 - Is the decision recorded and shared with your client or team?
 
 Next steps: [YOLOv5 vs YOLOv8 vs YOLO11](post:yolov5-vs-yolov8-vs-yolo11) for the technical differences, and [How YOLOv7 Gets Real-Time Speed with Re-parameterization](post:yolov7-reparameterization) for the GPL-licensed alternative.
+
+Primary reference: [Ultralytics licensing page](https://www.ultralytics.com/license).

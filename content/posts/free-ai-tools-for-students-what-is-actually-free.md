@@ -16,7 +16,7 @@ Search for free AI tools for students and you will find many posts with old offe
 
 ## Offers that exist right now
 
-**Google AI Pro for students.** Google has run a free year of its AI Pro plan for eligible college students. Reports say US students aged 18 or over can claim it until **31 December 2026**, and that many other countries get a lower plan, Google AI Plus, instead. Verification goes through a third party. It costs money after the free year, so set a reminder before it renews. Start on the [official student page](https://one.google.com/ai-student), because the country list and the deadline are what matter.
+**Google AI Pro for students.** Google has run a free year of its AI Pro plan for eligible college students. Reports say US students aged 18 or over can claim it until **31 December 2026**, and that many other countries get a lower plan, Google AI Plus, instead. Verification goes through a third party. It asks for a payment method at sign-up and costs money after the free year, so set a reminder before it renews. Start on the [official student page](https://gemini.google/students/), because the country list and the deadline are what matter.
 
 **GitHub Copilot Student.** If you are verified in the [GitHub Student Developer Pack](post:github-student-developer-pack-what-you-actually-get), you get Copilot for free as a student. For coding, this is the one most worth setting up.
 

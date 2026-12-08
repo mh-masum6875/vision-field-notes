@@ -13,7 +13,7 @@ It works, but it comes with a few traps that cost people an afternoon each. This
 ## What cropping buys you
 
 - **Less work per frame.** A 640 by 480 crop of a 1280 by 720 frame is a third of the pixels (`640*480 / (1280*720)`). How much faster that makes your pipeline depends on where your time goes, so measure it. If decoding dominates, a crop after decode saves nothing there. See [Profiling a Python Vision Pipeline](post:profiling-a-python-vision-pipeline).
-- **Larger objects for the same model input.** If the crop is smaller than the model input, the detector scales it up less, or not at all. When you were losing small objects to downscaling, a crop is one of the ways to keep them. The other is a higher input size; [Input Resolution or Model Size](post:input-resolution-or-model-size) compares them.
+- **Larger objects for the same model input.** A crop is scaled down less than the full frame to fit the model input, or not at all. When you were losing small objects to downscaling, a crop is one of the ways to keep them. The other is a higher input size; [Input Resolution or Model Size](post:input-resolution-or-model-size) compares them.
 - **No detections where you do not care.** Fewer boxes outside the region means fewer rules to filter later.
 
 ## Trap 1: coordinates are relative to the crop
@@ -75,3 +75,5 @@ Cropping removes pixels outside a rectangle. If the region is not a rectangle, y
 - Leave a margin around the region and filter with a polygon afterwards.
 - Flag boxes that touch the crop edge.
 - Compare crop and full-frame on the same recorded clips before switching.
+
+Primary reference: [NumPy documentation on copies and views](https://numpy.org/doc/stable/user/basics.copies.html).

@@ -24,7 +24,7 @@ The most common silent bugs live around the model, not inside it: BGR versus RGB
 
 ```python
 import numpy as np
-from pipeline.preprocess import letterbox, unletterbox_boxes
+from pipeline.preprocess import letterbox, unletterbox_boxes, to_model_input
 
 def test_letterbox_shape_and_padding():
     img = np.zeros((720, 1280, 3), np.uint8)
@@ -41,7 +41,7 @@ def test_boxes_round_trip():
 
 def test_colour_order():
     img = np.zeros((10, 10, 3), np.uint8); img[..., 2] = 255   # pure red in BGR
-    x = to_model_input(img)                                    # expects RGB, CHW, 0..1
+    x = to_model_input(img)                                    # expects RGB, NCHW, 0..1
     assert x[0, 0].mean() == 1.0 and x[0, 2].mean() == 0.0
 ```
 
@@ -112,3 +112,5 @@ Replay results will not match exactly between runs if decoding or timing differs
 - Pinned versions and versioned test data.
 
 Next steps: [Building a Replay Set of Recorded Footage](post:building-a-replay-set) and [Export YOLO to ONNX and Run It with ONNX Runtime](post:export-yolo-to-onnx).
+
+Primary reference: [NumPy assert_allclose documentation](https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_allclose.html).

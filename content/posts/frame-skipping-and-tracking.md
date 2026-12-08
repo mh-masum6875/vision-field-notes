@@ -66,3 +66,5 @@ You do not have to skip evenly. Run the detector on every Nth frame and let the 
 - Size the stride for the narrowest, fastest object.
 - Re-check every setting that is counted in frames.
 - Compare counts on a replay set before and after.
+
+Primary reference: [Ultralytics predict mode documentation](https://docs.ultralytics.com/modes/predict/).

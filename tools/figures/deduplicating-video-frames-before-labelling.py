@@ -33,14 +33,14 @@ def small(im):
 
 
 frames = [frame(i) for i in range(FPS * T)]
-THRESH = 2.0
-kept, last, diffs = [], None, []
+THRESH, MIN_GAP = 2.0, 1.0  # select() from the post, with a lower threshold for this clean synthetic clip
+kept, last, last_t, diffs = [], None, -1e9, []
 for i, f in enumerate(frames):
     s = small(f)
     d = 999.0 if last is None else float(np.abs(s - last).mean())
     diffs.append(min(d, 12))
-    if d > THRESH:
-        kept.append(i); last = s
+    if last is None or (i / FPS - last_t >= MIN_GAP and d > THRESH):
+        kept.append(i); last, last_t = s, i / FPS
 every_n = list(range(0, len(frames), FPS * 2))
 print(f"frames {len(frames)}, kept by change {len(kept)}, kept by every 2 s {len(every_n)}")
 print("kept by change during motion:", sum(1 for k in kept if 12 * FPS <= k < 20 * FPS or 38 * FPS <= k < 47 * FPS))

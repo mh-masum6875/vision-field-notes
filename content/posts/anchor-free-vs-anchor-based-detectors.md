@@ -42,7 +42,7 @@ An anchor-free detector skips the predefined boxes. Instead of adjusting an anch
 
 Many anchor-free designs also change how training matches predictions to labels. Rather than a fixed shape-similarity rule, they may use a dynamic assignment that picks the best-fitting predictions for each object based on how well the model is currently doing. The details vary by model, so read the documentation of the version you use rather than assuming.
 
-Ultralytics describes YOLOv8 and later as anchor-free, with a decoupled head that predicts class and box in separate branches. YOLOv5 is anchor-based.
+Ultralytics describes YOLOv8 and later as anchor-free, with a decoupled head that predicts class and box in separate branches. YOLOv5 is anchor-based. One catch: the `ultralytics` package offers YOLOv5u, a version of YOLOv5 with the anchor-free head, while the original YOLOv5 repository is the anchor-based one.
 
 ![Two grid diagrams of the same tall object. Left, anchor-based: one grid cell holds three dashed preset anchor shapes, wide, square and tall; the tall one, highlighted in orange, is shifted and stretched to become the green predicted box. Right, anchor-free: the same grid cell has a single point with four orange arrows labelled left, right, top and bottom reaching to the sides of the green predicted box.](img:anchor-free-vs-anchor-based-detectors-how-boxes-are-predicted.png "Both designs end with the same kind of box. The anchor-based model starts from a preset shape and corrects it; the anchor-free model predicts the four distances from a location to the box edges.")
 
@@ -106,3 +106,5 @@ Anchors became popular because they made training stable and reasonably accurate
 - Anchor-free does not automatically mean faster or better on your data. Test it.
 
 Next steps: [YOLOv5 vs YOLOv8 vs YOLO11](post:yolov5-vs-yolov8-vs-yolo11), [How YOLOv7 Gets Real-Time Speed with Re-parameterization](post:yolov7-reparameterization) and [Class Imbalance and Small Objects](post:class-imbalance-and-small-objects).
+
+Primary reference: [Ultralytics YOLOv5 and YOLOv5u page](https://docs.ultralytics.com/models/yolov5/).

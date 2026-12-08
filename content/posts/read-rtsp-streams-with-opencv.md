@@ -97,11 +97,11 @@ class LatestFrameReader:
 
 This keeps latency bounded, at the cost of dropping frames your model never sees. For most alerting use cases that is the right trade. If you must process every frame (for example, exact counting with a tracker), you need a pipeline that is fast enough instead, or you should batch and queue frames explicitly and monitor the queue length.
 
-You may see advice to set `cv2.CAP_PROP_BUFFERSIZE` to 1. Support for that property depends on the backend and build, and with the FFmpeg backend it often has no effect. Test it on your own setup instead of assuming it works.
+You may see advice to set `cv2.CAP_PROP_BUFFERSIZE` to 1. Support for that property depends on the backend, and the FFmpeg backend does not implement it, so there it has no effect. With other backends, test it on your own setup instead of assuming it works.
 
 ## TCP versus UDP
 
-By default, FFmpeg may try RTP over UDP. On a clean local network this works. On a busy or lossy network, UDP packets are dropped, and you see grey areas, smeared blocks, or errors about missing references in the log. Forcing TCP trades a little latency for reliability.
+On its own, FFmpeg does not put TCP first. OpenCV's FFmpeg backend changes that: when you set no capture options, it asks for TCP first. You can still end up on UDP, for example if TCP is not available from the camera, or if you set your own options and leave the transport out. On a clean local network UDP works. On a busy or lossy network, UDP packets are dropped, and you see grey areas, smeared blocks, or errors about missing references in the log. Forcing TCP trades a little latency for reliability.
 
 With the OpenCV FFmpeg backend you can pass options through an environment variable that must be set before the capture is opened:
 
@@ -110,7 +110,7 @@ import os
 os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = "rtsp_transport;tcp"
 ```
 
-The format is `key;value`, and several options are separated by `|`. If you run in Docker or systemd, set it in the service environment rather than in code, so it is visible and easy to change.
+The format is `key;value`, and several options are separated by `|`. Your value replaces OpenCV's default options, so keep `rtsp_transport;tcp` in it when you add others. If you run in Docker or systemd, set it in the service environment rather than in code, so it is visible and easy to change.
 
 | Symptom | Likely cause | First thing to try |
 |---|---|---|
@@ -148,3 +148,5 @@ A wired connection is much more dependable than Wi-Fi for continuous streams. A 
 - Measure decode cost on your own hardware.
 
 Next steps: make the reader survive failures with [Handling RTSP Dropouts: Reconnects and Health Checks](post:handling-rtsp-dropouts-and-reconnects), and learn to measure your pipeline with [Measuring FPS and Latency Correctly](post:measuring-fps-and-latency-correctly).
+
+Primary reference: [FFmpeg RTSP protocol documentation](https://ffmpeg.org/ffmpeg-protocols.html#rtsp).

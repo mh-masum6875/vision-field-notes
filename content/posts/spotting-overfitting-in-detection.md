@@ -26,7 +26,7 @@ An Ultralytics training run writes `results.csv` and a `results.png` plot in the
 
 ### Loss curves
 
-Detection training reports several loss terms, typically for box localisation, classification and an objectness or distribution term depending on the version. Each has a training and a validation curve.
+Detection training reports several loss terms, typically for box localisation, classification and an objectness, distribution or L1 term depending on the version. Each has a training and a validation curve.
 
 Healthy: both fall together and level off, with a small gap.
 

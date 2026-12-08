@@ -18,7 +18,7 @@ The best-known cause is leakage between training and test data. With video it is
 
 Splitting by clip is better than splitting by frame, but leakage is wider than that. If a camera appears in both training and test data, the model has learned that camera's background, lighting and mounting angle. It will do better on it than on a new camera, even if no frame is shared. The same applies to a site, a shift or a week of weather.
 
-![Two grids of days for four cameras over eight weeks. Top, random split by day: test days are scattered between training days on every camera. Bottom: camera 4 is held out entirely and the last week of the other cameras is held out as test.](img:why-your-test-set-flatters-you-split-schematic.png "Schematic. In a random split, every test day has training days on each side from the same camera. Holding out a whole camera and the most recent week tests what the model will face: a new view and a later time.")
+![Two grids of days for four cameras over eight weeks. Top, random split by day: test days are scattered between training days on every camera. Bottom: camera 4 is held out entirely and the last week of the other cameras is held out as test.](img:why-your-test-set-flatters-you-split-schematic.png "Schematic. In a random split, test days sit right next to training days from the same camera. Holding out a whole camera and the most recent week tests what the model will face: a new view and a later time.")
 
 Decide what "new" means for your deployment and hold out on that axis:
 

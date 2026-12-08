@@ -95,3 +95,5 @@ Pick ten minutes of footage, watch it, and write down by hand the entry and exit
 ## Next steps
 
 Decide what the numbers should trigger, and when: [Designing Alert Rules: Schedules, Cooldowns and Escalation](post:designing-alert-rules).
+
+Primary reference: [Roboflow Supervision time in zone example](https://github.com/roboflow/supervision/tree/develop/examples/time_in_zone).

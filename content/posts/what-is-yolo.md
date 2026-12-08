@@ -25,7 +25,7 @@ You do not need the details to use the model, but a rough picture helps when som
 1. The image is resized to a fixed input size, often 640 by 640 pixels for current Ultralytics models. Small or large images are scaled, usually with padding so the shape is not distorted.
 2. A convolutional network, called the backbone, turns the image into feature maps. Early layers pick up edges and textures. Deeper layers pick up shapes and parts of objects.
 3. A neck combines feature maps from different depths. This lets the model see both fine detail (good for small objects) and wider context (good for large ones).
-4. A head makes predictions at several scales. At each location on the feature map, it outputs candidate boxes, a score for "is there an object here", and a score for each class.
+4. A head makes predictions at several scales. At each location on the feature map, it outputs candidate boxes and a score for each class. Some versions, such as the original YOLOv5, also output a separate score for "is there an object here".
 5. The model produces many overlapping candidates. A clean-up step called non-maximum suppression removes duplicates and keeps the best box for each object.
 
 The result is a short list. Each row has a box (position and size), a class and a confidence between 0 and 1.
@@ -75,7 +75,7 @@ The first run downloads the weights. Each result holds the boxes, scores and cla
 
 ## YOLO versions and the name
 
-The name is used loosely. The original YOLO came from research by Joseph Redmon and colleagues. Since then, many people and companies have released models that use the name or build on the idea, and they differ in design, quality and licence. Ultralytics maintains the YOLOv5, YOLOv8 and YOLO11 line that most people use today through the `ultralytics` Python package. Other groups released versions such as YOLOv7.
+The name is used loosely. The original YOLO came from research by Joseph Redmon and colleagues. Since then, many people and companies have released models that use the name or build on the idea, and they differ in design, quality and licence. Ultralytics maintains the YOLOv5, YOLOv8, YOLO11 and YOLO26 line that many people use through the `ultralytics` Python package, with YOLO26 the newest. Other groups released versions such as YOLOv7.
 
 Do not assume a higher number is always better for your project. Compare them on your own data. The article on [YOLOv5 vs YOLOv8 vs YOLO11](post:yolov5-vs-yolov8-vs-yolo11) goes through the practical differences.
 

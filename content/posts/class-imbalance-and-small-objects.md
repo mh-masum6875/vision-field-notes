@@ -39,7 +39,7 @@ Options when you cannot collect more:
 - **Oversample.** Repeat images containing the rare class more often in training. Simple and effective, but repeating the same few images can lead to memorisation. Combine with augmentation.
 - **Undersample the common class.** Drop some images that contain only the dominant class. This reduces training time, but throws away information, so do it modestly.
 - **Targeted augmentation.** Apply augmentation to the rare class images. Copy-paste of rare objects onto other backgrounds can help, if the result looks natural for scale and lighting.
-- **Class weights.** Some frameworks allow weighting the loss by class. Check what your training library supports before relying on it. In Ultralytics, many people handle imbalance through data choices rather than loss weights.
+- **Class weights.** Some frameworks allow weighting the loss by class. Check what your training library supports before relying on it. Recent Ultralytics versions have a `cls_pw` training argument for this, which is 0 (off) by default.
 
 Be careful that oversampling does not change the real-world frequency the model expects. If the rare class is truly rare in deployment, the model may produce more false alarms for it after rebalancing, and you will need to tune its threshold. See [Confidence Thresholds: Tuning a Detector to Cut False Alarms](post:confidence-threshold-tuning).
 
@@ -116,3 +116,5 @@ Strong downscaling and blur can erase small objects entirely, leaving a box arou
 - Judge results per class and per object size.
 
 Next steps: read [How Many Images Do You Need to Train an Object Detector?](post:how-many-images-do-you-need) to plan targeted collection, and [Confidence Thresholds: Tuning a Detector to Cut False Alarms](post:confidence-threshold-tuning) to set per-class thresholds.
+
+Primary reference: [Ultralytics configuration reference](https://docs.ultralytics.com/usage/cfg/).

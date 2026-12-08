@@ -1,6 +1,6 @@
 ---
 title: "Google's Free AI for Developers: AI Studio and Gemini API"
-description: "Google's free AI options in late 2026: Gemini app, AI Studio, Gemini API free tier, NotebookLM, Cloud credit and the student offer."
+description: "Google's free AI options in late 2026: Gemini app, AI Studio, Gemini API free tier, Gemini Notebook, Cloud credit and the student offer."
 category: "AI Tools"
 date: 2026-12-08
 tags: [google-ai-studio, gemini-api, notebooklm, google-cloud, free-ai-tools, free-llm-api]
@@ -16,13 +16,13 @@ You can chat with Gemini for free with a Google account. Limits apply to the bes
 
 AI Studio is a web tool where you try models and get an API key. Reports say some models, such as the Flash and Flash-Lite ones, have a free tier with rate limits per project. The limits are requests per minute and per day, not "unlimited tokens". The terms say free-tier content may be used to improve Google products, so do not send private data. See [Free LLM APIs for Developers](post:free-llm-apis-for-developers-and-their-limits).
 
-## 3. NotebookLM
+## 3. Gemini Notebook (formerly NotebookLM)
 
-NotebookLM lets you add your own documents and ask questions about them, and it can make audio and video overviews. It is free with a Google account, with daily limits on some features. It is a good tool for turning blog posts or papers into short explainers.
+Gemini Notebook lets you add your own documents and ask questions about them, and it can make audio and video overviews. It is free with a Google account, with daily limits on some features. It is a good tool for turning blog posts or papers into short explainers.
 
 ## 4. New Google Cloud accounts
 
-New accounts have been reported to receive a trial credit, such as $300, usable on services including Vertex AI. It usually needs a payment method and expires after a period, so set a budget alert and delete what you do not use.
+New customers can get a $300 trial credit that lasts 90 days. It needs a payment method. It cannot pay for Gemini API costs in AI Studio, and if you sign up on or after 16 November 2026 it also cannot pay for the Gemini platform (formerly Vertex AI). Set a budget alert and delete what you do not use.
 
 ## 5. The student offer
 
@@ -38,3 +38,5 @@ Eligible college students can get a free year of a paid Google AI plan, with a r
 ## Do not trust "unlimited"
 
 Posts that promise unlimited or billions of free tokens are usually adding up many small free tiers, or counting a promotion that has ended. Use them for learning, and expect limits.
+
+Primary reference: [Google Cloud free program](https://docs.cloud.google.com/free/docs/free-cloud-features).

@@ -14,7 +14,7 @@ This article explains what each one is for, where they overlap, and how to decid
 
 OpenCV is a general computer vision library. It reads and writes images, opens cameras and video files, resizes and crops frames, converts colours, draws boxes and text, and applies classic image operations such as blurring, thresholding, edge detection and contour finding. Its `cv2.VideoCapture` is how many Python projects read a webcam, a file or an RTSP stream (see [Reading RTSP Streams with OpenCV and FFmpeg](post:read-rtsp-streams-with-opencv)).
 
-OpenCV also contains some detection methods that do not use deep learning, such as Haar cascades and HOG people detectors, and a `dnn` module that can run neural networks exported to formats such as ONNX. So OpenCV *can* run a YOLO model, but the model itself comes from somewhere else.
+OpenCV also contains some detection methods that do not use deep learning, such as Haar cascades and HOG people detectors (from OpenCV 5 these two live in the extra `opencv_contrib` modules), and a `dnn` module that can run neural networks exported to formats such as ONNX. So OpenCV *can* run a YOLO model, but the model itself comes from somewhere else.
 
 ## What YOLO is
 
@@ -110,3 +110,5 @@ If you are new to this, learn the OpenCV basics first (see [OpenCV Essentials Ev
 ## Summary
 
 OpenCV and YOLO sit at different layers. OpenCV is the toolkit around the images; YOLO is the model that finds objects in them. Start with the simplest tool that works for your scene, and add a trained detector when rules stop being reliable.
+
+Primary reference: [OpenCV `xobjdetect` module (OpenCV 5)](https://github.com/opencv/opencv_contrib/tree/5.x/modules/xobjdetect).

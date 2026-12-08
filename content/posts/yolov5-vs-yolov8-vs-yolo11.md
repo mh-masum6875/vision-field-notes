@@ -17,10 +17,10 @@ I am deliberately not quoting benchmark scores or speeds here. They depend on th
 | Question | YOLOv5 | YOLOv8 | YOLO11 |
 |---|---|---|---|
 | Detection style | Anchor-based | Anchor-free | Anchor-free |
-| Main package | Original YOLOv5 repo, also usable via `ultralytics` | `ultralytics` | `ultralytics` |
+| Main package | Original YOLOv5 repo; `ultralytics` offers the anchor-free YOLOv5u | `ultralytics` | `ultralytics` |
 | Tasks | Detection, classification, segmentation | Detection, segmentation, classification, pose, oriented boxes | Same family of tasks as YOLOv8 |
 | Licence | AGPL-3.0 | AGPL-3.0 | AGPL-3.0 |
-| Best for | Existing projects already built on it | Stable, widely documented default | New projects wanting the latest Ultralytics line |
+| Best for | Existing projects already built on it | Stable, widely documented default | Projects that want the newest of these three |
 
 Treat the table as orientation, not a spec sheet. Verify the details in the current documentation.
 
@@ -31,6 +31,8 @@ Treat the table as orientation, not a spec sheet. Verify the details in the curr
 YOLOv5 made YOLO easy to use. A clear training script, sensible defaults, and automatic handling of many details led to wide adoption. It uses anchors: predefined box shapes that the model adjusts. It can compute suitable anchors for your dataset automatically. Many tutorials, forum answers and older tutorials online refer to it, which is useful when you are debugging.
 
 Its workflow is script based. You run `train.py` and `detect.py` from the repository with command line flags. That works, but it is less convenient to embed in a larger Python program than a package API.
+
+The `ultralytics` package also has YOLOv5 weights, but these are YOLOv5u, which uses the anchor-free head from YOLOv8. Models trained with the original repository cannot be loaded there. In this article, "YOLOv5" means the original.
 
 ### YOLOv8
 
@@ -120,3 +122,5 @@ Use this simple order of questions:
 Next steps: [Nano, Small, Medium: How to Choose a YOLO Model Size](post:choosing-yolo-model-size), [YOLO Licenses Explained](post:yolo-licenses-explained) and [Train YOLO on a Custom Dataset](post:train-yolo-on-a-custom-dataset).
 
 The newest step is covered separately in [YOLO11 vs YOLO26](post:yolo11-vs-yolo26-what-changed), and the next one in [what we know about YOLO27](post:yolo27-announced-what-to-do-before-it-ships).
+
+Primary reference: [Ultralytics YOLOv5 and YOLOv5u page](https://docs.ultralytics.com/models/yolov5/).

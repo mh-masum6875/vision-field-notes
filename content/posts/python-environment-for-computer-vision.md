@@ -127,3 +127,5 @@ Keep a small `check_env.py` in the repo that prints the Python version, imports 
 - Record seed, dataset version, command and commit with each run.
 
 Next steps: [training on Google Colab](post:train-on-google-colab), [dockerize a computer vision app](post:dockerize-a-computer-vision-app).
+
+Primary reference: [PyTorch Get Started page](https://pytorch.org/get-started/locally/).

@@ -71,7 +71,7 @@ Ask these questions in order.
 
 ![Flow chart of four questions on the left, each with a yes arrow to a task on the right. Is the decision about the whole image: classification. If not, do you need where objects are or how many: detection. If not, do you need area, outline or shape: segmentation. If yes, must touching objects of the same type be told apart: instance segmentation. A note says semantic segmentation is enough when touching objects do not matter.](img:classification-vs-detection-vs-segmentation-decision-flow.png "The first four questions as a flow chart. Stop at the first task that answers the business question; each step down costs more labelling and compute.")
 
-If you are unsure between two, start with the cheaper one and see whether it answers the business question. You can often upgrade later, and the data you labelled may still help. A dataset with masks can be converted into boxes, but boxes cannot be turned into masks.
+If you are unsure between two, start with the cheaper one and see whether it answers the business question. You can often upgrade later, and the data you labelled may still help. A dataset with masks can be converted into boxes directly. Going the other way is not a simple conversion, because a box does not hold the shape. A model such as SAM can propose masks from your boxes, but you need to check them.
 
 ## Examples by situation
 
@@ -137,3 +137,5 @@ The calling pattern is similar, which lets you test a neighbouring task quickly 
 - Plan metrics that match the task.
 
 Next steps: [What Is YOLO?](post:what-is-yolo), [Train YOLO on a Custom Dataset](post:train-yolo-on-a-custom-dataset) and [Nano, Small, Medium: How to Choose a YOLO Model Size](post:choosing-yolo-model-size).
+
+Primary reference: [Ultralytics tasks documentation](https://docs.ultralytics.com/tasks/).

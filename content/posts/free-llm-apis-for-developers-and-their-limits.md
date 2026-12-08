@@ -20,7 +20,7 @@ Numbers change often and different sites quote different figures, so I describe 
 
 **OpenRouter.** One API for many models. Models marked `:free` cost nothing but have low daily request caps. Adding a small amount of credit is reported to raise the cap, and those free models stay free.
 
-**Mistral.** Reports disagree on how much of its API is free and what you must accept to use it. Read the current terms yourself before you build on it.
+**Mistral.** Its documentation now says Free mode includes no API usage. You can create a key, but model calls fail with a 402 error until you turn on pay-as-you-go with prepaid credits, or move to a plan that includes API usage.
 
 ## What the limits mean in practice
 
@@ -56,3 +56,5 @@ Keep the detection itself local. A model like [YOLO](post:what-is-yolo) runs on 
 Free LLM APIs are a good place to learn and to prototype. Treat the limits as part of the design, keep private data off them, and expect the offer to change. For anything customers depend on, plan to pay for a plan with a written service level.
 
 For Google's options specifically, see [AI Studio and the Gemini API](post:gemini-cli-and-ai-studio-free-for-coding); students should also check [what is free for them](post:free-ai-tools-for-students-what-is-actually-free).
+
+Primary reference: [Mistral usage and rate limits](https://docs.mistral.ai/admin/billing-usage/usage-limits).

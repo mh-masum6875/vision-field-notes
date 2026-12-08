@@ -14,7 +14,7 @@ This article explains how to read those curves, the shapes worth recognising, an
 
 For detection, the run records, per epoch:
 
-- **Training losses:** box loss (how well boxes fit), classification loss (how well classes are predicted) and, in recent YOLO versions, a distribution focal loss (DFL) related to box edge prediction.
+- **Training losses:** box loss (how well boxes fit), classification loss (how well classes are predicted) and a third term for box edge prediction: a distribution focal loss (`dfl_loss`) in models such as YOLO11, or an L1 loss (`l1_loss`) in YOLO26.
 - **Validation losses:** the same three, computed on the validation set.
 - **Metrics on the validation set:** precision, recall, mAP50 and mAP50-95.
 
@@ -61,7 +61,7 @@ Defaults change between versions, so check the documentation or the `args.yaml` 
 
 ## Which weights to keep
 
-Ultralytics saves `last.pt` (the final epoch) and `best.pt`. The best epoch is chosen by a fitness score computed from validation metrics, which in current versions weights mAP50-95 much more heavily than mAP50. That is a sensible default but not necessarily your criterion. If you care about recall at a fixed precision, or about one class, evaluate a few candidate epochs on your own criterion. See [What mAP Hides](post:what-map-hides).
+Ultralytics saves `last.pt` (the final epoch) and `best.pt`. The best epoch is chosen by a fitness score computed from validation metrics, which for detection in current versions is mAP50-95 alone. That is a sensible default but not necessarily your criterion. If you care about recall at a fixed precision, or about one class, evaluate a few candidate epochs on your own criterion. See [What mAP Hides](post:what-map-hides).
 
 Note too that "best on validation" is chosen using the validation set, so its validation score is slightly optimistic. Confirm on a separate test set. See [Why Your Test Set Flatters You](post:why-your-test-set-flatters-you).
 
@@ -87,3 +87,5 @@ Curves are most useful side by side. Overlay validation mAP from two runs that d
 - Compare curves across runs that differ in one thing.
 
 Next steps: [How to Spot Overfitting in Object Detection](post:spotting-overfitting-in-detection) and [Reproducible Training Runs](post:reproducible-training-runs).
+
+Primary reference: [Ultralytics training documentation](https://docs.ultralytics.com/modes/train/).

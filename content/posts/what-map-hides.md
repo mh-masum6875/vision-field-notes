@@ -30,7 +30,7 @@ Also check how many instances each class has in the test set. A class with 30 in
 
 ## 3. Object size
 
-A detector can be excellent on large objects and poor on small ones, and the average hides which is which. The COCO evaluation reports AP separately for small (under 32 x 32 pixels), medium (32 to 96) and large (over 96) objects, measured by area in the original image. Ultralytics' built-in validation does not print these by default, but you can get them by exporting predictions to COCO JSON and running `pycocotools`.
+A detector can be excellent on large objects and poor on small ones, and the average hides which is which. The COCO evaluation reports AP separately for small (under 32 x 32 pixels), medium (32 to 96) and large (over 96) objects, measured by area in the original image. Ultralytics validation does not report these by default on a custom dataset. In current versions, `model.val(save_json=True)` computes them for detection. With other tools, you can export predictions to COCO JSON and run `pycocotools`.
 
 Size matters because size in production is not size in your test set. If your cameras are mounted higher than the ones in the dataset, everything is smaller, and the small-object AP is the number that predicts what you will see. See [Class Imbalance and Small Objects](post:class-imbalance-and-small-objects).
 
@@ -89,3 +89,5 @@ This takes an afternoon longer than quoting mAP. It also tends to change which m
 - For video, evaluate events as well as frames.
 
 Next steps: [Confidence Thresholds: Tuning a Detector to Cut False Alarms](post:confidence-threshold-tuning) and [Why Your Test Set Flatters You](post:why-your-test-set-flatters-you).
+
+Primary reference: [TIDE: A General Toolbox for Identifying Object Detection Errors](https://arxiv.org/abs/2008.08115).

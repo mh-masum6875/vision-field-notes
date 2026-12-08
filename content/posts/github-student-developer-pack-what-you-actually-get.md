@@ -35,7 +35,7 @@ Some partners have dropped out and new ones have joined, so a blog list from las
 
 If you are rejected, read the reason. Common causes are a blurry document, a name that does not match, a school email that is not recognised, or a browser that blocks location. Fix one thing and apply again.
 
-You must renew each year while you are still a student. Approval is not permanent.
+Approval is not permanent: check the expiry date on your GitHub Education page and renew while you are still a student.
 
 ## Using it for AI and computer vision
 

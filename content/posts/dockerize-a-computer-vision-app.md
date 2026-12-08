@@ -89,7 +89,7 @@ For the image, choose a base that matches your needs:
 - **Framework images** such as the PyTorch images bundle CUDA with the framework, and are convenient but large.
 - **ONNX Runtime GPU** needs the `onnxruntime-gpu` package, and its version must match the CUDA and cuDNN versions it was built for. Check the compatibility table in the current ONNX Runtime documentation instead of guessing.
 
-The usual failure is a version mismatch between the host driver, the CUDA version in the image and the library you installed. When the GPU is not used, check this first. You can confirm in code: ONNX Runtime's `ort.get_available_providers()` lists providers, and `torch.cuda.is_available()` tells you about PyTorch.
+The usual failure is a version mismatch between the host driver, the CUDA version in the image and the library you installed. When the GPU is not used, check this first. You can confirm in code: ONNX Runtime's `ort.get_available_providers()` lists what the installed package offers, `session.get_providers()` shows what your session actually registered, and `torch.cuda.is_available()` tells you about PyTorch.
 
 ![Diagram of two stacked boxes. The container image holds your app with headless OpenCV, NumPy and the model, plus onnxruntime-gpu and CUDA and cuDNN libraries. The host holds the Linux kernel, the NVIDIA driver and the NVIDIA Container Toolkit. A red double arrow links the CUDA libraries in the image to the host driver, noting the versions must be compatible.](img:dockerize-a-computer-vision-app-gpu-stack.png "The image brings CUDA libraries, but the GPU driver lives on the host. The driver, the CUDA version in the image and the onnxruntime-gpu build must all be compatible.")
 

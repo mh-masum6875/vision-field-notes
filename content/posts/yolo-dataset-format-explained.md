@@ -57,7 +57,7 @@ dataset/
       cam1_0900.txt
 ```
 
-The trainer finds the label for an image by taking the image path, swapping `images` for `labels`, and changing the extension to `.txt`. So the folder really does have to be called `images`, the two trees have to match, and the file names have to be identical apart from the extension. Putting the `.txt` files next to the images can cause labels to be missed.
+The trainer finds the label for an image by taking the image path, swapping `images` for `labels`, and changing the extension to `.txt`. So for the `labels` tree to be found, the folder really does have to be called `images`, the two trees have to match, and the file names have to be identical apart from the extension. Putting the `.txt` files next to the images can cause labels to be missed.
 
 ## The data.yaml file
 
@@ -95,7 +95,7 @@ These are ordered roughly by how often I meet them.
 
 **Pixel coordinates instead of normalised ones.** A line like `0 320 240 100 80` is a box in pixels. Depending on the tool and version, such labels are rejected, clipped, or dropped with a warning that scrolls past. If your box count at the start of training is lower than your label count, look here first.
 
-**Corner format instead of centre format.** Exporting `x_min y_min width height` (the COCO convention) into a YOLO file gives numbers that are all between 0 and 1 and look fine. Every box is shifted down and to the right by half its size. The model learns something, which makes this hard to notice. Draw the labels on a few images before training. It takes two minutes.
+**Corner format instead of centre format.** Exporting `x_min y_min width height` (the COCO convention) into a YOLO file gives numbers that are all between 0 and 1 and look fine. Every box is shifted up and to the left by half its size. The model learns something, which makes this hard to notice. Draw the labels on a few images before training. It takes two minutes.
 
 **Class indices that do not match `names`.** This happens after merging two datasets, deleting a class, or re-exporting from a labelling tool that renumbered the classes alphabetically. Training runs normally and the model confidently calls helmets "vest". Count objects per class index and compare with what you expect.
 
@@ -103,7 +103,7 @@ These are ordered roughly by how often I meet them.
 
 **Labels without images, images without labels.** A renamed file or a different extension case breaks the pairing. An image whose label is not found is silently treated as background, which teaches the model that those objects are not objects.
 
-**Duplicate lines.** Some export paths write the same box twice. It skews the loss towards those objects.
+**Duplicate lines.** Some export paths write the same box twice. Ultralytics removes exact duplicates with a warning, but a loader that keeps them skews the loss towards those objects.
 
 **Boxes that cross the image edge.** A centre near the edge with a large width describes a box partly outside the image. Clip boxes to the image when you export.
 
@@ -126,6 +126,8 @@ def check(root, num_classes):
     root = Path(root)
     problems = []
     images = [p for p in (root / "images").rglob("*") if p.suffix.lower() in IMAGE_EXTS]
+    if not images:
+        problems.append(f"no images found under {root / 'images'}")
     for img in images:
         label = root / "labels" / img.relative_to(root / "images").with_suffix(".txt")
         if not label.exists():
@@ -156,9 +158,10 @@ def check(root, num_classes):
             if tuple(parts) in seen:
                 problems.append(f"{where} is a duplicate line")
             seen.add(tuple(parts))
+    stems = {p.relative_to(root / "images").with_suffix("") for p in images}
     orphans = [
         p for p in (root / "labels").rglob("*.txt")
-        if not any((root / "images" / p.relative_to(root / "labels")).with_suffix(e).exists() for e in IMAGE_EXTS)
+        if p.relative_to(root / "labels").with_suffix("") not in stems
     ]
     for p in orphans:
         problems.append(f"{p} has no matching image")

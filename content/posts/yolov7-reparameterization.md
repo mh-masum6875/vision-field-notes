@@ -108,3 +108,5 @@ YOLOv7 is released under GPL-3.0. Its obligations differ from AGPL-3.0, which is
 - YOLOv7 is GPL-3.0. Check the current licence before commercial use.
 
 Next steps: [Export YOLO to ONNX and Run It with ONNX Runtime](post:export-yolo-to-onnx), [INT8 Quantization for Detectors](post:int8-quantization-explained) and [YOLO Licenses Explained](post:yolo-licenses-explained).
+
+Primary reference: the [YOLOv7 paper](https://arxiv.org/abs/2207.02696) and the [official repository](https://github.com/WongKinYiu/yolov7).

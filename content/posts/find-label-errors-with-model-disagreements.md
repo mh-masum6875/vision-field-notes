@@ -48,7 +48,7 @@ def review_queue(labels, preds, conf_min=0.6, iou_min=0.5):
         else:
             used.add(best)
             if labels[best][0] != p[0]:
-                issues.append(("class disagreement", labels[best][0] + " vs " + p[0], p[1]))
+                issues.append(("class disagreement", f"{labels[best][0]} vs {p[0]}", p[1]))
     for i, l in enumerate(labels):
         if i not in used:
             issues.append(("label with no matching prediction", l[0], None))
@@ -88,3 +88,5 @@ If you only have time for part of the dataset, do the validation and test images
 - Fix labels by hand, and turn repeated ambiguities into guide rules.
 - Stop when the share of real errors in a batch is low, and record the counts.
 - Clean the validation and test sets first.
+
+Primary reference: [cleanlab object detection tutorial](https://docs.cleanlab.ai/stable/tutorials/object_detection.html).

@@ -38,7 +38,7 @@ class Reader:
         self.url = url
         self.cap = None
         self.frame = None
-        self.last_frame_time = 0.0
+        self.last_frame_time = time.monotonic()
         self.running = True
         self.lock = threading.Lock()
         threading.Thread(target=self._loop, daemon=True).start()
@@ -47,19 +47,18 @@ class Reader:
         delay = 1.0
         while self.running:
             self.cap = cv2.VideoCapture(self.url, cv2.CAP_FFMPEG)
-            if not self.cap.isOpened():
-                time.sleep(delay)
-                delay = min(delay * 2, 30.0)
-                continue
-            delay = 1.0
-            while self.running:
+            while self.running and self.cap.isOpened():
                 ok, frame = self.cap.read()
                 if not ok:
                     break
+                delay = 1.0
                 with self.lock:
                     self.frame = frame
                     self.last_frame_time = time.monotonic()
             self.cap.release()
+            if self.running:
+                time.sleep(delay)
+                delay = min(delay * 2, 30.0)
 ```
 
 The loop reconnects forever, and the delay doubles after each failed attempt up to a cap. That is exponential backoff. Without it, dozens of readers retrying every second can flood a recovering camera or network and make the outage last longer.
@@ -70,7 +69,7 @@ Add some random jitter to the delay in a multi-camera system. If a switch reboot
 
 ## The watchdog for stalls
 
-The code above does not detect a stall, because `read()` never returns. You need something outside the reading thread that checks `last_frame_time`.
+The code above does not detect a stall, because it only reacts when `read()` returns. With the FFmpeg backend, OpenCV gives up on a blocked read after 30 seconds by default, which is often too slow, and not every backend has such a limit. You need something outside the reading thread that checks `last_frame_time`.
 
 A supervisor can poll every few seconds: if `time.monotonic() - reader.last_frame_time` exceeds a threshold, the stream is considered stalled. Choose a threshold from the camera's frame rate and your tolerance. A few seconds is common, but it depends on how quickly you need to react and how bursty your network is.
 
@@ -81,7 +80,7 @@ What can the supervisor do to a blocked `read()`? In Python, you cannot safely k
 
 Many teams end up at the second option for large deployments. A crash in a native library then takes down one stream's worker rather than the whole service.
 
-You can also set a connection and read timeout in the FFmpeg options, using the same `OPENCV_FFMPEG_CAPTURE_OPTIONS` mechanism described in [Reading RTSP Streams with OpenCV and FFmpeg](post:read-rtsp-streams-with-opencv). Option names and units differ between FFmpeg versions, so check the documentation for the version you ship before relying on a specific one.
+You can also shorten OpenCV's own timeouts. The FFmpeg and GStreamer backends accept them when the capture is opened, for example `cv2.VideoCapture(url, cv2.CAP_FFMPEG, [cv2.CAP_PROP_OPEN_TIMEOUT_MSEC, open_ms, cv2.CAP_PROP_READ_TIMEOUT_MSEC, read_ms])`. FFmpeg's own timeout options can also be set, using the same `OPENCV_FFMPEG_CAPTURE_OPTIONS` mechanism described in [Reading RTSP Streams with OpenCV and FFmpeg](post:read-rtsp-streams-with-opencv). Option names and units differ between FFmpeg versions, so check the documentation for the version you ship before relying on a specific one.
 
 ## Detecting a frozen picture
 
@@ -138,3 +137,5 @@ A lot of dropouts come from cabling and power, not software. Check connectors, u
 - Reset tracker and timer state across reconnects.
 
 Next steps: see how to run many readers at once in [Scaling Video Analytics to Hundreds of Camera Streams](post:scaling-to-hundreds-of-camera-streams), and how to cut noisy alerts in [Reducing False Alarms in Production Video Analytics](post:reduce-false-alarms-in-production).
+
+Primary reference: [OpenCV VideoCapture properties in videoio.hpp](https://github.com/opencv/opencv/blob/4.x/modules/videoio/include/opencv2/videoio.hpp).

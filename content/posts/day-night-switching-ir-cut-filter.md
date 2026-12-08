@@ -94,3 +94,5 @@ Where possible, consider adding visible lighting so the camera stays in colour m
 - Consider lighting before accepting infrared.
 
 Next steps: [When the Camera Changes Its Frame Rate at Night](post:variable-frame-rate-at-night) and [Building a Night and Bad-Weather Test Set](post:night-and-bad-weather-test-set).
+
+Primary reference: [Axis white paper, IR in surveillance](https://whitepapers.axis.com/en-us/ir-in-surveillance).

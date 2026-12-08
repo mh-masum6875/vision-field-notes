@@ -33,6 +33,8 @@ OpenVINO is Intel's toolkit for optimising and running models on Intel hardware:
 
 So the real choice is usually between *runtime paths*: ONNX Runtime on its default CPU provider, ONNX Runtime with the OpenVINO provider, or OpenVINO used directly.
 
+![One ONNX model file feeding three runtime paths: ONNX Runtime on its default provider, ONNX Runtime with the OpenVINO provider, and OpenVINO used directly.](img:onnx-vs-openvino-runtime-paths.png "One exported file, three ways to run it.")
+
 ## Which one to choose
 
 | Situation | A sensible starting point |

@@ -142,3 +142,5 @@ If your target is a Raspberry Pi 5 class board, expect to use small models and t
 - Choose the cheapest option that meets both the accuracy and time budgets, and leave headroom.
 
 Next steps: [YOLOv5 vs YOLOv8 vs YOLO11](post:yolov5-vs-yolov8-vs-yolo11), [Measuring FPS and Latency Correctly](post:measuring-fps-and-latency-correctly) and [Running YOLO on a Raspberry Pi 5](post:yolo-on-raspberry-pi-5).
+
+If you are wondering whether to wait for the next release, read [YOLO27: what to do before it ships](post:yolo27-announced-what-to-do-before-it-ships).

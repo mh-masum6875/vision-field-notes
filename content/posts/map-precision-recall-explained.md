@@ -130,3 +130,7 @@ The confusion matrix shows, for each real class, what the model predicted. Read 
 - Evaluate on data that is truly separate from training.
 
 Next steps: [Confidence Thresholds: Tuning a Detector to Cut False Alarms](post:confidence-threshold-tuning), [How to Spot Overfitting in Object Detection](post:spotting-overfitting-in-detection) and [IoU and Non-Maximum Suppression](post:iou-and-nms-explained).
+
+Scores also move with inference tricks such as [test-time augmentation](post:test-time-augmentation-for-detection).
+
+Primary reference: the [COCO detection evaluation](https://cocodataset.org/#detection-eval) and [Ultralytics' metrics guide](https://docs.ultralytics.com/guides/yolo-performance-metrics/).

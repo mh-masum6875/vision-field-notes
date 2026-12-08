@@ -185,3 +185,5 @@ Do not assume the exported model equals the original. Run your validation set th
 ## Next steps
 
 Continue with [TensorRT for YOLO](post:tensorrt-speedup-guide) if you have an NVIDIA GPU, [OpenVINO vs ONNX Runtime](post:cpu-only-inference-openvino-onnx-runtime) if you only have a CPU, or [INT8 Quantization for Detectors](post:int8-quantization-explained) to shrink the model further.
+
+Choosing where to run the file? [ONNX vs OpenVINO](post:onnx-vs-openvino) explains the difference.

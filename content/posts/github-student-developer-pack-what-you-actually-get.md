@@ -55,3 +55,5 @@ If you are not a student, GitHub also has free options for teachers and open-sou
 Apply with a clear, matching proof of enrolment, check the official list for what is included now, and pick two or three items you will really use. A domain, Copilot and Codespaces are usually enough to build and publish a project this month.
 
 *Last checked 6 December 2026. Offers change, so confirm on the official page.*
+
+Three parts of the pack have their own guides: [Copilot setup](post:github-copilot-student-free-setup-and-tips), [the free domain](post:free-domain-with-github-student-pack-tech-and-me) and [Azure credit](post:azure-for-students-100-dollar-credit-no-credit-card).

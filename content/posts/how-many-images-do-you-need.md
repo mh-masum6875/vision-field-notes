@@ -114,3 +114,5 @@ Synthetic images can fill gaps for rare cases, but they rarely replace real foot
 - Start from pretrained weights and use realistic augmentation.
 
 Next steps: set up the data layout and run a first training in [Train YOLO on a Custom Dataset: A Step-by-Step Guide](post:train-yolo-on-a-custom-dataset), then audit your labels with [Annotation Mistakes That Quietly Ruin Your Model](post:annotation-mistakes-that-hurt-models).
+
+If your images come from video, decide the [sampling interval](post:choosing-a-frame-sampling-interval-for-datasets) first.

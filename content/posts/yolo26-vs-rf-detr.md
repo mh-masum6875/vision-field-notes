@@ -28,6 +28,8 @@ These rows come from the [RF-DETR benchmarks page](https://rfdetr.roboflow.com/l
 
 RF-DETR also has Atto, Femto, Pico, XL and 2XL sizes. Those are under the PML 1.0 licence, not Apache 2.0, so check them separately.
 
+![Line chart of COCO AP50:95 against latency in milliseconds for YOLO26 n to x and RF-DETR Nano to Large, using Roboflow's published figures. The RF-DETR line sits above the YOLO26 line.](img:yolo26-vs-rf-detr-accuracy-latency.png "The same table as a picture. These are Roboflow's published figures, not my own test.")
+
 ## Do the two vendors agree about YOLO26?
 
 Roughly. The [Ultralytics YOLO26 page](https://docs.ultralytics.com/models/yolo26/) reports 40.9, 48.6, 53.1, 55.0 and 57.5 mAP50-95 for n to x, and 40.1 to 56.9 for the end-to-end (NMS-free) head. Roboflow's figures are close to the end-to-end column. Latency differs more at the large end: Ultralytics lists 11.8 ms for YOLO26x on a T4, Roboflow measured 9.6 ms. Different setups give different numbers, which is why you should not mix rows from two sources in one table.
@@ -59,3 +61,5 @@ Whatever you pick, use the same images, the same resolution policy and the same 
 
 - [RF-DETR benchmarks](https://rfdetr.roboflow.com/latest/learn/benchmarks/), Roboflow, read 7 December 2026
 - [YOLO26 model page](https://docs.ultralytics.com/models/yolo26/), Ultralytics, read 7 December 2026
+
+Related comparisons: [YOLO vs RT-DETR](post:yolo-vs-rt-detr) and [what changed from YOLO11 to YOLO26](post:yolo11-vs-yolo26-what-changed).

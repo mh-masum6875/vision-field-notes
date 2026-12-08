@@ -119,3 +119,7 @@ If the measured capacity is far below what you need even after tuning, look at t
 - Measure capacity with the full pipeline, over hours, and keep a margin.
 
 Next steps: [Running Object Detection in the Browser with ONNX Runtime Web](post:onnx-runtime-web-in-the-browser) and [Sharing One Accelerator Across Many Streams](post:sharing-one-accelerator-across-streams).
+
+If the two names are still blurry, start with [ONNX vs OpenVINO](post:onnx-vs-openvino).
+
+Primary reference: the [Ultralytics OpenVINO page](https://docs.ultralytics.com/integrations/openvino/).

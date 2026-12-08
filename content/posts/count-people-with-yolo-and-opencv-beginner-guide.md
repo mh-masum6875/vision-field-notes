@@ -23,6 +23,8 @@ Every people counter does the same four things:
 
 Skip tracking and you will count the same person many times. Skip the decision step and you only have a number of people visible right now, which is a different question from how many people passed through.
 
+![Four steps, detect, track, decide, count, above a drawing of a person box where the box centre is already past a floor line while the foot point has not reached it.](img:count-people-line-crossing-steps.png "With an angled camera the box centre can cross the line before the person does.")
+
 ## Step 1: detect people
 
 Use a pretrained detector and keep only the person class. A pretrained model already knows people, so you do not need to train anything to start. If you later need a model for hard conditions such as a ceiling camera, see [Train YOLO on a Custom Dataset](post:train-yolo-on-a-custom-dataset).

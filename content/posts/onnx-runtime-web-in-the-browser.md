@@ -115,3 +115,5 @@ Browser inference is a poor fit when you need to process many camera streams, ru
 ## Next steps
 
 Read [Host Computer Vision Demos for Free on GitHub Pages](post:host-cv-demos-free-on-github-pages) to publish your demo, and [Export YOLO to ONNX](post:export-yolo-to-onnx) for the model side.
+
+Primary reference: the [ONNX Runtime Web tutorials](https://onnxruntime.ai/docs/tutorials/web/).

@@ -126,3 +126,7 @@ To evaluate a tracker, compare against hand-labelled sequences and look at ident
 Not sure which tracker to pick? See [BoT-SORT vs ByteTrack: Choosing a Tracker in Ultralytics](post:botsort-vs-bytetrack).
 
 Next steps: apply tracks to counting in [People Counting with Line Crossing: A Practical Tutorial](post:people-counting-line-crossing) and to areas in [Zone Intrusion and Dwell Time Alerts](post:zone-intrusion-and-dwell-time).
+
+To see tracking used for something concrete, follow [counting people with YOLO and OpenCV](post:count-people-with-yolo-and-opencv-beginner-guide).
+
+Primary reference: the [ByteTrack paper](https://arxiv.org/abs/2110.06864) and the [Ultralytics tracking documentation](https://docs.ultralytics.com/modes/track/).

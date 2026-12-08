@@ -66,3 +66,5 @@ A fair comparison uses your data and your hardware (see [Comparing Two Detectors
 ## Summary
 
 YOLO and RT-DETR are no longer separated by one clear difference: both now offer paths without NMS. Read the model page for the exact version, compare on your own video and hardware, and pick the one with the better error counts at the latency you can afford.
+
+For the newer pairing with published numbers side by side, see [YOLO26 vs RF-DETR](post:yolo26-vs-rf-detr).

@@ -93,3 +93,5 @@ A larger input also changes things you might not expect:
 - Re-tune thresholds after any change.
 
 Next steps: [Class Imbalance and Small Objects](post:class-imbalance-and-small-objects) and [Preprocessing Mismatches That Silently Cost Accuracy](post:preprocessing-mismatches-that-cost-accuracy).
+
+Another way to spend pixels better is to [crop to the region that matters](post:crop-to-roi-before-inference).

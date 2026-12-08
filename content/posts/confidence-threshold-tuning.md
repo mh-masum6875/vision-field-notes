@@ -141,3 +141,5 @@ Conditions change: seasons, new lighting, camera moves, new clothing or vehicles
 - Plan for monitoring and re-tuning.
 
 Next steps: [Reducing False Alarms in Production Video Analytics](post:reduce-false-alarms-in-production), [mAP, Precision and Recall](post:map-precision-recall-explained) and [Designing Alert Rules](post:designing-alert-rules).
+
+Primary reference: the [Ultralytics prediction settings](https://docs.ultralytics.com/modes/predict/).

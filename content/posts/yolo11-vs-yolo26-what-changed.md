@@ -1,7 +1,7 @@
 ---
 title: "YOLO11 vs YOLO26: What Actually Changed and Whether to Switch"
 description: "YOLO11 vs YOLO26 on official Ultralytics numbers: NMS-free head, DFL removal, COCO accuracy, CPU speed, export, licence and when to switch."
-category: "Model Selection"
+category: "YOLO and Detection Basics"
 date: 2026-12-08
 tags: [yolo11, yolo26, ultralytics, nms-free, edge-ai, model-comparison]
 ---
@@ -36,6 +36,8 @@ At 640 pixels, mAP50-95 for detection, with the standard NMS head:
 | Extra large | 54.7 | 57.5 |
 
 The docs describe the gain as roughly +1.4 mAP at nano up to +2.8 at extra large. With the NMS-free head, YOLO26 scores a little lower than with NMS: 40.1 at nano and 56.9 at extra large. So the end-to-end option trades a small amount of accuracy for simpler deployment. As always with COCO scores, a better number on a benchmark does not promise a better result on your cameras. See [What mAP Hides](post:what-map-hides).
+
+![Bar charts from Ultralytics figures: COCO mAP rises from 39.5 to 40.9 at nano and 54.7 to 57.5 at extra large; CPU ONNX time for nano falls from 56.1 ms to 38.9 ms.](img:yolo11-vs-yolo26-figures.png "Documentation figures for accuracy (NMS head) and nano CPU time (NMS-free head).")
 
 ## Speed on CPU
 

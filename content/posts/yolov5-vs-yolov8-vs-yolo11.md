@@ -118,3 +118,5 @@ Use this simple order of questions:
 - Decide by running a fair test on your own data and target device.
 
 Next steps: [Nano, Small, Medium: How to Choose a YOLO Model Size](post:choosing-yolo-model-size), [YOLO Licenses Explained](post:yolo-licenses-explained) and [Train YOLO on a Custom Dataset](post:train-yolo-on-a-custom-dataset).
+
+The newest step is covered separately in [YOLO11 vs YOLO26](post:yolo11-vs-yolo26-what-changed), and the next one in [what we know about YOLO27](post:yolo27-announced-what-to-do-before-it-ships).

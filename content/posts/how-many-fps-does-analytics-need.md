@@ -90,3 +90,5 @@ Analysing at 5 fps instead of 25 is a fifth of the inference work. That can mean
 - Set the rate per camera where views differ.
 
 Next steps: [Scaling Video Analytics to Hundreds of Camera Streams](post:scaling-to-hundreds-of-camera-streams) and [Sharing One Accelerator Across Many Streams](post:sharing-one-accelerator-across-streams).
+
+Lowering the rate has a cost for tracking; see [what frame skipping does](post:frame-skipping-and-tracking).

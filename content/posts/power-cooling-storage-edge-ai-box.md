@@ -147,3 +147,5 @@ Before you ship a box, run it for several days under realistic load in the enclo
 ## Next steps
 
 Continue with [Dockerize a Computer Vision App for Edge and Cloud](post:dockerize-a-computer-vision-app), then [A Pre-Deployment Testing Checklist for Vision Models](post:pre-deployment-testing-checklist).
+
+For the electrical side, see [sizing the power supply](post:size-a-power-supply-for-an-edge-ai-device).

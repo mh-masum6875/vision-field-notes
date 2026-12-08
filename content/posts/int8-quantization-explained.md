@@ -129,3 +129,5 @@ Use INT8 when you have a clear need: the model does not fit in memory, the accel
 ## Next steps
 
 Read [TensorRT for YOLO](post:tensorrt-speedup-guide) for the NVIDIA workflow, and [Reducing False Alarms in Production Video Analytics](post:reduce-false-alarms-in-production) for what to watch after deployment.
+
+Primary reference: the [ONNX Runtime quantisation documentation](https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html).

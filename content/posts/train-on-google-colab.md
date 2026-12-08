@@ -136,3 +136,5 @@ A reasonable path is to prototype on Colab, then move to a rented or local GPU o
 - Move off Colab when disconnects and caps cost more time than they save.
 
 Next steps: [train YOLO without an NVIDIA GPU](post:train-yolo-without-an-nvidia-gpu), [cloud GPUs for model training](post:cloud-gpus-for-training-compared), [train YOLO on a custom dataset](post:train-yolo-on-a-custom-dataset).
+
+No NVIDIA card at home? [Training YOLO without an NVIDIA GPU](post:train-yolo-without-an-nvidia-gpu) lists the other routes.

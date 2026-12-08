@@ -33,6 +33,8 @@ Numbers change often and different sites quote different figures, so I describe 
 
 Free tiers are sometimes paid for with your data. Before you send anything, ask whether the provider may train on it, and who can read it. Never send customer footage, faces, personal data or company secrets to a free API. For camera projects, keep video and identities on your own machine, and read [Privacy and Ethics in Camera Analytics](post:privacy-and-ethics-camera-analytics).
 
+![Camera video goes to your own machine where YOLO runs; only counts and timestamps are sent on to a free LLM API.](img:free-llm-apis-keep-video-local.png "Send the numbers, keep the video.")
+
 ## Good uses for free tokens in computer vision
 
 - Writing alert messages or daily summaries from counts and timestamps.
@@ -52,3 +54,5 @@ Keep the detection itself local. A model like [YOLO](post:what-is-yolo) runs on 
 ## Summary
 
 Free LLM APIs are a good place to learn and to prototype. Treat the limits as part of the design, keep private data off them, and expect the offer to change. For anything customers depend on, plan to pay for a plan with a written service level.
+
+For Google's options specifically, see [AI Studio and the Gemini API](post:gemini-cli-and-ai-studio-free-for-coding); students should also check [what is free for them](post:free-ai-tools-for-students-what-is-actually-free).

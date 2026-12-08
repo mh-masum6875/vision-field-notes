@@ -170,3 +170,5 @@ Change one thing at a time and keep notes of each run's settings and results, so
 - Improvements made in order: data first, settings later.
 
 Next steps: learn to read the metrics in [mAP, Precision and Recall: How to Read Detection Results](post:map-precision-recall-explained) and understand why starting from pretrained weights works in [Fine-Tuning YOLO: Transfer Learning Explained](post:fine-tuning-yolo-transfer-learning).
+
+Primary reference: the [Ultralytics training documentation](https://docs.ultralytics.com/modes/train/).

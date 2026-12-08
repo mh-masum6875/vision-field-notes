@@ -10,6 +10,8 @@ You can train a YOLO model without an NVIDIA card. The options are an Apple Sili
 
 The commands below follow the [Ultralytics training documentation](https://docs.ultralytics.com/modes/train/), read on 7 December 2026. I have not timed these options against each other, so you will find no speed claims here.
 
+![Decision diagram: Apple Silicon Mac uses device=mps, an AMD card on Linux uses ROCm with device=0, no suitable GPU means a Kaggle or Colab notebook, and a dataset check can run on the CPU.](img:train-yolo-without-nvidia-options.png "Four routes, depending on what you have.")
+
 ## Apple Silicon Mac
 
 Pass `mps` as the device:

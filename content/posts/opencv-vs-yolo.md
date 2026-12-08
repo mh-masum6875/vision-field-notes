@@ -22,6 +22,8 @@ YOLO ("You Only Look Once") is a family of object detection models. You give a m
 
 With the Ultralytics package, running a detector takes a few lines:
 
+![Pipeline of five stages: OpenCV reads and prepares frames, YOLO detects, a tracker assigns IDs, and OpenCV draws the result.](img:opencv-vs-yolo-roles.png "Who does what in a typical video pipeline.")
+
 ```python
 from ultralytics import YOLO
 

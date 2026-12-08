@@ -96,3 +96,5 @@ Store the selection method, thresholds and the list of kept frames with their so
 - Record the selection method and parameters.
 
 Next steps: [How Many Images Do You Need to Train an Object Detector?](post:how-many-images-do-you-need) and [Writing an Annotation Guide Labellers Can Follow](post:annotation-guide-labellers-can-follow).
+
+How densely to sample in the first place is covered in [choosing a frame sampling interval](post:choosing-a-frame-sampling-interval-for-datasets).

@@ -118,3 +118,5 @@ Always inspect the augmented images themselves. Ultralytics saves sample trainin
 - Compare one change at a time against a baseline.
 
 Next steps: put these settings into a full run with [Train YOLO on a Custom Dataset: A Step-by-Step Guide](post:train-yolo-on-a-custom-dataset), then check for overfitting with [How to Spot Overfitting in Object Detection](post:spotting-overfitting-in-detection).
+
+Primary reference: the [Ultralytics augmentation guide](https://docs.ultralytics.com/guides/yolo-data-augmentation/).

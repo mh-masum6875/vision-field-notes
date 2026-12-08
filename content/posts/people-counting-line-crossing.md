@@ -130,3 +130,7 @@ Also test with the frame rate you will actually use. If you skip frames to save 
 - Re-validate on every new camera position.
 
 Next steps: look at [Zone Intrusion and Dwell Time Alerts](post:zone-intrusion-and-dwell-time) for area-based rules, and [Reducing False Alarms in Production Video Analytics](post:reduce-false-alarms-in-production) for keeping counts and alerts trustworthy.
+
+New to this? The [beginner walkthrough for counting people](post:count-people-with-yolo-and-opencv-beginner-guide) covers the whole path.
+
+Primary reference: the [Ultralytics object counting guide](https://docs.ultralytics.com/guides/object-counting/).

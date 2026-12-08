@@ -82,3 +82,5 @@ Writing exposes what you do not understand. If you cannot explain why the second
 - Week 4: write it up. Along the way, read one function in the library you used, and note anything that looks wrong.
 
 Then do it again with a different problem. Skill in this field comes from the number of times you have been round that loop, not from the number of hours of video you have watched.
+
+For practice material, see [project ideas](post:computer-vision-project-ideas-for-beginners) and [books and courses](post:books-and-courses-for-computer-vision).

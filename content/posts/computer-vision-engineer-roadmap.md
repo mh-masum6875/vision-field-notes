@@ -132,3 +132,5 @@ A good book or course can give structure, but they do not replace projects. See 
 - One finished project per stage.
 
 Next steps: [how to improve your computer vision skills after the tutorials](post:improve-computer-vision-skills), [best books and courses for learning computer vision](post:books-and-courses-for-computer-vision), [building a portfolio that gets clients](post:computer-vision-portfolio-that-gets-clients).
+
+If you want something to build at each stage, pick from these [project ideas](post:computer-vision-project-ideas-for-beginners). Reading list: [books and courses](post:books-and-courses-for-computer-vision).

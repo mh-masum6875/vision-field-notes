@@ -190,3 +190,5 @@ A script cannot tell you that a box is in the wrong place or carries the wrong c
 - Run a format check, then look at drawn labels, before training.
 
 Next steps: train on the result with [Train YOLO on a Custom Dataset: A Step-by-Step Guide](post:train-yolo-on-a-custom-dataset), and estimate how much data you need in [How Many Images Do You Need to Train a Detector?](post:how-many-images-do-you-need).
+
+Primary reference: the [Ultralytics detection dataset format](https://docs.ultralytics.com/datasets/detect/).

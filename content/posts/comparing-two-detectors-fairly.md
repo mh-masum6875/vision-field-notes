@@ -100,3 +100,5 @@ Also compare cost. Measure speed and memory on the target hardware with the same
 - Compare at your operating point and on target hardware.
 
 Next steps: [Why Your Test Set Flatters You](post:why-your-test-set-flatters-you) and [Reproducible Training Runs](post:reproducible-training-runs).
+
+One setting that skews comparisons if only one side uses it is [test-time augmentation](post:test-time-augmentation-for-detection).

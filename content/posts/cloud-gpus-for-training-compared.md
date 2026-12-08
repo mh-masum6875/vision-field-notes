@@ -95,3 +95,5 @@ Compare by estimating your own hours of training per month at the current hourly
 - Delete data and disks when finished.
 
 Next steps: learn the workflow in [Train YOLO on a Custom Dataset: A Step-by-Step Guide](post:train-yolo-on-a-custom-dataset), and start with free resources via [Training on Google Colab: Limits and Workarounds](post:train-on-google-colab).
+
+Before renting anything, check whether [a Mac, an AMD card or a free notebook](post:train-yolo-without-an-nvidia-gpu) is enough.

@@ -113,3 +113,7 @@ Do not trust a demo video. Judge a detector with numbers on data it has not seen
 - Judge a model on unseen data from your real camera, not on a demo.
 
 Next steps: read [YOLOv5 vs YOLOv8 vs YOLO11](post:yolov5-vs-yolov8-vs-yolo11) to pick a version, and [IoU and Non-Maximum Suppression](post:iou-and-nms-explained) to understand the clean-up step.
+
+People often ask how this relates to OpenCV; [OpenCV vs YOLO](post:opencv-vs-yolo) answers that.
+
+Primary reference: the original [You Only Look Once paper](https://arxiv.org/abs/1506.02640) and the [Ultralytics model list](https://docs.ultralytics.com/models/).

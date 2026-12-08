@@ -157,3 +157,5 @@ For local environment setup outside containers, see [setting up a clean Python e
 ## Next steps
 
 Read [Setting Up a Clean Python Environment for Computer Vision](post:python-environment-for-computer-vision), then [Power, Cooling and Storage for a Reliable Edge AI Box](post:power-cooling-storage-edge-ai-box).
+
+Primary reference: Docker's [build best practices](https://docs.docker.com/build/building/best-practices/).

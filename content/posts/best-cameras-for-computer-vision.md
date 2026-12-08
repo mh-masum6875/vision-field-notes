@@ -136,3 +136,5 @@ In production video analytics, a common problem is trusting a short demo recorde
 ## Next steps
 
 Continue with [Reading RTSP Streams with OpenCV and FFmpeg](post:read-rtsp-streams-with-opencv), then [A Pre-Deployment Testing Checklist for Vision Models](post:pre-deployment-testing-checklist).
+
+Once the camera is up, [exposure, shutter speed and gain](post:exposure-shutter-speed-and-gain-for-detection) decide what the detector actually receives.

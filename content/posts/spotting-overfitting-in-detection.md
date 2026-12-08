@@ -134,3 +134,5 @@ Run through this after any training run:
 - Keep `best.pt`, use early stopping, and test on a camera the model has never seen.
 
 Next steps: learn how to read the metrics themselves in [mAP, Precision and Recall: How to Read Detection Results](post:map-precision-recall-explained), and see how to start from pretrained weights in [Fine-Tuning YOLO: Transfer Learning Explained](post:fine-tuning-yolo-transfer-learning).
+
+If the curves themselves are unfamiliar, start with [reading YOLO training curves](post:reading-yolo-training-curves).

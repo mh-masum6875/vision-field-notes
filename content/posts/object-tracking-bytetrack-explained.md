@@ -100,7 +100,7 @@ Tune on a short clip that contains your hard cases, and review it visually with 
 |---|---|
 | IDs break during short occlusions | Keep lost tracks longer |
 | Many short-lived ghost tracks | Raise the threshold to start a track |
-| Two nearby objects merge or swap | Stricter matching threshold, better detector |
+| Two nearby objects merge or swap | Stricter matching (in Ultralytics, lower `match_thresh`), better detector |
 | Tracks stay on after the object left | Shorten the lost-track buffer |
 | Detector misses objects for many frames | Fix the detector first (more data, better threshold) |
 

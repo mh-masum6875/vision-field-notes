@@ -24,9 +24,9 @@ Each stream usually has its own settings for resolution, frame rate, bitrate, co
 
 The model sees the frame resized to its input size. If the model input is 640 pixels wide, a 4K frame and a 720p frame both end up at 640 pixels wide. Above the model's input size, extra stream resolution adds decode cost and nothing else.
 
-![Left: bar chart of the height of a person who is 5 percent of the frame height, at the model input, for four stream resolutions. At a 640 input the person is 18 pixels tall for every stream. At a 1280 input the person is 18 pixels for the 640 by 360 stream and 36 pixels for 720p, 1080p and 4K. Right: megapixels per second to decode at 15 frames per second, from 3 for 640 by 360 to 124 for 4K.](img:main-stream-or-substream-for-analytics-resolution.png "Arithmetic, not a measurement. With a 640 input, a 640 by 360 substream gives the model exactly the same pixels as the 4K main stream, at about one fortieth of the decode work. Upscaling a small stream adds no detail.")
+![Left: bar chart of the height of a person who is 5 percent of the frame height, at the model input, for four stream resolutions. At a 640 input the person is 18 pixels tall for every stream. At a 1280 input the 640 by 360 stream gives only 18 pixels of real detail, even if upscaled and 36 pixels for 720p, 1080p and 4K. Right: megapixels per second to decode at 15 frames per second, from 3 for 640 by 360 to 124 for 4K.](img:main-stream-or-substream-for-analytics-resolution.png "Arithmetic, not a measurement. With a 640 input, a 640 by 360 substream gives the model exactly the same pixels as the 4K main stream, with one thirty-sixth of the pixels to decode. Upscaling a small stream adds no detail.")
 
-So the rule of thumb is: **the stream resolution only needs to exceed what the model input can use.** For a 640 model on a 16:9 camera, a stream around 640 pixels wide already provides everything the model will see. For a 1280 model, a 720p stream does.
+So the rule of thumb is: **the stream only needs to be as large as the model input can use.** For a 640 model on a 16:9 camera, a stream around 640 pixels wide already provides everything the model will see. For a 1280 model, a 720p stream does.
 
 There are exceptions:
 
@@ -77,3 +77,5 @@ Streams can be taken directly from the camera or re-streamed by the video record
 - Record stream settings per camera.
 
 Next steps: [Reading RTSP Streams with OpenCV and FFmpeg](post:read-rtsp-streams-with-opencv) and [Scaling Video Analytics to Hundreds of Camera Streams](post:scaling-to-hundreds-of-camera-streams).
+
+Primary reference: [Raspberry Pi processor documentation](https://www.raspberrypi.com/documentation/computers/processors.html), for what the Pi 5 decodes in hardware.

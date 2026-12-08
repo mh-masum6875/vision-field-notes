@@ -8,7 +8,7 @@ tags: [preprocessing, letterbox, deployment, onnx, debugging]
 
 A model validated at a good mAP is exported, wrapped in production code, and quietly performs worse. There is no error. Boxes still appear, mostly in the right places. But confidence is lower, small objects are missed, and some classes are confused. Very often the network is fine and the input is not: production code prepares frames slightly differently from the training pipeline.
 
-This article lists the mismatches that cause most of these losses and a simple test that catches all of them at once.
+This article lists the mismatches that cause most of these losses and a simple test that catches most code mismatches.
 
 ## Why small differences matter
 
@@ -43,7 +43,7 @@ A swapped model still detects many objects, because shape carries a lot of infor
 
 Training pipelines scale pixel values in a specific way. YOLO models typically expect values from 0 to 1 (pixel divided by 255). Many classification backbones expect ImageNet normalisation: subtract a per-channel mean and divide by a per-channel standard deviation. Feeding 0 to 255 to a model that expects 0 to 1, or skipping a mean subtraction, shifts every activation in the network.
 
-This one is usually dramatic, close to no detections at all, so it is found quickly. The subtler version is a second model in the pipeline, such as a classifier on detector crops, that expects a different normalisation from the detector.
+This one is usually dramatic, such as no detections or a flood of wrong ones, so it is found quickly. The subtler version is a second model in the pipeline, such as a classifier on detector crops, that expects a different normalisation from the detector.
 
 ## 5. Data type and layout
 
@@ -53,7 +53,7 @@ Exported models usually expect a float32 tensor in NCHW layout: batch, channels,
 
 Different resize methods (nearest, bilinear, area) give slightly different pixels. The effect is usually small, but not always: nearest-neighbour downscaling produces aliasing that can hurt small objects. Match the training pipeline's method if you can.
 
-Order matters for speed as well as accuracy. Resizing first and converting colour after is equivalent in output and much cheaper, because the conversion then runs on far fewer pixels. [Profiling a Python Vision Pipeline](post:profiling-a-python-vision-pipeline) shows the difference measured.
+Order matters for speed as well as accuracy. For a BGR to RGB swap, resizing first and converting after gives the same output and much cheaper, because the conversion then runs on far fewer pixels. [Profiling a Python Vision Pipeline](post:profiling-a-python-vision-pipeline) shows the difference measured.
 
 ## 7. Training data that does not look like production frames
 
@@ -64,7 +64,7 @@ Some mismatches come from the data, not the code:
 - **Resolution path.** Training frames extracted from the main stream, production running on the substream. See [Main Stream or Substream](post:main-stream-or-substream-for-analytics).
 - **Input size.** A model trained at 640 and run at 1280 sees objects at a scale it never learned. See [Input Resolution or Model Size](post:input-resolution-or-model-size).
 
-## The test that catches all of it
+## The test that catches most of them
 
 Take a handful of real images. Run each through the training (or validation) pipeline's pre-processing and save the exact tensor the model received. Run the same images through your production pre-processing and save that tensor too. Then compare:
 
@@ -77,7 +77,7 @@ print(a.shape, b.shape, a.dtype, b.dtype)
 print("max abs difference:", np.abs(a.astype(np.float32) - b.astype(np.float32)).max())
 ```
 
-Shape, dtype and values should match closely. Small differences from resize implementations are expected. Large differences, or differences concentrated in one channel or along the edges, point to one of the mismatches above.
+Shape, dtype and values should match closely. In Ultralytics, use `rect=False` when you make the reference for a fixed-size export. Small differences from resize implementations are expected. Large differences, or differences concentrated in one channel or along the edges, point to one of the mismatches above.
 
 Then compare outputs: run the reference model on the reference tensor and the exported model on the production tensor, and match the boxes. If tensors match but boxes do not, the problem is in the export or post-processing, not the input. [Export YOLO to ONNX and Run It with ONNX Runtime](post:export-yolo-to-onnx) covers checking an export.
 
@@ -94,3 +94,5 @@ Add this comparison to your automated tests, so a future refactor cannot reintro
 - Tensor comparison between training and production pre-processing in your tests.
 
 Next steps: [Export YOLO to ONNX and Run It with ONNX Runtime](post:export-yolo-to-onnx) and [Comparing Two Detectors Fairly](post:comparing-two-detectors-fairly).
+
+Primary reference: the [Ultralytics predict page](https://docs.ultralytics.com/modes/predict/).

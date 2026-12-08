@@ -1,18 +1,18 @@
 ---
-title: "Raspberry Pi AI Kit and Hailo Accelerators: Is It Worth It?"
-description: "Is the Raspberry Pi AI Kit with a Hailo accelerator worth it? What it changes for detection projects, the trade-offs, and when a plain CPU is enough."
+title: "Raspberry Pi AI HAT+ and AI Kit: Is Hailo Worth It?"
+description: "The Raspberry Pi AI Kit is discontinued and the AI HAT+ replaces it. What a Hailo accelerator changes, the trade-offs, and when a CPU is enough."
 category: "Edge Hardware and Deployment"
 date: 2026-10-24
 tags: [raspberry-pi, hailo, accelerator, edge-ai]
 ---
 
-A Raspberry Pi can run small object detectors on its CPU. An AI accelerator add-on promises much more throughput for a modest extra cost. The [Raspberry Pi AI Kit](aff:rpi_ai_kit) pairs a Hailo accelerator module with an M.2 connection for the Raspberry Pi 5. Is it worth buying? It depends on your workload, and on how much toolchain work you are willing to take on.
+A Raspberry Pi can run small object detectors on its CPU. An AI accelerator add-on promises much more throughput for a modest extra cost. Raspberry Pi first sold this as the AI Kit, a Hailo module on an M.2 board for the Raspberry Pi 5. The kit is [no longer in production](https://www.raspberrypi.com/documentation/accessories/ai-kit.html), and its replacement is the [AI HAT+](aff:rpi_ai_hat), with the Hailo chip built into the board. Is an accelerator worth buying? It depends on your workload, and on how much toolchain work you are willing to take on.
 
 This article explains what an accelerator changes, what it costs you in effort and how to decide. It does not quote frame rates, because they depend on the model, input size, pipeline and software version. Where speed matters, measure it with your own model.
 
-## What the kit is
+## What the hardware is
 
-At a high level, the AI Kit has two parts: an M.2 module with a Hailo neural network accelerator, and the hardware to connect it to the Pi 5's PCIe interface. The Raspberry Pi 5 is the board it is designed for. Check the current product page for exact specifications, supported models and software requirements, since these details are updated over time.
+An AI HAT+ is a Hailo neural network accelerator on a board that connects to the Pi 5's PCIe interface. The 13 TOPS version uses the same Hailo-8L chip class as the old AI Kit, and Raspberry Pi describes the two as functionally equivalent. There is also a 26 TOPS version. The advice here applies to an AI Kit you already own too. Check the current product page for exact specifications, supported models and software requirements, since these details are updated over time.
 
 The accelerator runs neural network inference. It does not replace the Pi's CPU. The CPU still handles the operating system, video decoding, your application logic, tracking, alerts and anything the accelerator does not support.
 
@@ -39,7 +39,7 @@ In practice, you typically:
 3. Use the vendor's compiler to parse, optimise, quantize (usually to INT8) and compile the model into a binary for the accelerator.
 4. Run it using the vendor's runtime and, on Raspberry Pi OS, the integration provided for the camera pipeline.
 
-Quantization is part of step 3, and that means calibration data and accuracy checks. See [INT8 quantization for detectors](post:int8-quantization-explained). The compiler may be designed for a different operating environment than your Pi, so check what the vendor currently recommends for the build step.
+Quantization is part of step 3, and that means calibration data and accuracy checks. See [INT8 quantization for detectors](post:int8-quantization-explained). Hailo's compiler does not run on the Pi: it needs a 64-bit x86 Linux computer, so compile there and copy the compiled file to the Pi ([Ultralytics Hailo guide](https://docs.ultralytics.com/integrations/hailo/)).
 
 ![Two toolchain lanes. CPU only: train and validate, export to ONNX, run with ONNX Runtime on the Pi CPU. With accelerator: train and validate, export to ONNX, then a highlighted vendor compiler step that parses, optimises, quantizes to INT8 and compiles using calibration images, then the vendor runtime on the accelerator.](img:raspberry-pi-ai-kit-hailo-toolchain.png "The accelerator path adds one step, the vendor compiler. That step only accepts supported layers and quantizes the model, so accuracy has to be checked again.")
 
@@ -110,7 +110,7 @@ If your needs go beyond that, for example many streams, multiple models in seque
 
 ## Verdict
 
-The AI Kit is worth it when the CPU is demonstrably the bottleneck and your model has a supported path. It is not worth it as a default upgrade for a simple single-camera project. Measure first, then decide.
+An AI HAT+ is worth it when the CPU is demonstrably the bottleneck and your model has a supported path. If you already own an AI Kit, keep using it. It is not worth it as a default upgrade for a simple single-camera project. Measure first, then decide.
 
 ## Checklist
 
@@ -125,3 +125,5 @@ The AI Kit is worth it when the CPU is demonstrably the bottleneck and your mode
 ## Next steps
 
 Read [Running YOLO on a Raspberry Pi 5](post:yolo-on-raspberry-pi-5), then [Power, Cooling and Storage for a Reliable Edge AI Box](post:power-cooling-storage-edge-ai-box).
+
+Primary reference: the [Raspberry Pi AI HAT+ documentation](https://www.raspberrypi.com/documentation/accessories/ai-hat-plus.html).

@@ -43,7 +43,7 @@ Which point of the bounding box you test changes behaviour a lot.
 | Point | Good for | Weakness |
 |---|---|---|
 | Bottom centre (feet) | People and vehicles on a floor or ground plane | Misleading if the box is cut off at the image bottom |
-| Box centre | Overhead cameras, items without a clear ground contact | Tall objects appear in the zone before their feet are |
+| Box centre | Overhead cameras, items without a clear ground contact | For tall objects the centre is far above the feet, so it can be inside when the feet are outside, or the other way round |
 | Any overlap with the zone | Strict safety areas where touching is enough | More false triggers from boxes grazing the edge |
 | Fraction of box area inside | Large objects, partial entry | Needs a threshold and more computation |
 
@@ -79,9 +79,11 @@ def update_dwell(tid, is_inside, now=None):
     return 0.0
 ```
 
+This short version never removes a track that simply disappears, and a reused ID would inherit the old time. Also store when each ID was last seen, and delete its timer after a few seconds without it.
+
 When the returned duration exceeds the limit, raise the alert once, then suppress repeats for that track (see [Designing Alert Rules: Schedules, Cooldowns and Escalation](post:designing-alert-rules)).
 
-Use video timestamps or a monotonic clock for durations, not frame counts, unless your frame rate is fixed and known. A pipeline that drops frames under load would otherwise stretch time. Using wall time, however, has its own problem when you process recorded files faster than real time. For file testing, derive time from the frame index and the video's frame rate.
+Use video timestamps or a monotonic clock for durations, not frame counts, unless your frame rate is fixed and known. If frames are dropped under load, a frame count shows less time than really passed, so alerts come late. Using wall time, however, has its own problem when you process recorded files faster than real time. For file testing, derive time from the frame index and the video's frame rate.
 
 ## Edge cases that cause most bugs
 

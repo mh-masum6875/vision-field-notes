@@ -29,10 +29,10 @@ for i, (a, b) in enumerate(zip(v640, v1280)):
     ax.text(a + 0.4, i - 0.19, f"{a:.0f} px", va="center", fontsize=10.5)
     ax.text(b + 0.4, i + 0.19, f"{b:.0f} px", va="center", fontsize=10.5)
 ax.set_yticks(y); ax.set_yticklabels([s[0] for s in streams]); ax.invert_yaxis()
-ax.set_xlabel("height of the person at the model input (px)")
-ax.set_xlim(0, 42)
+ax.set_xlabel("real pixels of person height at the model input")
+ax.set_xlim(0, 58)
 ax.grid(axis="y", visible=False)
-ax.legend(loc="lower right", fontsize=10.5)
+ax.legend(loc="upper right", fontsize=10.5)
 ax.set_title("Person 5% of frame height", loc="left", fontsize=13)
 
 ax = axes[1]

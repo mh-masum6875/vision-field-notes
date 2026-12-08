@@ -71,7 +71,7 @@ yolo export model=best.pt format=engine quantize=8 data=data.yaml         # INT8
 
 Older guides use `half=True` and `int8=True`; the current documentation marks both as deprecated.
 
-This produces a `.engine` file you can load again with `YOLO("best.engine")`. The export needs TensorRT installed in your environment, and it needs an NVIDIA GPU. On Jetson, TensorRT comes with JetPack, so you usually do not install it separately.
+This produces a `.engine` file you can load again with `YOLO("best.engine")`. The export needs TensorRT (on Linux, Ultralytics installs the Python package on first export if it is missing; on Windows, install it yourself), and it needs an NVIDIA GPU. On Jetson, TensorRT comes with JetPack, so you usually do not install it separately.
 
 Other export arguments exist, such as `data` for INT8 calibration, `dynamic`, `batch` and `workspace`. Names and defaults can change between versions, so check the current Ultralytics export documentation instead of copying flags from old posts.
 
@@ -82,7 +82,7 @@ You can also use NVIDIA's `trtexec` command-line tool, which ships with TensorRT
 From the [Ultralytics TensorRT page](https://docs.ultralytics.com/integrations/tensorrt/), as read on 7 December 2026:
 
 - Run the export on the Jetson itself, so the engine matches the TensorRT version that came with JetPack. Rebuild after a JetPack upgrade.
-- On JetPack 6 with TensorRT 10.3.0, INT8 export with `nms=True` fails. Check the page before planning around INT8 on that combination.
+- On JetPack 6 with TensorRT 10.3.0, INT8 export with `nms=True` fails. The [Jetson guide](https://docs.ultralytics.com/guides/nvidia-jetson/) says upgrading to TensorRT 10.7.0 or newer fixes it.
 
 ## Precision modes
 
@@ -94,7 +94,7 @@ From the [Ultralytics TensorRT page](https://docs.ultralytics.com/integrations/t
 
 FP16 is the easy win. Most detectors lose very little accuracy, and the speed and memory benefit is usually clear. Still, verify on your own data.
 
-INT8 needs more care. TensorRT must learn the value ranges of activations, which it does using a calibration dataset: a few hundred representative images is a common starting point, but check the guidance for your tool. If the calibration images do not look like production images, accuracy can drop in ways that a headline metric hides. The details are in [INT8 quantization for detectors](post:int8-quantization-explained).
+INT8 needs more care. TensorRT needs the value ranges of activations, which are measured on a calibration dataset. In TensorRT 10 the engine builder does this; in TensorRT 11 you quantize the model first, for example with NVIDIA Model Optimizer. Ultralytics says NVIDIA recommends at least 500 representative images, and the export warns below 300 ([TensorRT page](https://docs.ultralytics.com/integrations/tensorrt/)). If the calibration images do not look like production images, accuracy can drop in ways that a headline metric hides. The details are in [INT8 quantization for detectors](post:int8-quantization-explained).
 
 ## Portability limits
 

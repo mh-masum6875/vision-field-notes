@@ -72,7 +72,7 @@ def sweep(scores, is_tp, n_real, thresholds):
         keep = scores >= t
         tp = int(is_tp[keep].sum())
         fp = int(keep.sum()) - tp
-        precision = tp / max(tp + fp, 1)
+        precision = tp / (tp + fp) if tp + fp else float("nan")  # nan: nothing was kept
         recall = tp / max(n_real, 1)
         print(f"{t:.2f}  precision={precision:.2f}  recall={recall:.2f}")
 ```
@@ -110,7 +110,7 @@ Set the base threshold in `predict` below your lowest per-class value, and then 
 
 If you cannot reach acceptable precision at acceptable recall, change the approach rather than pushing the threshold further.
 
-- **Improve the data.** False alarms often come from a few repeating patterns: a poster that looks like a person, a reflection, a shadow. Collect those frames, label them as background (images with no objects of that class), and retrain. This is usually the most effective fix.
+- **Improve the data.** False alarms often come from a few repeating patterns: a poster that looks like a person, a reflection, a shadow. Collect those frames, add them to training with no box on the false object (label any real objects as usual; a frame with no objects at all is a background image), and retrain. This is usually the most effective fix.
 - **Check the labels.** Missing or inconsistent labels make correct detections count as errors and bad ones look fine. See [Annotation Mistakes That Quietly Ruin Your Model](post:annotation-mistakes-that-hurt-models).
 - **Add temporal logic.** A single frame is noisy. Requiring a detection to persist for several frames, or using tracking, removes flickers. This often helps more than the threshold itself.
 - **Mask irrelevant areas.** Ignore regions where an object can never appear or where it does not matter.

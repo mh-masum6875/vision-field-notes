@@ -72,9 +72,9 @@ A sensible approach: try full fine-tuning first as a baseline. If you see signs 
 Fine-tuning generally uses gentler updates than training from scratch, because the weights are already good and large steps can damage them.
 
 - Ultralytics has sensible defaults for the learning rate, warm-up and optimiser. Start with them. Changing the learning rate is a later tuning step, not a first move.
-- If training is unstable early, with loss spiking or exploding, lower the initial learning rate.
+- If training is unstable early, with loss spiking or exploding, name an optimiser and set a lower rate together, for example `optimizer="AdamW", lr0=0.0005`. With the default `optimizer="auto"`, Ultralytics ignores `lr0`.
 - If progress is very slow and loss barely moves, you can try a somewhat higher rate, but check the data first.
-- Use enough epochs for validation to plateau, and stop when it stops improving. The `patience` setting supports early stopping. Longer is not better once validation turns. See [How to Spot Overfitting in Object Detection](post:spotting-overfitting-in-detection).
+- Use enough epochs for validation to plateau, and stop when it stops improving. The `patience` setting stops training early. Its default is 100 epochs, so set a smaller value for short runs, for example `patience=20`. Longer is not better once validation turns. See [How to Spot Overfitting in Object Detection](post:spotting-overfitting-in-detection).
 
 Warm-up epochs at the start gradually raise the learning rate and help avoid early damage to pretrained weights. This is a default behaviour in Ultralytics; check the docs for current settings.
 
@@ -116,9 +116,11 @@ Keep a stable validation set that spans old and new conditions, so you can see i
 - Check the model licence for your use.
 - Run a default-settings baseline before tuning anything.
 - Freeze early layers only when data is small, and test whether it helps.
-- Keep the learning rate near defaults; lower it if training is unstable.
+- Start with the default learning rate. To change it, also name an optimiser, or `lr0` is ignored.
 - Stop on validation plateau and keep `best.pt`.
 - When updating, combine old and new data and keep a stable validation set.
 - Remember that fine-tuning cannot fix bad labels or leaked validation.
 
 Next steps: put this into practice with [Train YOLO on a Custom Dataset: A Step-by-Step Guide](post:train-yolo-on-a-custom-dataset), and check the result with [mAP, Precision and Recall: How to Read Detection Results](post:map-precision-recall-explained).
+
+Primary reference: the [Ultralytics training page](https://docs.ultralytics.com/modes/train/).

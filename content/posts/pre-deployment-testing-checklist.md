@@ -53,7 +53,7 @@ Testing empty scenes deserves emphasis. Many false alarms come from long periods
 
 ## 4. Test performance under real load
 
-- **Latency.** Measure end to end, from frame capture to alert, not only model time. Include warm-up and use enough frames. The method is in [measuring FPS and latency correctly](post:measuring-fps-and-latency-correctly).
+- **Latency.** Measure end to end, from frame capture to alert, not only model time. Run a few warm-up frames first, leave them out of the timing, then measure enough frames. The method is in [measuring FPS and latency correctly](post:measuring-fps-and-latency-correctly).
 - **Throughput.** Run all the streams you plan to run at once, on the real hardware, for a long period. One stream working says nothing about twenty. See [scaling video analytics to hundreds of camera streams](post:scaling-to-hundreds-of-camera-streams) for what changes with scale.
 - **Resources.** Watch CPU, GPU, memory and temperature over hours. Memory that grows slowly is a leak, and it will crash the service eventually. On small devices, check for thermal throttling. See [power, cooling and storage for an edge AI box](post:power-cooling-storage-edge-ai-box).
 - **Soak test.** Leave it running for a day or more. Many problems only show up over time.
@@ -117,3 +117,5 @@ Write a short note for the people who will use the system: what it detects, what
 - Staged rollout with a shadow period if possible.
 
 Next steps: [reducing false alarms in production video analytics](post:reduce-false-alarms-in-production), [measuring FPS and latency correctly](post:measuring-fps-and-latency-correctly).
+
+Further reading: Google's [ML Test Score rubric](https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/) for production readiness.

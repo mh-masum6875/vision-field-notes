@@ -40,7 +40,7 @@ Most of the value comes from the input list. Metrics are easy to keep, because t
 
 ### TensorBoard
 
-TensorBoard reads log files from a folder and shows curves in a browser. It is free and open source, and it works offline. With PyTorch you can write scalars like this:
+TensorBoard reads log files from a folder and shows curves in a browser. It is free and open source, and it works offline. Install it with `pip install tensorboard`, then write scalars from PyTorch like this:
 
 ```python
 from torch.utils.tensorboard import SummaryWriter
@@ -59,7 +59,7 @@ Strengths: simple, local, no account, widely supported. Weaknesses: it is a view
 Weights & Biases (often called W&B) is a hosted service. You log settings and metrics from your code, and it stores them online with a comparison interface.
 
 ```python
-import wandb
+import wandb  # run `pip install wandb` and `wandb login` once first
 
 run = wandb.init(project="helmet-detector", config={"imgsz": 640, "epochs": 100})
 wandb.log({"val/map50": 0.0})
@@ -79,7 +79,7 @@ mlflow.set_experiment("helmet-detector")
 with mlflow.start_run():
     mlflow.log_param("imgsz", 640)
     mlflow.log_metric("map50", 0.0)
-    mlflow.log_artifact("runs/exp1/weights/best.pt")
+    mlflow.log_artifact("runs/detect/train/weights/best.pt")  # change to your run's weights file
 ```
 
 Run `mlflow ui` to browse results locally.
@@ -101,7 +101,7 @@ Do not let the choice slow you down. Any one of them beats no tracking. You can 
 
 Ultralytics already saves useful output for each run: a `results.csv` with per-epoch metrics, the training curves as images, a copy of the arguments used, and the weights. For many solo projects, keeping these run folders organised and named well is a good start.
 
-Ultralytics also has built-in integrations with some logging tools. Which ones are available, and how to turn them on, depends on your installed version, so check the Ultralytics documentation for your version rather than relying on memory. When an integration exists, you often only need to install the tool and log in; training then reports to it automatically.
+Ultralytics also has built-in integrations with some logging tools. Which ones are available, and how to turn them on, depends on your installed version, so check the Ultralytics documentation for your version rather than relying on memory. Some work as soon as the tool is installed, such as MLflow. Others are off by default: for W&B, install it, run `wandb login`, then `yolo settings wandb=True`; for TensorBoard, run `yolo settings tensorboard=True`.
 
 ## A tracking routine that works without any tool
 
@@ -135,3 +135,5 @@ This costs a few minutes per run and saves hours later.
 - Change one variable at a time, and repeat comparisons that matter.
 
 Next steps: [train YOLO on a custom dataset](post:train-yolo-on-a-custom-dataset), [fine-tuning YOLO and transfer learning](post:fine-tuning-yolo-transfer-learning).
+
+Primary references: [PyTorch TensorBoard docs](https://docs.pytorch.org/docs/2.15/tensorboard.html) and the Ultralytics [MLflow](https://docs.ultralytics.com/integrations/mlflow/) and [W&B](https://docs.ultralytics.com/integrations/weights-biases/) pages.

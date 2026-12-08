@@ -63,7 +63,7 @@ The key idea is that most real projects do not need every frame. A person walkin
 
 For a Pi, choose the smallest model that works, use a modest input size and export to a CPU-friendly format such as ONNX. The article on [running YOLO on a Raspberry Pi 5](post:yolo-on-raspberry-pi-5) covers that workflow in detail.
 
-If you want more speed without leaving the Pi, an accelerator add-on is an option. The [Raspberry Pi AI Kit](aff:rpi_ai_kit) adds a Hailo accelerator. That changes the picture, but it also changes the toolchain, because models must be compiled for the accelerator. See [Raspberry Pi AI Kit and Hailo accelerators](post:raspberry-pi-ai-kit-hailo) for the trade-offs.
+If you want more speed without leaving the Pi, an accelerator add-on is an option. The [Raspberry Pi AI HAT+](aff:rpi_ai_hat) adds a Hailo accelerator (it replaces the discontinued AI Kit). That changes the picture, but it also changes the toolchain, because models must be compiled for the accelerator. See [Raspberry Pi AI Kit and Hailo accelerators](post:raspberry-pi-ai-kit-hailo) for the trade-offs.
 
 ## When a Jetson Orin Nano is the better choice
 

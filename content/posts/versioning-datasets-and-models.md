@@ -106,3 +106,5 @@ You do not need a full MLOps platform to do this. A manifest file, labels in Git
 - A deployment log of model and thresholds per camera over time.
 
 Next steps: [Reproducible Training Runs](post:reproducible-training-runs) and [Git LFS, DVC or Object Storage](post:large-files-git-lfs-dvc-object-storage).
+
+Primary reference: DVC's guide to [versioning data and models](https://doc.dvc.org/use-cases/versioning-data-and-models).

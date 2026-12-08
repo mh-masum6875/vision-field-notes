@@ -2,7 +2,7 @@
 title: "MongoDB Atlas for Students: $50 Credit and How to Use It in a CV Project"
 description: "What the GitHub Student Developer Pack offers from MongoDB Atlas, how to claim it, and a simple way to store counts and alerts from a computer vision project without storing video."
 category: "AI Tools"
-date: 2026-12-24
+date: 2026-12-10
 tags: [mongodb-atlas, github-student-pack, database, free-ai-tools, students, data-storage]
 ---
 

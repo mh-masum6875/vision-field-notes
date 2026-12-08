@@ -2,7 +2,7 @@
 title: "GitHub Codespaces for Students: Free Cloud Coding for AI Projects"
 description: "What GitHub Codespaces is, how students get Pro-level access through the Student Developer Pack, and how to run a YOLO or OpenCV project in the browser when your laptop is too weak."
 category: "AI Tools"
-date: 2026-12-23
+date: 2026-12-09
 tags: [github-codespaces, github-student-pack, cloud-ide, free-ai-tools, students, python]
 ---
 

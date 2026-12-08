@@ -2,7 +2,7 @@
 title: "YOLO Object Detection in Python: A Beginner Tutorial"
 description: "Run YOLO object detection in Python with Ultralytics: install, load yolo11n.pt, detect on images, video and webcam, read boxes, filter people, fix common errors."
 category: "YOLO and Detection Basics"
-date: 2026-12-24
+date: 2026-12-10
 tags: [yolo, ultralytics, python, beginner, object-detection, yolo11]
 ---
 

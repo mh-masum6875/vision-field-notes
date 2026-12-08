@@ -2,7 +2,7 @@
 title: "Computer Vision Glossary for Beginners: 30 Terms in Plain English"
 description: "A plain-English glossary of 30 computer vision terms: detection, tracking, confidence, IoU, mAP, NMS, ONNX, FPS and more, each explained in one or two sentences with links to deeper guides."
 category: "Computer Vision Basics"
-date: 2027-02-03
+date: 2027-01-20
 tags: [glossary, computer-vision, beginners, yolo, object-detection, tracking]
 ---
 

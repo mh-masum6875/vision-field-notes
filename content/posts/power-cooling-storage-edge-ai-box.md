@@ -29,7 +29,7 @@ On Raspberry Pi OS you can check throttling and under-voltage flags with `vcgenc
 
 ### Power loss
 
-Sudden power loss is the most common cause of file system corruption. Options to reduce risk:
+Sudden power loss is a common cause of file system corruption. Options to reduce risk:
 
 - Use a UPS or a battery-backed supply for important installations.
 - Reduce writes so there is less to corrupt (see storage below).
@@ -149,3 +149,5 @@ Before you ship a box, run it for several days under realistic load in the enclo
 Continue with [Dockerize a Computer Vision App for Edge and Cloud](post:dockerize-a-computer-vision-app), then [A Pre-Deployment Testing Checklist for Vision Models](post:pre-deployment-testing-checklist).
 
 For the electrical side, see [sizing the power supply](post:size-a-power-supply-for-an-edge-ai-device).
+
+Primary reference: the [Raspberry Pi hardware documentation](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html), for power and thermal limits.

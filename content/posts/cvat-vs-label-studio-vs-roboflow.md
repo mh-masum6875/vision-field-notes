@@ -38,7 +38,7 @@ Weaknesses:
 
 - Self-hosting means you maintain it: containers, storage, backups, upgrades.
 - The interface is dense. New labellers need a short introduction.
-- It is focused on vision. If you also need to label text or audio, look elsewhere.
+- It is built mainly for vision. It now handles audio too, but if you need to label text, look elsewhere.
 
 CVAT fits best when your data is video, you want control over where data lives, and you have someone comfortable running a Docker deployment.
 
@@ -75,11 +75,11 @@ Strengths:
 Weaknesses:
 
 - It is a hosted service, so your images are uploaded to a third party. This may rule it out for private or regulated footage.
-- Free plans have limits and often require datasets to be public. Read the current plan terms before uploading anything sensitive.
+- The free tier has limited monthly credits, and new projects on it start as public unless you click "Private" when you create them. New workspaces also have a data licensing and model training setting for private projects that is on by default; turn it off in the project settings if you do not want that ([Roboflow billing docs](https://docs.roboflow.com/platform/billing-and-plans.md), read 8 December 2026). Read the current terms before uploading anything sensitive.
 - Cost grows with usage and team size. Check the current pricing.
 - Building your pipeline around a platform creates some lock-in, although exports reduce it.
 
-Roboflow fits best for small projects, quick prototypes and people who want to avoid running infrastructure. If you prefer a hosted option, you could also try a [hosted annotation platform](aff:annotation_tool) and compare it with the others on a small pilot batch.
+Roboflow fits best for small projects, quick prototypes and people who want to avoid running infrastructure.
 
 ![Diagram. A dashed boundary labelled Your network contains cameras and image storage, CVAT self-hosted, Label Studio self-hosted and a training machine, with arrows between them that stay inside. An orange line leaves the boundary from the image storage to Roboflow, a hosted service outside, labelled images are uploaded to a third party.](img:cvat-vs-label-studio-vs-roboflow-data-location.png "With a self-hosted tool the footage, the labels and the training all stay inside your network. A hosted tool needs the images uploaded first, so check the plan terms before sending private footage.")
 
@@ -101,11 +101,11 @@ Ask these questions in order:
 
 1. **Can the images leave your network?** If not, you need CVAT or Label Studio self-hosted.
 2. **Is the data mostly video?** If yes, test CVAT's keyframe interpolation first.
-3. **Do you need more than boxes on images?** If yes, look at Label Studio.
+3. **Do you need to label text or time series, or mix data types on one screen?** If yes, look at Label Studio.
 4. **Do you have no one to run servers?** A hosted tool saves you that work.
 5. **How many labellers?** For one person, almost any tool works. For a team, test the review and assignment workflow before choosing.
 
-![Flowchart of four questions in a column. 1: can the images leave your network? No leads to self-host CVAT or Label Studio. Yes leads to 2: is the data mostly video? Yes leads to pilot CVAT first. No leads to 3: do you need more than boxes on images? Yes leads to Label Studio. No leads to 4: is there no one to run servers? Yes leads to a hosted tool such as Roboflow. No leads to: any of the three can work, pilot two on 100 images.](img:cvat-vs-label-studio-vs-roboflow-decision-flow.png "Work down the questions in order. Privacy comes first because it rules tools out outright; the later questions only change which tool to pilot first.")
+![Flowchart of four questions in a column. 1: can the images leave your network? No leads to self-host CVAT or Label Studio. Yes leads to 2: is the data mostly video? Yes leads to pilot CVAT first. No leads to 3: do you need text, time series or mixed data types? Yes leads to Label Studio. No leads to 4: is there no one to run servers? Yes leads to a hosted tool such as Roboflow. No leads to: any of the three can work, pilot two on 100 images.](img:cvat-vs-label-studio-vs-roboflow-decision-flow.png "Work down the questions in order. Privacy comes first because it rules tools out outright; the later questions only change which tool to pilot first.")
 
 The best test is a pilot. Take 100 images, label them in two tools, and record how long each takes and how easy export is. Then do a trial training run on the exported data to confirm the format loads without conversion bugs.
 
@@ -131,3 +131,5 @@ Loose boxes and inconsistent classes cost more accuracy than any difference betw
 - Set up a review step and back up annotations.
 
 Next steps: read [How Many Images Do You Need to Train an Object Detector?](post:how-many-images-do-you-need) to plan the labelling effort, then [Train YOLO on a Custom Dataset: A Step-by-Step Guide](post:train-yolo-on-a-custom-dataset).
+
+Primary reference: the [CVAT documentation overview](https://docs.cvat.ai/docs/getting_started/overview/).

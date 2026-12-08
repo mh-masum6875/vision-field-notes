@@ -13,7 +13,7 @@ plan = np.array([[2, 2, 2, 2], [2, 1, 2, 0], [2, 2, 2, 2], [1, 0, 2, 2],
 colors = {2: GOOD, 1: WARN, 0: CRIT}
 labels = {2: "covered", 1: "one short clip", 0: "missing"}
 fig, ax = plt.subplots(figsize=(10.5, 5.6))
-ax.set_xlim(-3.6, len(cols)); ax.set_ylim(len(rows), -1.1); ax.axis("off")
+ax.set_xlim(-3.6, len(cols)); ax.set_ylim(len(rows), -1.8); ax.axis("off")
 for i, rlab in enumerate(rows):
     ax.text(-0.15, i + 0.5, rlab, ha="right", va="center", fontsize=11.5, color=INK2)
     for j in range(len(cols)):
@@ -23,6 +23,6 @@ for i, rlab in enumerate(rows):
         ax.text(j + 0.5, i + 0.5, labels[v], ha="center", va="center", fontsize=9.5, color=INK)
 for j, c in enumerate(cols):
     ax.text(j + 0.5, -0.1, c, ha="center", va="bottom", fontsize=11, color=INK)
-ax.text(-3.6, -1.0, "Plan the replay set as a grid, then fill the gaps (example plan)", fontsize=14,
+ax.text(-3.6, -1.6, "Plan the replay set as a grid, then fill the gaps (example plan)", fontsize=14,
         weight="bold", va="center")
 save(fig, f"{SLUG}-coverage-grid.png")

@@ -66,7 +66,7 @@ for s, l in zip(*runs(above)):
 for s, l in zip(*runs(sustained)):
     ax.axvspan(t[s], t[min(s + l, N - 1)], color=GOOD, alpha=0.45, lw=0, zorder=4)
 ax.set_ylabel("wrist height above shoulder")
-ax.set_ylim(-0.95, 0.75)
+ax.set_ylim(-1.4, 0.75)
 ax.set_title(f"“alert when the wrist is above the shoulder”  →  "
              f"{naive_alerts} alerts, of which 1 is real",
              fontsize=13, loc="left", color=CRIT)
@@ -76,7 +76,7 @@ ax = axs[1]
 ax.plot(t, conf, color=C[0], lw=1.8)
 ax.axhline(0.5, color=CRIT, lw=1.6, ls="--")
 ax.fill_between(t, 0, 1, where=conf < 0.5, color=CRIT, alpha=0.13, lw=0)
-ax.text(6.2, 0.70, "arm occluded:\nthe model is guessing", ha="center", fontsize=10.8,
+ax.text(6.2, 0.62, "arm occluded:\nthe model is guessing", ha="center", fontsize=10.8,
         color=CRIT, weight="bold", linespacing=1.3)
 ax.set_ylabel("keypoint\nconfidence")
 ax.set_xlabel("time (seconds)")

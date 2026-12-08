@@ -12,10 +12,10 @@ def box(ax, x, y, w, h, color):
 
 
 layers = [
-    ("Remote monitoring", "device stopped reporting, or keeps restarting", "a person: remote fix or site visit", C[1]),
-    ("Application health check", "frames flowing, inference running, queues short", "restart the pipeline", C[6]),
-    ("Service manager (systemd)", "process exited or stopped sending heartbeats", "restart the service, with limits", C[0]),
-    ("Hardware watchdog", "operating system hung, nothing else can run", "reboot the board", C[2]),
+    ("Remote monitoring", "device stopped reporting,\nor keeps restarting", "a person: remote fix\nor site visit", C[1]),
+    ("Application health check", "loops turning, inference\nrunning, queues short", "restart the pipeline", C[6]),
+    ("Service manager (systemd)", "process exited or stopped\nsending heartbeats", "restart the service,\nwith limits", C[0]),
+    ("Hardware watchdog", "operating system hung,\nnothing else can run", "reboot the board", C[2]),
 ]
 fig, ax = plt.subplots(figsize=(11.5, 5.4))
 ax.set_xlim(0, 11.5); ax.set_ylim(0, 5.5); ax.axis("off")

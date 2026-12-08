@@ -47,11 +47,11 @@ Clients think in events, alerts and days, not in boxes and IoU thresholds. Trans
 |---|---|
 | Recall 0.93 | 41 of 44 entries detected |
 | Precision 0.87 | About 1 in 8 alerts is false |
-| False positive rate per frame | 1.5 false alerts per camera per day |
+| False positives on frames | 1.5 false alerts per camera per day |
 | Latency p95 1.8 s | Alerts arrive within 2 seconds in 95% of cases |
 | mAP50-95 0.61 | (appendix only) |
 
-Event-level numbers are the natural fit; [Measuring Video Analytics by Events, Not Frames](post:evaluate-video-analytics-by-events) explains how to compute them. Give counts alongside percentages. "93%" invites the question "of how many?"; "41 of 44" answers it.
+Count false alerts directly; do not calculate them from the rate of wrong frames. Event-level numbers are the natural fit; [Measuring Video Analytics by Events, Not Frames](post:evaluate-video-analytics-by-events) explains how to compute them. Give counts alongside percentages. "93%" invites the question "of how many?"; "41 of 44" answers it.
 
 ### 4. Pictures of real cases
 
@@ -73,7 +73,7 @@ Everything else: model version, thresholds, dataset versions, full metrics, per-
 
 **Be consistent.** Use the same numbers in the summary, the body and the appendix. A summary that says 93% and an appendix that says 0.91 (because one is event recall and the other frame recall) makes readers doubt both. If there are two measures, name them differently and explain once.
 
-**Show uncertainty without hiding behind it.** With 44 events, one more or one fewer miss changes recall by more than two points. Say so in one sentence: "With 44 events, this figure could reasonably vary by several points on different footage." Do not bury the reader in confidence intervals.
+**Show uncertainty without hiding behind it.** With 44 events, one more or one fewer miss changes recall by more than two points. Say so in one sentence: "With only 44 events, the true figure could easily be 10 points lower or a few points higher." Do not bury the reader in confidence intervals.
 
 **Report what went wrong.** If an earlier version had problems that were fixed, say so briefly. If the test found a fault in the setup, such as a camera clock that was wrong, include it.
 
@@ -105,3 +105,5 @@ Before sending, give the first page to someone outside the project and ask them 
 - Keep numbers consistent across the document.
 
 Next steps: [Handover Documentation for a Computer Vision System](post:handover-documentation-for-cv-systems) and [Running a Pilot Deployment](post:running-a-pilot-deployment).
+
+Primary reference: the NIST handbook on [confidence intervals for a proportion](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm).

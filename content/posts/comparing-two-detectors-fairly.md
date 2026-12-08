@@ -46,13 +46,14 @@ A practical method is the paired bootstrap:
 2. Draw a random sample of images, with replacement, of the same size as the test set.
 3. Compute the metric for both models on that sample, and the difference.
 4. Repeat a thousand times or more.
-5. Look at the spread of the differences. If most of them are above zero, model B is probably better; if the spread straddles zero, you cannot tell.
+5. Look at the spread of the differences. If the whole 95% interval is above zero, model B is better on this kind of data; if the interval includes zero, you cannot tell.
 
 ```python
 import numpy as np
 
 def paired_bootstrap(metric, per_image_a, per_image_b, n_boot=2000, seed=0):
     """metric(list_of_per_image_results) -> float. Returns the 2.5, 50 and 97.5 percentiles of B - A."""
+    assert len(per_image_a) == len(per_image_b)
     rng = np.random.default_rng(seed)
     n = len(per_image_a)
     diffs = []
@@ -62,7 +63,7 @@ def paired_bootstrap(metric, per_image_a, per_image_b, n_boot=2000, seed=0):
     return np.percentile(diffs, [2.5, 50, 97.5])
 ```
 
-Here `metric` can be recall at your operating threshold, a count error, or mAP computed with your own evaluation code. Resample whole images, or better, whole clips or cameras if the test set comes from video, because neighbouring frames are not independent.
+Your metric must handle a resample with no objects of the class. Here `metric` can be recall at your operating threshold, a count error, or mAP computed with your own evaluation code. Resample whole images, or better, whole clips or cameras if the test set comes from video, because neighbouring frames are not independent.
 
 ## Noise from training
 
@@ -102,3 +103,5 @@ Also compare cost. Measure speed and memory on the target hardware with the same
 Next steps: [Why Your Test Set Flatters You](post:why-your-test-set-flatters-you) and [Reproducible Training Runs](post:reproducible-training-runs).
 
 One setting that skews comparisons if only one side uses it is [test-time augmentation](post:test-time-augmentation-for-detection).
+
+Primary reference: SciPy's [bootstrap documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html), which also covers paired data.

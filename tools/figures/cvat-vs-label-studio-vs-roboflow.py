@@ -39,7 +39,7 @@ def decision_flow():
     qs = [
         (8.0, "1. Can the images leave\nyour network?", "No", "Self-host CVAT or\nLabel Studio"),
         (6.0, "2. Is the data mostly video?", "Yes", "Pilot CVAT first\n(keyframe interpolation)"),
-        (4.0, "3. Do you need more than\nboxes on images?", "Yes", "Look at Label Studio\n(custom interfaces)"),
+        (4.0, "3. Do you need text, time\nseries or mixed data?", "Yes", "Look at Label Studio\n(custom interfaces)"),
         (2.0, "4. Is there no one to\nrun servers?", "Yes", "A hosted tool such as\nRoboflow saves that work"),
     ]
     for y, q, side, out in qs:
@@ -77,7 +77,7 @@ def data_location():
     ax.annotate("", xy=(8.55, 3.9), xytext=(8.55, 4.47),
                 arrowprops=dict(arrowstyle="-|>", color=C[1], lw=1.8, mutation_scale=16))
     ax.text(8.55, 5.0, "images are uploaded\nto a third party", fontsize=12, color=INK, ha="center", va="center")
-    ax.text(8.55, 1.95, "Check plan terms:\nfree plans may make\ndatasets public", fontsize=12, color=INK2,
+    ax.text(8.55, 1.95, "Check plan terms:\nfree projects may\nstart as public", fontsize=12, color=INK2,
             ha="center", va="top")
     ax.text(5.0, 5.7, "Self-hosting keeps footage inside; a hosted tool means uploading it",
             ha="center", va="center", fontsize=14, fontweight="bold")

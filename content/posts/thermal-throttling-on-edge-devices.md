@@ -46,7 +46,7 @@ vcgencmd get_throttled
 | 3 | Soft temperature limit active now |
 | 16 to 19 | The same four conditions, but "has occurred since boot" |
 
-A value of `0x0` means none of these has happened. A value like `0x80000` means the soft temperature limit was hit at some point since boot, even if it is not active now. Log this value periodically; the "has occurred" bits are what catch an episode that happened at 3 p.m. while nobody was watching.
+A value of `0x0` means none of these has happened. A value like `0x40000` means the board was throttled at some point since boot, even if it is not throttled now. Log this value periodically; the "has occurred" bits are what catch an episode that happened at 3 p.m. while nobody was watching.
 
 Note that under-voltage also causes throttling. A weak power supply or a long thin cable can look exactly like a heat problem. If bit 0 or bit 16 is set, fix the power before looking at cooling. [Power, Cooling and Storage for a Reliable Edge AI Box](post:power-cooling-storage-edge-ai-box) covers both.
 
@@ -57,7 +57,7 @@ cat /sys/class/thermal/thermal_zone*/temp           # millidegrees Celsius
 cat /sys/devices/system/cpu/cpu*/cpufreq/scaling_cur_freq   # current CPU clock in kHz
 ```
 
-A CPU clock that falls under steady load is the clearest sign.
+A CPU clock that falls under steady load is the clearest sign. On a Raspberry Pi, `scaling_cur_freq` shows the requested clock, not always the real one, so use `vcgencmd measure_clock arm` there.
 
 ## Detecting it on Jetson
 
@@ -111,3 +111,5 @@ Each of these reduces heat as well as compute, because the board does less work 
 - Monitor throttling in production.
 
 Next steps: [Power, Cooling and Storage for a Reliable Edge AI Box](post:power-cooling-storage-edge-ai-box) and [Raspberry Pi vs Jetson Orin Nano for Object Detection](post:raspberry-pi-vs-jetson-orin-nano).
+
+Primary reference: the [Raspberry Pi OS documentation](https://www.raspberrypi.com/documentation/computers/os.html), for `get_throttled` and `measure_temp`.

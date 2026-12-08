@@ -12,7 +12,7 @@ This article explains what a detector's confidence score is, why it is usually n
 
 ## What the score is
 
-In a typical modern YOLO detector, the network outputs, for each candidate box, a score per class after a sigmoid function, so each value lies between 0 and 1. The highest class score becomes the box's confidence. Training pushes scores towards 1 for boxes that match real objects and towards 0 for everything else, using a loss function and target assignment rules that vary between model versions.
+In a typical modern YOLO detector, the network outputs, for each candidate box, a score per class after a sigmoid function, so each value lies between 0 and 1. The highest class score becomes the box's confidence. Training pushes scores up for boxes that match real objects and towards 0 for everything else (in current Ultralytics models the target for a matched box is often below 1 and depends on how well the box overlaps the object), using a loss function and target assignment rules that vary between model versions.
 
 Nothing in that process forces the scores to be calibrated, meaning that among all boxes scored 0.8, about 80% are correct. The score is a ranking signal: higher usually means more likely to be right. How much more likely is not fixed.
 
@@ -68,7 +68,7 @@ Sometimes you do need meaningful probabilities, for example to combine evidence 
 - **Temperature or Platt scaling:** fit a simple function (one or two parameters) that maps raw scores to calibrated ones on validation data.
 - **Isotonic regression:** fit a flexible monotonic mapping; needs more data.
 
-Fit per class if classes behave differently, check the result with a reliability diagram on held-out data, and refit after every model change. Calibration does not change the ranking of boxes, so precision-recall curves and AP stay the same; only the meaning of the numbers changes.
+Fit per class if classes behave differently, check the result with a reliability diagram on held-out data, and refit after every model change. Temperature and Platt scaling keep the order of boxes within a class, so precision-recall curves and AP stay the same (isotonic regression can give different boxes the same score, so AP may change a little); only the meaning of the numbers changes.
 
 ## Scores in tracking and temporal filters
 
@@ -85,3 +85,5 @@ Pipelines often average a track's confidence over its life, or require a minimum
 - Calibrate per class, on held-out data, if you need real probabilities.
 
 Next steps: [Confidence Thresholds: Tuning a Detector to Cut False Alarms](post:confidence-threshold-tuning) and [What mAP Hides](post:what-map-hides).
+
+Primary reference: Guo et al., [On Calibration of Modern Neural Networks](https://arxiv.org/abs/1706.04599).

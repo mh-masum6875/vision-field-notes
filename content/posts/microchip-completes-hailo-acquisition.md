@@ -14,14 +14,14 @@ If you have Hailo hardware in the field, or are designing a product around it, t
 
 - **The deal is complete.** Microchip announced completion on 21 September 2026. Trade coverage reports that terms were not disclosed and that Microchip does not expect a material effect on its financial results.
 - **Hailo's products join Microchip's embedded line-up.** Microchip describes adding Hailo's AI accelerators, vision processors and AI software to its embedded systems portfolio, aiming at complete platforms for intelligent systems.
-- **Continued support was stated.** When the agreement was announced, Hailo told its developer community it remains committed to supporting the people building with its products. Asked on Hailo's community forum about the Hailo-10H on the Raspberry Pi AI HAT+ 2, a Hailo representative replied: "All products will continue to be supported and maintained."
+- **Continued support was stated.** At completion, Microchip [said](https://www.nasdaq.com/press-release/microchip-technology-completes-acquisition-hailo-2026-09-21) it plans to keep supporting Hailo's existing products, software environment and customers. Earlier, when the agreement was announced, Hailo told its developer community it remains committed to supporting the people building with its products. Asked on Hailo's community forum about the Hailo-10H on the Raspberry Pi AI HAT+ 2, a Hailo representative replied: "All products will continue to be supported and maintained."
 
 ## What has not been said
 
 As far as I can find, there has been no public detail on:
 
 - Long-term roadmaps for specific chips or modules.
-- Changes, if any, to the software stack, such as the compiler, runtime and model zoo, or to their licences.
+- Detailed plans for the compiler, runtime and model zoo, or for their licences.
 - Pricing or distribution changes for existing products.
 - How Hailo's products will be combined with Microchip's own processors and FPGAs.
 
@@ -59,7 +59,7 @@ Know which alternative you would move to, and test your model on it once: a Jets
 
 ## For Raspberry Pi users
 
-If you use the Raspberry Pi AI Kit or AI HAT+ boards, nothing changes for working systems in the short term, based on the statements above. Keep your current software versions pinned on deployed devices, test updates on a spare board before rolling them out, and watch the official Raspberry Pi and Hailo channels for announcements. See [Raspberry Pi AI Kit and Hailo Accelerators: Is It Worth It?](post:raspberry-pi-ai-kit-hailo).
+The AI Kit is no longer in production, and Raspberry Pi recommends the AI HAT+ boards for new builds. If you use either, nothing changes for working systems in the short term, based on the statements above. Keep your current software versions pinned on deployed devices, test updates on a spare board before rolling them out, and watch the official Raspberry Pi and Hailo channels for announcements. See [Raspberry Pi AI HAT+ and AI Kit: Is Hailo Worth It?](post:raspberry-pi-ai-kit-hailo).
 
 ## Sources
 

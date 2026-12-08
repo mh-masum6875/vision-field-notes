@@ -59,7 +59,7 @@ Before paying for either, check the options that add pixels without adding much 
 
 - **Crop to the region of interest.** If the important area is a part of the frame, crop it before resizing. The objects grow without any extra compute.
 - **Tile the frame.** Split a large frame into overlapping tiles and run the model on each. This costs more compute but only where you choose, and works with the model you have. Merge the detections with NMS across tiles. [Class Imbalance and Small Objects](post:class-imbalance-and-small-objects) covers tiling.
-- **Use a rectangular input.** Many pipelines letterbox a 16:9 frame into a square input, wasting a quarter of the pixels on padding. Some runtimes and export paths accept a rectangular input such as 640 × 384; check that your toolchain supports it.
+- **Use a rectangular input.** Many pipelines letterbox a 16:9 frame into a square input, wasting more than 40% of the pixels on padding. Some runtimes and export paths accept a rectangular input such as 640 × 384; check that your toolchain supports it.
 - **Change the camera.** A narrower lens or a closer camera often beats any software change. See [When the Customer's Footage Doesn't Match the Demo](post:customer-footage-does-not-match-the-demo).
 
 ## How to decide with data
@@ -95,3 +95,5 @@ A larger input also changes things you might not expect:
 Next steps: [Class Imbalance and Small Objects](post:class-imbalance-and-small-objects) and [Preprocessing Mismatches That Silently Cost Accuracy](post:preprocessing-mismatches-that-cost-accuracy).
 
 Another way to spend pixels better is to [crop to the region that matters](post:crop-to-roi-before-inference).
+
+Primary reference: Ultralytics' [YOLOv8 model page](https://docs.ultralytics.com/models/yolov8/), for the compute cost of each size.

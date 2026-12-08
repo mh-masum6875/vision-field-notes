@@ -48,7 +48,7 @@ small_at = curve(0.78, 1.90, 2.8)[np.argmin(np.abs(bitrate - INSTALLED))] * 100
 large_at = curve(0.94, 0.55, 3.4)[np.argmin(np.abs(bitrate - INSTALLED))] * 100
 ax.annotate(f"at {INSTALLED:g} Mbps the large objects are fine ({large_at:.0f}%)\n"
             f"and the small ones are not ({small_at:.0f}%)",
-            xy=(INSTALLED, small_at), xytext=(4.3, 46), fontsize=11.8, color=CRIT,
+            xy=(INSTALLED, small_at), xytext=(3.0, 30), fontsize=10.2, color=CRIT,
             weight="bold", linespacing=1.4,
             arrowprops=dict(arrowstyle="->", color=CRIT, lw=1.8,
                             connectionstyle="arc3,rad=0.22"))
@@ -61,7 +61,7 @@ ax.set_ylabel("recall (%)")
 ax.set_ylim(0, 100)
 ax.set_title("The cliff is in a different place for each object size",
              fontsize=12.5, loc="left")
-ax.legend(fontsize=10.6, loc="upper left")
+ax.legend(fontsize=10.6, loc="upper center", bbox_to_anchor=(0.5, -0.15))
 
 # ---- what you lose, per object size, at the installed bitrate
 ax = axs[1]

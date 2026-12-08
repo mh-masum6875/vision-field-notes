@@ -14,20 +14,20 @@ The goal is a box that recovers from almost everything on its own and tells you 
 
 No single mechanism catches everything. Each layer covers failures the one below cannot see.
 
-![Four stacked layers. Hardware watchdog: detects that the operating system hung; action, reboot the board. Service manager (systemd): detects that the process exited or stopped sending heartbeats; action, restart the service with limits. Application health check: detects frames not flowing, inference not running, queues long; action, restart the pipeline. Remote monitoring: detects a device that stopped reporting or keeps restarting; action, a person fixes it remotely or visits.](img:watchdogs-for-unattended-edge-boxes-layers.png "A diagram, not data. Lower layers act automatically and fast; the top layer brings in a person when automation has not fixed the problem.")
+![Four stacked layers. Hardware watchdog: detects that the operating system hung; action, reboot the board. Service manager (systemd): detects that the process exited or stopped sending heartbeats; action, restart the service with limits. Application health check: detects stalled loops, inference not running, queues long; action, restart the pipeline. Remote monitoring: detects a device that stopped reporting or keeps restarting; action, a person fixes it remotely or visits.](img:watchdogs-for-unattended-edge-boxes-layers.png "A diagram, not data. Lower layers act automatically and fast; the top layer brings in a person when automation has not fixed the problem.")
 
 ## Layer 1: the hardware watchdog
 
 Most single-board computers and many industrial PCs have a hardware watchdog: a timer that reboots the board unless software resets it regularly. If the operating system hangs completely, nothing resets the timer, and the board reboots on its own. It is the last line of defence, and the only one that works when the kernel itself is stuck.
 
-On Linux, systemd can drive the hardware watchdog directly. In `/etc/systemd/system.conf`:
+On Linux, systemd can drive the hardware watchdog directly. Put the setting in a drop-in file, `/etc/systemd/system.conf.d/60-watchdog.conf`, because a drop-in shipped by the distribution overrides `/etc/systemd/system.conf`. Raspberry Pi OS [already ships one](https://github.com/RPi-Distro/raspberrypi-sys-mods/blob/HEAD/usr/lib/systemd/system.conf.d/40-rpi-enable-watchdog.conf) with a 1 minute timeout.
 
 ```ini
 [Manager]
 RuntimeWatchdogSec=30s
 ```
 
-systemd then resets the watchdog while the system is responsive. If the system hangs for longer than the timeout, the board reboots. Check that your board's watchdog driver is present (a `/dev/watchdog` device) and test it once, deliberately, on a bench unit.
+Reboot, then check the value in use with `systemctl show -p RuntimeWatchdogUSec`. systemd resets the watchdog while the system is responsive. If the system hangs for longer than the timeout, the board reboots. Check that your board's watchdog driver is present (a `/dev/watchdog` device) and test it once, deliberately, on a bench unit.
 
 ## Layer 2: the service manager
 
@@ -58,22 +58,25 @@ What the settings do:
 - **`Restart=always` and `RestartSec`:** restart after any exit, after a short pause.
 - **`StartLimitIntervalSec` and `StartLimitBurst`:** if it fails five times in ten minutes, stop trying, instead of restarting forever. That state must be visible to your monitoring.
 - **`Type=notify` with `WatchdogSec`:** the service must send a "still alive" message to systemd at least every 60 seconds, or systemd kills and restarts it. This catches a process that is running but stuck, which `Restart` alone cannot.
-- **`MemoryMax`:** a leaking process is killed and restarted before it takes the whole system down.
-- **`After=time-sync.target`:** wait for the clock, so early events do not get wrong timestamps. See [Alerts at the Wrong Time of Day](post:alerts-at-the-wrong-time-of-day).
+- **`MemoryMax`:** a leaking process is killed and restarted before it takes the whole system down. On Raspberry Pi OS the memory cgroup is [off by default](https://github.com/RPi-Distro/pi-gen/issues/917), so add `cgroup_enable=memory` to `/boot/firmware/cmdline.txt` and reboot, or the limit is ignored.
+- **`After=time-sync.target`:** wait for the clock, so early events do not get wrong timestamps. It only waits if `systemd-time-wait-sync.service` is enabled, and an offline box may then wait a long time before starting. See [Alerts at the Wrong Time of Day](post:alerts-at-the-wrong-time-of-day).
+
+With `Type=notify`, systemd listens to the main process. The last line of `run.sh` must therefore be `exec python3 ...`, so that Python is that process. If loading models and opening streams takes more than about a minute, raise `TimeoutStartSec=`.
 
 ## Layer 3: application health
 
 The process can be alive and even sending heartbeats while doing nothing useful: all cameras disconnected, the inference thread stuck, a queue growing without limit. So send the heartbeat only when the pipeline is actually working.
 
-A simple rule: the main loop sends the systemd heartbeat only if, in the last interval, frames arrived from a reasonable share of cameras and inference completed. If not, the heartbeat stops and systemd restarts the service.
+A simple rule: the main loop sends the systemd heartbeat only while its own loops keep turning, even when no frames arrive. Call it at least every 30 seconds. If a loop is stuck, the heartbeat stops and systemd restarts the service. Do not tie the heartbeat to the cameras: during a long camera outage the service would restart again and again, hit the start limit and stay stopped after the cameras return. Report camera loss to monitoring instead.
 
 ```python
 import time
 from systemd import daemon   # python-systemd; the sdnotify package works too
 
 def maybe_heartbeat(stats, now):
-    healthy = (now - stats.last_inference < 30 and
-               stats.cameras_with_frames_last_minute >= 0.5 * stats.cameras_total)
+    # both timestamps are updated on every pass, with or without new frames
+    healthy = (now - stats.last_read_loop < 30 and
+               now - stats.last_inference_loop < 30)
     if healthy:
         daemon.notify("WATCHDOG=1")
 
@@ -126,7 +129,7 @@ Recovery that has never been tested does not work. On a bench unit, deliberately
 
 - Hardware watchdog enabled and tested.
 - Pipeline runs as a systemd service with restart and start limits.
-- Heartbeats sent only when frames and inference are flowing.
+- Heartbeats sent only while the pipeline's loops are turning; camera loss goes to monitoring.
 - Memory limit on the service.
 - Remote alerts for silence, restart counts and reboots.
 - Safe mode after repeated failures; previous model kept.
@@ -135,3 +138,5 @@ Recovery that has never been tested does not work. On a bench unit, deliberately
 - Every failure path tested on a bench unit.
 
 Next steps: [Power, Cooling and Storage for a Reliable Edge AI Box](post:power-cooling-storage-edge-ai-box) and [Thermal Throttling on Edge Devices](post:thermal-throttling-on-edge-devices).
+
+Primary reference: the [systemd service documentation](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html), for `WatchdogSec`, `Type=notify` and start limits.

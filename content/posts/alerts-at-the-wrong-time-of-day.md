@@ -43,9 +43,9 @@ Local time is not a good storage format. It repeats an hour when daylight saving
 
 ## Rule 3: name the time zone, not the offset
 
-A site's time zone is a place, not a number. Write `Europe/London` or `Asia/Singapore`, not `+00:00` or `+08:00`. Named zones from the IANA time zone database know about daylight saving rules and their history; fixed offsets do not. A schedule configured as "UTC+1" works all summer in a country that observes daylight saving and is wrong by an hour all winter.
+A site's time zone is a place, not a number. Write `Europe/London` or `Asia/Singapore`, not `+00:00` or `+08:00`. Named zones from the IANA time zone database know about daylight saving rules and their history; fixed offsets do not. A schedule configured as "UTC+1" works all summer in the UK and is wrong by an hour all winter.
 
-In Python, the standard library handles this:
+In Python, the standard library handles this (on Windows, also run `pip install tzdata`):
 
 ```python
 from datetime import datetime, timezone, time
@@ -67,7 +67,7 @@ Note the midnight case. A window from 22:00 to 06:00 is the classic source of "t
 
 ## Rule 4: decide what happens during DST changes
 
-Where daylight saving applies, some local times happen twice (when clocks go back) and some never happen (when clocks go forward). A schedule starting at 01:30 on the night clocks go forward has no 01:30. Decide what your rules should do, write it down, and test it. Usually the right answer is to evaluate rules on the converted local time of each event, which the code above does, and to avoid starting schedules at times that fall in the transition hour.
+Where daylight saving applies, some local times happen twice (when clocks go back) and some never happen (when clocks go forward). In London, a schedule starting at 01:30 has no 01:30 on the night clocks go forward. Decide what your rules should do, write it down, and test it. Usually the right answer is to evaluate rules on the converted local time of each event, which the code above does, and to avoid starting schedules at times that fall in the transition hour.
 
 Also check daily boundaries. A "daily" count should run from local midnight to local midnight, which is not the same as UTC midnight, and some local days have 23 or 25 hours.
 
@@ -77,7 +77,7 @@ Every time shown to a person should either be in the site's local time with the 
 
 ## Frame timing is a different problem
 
-Event time of day and time between frames are separate problems. Durations, such as dwell time, should be measured with a monotonic clock or stream timestamps, which never jump when NTP adjusts the system clock. Using wall-clock time for durations gives occasional negative or huge durations when the clock is corrected. [When the Camera Changes Its Frame Rate at Night](post:variable-frame-rate-at-night) covers frame timing.
+Event time of day and time between frames are separate problems. Durations, such as dwell time, should be measured with a monotonic clock or stream timestamps, which NTP corrections do not move. Stream timestamps can restart after a reconnect, so handle that. Using wall-clock time for durations gives occasional negative or huge durations when the clock is corrected. [When the Camera Changes Its Frame Rate at Night](post:variable-frame-rate-at-night) covers frame timing.
 
 ## Test time like any other input
 
@@ -88,7 +88,7 @@ Add tests for time handling to your suite:
 - A device clock that starts wrong and is corrected.
 - Daily report boundaries in local time.
 
-These tests take minutes to write and catch bugs that otherwise surface on two Sundays a year, months after deployment. See [Regression Tests for a Vision Pipeline](post:regression-tests-for-vision-pipelines).
+These tests take minutes to write and catch bugs that otherwise show up only on the clock-change nights, months after deployment. See [Regression Tests for a Vision Pipeline](post:regression-tests-for-vision-pipelines).
 
 ## Checklist
 
@@ -103,3 +103,5 @@ These tests take minutes to write and catch bugs that otherwise surface on two S
 - Times shown to people include the time zone.
 
 Next steps: [Designing Alert Rules: Schedules, Cooldowns and Escalation](post:designing-alert-rules) and [Metrics and Logging for a Vision Service](post:metrics-and-logging-for-vision-services).
+
+Primary reference: the Python [zoneinfo documentation](https://docs.python.org/3/library/zoneinfo.html).

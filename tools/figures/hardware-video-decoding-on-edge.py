@@ -22,7 +22,7 @@ ax.set_yticks(y); ax.set_yticklabels(names)
 ax.invert_yaxis()
 ax.set_xlabel("megapixels per second")
 ax.grid(axis="y", visible=False)
-ax.legend(loc="lower right", fontsize=11)
+ax.legend(loc="upper right", fontsize=11)
 ax.set_title("Every stream is decoded at full resolution before it is shrunk for the model (arithmetic)",
              loc="left")
 save(fig, f"{SLUG}-pixel-rates.png")

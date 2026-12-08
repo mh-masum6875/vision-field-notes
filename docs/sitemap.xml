@@ -49,7 +49,7 @@
 <url><loc>https://blog.mhmasum.dev/posts/botsort-vs-bytetrack/</loc><lastmod>2026-11-29</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/site-surveys-before-promising-results/</loc><lastmod>2026-11-27</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/reading-yolo-training-curves/</loc><lastmod>2026-11-25</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/posts/cpu-only-inference-openvino-onnx-runtime/</loc><lastmod>2026-11-29</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/posts/cpu-only-inference-openvino-onnx-runtime/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/per-camera-configuration-at-scale/</loc><lastmod>2026-11-21</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/main-stream-or-substream-for-analytics/</loc><lastmod>2026-11-19</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/turning-down-a-computer-vision-project/</loc><lastmod>2026-11-17</lastmod></url>
@@ -122,7 +122,7 @@
 <url><loc>https://blog.mhmasum.dev/posts/host-cv-demos-free-on-github-pages/</loc><lastmod>2026-10-24</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/handling-rtsp-dropouts-and-reconnects/</loc><lastmod>2026-10-24</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/fine-tuning-yolo-transfer-learning/</loc><lastmod>2026-12-07</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/posts/export-yolo-to-onnx/</loc><lastmod>2026-12-07</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/posts/export-yolo-to-onnx/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/experiment-tracking-tensorboard-wandb-mlflow/</loc><lastmod>2026-10-24</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/dockerize-a-computer-vision-app/</loc><lastmod>2026-10-24</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/designing-alert-rules/</loc><lastmod>2026-10-24</lastmod></url>

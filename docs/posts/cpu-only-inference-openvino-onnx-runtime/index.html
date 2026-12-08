@@ -7,7 +7,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="ONNX Runtime vs OpenVINO on CPU: Which to Use and Tune"><meta property="og:description" content="ONNX Runtime or OpenVINO for CPU-only detection: export for both, set threads and precision, and measure which is faster on your machine.">
 <meta property="og:url" content="https://blog.mhmasum.dev/posts/cpu-only-inference-openvino-onnx-runtime/"><meta property="og:site_name" content="Vision Field Notes"><meta property="og:locale" content="en_US">
-<meta property="article:published_time" content="2026-11-23"><meta property="article:modified_time" content="2026-11-29"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Edge Hardware and Deployment"><meta property="article:tag" content="cpu"><meta property="article:tag" content="openvino"><meta property="article:tag" content="onnx-runtime"><meta property="article:tag" content="inference"><meta property="article:tag" content="edge-ai">
+<meta property="article:published_time" content="2026-11-23"><meta property="article:modified_time" content="2026-12-08"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Edge Hardware and Deployment"><meta property="article:tag" content="cpu"><meta property="article:tag" content="openvino"><meta property="article:tag" content="onnx-runtime"><meta property="article:tag" content="inference"><meta property="article:tag" content="edge-ai">
 <link rel="alternate" type="application/atom+xml" title="Vision Field Notes" href="https://blog.mhmasum.dev/feed.xml">
 
 <meta property="og:image" content="https://blog.mhmasum.dev/images/cpu-only-inference-openvino-onnx-runtime-input-size-cost.png"><meta name="twitter:card" content="summary_large_image">
@@ -115,7 +115,7 @@ h2[id],h3[id]{scroll-margin-top:76px}
 nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px}.tools{margin-left:auto}.search{order:4}.prevnext{grid-template-columns:1fr}.prevnext .nx{grid-column:1;text-align:left}
 .featured{padding:18px}.featured h3{font-size:22px}}
 </style>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "ONNX Runtime vs OpenVINO on CPU: Which to Use and Tune", "description": "ONNX Runtime or OpenVINO for CPU-only detection: export for both, set threads and precision, and measure which is faster on your machine.", "datePublished": "2026-11-23", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1611, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/cpu-only-inference-openvino-onnx-runtime/", "image": "https://blog.mhmasum.dev/images/cpu-only-inference-openvino-onnx-runtime-input-size-cost.png", "articleSection": "Edge Hardware and Deployment", "keywords": "cpu, openvino, onnx-runtime, inference, edge-ai"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Edge Hardware and Deployment", "item": "https://blog.mhmasum.dev/category/edge-hardware-and-deployment/"}, {"@type": "ListItem", "position": 3, "name": "ONNX Runtime vs OpenVINO on CPU: Which to Use and Tune"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "ONNX Runtime vs OpenVINO on CPU: Which to Use and Tune", "description": "ONNX Runtime or OpenVINO for CPU-only detection: export for both, set threads and precision, and measure which is faster on your machine.", "datePublished": "2026-11-23", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1904, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/cpu-only-inference-openvino-onnx-runtime/", "image": "https://blog.mhmasum.dev/images/cpu-only-inference-openvino-onnx-runtime-input-size-cost.png", "articleSection": "Edge Hardware and Deployment", "keywords": "cpu, openvino, onnx-runtime, inference, edge-ai"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Edge Hardware and Deployment", "item": "https://blog.mhmasum.dev/category/edge-hardware-and-deployment/"}, {"@type": "ListItem", "position": 3, "name": "ONNX Runtime vs OpenVINO on CPU: Which to Use and Tune"}]}]</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
@@ -124,7 +124,7 @@ nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px
 <div class="tools"><button class="iconbtn menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button><button class="iconbtn" id="themebtn" type="button" aria-label="Switch between light and dark mode">Theme</button></div>
 <div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
 </div></header>
-<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/edge-hardware-and-deployment/">Edge Hardware and Deployment</a> / <span aria-current="page">ONNX Runtime vs OpenVINO on CPU: Which to Use and Tune</span></nav><h1>ONNX Runtime vs OpenVINO on CPU: Which to Use and Tune</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-11-23">Published 2026-11-23</time> · <time datetime="2026-11-29">Updated 2026-11-29</time> · 7 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
+<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/edge-hardware-and-deployment/">Edge Hardware and Deployment</a> / <span aria-current="page">ONNX Runtime vs OpenVINO on CPU: Which to Use and Tune</span></nav><h1>ONNX Runtime vs OpenVINO on CPU: Which to Use and Tune</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-11-23">Published 2026-11-23</time> · <time datetime="2026-12-08">Updated 2026-12-08</time> · 9 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
 <script>
 (function(){var S=window.speechSynthesis,box=document.getElementById('listen');
 if(!box||!S||!window.SpeechSynthesisUtterance)return;
@@ -215,6 +215,38 @@ S.cancel();box.hidden=false})();
 <figure><img alt="Two panels. The left is a bar chart of work relative to an input size of 640, for sizes from 320 to 1280: 320 is 0.25 times, 416 is 0.42, 480 is 0.56, 544 is 0.72, 640 is 1.00, 768 is 1.44, 960 is 2.25 and 1280 is 4.00. The right panel turns the same arithmetic into cameras per box on one CPU, relative to 640: 320 pixels gives 4 times the cameras, 480 gives 1.78 times, 640 gives 1 and 960 gives 0.44." src="/images/cpu-only-inference-openvino-onnx-runtime-input-size-cost.png" width="2486" height="1082" loading="lazy"><figcaption>Arithmetic from pixel count alone. Real throughput also depends on the CPU, the runtime and threading, which is why the capacity section says to measure.</figcaption></figure>
 <p>The right-hand panel is the one to take to a budget conversation. Dropping from 640 to 480 is not a 25% saving because the side shrank by 25%; it is a <strong>44% saving</strong>, because both sides did. That is the difference between four cameras on a box and seven.</p>
 <p>It also runs the other way, which is the part people get caught by. Someone raises the input size to 1280 to help with small objects and quietly asks the machine for <strong>four times</strong> the work. Nothing errors. The queue just grows until frames start being dropped, and the symptom shows up somewhere else entirely.</p>
+<p>I checked that arithmetic against a real run. YOLO11s exported to ONNX at three sizes, timed with ONNX Runtime 1.32 on a Ryzen 5 4600H laptop (forward pass only, batch 1, best median of three short runs):</p>
+<table>
+<thead>
+<tr>
+<th>Input size</th>
+<th>Pixels vs 640</th>
+<th>Median latency</th>
+<th>Latency vs 640</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>320</td>
+<td>0.25x</td>
+<td>34 ms</td>
+<td>0.23x</td>
+</tr>
+<tr>
+<td>480</td>
+<td>0.56x</td>
+<td>90 ms</td>
+<td>0.60x</td>
+</tr>
+<tr>
+<td>640</td>
+<td>1.00x</td>
+<td>151 ms</td>
+<td>1.00x</td>
+</tr>
+</tbody>
+</table>
+<p>The measured cost follows the pixel count closely, so the chart above is a fair planning tool. Other programs were running on the laptop during this test, which is why 640 is slower here than on an idle machine; the ratios are the part to keep. The script is <a href="https://github.com/mh-masum6875/vision-field-notes/blob/main/tools/bench/cpu_threads_and_sizes.py">in the blog's repository</a>.</p>
 <p>Start with the smallest model and input size that meet your accuracy needs on your own footage, then move up only if necessary. <a href="/posts/input-resolution-or-model-size/">Input Resolution or Model Size</a> explains which to change first for small objects.</p>
 <h2 id="tune-threads">Tune threads</h2>
 <p>Thread settings matter more on a CPU than almost anything else, and the defaults are designed for one model running alone.</p>
@@ -233,6 +265,49 @@ sess = ort.InferenceSession(&quot;model.onnx&quot;, opts, providers=[&quot;CPUEx
 <li><strong>Several inferences in parallel, each with fewer threads,</strong> often gives higher total throughput across many cameras.</li>
 </ul>
 <p>Try a few combinations, for example one session with all physical cores, two sessions with half each, four with a quarter, and measure total frames per second across all cameras and latency per frame. Remember that decoding, pre-processing and tracking also need cores; reserve some for them. OpenVINO exposes similar choices through performance hints for latency or throughput.</p>
+<p>Here is what one session looked like on a 6-core, 12-thread Ryzen 5 4600H as I raised <code>intra_op_num_threads</code> (YOLO11s at 640, ONNX Runtime 1.32, best and worst median of three short runs):</p>
+<table>
+<thead>
+<tr>
+<th>Threads</th>
+<th>Best median</th>
+<th>Worst median</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>372 ms</td>
+<td>422 ms</td>
+</tr>
+<tr>
+<td>2</td>
+<td>240 ms</td>
+<td>258 ms</td>
+</tr>
+<tr>
+<td>4</td>
+<td>161 ms</td>
+<td>177 ms</td>
+</tr>
+<tr>
+<td>6</td>
+<td>155 ms</td>
+<td>189 ms</td>
+</tr>
+<tr>
+<td>8</td>
+<td>150 ms</td>
+<td>164 ms</td>
+</tr>
+<tr>
+<td>12</td>
+<td>171 ms</td>
+<td>199 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Going from 1 to 4 threads cut latency by more than half. From 4 to 8 it gained about 7%, which is inside the run-to-run spread. Using all 12 logical threads was slower than using 8. So on this machine a single session stops paying back after about 4 threads, and the remaining cores are better spent on a second session or on decoding. The laptop was not idle during the test, so treat the shape as the result and measure your own box.</p>
 <p>Physical cores usually matter more than logical ones. Hyper-threading can help a little or not at all for this kind of work, so compare thread counts equal to physical and logical cores.</p>
 <h2 id="precision-fp32-int8">Precision: FP32, INT8</h2>
 <p>On most CPUs, FP32 is the default. FP16 is generally not a speed-up on CPUs unless the processor has specific support for it. INT8 can be substantially faster on CPUs with good integer instruction support, and both OpenVINO (through its post-training quantization tools) and ONNX Runtime (through its quantization utilities) can produce INT8 models from a calibration set.</p>

@@ -7,7 +7,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Export YOLO to ONNX: Commands, Output Shape and Running It"><meta property="og:description" content="Export YOLO to ONNX with Ultralytics: the commands for dynamic, opset and INT8, what the output shape means, and how to run it with ONNX Runtime.">
 <meta property="og:url" content="https://blog.mhmasum.dev/posts/export-yolo-to-onnx/"><meta property="og:site_name" content="Vision Field Notes"><meta property="og:locale" content="en_US">
-<meta property="article:published_time" content="2026-10-24"><meta property="article:modified_time" content="2026-12-07"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Edge Hardware and Deployment"><meta property="article:tag" content="onnx"><meta property="article:tag" content="onnxruntime"><meta property="article:tag" content="yolo"><meta property="article:tag" content="export"><meta property="article:tag" content="deployment">
+<meta property="article:published_time" content="2026-10-24"><meta property="article:modified_time" content="2026-12-08"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Edge Hardware and Deployment"><meta property="article:tag" content="onnx"><meta property="article:tag" content="onnxruntime"><meta property="article:tag" content="yolo"><meta property="article:tag" content="export"><meta property="article:tag" content="deployment">
 <link rel="alternate" type="application/atom+xml" title="Vision Field Notes" href="https://blog.mhmasum.dev/feed.xml">
 
 <meta property="og:image" content="https://blog.mhmasum.dev/images/export-yolo-to-onnx-output-layout.png"><meta name="twitter:card" content="summary_large_image">
@@ -115,7 +115,7 @@ h2[id],h3[id]{scroll-margin-top:76px}
 nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px}.tools{margin-left:auto}.search{order:4}.prevnext{grid-template-columns:1fr}.prevnext .nx{grid-column:1;text-align:left}
 .featured{padding:18px}.featured h3{font-size:22px}}
 </style>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Export YOLO to ONNX: Commands, Output Shape and Running It", "description": "Export YOLO to ONNX with Ultralytics: the commands for dynamic, opset and INT8, what the output shape means, and how to run it with ONNX Runtime.", "datePublished": "2026-10-24", "dateModified": "2026-12-07", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1602, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/export-yolo-to-onnx/", "image": "https://blog.mhmasum.dev/images/export-yolo-to-onnx-output-layout.png", "articleSection": "Edge Hardware and Deployment", "keywords": "onnx, onnxruntime, yolo, export, deployment"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Edge Hardware and Deployment", "item": "https://blog.mhmasum.dev/category/edge-hardware-and-deployment/"}, {"@type": "ListItem", "position": 3, "name": "Export YOLO to ONNX: Commands, Output Shape and Running It"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Export YOLO to ONNX: Commands, Output Shape and Running It", "description": "Export YOLO to ONNX with Ultralytics: the commands for dynamic, opset and INT8, what the output shape means, and how to run it with ONNX Runtime.", "datePublished": "2026-10-24", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1767, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/export-yolo-to-onnx/", "image": "https://blog.mhmasum.dev/images/export-yolo-to-onnx-output-layout.png", "articleSection": "Edge Hardware and Deployment", "keywords": "onnx, onnxruntime, yolo, export, deployment"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Edge Hardware and Deployment", "item": "https://blog.mhmasum.dev/category/edge-hardware-and-deployment/"}, {"@type": "ListItem", "position": 3, "name": "Export YOLO to ONNX: Commands, Output Shape and Running It"}]}]</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
@@ -124,7 +124,7 @@ nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px
 <div class="tools"><button class="iconbtn menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button><button class="iconbtn" id="themebtn" type="button" aria-label="Switch between light and dark mode">Theme</button></div>
 <div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
 </div></header>
-<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/edge-hardware-and-deployment/">Edge Hardware and Deployment</a> / <span aria-current="page">Export YOLO to ONNX: Commands, Output Shape and Running It</span></nav><h1>Export YOLO to ONNX: Commands, Output Shape and Running It</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-10-24">Published 2026-10-24</time> · <time datetime="2026-12-07">Updated 2026-12-07</time> · 7 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
+<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/edge-hardware-and-deployment/">Edge Hardware and Deployment</a> / <span aria-current="page">Export YOLO to ONNX: Commands, Output Shape and Running It</span></nav><h1>Export YOLO to ONNX: Commands, Output Shape and Running It</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-10-24">Published 2026-10-24</time> · <time datetime="2026-12-08">Updated 2026-12-08</time> · 8 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
 <script>
 (function(){var S=window.speechSynthesis,box=document.getElementById('listen');
 if(!box||!S||!window.SpeechSynthesisUtterance)return;
@@ -188,6 +188,38 @@ yolo export model=best.pt format=onnx quantize=8 data=data.yaml   # INT8, writes
 <li><code>opset</code> is chosen for you from your PyTorch version. Set it only if your runtime rejects the file.</li>
 </ul>
 <p>If you are not sure about a flag in your version, check the Ultralytics documentation rather than guessing.</p>
+<p>Here is what the export gave me for YOLO11s with Ultralytics 8.4.211, opset 17 and <code>simplify=False</code>, so you know what to expect:</p>
+<table>
+<thead>
+<tr>
+<th><code>imgsz</code></th>
+<th>Output shape</th>
+<th>File size</th>
+<th>Export time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>320</td>
+<td>(1, 84, 2100)</td>
+<td>37.9 MB</td>
+<td>2.7 s</td>
+</tr>
+<tr>
+<td>480</td>
+<td>(1, 84, 4725)</td>
+<td>37.9 MB</td>
+<td>3.1 s</td>
+</tr>
+<tr>
+<td>640</td>
+<td>(1, 84, 8400)</td>
+<td>37.9 MB</td>
+<td>2.3 s</td>
+</tr>
+</tbody>
+</table>
+<p>The file size does not change with <code>imgsz</code>, because the weights are the same; only the number of predictions in the output does. The 84 is 4 box values plus 80 COCO classes, so your own model will show 4 plus your class count. I also fed the same input to the PyTorch model and to the ONNX file in ONNX Runtime 1.32: the largest difference between the two outputs was 0.0008, which is rounding noise. The timing script I used is <a href="https://github.com/mh-masum6875/vision-field-notes/blob/main/tools/bench/cpu_threads_and_sizes.py">in the blog's repository</a>.</p>
 <h2 id="step-2-inspect-the-model">Step 2: inspect the model</h2>
 <p>Before writing any code, look at what the file expects. Netron, a free model viewer, shows the graph. You can also read the input and output details in Python:</p>
 <pre><code class="language-python">import onnxruntime as ort

@@ -7,7 +7,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="ONNX vs OpenVINO: Differences and Which to Use"><meta property="og:description" content="ONNX is a model format and OpenVINO an inference toolkit. How they work together, which hardware favours which, and how to choose for YOLO.">
 <meta property="og:url" content="https://blog.mhmasum.dev/posts/onnx-vs-openvino/"><meta property="og:site_name" content="Vision Field Notes"><meta property="og:locale" content="en_US">
-<meta property="article:published_time" content="2026-12-03"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Edge Hardware and Deployment"><meta property="article:tag" content="onnx"><meta property="article:tag" content="openvino"><meta property="article:tag" content="onnx-runtime"><meta property="article:tag" content="inference"><meta property="article:tag" content="edge-ai"><meta property="article:tag" content="yolo">
+<meta property="article:published_time" content="2026-12-03"><meta property="article:modified_time" content="2026-12-08"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Edge Hardware and Deployment"><meta property="article:tag" content="onnx"><meta property="article:tag" content="openvino"><meta property="article:tag" content="onnx-runtime"><meta property="article:tag" content="inference"><meta property="article:tag" content="edge-ai"><meta property="article:tag" content="yolo">
 <link rel="alternate" type="application/atom+xml" title="Vision Field Notes" href="https://blog.mhmasum.dev/feed.xml">
 
 <meta property="og:image" content="https://blog.mhmasum.dev/images/onnx-vs-openvino-runtime-paths.png"><meta name="twitter:card" content="summary_large_image">
@@ -115,7 +115,7 @@ h2[id],h3[id]{scroll-margin-top:76px}
 nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px}.tools{margin-left:auto}.search{order:4}.prevnext{grid-template-columns:1fr}.prevnext .nx{grid-column:1;text-align:left}
 .featured{padding:18px}.featured h3{font-size:22px}}
 </style>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "ONNX vs OpenVINO: Differences and Which to Use", "description": "ONNX is a model format and OpenVINO an inference toolkit. How they work together, which hardware favours which, and how to choose for YOLO.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 884, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/onnx-vs-openvino/", "image": "https://blog.mhmasum.dev/images/onnx-vs-openvino-runtime-paths.png", "articleSection": "Edge Hardware and Deployment", "keywords": "onnx, openvino, onnx-runtime, inference, edge-ai, yolo"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Edge Hardware and Deployment", "item": "https://blog.mhmasum.dev/category/edge-hardware-and-deployment/"}, {"@type": "ListItem", "position": 3, "name": "ONNX vs OpenVINO: Differences and Which to Use"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "ONNX vs OpenVINO: Differences and Which to Use", "description": "ONNX is a model format and OpenVINO an inference toolkit. How they work together, which hardware favours which, and how to choose for YOLO.", "datePublished": "2026-12-03", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1320, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/onnx-vs-openvino/", "image": "https://blog.mhmasum.dev/images/onnx-vs-openvino-runtime-paths.png", "articleSection": "Edge Hardware and Deployment", "keywords": "onnx, openvino, onnx-runtime, inference, edge-ai, yolo"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Edge Hardware and Deployment", "item": "https://blog.mhmasum.dev/category/edge-hardware-and-deployment/"}, {"@type": "ListItem", "position": 3, "name": "ONNX vs OpenVINO: Differences and Which to Use"}]}]</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
@@ -124,7 +124,7 @@ nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px
 <div class="tools"><button class="iconbtn menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button><button class="iconbtn" id="themebtn" type="button" aria-label="Switch between light and dark mode">Theme</button></div>
 <div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
 </div></header>
-<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/edge-hardware-and-deployment/">Edge Hardware and Deployment</a> / <span aria-current="page">ONNX vs OpenVINO: Differences and Which to Use</span></nav><h1>ONNX vs OpenVINO: Differences and Which to Use</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-12-03">Published 2026-12-03</time> · 4 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
+<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/edge-hardware-and-deployment/">Edge Hardware and Deployment</a> / <span aria-current="page">ONNX vs OpenVINO: Differences and Which to Use</span></nav><h1>ONNX vs OpenVINO: Differences and Which to Use</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-12-03">Published 2026-12-03</time> · <time datetime="2026-12-08">Updated 2026-12-08</time> · 6 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
 <script>
 (function(){var S=window.speechSynthesis,box=document.getElementById('listen');
 if(!box||!S||!window.SpeechSynthesisUtterance)return;
@@ -157,7 +157,7 @@ else{state='playing';label();speak()}});
 stop.addEventListener('click',function(){state='idle';S.cancel();reset()});
 window.addEventListener('pagehide',function(){S.cancel()});
 S.cancel();box.hidden=false})();
-</script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#what-onnx-is">What ONNX is</a></li><li><a href="#what-onnx-runtime-is">What ONNX Runtime is</a></li><li><a href="#what-openvino-is">What OpenVINO is</a></li><li><a href="#how-they-relate">How they relate</a></li><li><a href="#which-one-to-choose">Which one to choose</a></li><li><a href="#exporting-a-yolo-model-for-both">Exporting a YOLO model for both</a></li><li><a href="#a-fair-way-to-compare-them">A fair way to compare them</a></li><li><a href="#onnx-vs-openvino-for-frigate-and-similar-nvr-software">ONNX vs OpenVINO for Frigate and similar NVR software</a></li><li><a href="#summary">Summary</a></li></ul></details></nav><p>"ONNX vs OpenVINO" is one of the most searched comparisons in edge deployment, and it is a little misleading. ONNX is mainly a model <em>format</em>. OpenVINO is an inference <em>toolkit</em> from Intel. They are not direct rivals, and in many setups you use both: export a model to ONNX, then run it through OpenVINO.</p>
+</script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#what-onnx-is">What ONNX is</a></li><li><a href="#what-onnx-runtime-is">What ONNX Runtime is</a></li><li><a href="#what-openvino-is">What OpenVINO is</a></li><li><a href="#how-they-relate">How they relate</a></li><li><a href="#which-one-to-choose">Which one to choose</a></li><li><a href="#what-i-measured-on-a-laptop-cpu">What I measured on a laptop CPU</a></li><li><a href="#exporting-a-yolo-model-for-both">Exporting a YOLO model for both</a></li><li><a href="#a-fair-way-to-compare-them">A fair way to compare them</a></li><li><a href="#onnx-vs-openvino-for-frigate-and-similar-nvr-software">ONNX vs OpenVINO for Frigate and similar NVR software</a></li><li><a href="#summary">Summary</a></li></ul></details></nav><p>"ONNX vs OpenVINO" is one of the most searched comparisons in edge deployment, and it is a little misleading. ONNX is mainly a model <em>format</em>. OpenVINO is an inference <em>toolkit</em> from Intel. They are not direct rivals, and in many setups you use both: export a model to ONNX, then run it through OpenVINO.</p>
 <p>This article separates the pieces, shows where they overlap, and gives a simple way to choose for a YOLO detector. For CPU tuning details, see <a href="/posts/cpu-only-inference-openvino-onnx-runtime/">ONNX Runtime vs OpenVINO on CPU: Which to Use and How to Tune It</a>.</p>
 <h2 id="what-onnx-is">What ONNX is</h2>
 <p>ONNX (Open Neural Network Exchange) is an open file format for trained models. A model trained in PyTorch can be exported to a <code>.onnx</code> file, and many different tools can then load that file. The format describes the network's operations and weights so the model is not tied to the framework that trained it. The export step for YOLO is covered in <a href="/posts/export-yolo-to-onnx/">Export YOLO to ONNX and Run It with ONNX Runtime</a>.</p>
@@ -171,7 +171,7 @@ S.cancel();box.hidden=false})();
 <li><strong>ONNX</strong> is the exchange format.</li>
 <li><strong>ONNX Runtime</strong> runs ONNX models on many kinds of hardware.</li>
 <li><strong>OpenVINO</strong> runs models, including ONNX ones, with optimisations aimed at Intel hardware.</li>
-<li>ONNX Runtime can use OpenVINO as one of its execution providers, so the two can be stacked.</li>
+<li>ONNX Runtime can use OpenVINO as one of its <a href="https://onnxruntime.ai/docs/execution-providers/OpenVINO-ExecutionProvider.html">execution providers</a>, so the two can be stacked.</li>
 </ul>
 <p>So the real choice is usually between <em>runtime paths</em>: ONNX Runtime on its default CPU provider, ONNX Runtime with the OpenVINO provider, or OpenVINO used directly.</p>
 <figure><img alt="One ONNX model file feeding three runtime paths: ONNX Runtime on its default provider, ONNX Runtime with the OpenVINO provider, and OpenVINO used directly." src="/images/onnx-vs-openvino-runtime-paths.png" width="1800" height="1063" loading="lazy"><figcaption>One exported file, three ways to run it.</figcaption></figure>
@@ -207,6 +207,48 @@ S.cancel();box.hidden=false})();
 </tbody>
 </table>
 <p>This is a starting point, not a verdict. Speed depends on the exact model, input size, precision and CPU, so the only number you can trust is one you measured on your own machine. See <a href="/posts/measuring-fps-and-latency-correctly/">Measuring FPS and Latency Correctly</a> for how to time it fairly.</p>
+<h2 id="what-i-measured-on-a-laptop-cpu">What I measured on a laptop CPU</h2>
+<p>To put a number on this, I timed one model through three runtimes on my own laptop: an AMD Ryzen 5 4600H (6 cores, 12 threads), Windows 11, on mains power. The model is YOLO11s exported once to ONNX at 640x640 with opset 17, and the same <code>.onnx</code> file is fed to ONNX Runtime and to OpenVINO. Each number is the median of 200 forward passes after 20 warm-up passes, batch size 1, with a fixed random input. It is the forward pass only, with no pre-processing, NMS or drawing.</p>
+<table>
+<thead>
+<tr>
+<th>Runtime</th>
+<th>Run 1 median</th>
+<th>Run 2 median</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PyTorch 2.15 (CPU)</td>
+<td>161 ms</td>
+<td>162 ms</td>
+</tr>
+<tr>
+<td>ONNX Runtime 1.32, CPU provider</td>
+<td>118 ms</td>
+<td>116 ms</td>
+</tr>
+<tr>
+<td>OpenVINO 2026.5, <code>LATENCY</code> hint</td>
+<td>71 ms</td>
+<td>87 ms</td>
+</tr>
+<tr>
+<td>OpenVINO 2026.5, <code>THROUGHPUT</code> hint</td>
+<td>144 ms</td>
+<td>135 ms</td>
+</tr>
+</tbody>
+</table>
+<figure><img alt="Bar chart of median forward-pass latency for YOLO11s on a Ryzen 5 4600H: PyTorch about 161 ms, ONNX Runtime about 117 ms, OpenVINO with the latency hint 71 to 87 ms, OpenVINO with the throughput hint 135 to 144 ms." src="/images/onnx-vs-openvino-measured.png" width="3436" height="1700" loading="lazy"><figcaption>Two runs of the same script, a few minutes apart.</figcaption></figure>
+<p>Three things stood out:</p>
+<ul>
+<li><strong>OpenVINO was the fastest here even though this is an AMD chip.</strong> It is built for Intel hardware, but its CPU plugin runs on any x86-64 processor, so it is worth a test on AMD too.</li>
+<li><strong>The performance hint mattered more than the choice of runtime.</strong> With one frame at a time, the <a href="https://docs.openvino.ai/2026/openvino-workflow/running-inference/optimize-inference/high-level-performance-hints.html"><code>THROUGHPUT</code> hint</a> was about twice as slow as <code>LATENCY</code>. That hint is meant for many requests in parallel, which is not what this test does.</li>
+<li><strong>OpenVINO was also the least steady.</strong> Its median moved from 71 ms to 87 ms between runs and its slowest 5% of frames reached 90 to 176 ms. ONNX Runtime stayed within 2 ms run to run.</li>
+</ul>
+<p>The outputs agreed: the largest difference from the PyTorch output was 0.0008 for ONNX Runtime and 0.0013 for OpenVINO, on raw values that go up to several hundred, so no runtime changed the detections.</p>
+<p>This is one model on one laptop, so read it as a worked example and not a ranking. The script is <a href="https://github.com/mh-masum6875/vision-field-notes/blob/main/tools/bench/cpu_runtimes.py">in the blog's repository</a>; run it on your own machine and expect different numbers.</p>
 <h2 id="exporting-a-yolo-model-for-both">Exporting a YOLO model for both</h2>
 <p>With the Ultralytics package the export is a single call per format. A typical flow is to export ONNX first and, if you are on Intel hardware, export OpenVINO as well:</p>
 <pre><code class="language-python">from ultralytics import YOLO
@@ -215,7 +257,7 @@ model = YOLO(&quot;yolo11n.pt&quot;)
 model.export(format=&quot;onnx&quot;)       # creates yolo11n.onnx
 model.export(format=&quot;openvino&quot;)   # creates a yolo11n_openvino_model folder
 </code></pre>
-<p>Check the current Ultralytics export documentation for the exact arguments your version supports, such as input size, half precision and INT8. For the idea behind INT8, see <a href="/posts/int8-quantization-explained/">INT8 Quantization for Detectors: Benefits and Risks</a>.</p>
+<p>Check the current <a href="https://docs.ultralytics.com/modes/export/">Ultralytics export documentation</a> for the exact arguments your version supports, such as input size, half precision and INT8. For the idea behind INT8, see <a href="/posts/int8-quantization-explained/">INT8 Quantization for Detectors: Benefits and Risks</a>.</p>
 <h2 id="a-fair-way-to-compare-them">A fair way to compare them</h2>
 <ol>
 <li>Use the same exported model weights and the same input size for every runtime.</li>

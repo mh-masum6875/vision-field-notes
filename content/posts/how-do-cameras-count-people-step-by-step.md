@@ -2,7 +2,7 @@
 title: "How Do Cameras Count People? A Simple Step-by-Step Explanation"
 description: "How do cameras count people without storing faces? A friendly step-by-step explanation of detection, tracking and counting lines, with the common mistakes to avoid."
 category: "Video Analytics"
-date: 2027-01-18
+date: 2027-02-01
 tags: [people-counting, video-analytics, beginners, explained, tracking]
 ---
 

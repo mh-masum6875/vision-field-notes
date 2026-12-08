@@ -2,7 +2,7 @@
 title: "PoE vs Wi-Fi IP Cameras for Video Analytics: What Works"
 description: "PoE or Wi-Fi for IP cameras running video analytics? Compare power, bandwidth, latency, range, install effort and cost, with a checklist for choosing."
 category: "Edge Hardware and Deployment"
-date: 2026-12-12
+date: 2026-12-26
 tags: [poe, wifi, ip-cameras, video-analytics, rtsp, deployment]
 ---
 

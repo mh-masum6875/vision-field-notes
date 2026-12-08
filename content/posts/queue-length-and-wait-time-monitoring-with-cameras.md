@@ -2,7 +2,7 @@
 title: "Queue Length and Wait Time Monitoring with Cameras: How It Works"
 description: "How to measure queue length and wait time from camera footage: define a queue zone, count people in it, estimate wait from dwell time, and avoid the errors that make queue numbers misleading."
 category: "Video Analytics"
-date: 2027-01-14
+date: 2027-01-28
 tags: [queue-monitoring, wait-time, dwell-time, retail-analytics, video-analytics, tracking]
 ---
 

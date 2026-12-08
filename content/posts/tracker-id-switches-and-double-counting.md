@@ -1,5 +1,5 @@
 ---
-title: "Tracker ID Switches and Double Counting: Diagnosing Count Errors"
+title: "Tracker ID Switches and Double Counting: How to Fix Counts"
 description: "When counts drift high or low, the tracker is often to blame. Why IDs switch, how a switch becomes a double count, and counting rules that tolerate it."
 category: "Video Analytics"
 date: 2026-11-30

@@ -1,6 +1,6 @@
 ---
-title: "Cropping to a Region of Interest Before Inference: Gains and Pitfalls"
-description: "Running the detector on a crop of the frame can save compute and remove false alarms, but box coordinates, edge cuts and object size all change. How to do it without bugs."
+title: "Crop to a Region of Interest Before Inference: Pitfalls"
+description: "Cropping to a region of interest can save compute and cut false alarms, but box coordinates, edge cuts and object size change. How to avoid bugs."
 category: "Video Analytics"
 date: 2026-12-02
 tags: [roi, cropping, inference, coordinates, video-analytics]

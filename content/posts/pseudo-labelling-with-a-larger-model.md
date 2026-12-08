@@ -1,5 +1,5 @@
 ---
-title: "Pseudo-Labelling with a Larger Model: Time Saver or Data Poison?"
+title: "Pseudo-Labelling with a Larger Model: Does It Help?"
 description: "Using a big model to pre-label images can cut annotation time, or quietly copy its mistakes into your dataset. How to use pseudo-labels safely."
 category: "Datasets and Training"
 date: 2026-11-11

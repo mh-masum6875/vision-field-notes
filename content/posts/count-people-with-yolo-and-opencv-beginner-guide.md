@@ -1,6 +1,6 @@
 ---
-title: "How to Count People with YOLO and OpenCV: A Beginner Walkthrough"
-description: "A beginner walkthrough for counting people with YOLO and OpenCV: detect, track, draw a counting line, add the count to the video, and avoid the mistakes that make counts drift."
+title: "How to Count People with YOLO and OpenCV (Beginner Guide)"
+description: "Count people with YOLO and OpenCV: detect, track, draw a counting line, show the count on the video, and avoid the mistakes that make counts drift."
 category: "Video Analytics"
 date: 2026-12-05
 tags: [people-counting, yolo, opencv, tracking, beginner, video-analytics]

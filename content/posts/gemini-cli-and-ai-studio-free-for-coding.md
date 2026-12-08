@@ -1,6 +1,6 @@
 ---
-title: "Google's Free AI for Developers: AI Studio, Gemini API, NotebookLM and Cloud Credit"
-description: "A clear map of Google's free AI options in late 2026: the Gemini app free plan, Google AI Studio and the Gemini API free tier, NotebookLM, new-account Cloud credit and the student offer. What is real and what to check first."
+title: "Google's Free AI for Developers: AI Studio and Gemini API"
+description: "Google's free AI options in late 2026: Gemini app, AI Studio, Gemini API free tier, NotebookLM, Cloud credit and the student offer."
 category: "AI Tools"
 date: 2026-12-08
 tags: [google-ai-studio, gemini-api, notebooklm, google-cloud, free-ai-tools, free-llm-api]

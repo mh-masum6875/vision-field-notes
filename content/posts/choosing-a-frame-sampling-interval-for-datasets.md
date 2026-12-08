@@ -1,6 +1,6 @@
 ---
-title: "How Often to Sample Frames from Video When Building a Detection Dataset"
-description: "Pick the frame sampling interval for a video dataset by time, not by frame count: how many frames you get, why neighbours add little, and when to sample more densely."
+title: "How Often to Sample Video Frames for a Detection Dataset"
+description: "Choose a video frame sampling interval by time, not frame count: how many frames you get, why neighbours add little, and when to sample more densely."
 category: "Datasets and Training"
 date: 2026-12-04
 tags: [dataset, frame-sampling, video, labelling, data-collection]

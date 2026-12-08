@@ -1,6 +1,6 @@
 ---
-title: "Skipping Frames to Save Compute: What It Does to Tracking and Counts"
-description: "Processing every Nth frame saves compute but lowers box overlap between detections. A geometric look at when trackers start losing objects, and how to choose a stride."
+title: "Frame Skipping: What It Does to Tracking and Counts"
+description: "Processing every Nth frame saves compute but lowers box overlap. When trackers start losing objects, and how to choose a stride."
 category: "Video Analytics"
 date: 2026-12-06
 tags: [tracking, frame-skipping, vid-stride, compute, video-analytics]

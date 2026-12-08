@@ -1,5 +1,5 @@
 ---
-title: "Input Resolution or Model Size: Which to Increase for Small Objects"
+title: "Input Resolution or Model Size for Small Objects?"
 description: "When a detector misses small objects, a bigger model and a bigger input both cost compute. Why input size usually helps more, and when it does not."
 category: "YOLO and Detection Basics"
 date: 2026-11-05

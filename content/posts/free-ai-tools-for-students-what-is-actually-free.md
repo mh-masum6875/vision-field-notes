@@ -1,6 +1,6 @@
 ---
-title: "Free AI Tools for Students in 2026: What Is Actually Free (and What Is Not)"
-description: "Which AI tools are really free for students in December 2026: Google AI Pro for eligible students, Copilot Student, Perplexity education pricing, ChatGPT and Claude free tiers. Honest notes on deadlines and what ended."
+title: "Free AI Tools for Students in 2026: What Is Really Free"
+description: "Which AI tools are really free for students in December 2026: Google AI Pro, Copilot Student, Perplexity, ChatGPT and Claude, with deadlines."
 category: "AI Tools"
 date: 2026-12-06
 tags: [free-ai-tools, student-offers, gemini, chatgpt, claude, perplexity, github-copilot]

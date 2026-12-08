@@ -1,6 +1,6 @@
 ---
 title: "OpenCV vs YOLO: What Each One Does and How They Work Together"
-description: "OpenCV vs YOLO is not a choice between two rivals. OpenCV is a toolkit for images and video; YOLO is a detection model. What each does, where they overlap, and a simple way to combine them."
+description: "OpenCV is a toolkit for images and video; YOLO is a detection model. What each does, where they overlap, and a simple way to combine them."
 category: "YOLO and Detection Basics"
 date: 2026-12-02
 tags: [opencv, yolo, object-detection, beginners, python]

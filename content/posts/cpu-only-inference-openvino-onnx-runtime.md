@@ -1,6 +1,6 @@
 ---
-title: "ONNX Runtime vs OpenVINO on CPU: Which to Use and How to Tune It"
-description: "ONNX vs OpenVINO for CPU-only detection: what each one is for, how to export for both, thread and precision settings, and how to measure which is faster on your machine."
+title: "ONNX Runtime vs OpenVINO on CPU: Which to Use and Tune"
+description: "ONNX Runtime or OpenVINO for CPU-only detection: export for both, set threads and precision, and measure which is faster on your machine."
 category: "Edge Hardware and Deployment"
 date: 2026-11-23
 updated: 2026-11-29

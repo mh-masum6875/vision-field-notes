@@ -1,5 +1,5 @@
 ---
-title: "RF-DETR 1.13.0: Test-Time Augmentation, No transformers, Upright Photos"
+title: "RF-DETR 1.13.0: Test-Time Augmentation and Other Changes"
 description: "RF-DETR 1.13.0 adds opt-in TTA, drops transformers from the core install and reads rotated photos upright. What to check before upgrading."
 category: "YOLO and Detection Basics"
 date: 2026-12-07

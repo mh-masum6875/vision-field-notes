@@ -1,6 +1,6 @@
 ---
 title: "YOLOv5 vs YOLOv8 vs YOLO11 vs YOLO26: Which Should You Use?"
-description: "YOLOv5 vs YOLOv8 vs YOLO11 (and where YOLO26 fits) compared in practice: workflow, accuracy and speed trade-offs, export support and licence, plus a simple way to decide."
+description: "YOLOv5 vs YOLOv8 vs YOLO11, and where YOLO26 fits: workflow, speed and accuracy trade-offs, export, licence and how to decide."
 category: "YOLO and Detection Basics"
 date: 2026-10-24
 tags: [yolo, yolov8, yolo11, ultralytics, comparison]

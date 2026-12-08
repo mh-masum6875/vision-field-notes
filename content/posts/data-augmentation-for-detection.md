@@ -1,5 +1,5 @@
 ---
-title: "Data Augmentation for Object Detection: What Helps and What Hurts"
+title: "Data Augmentation for Object Detection: What Helps"
 description: "Data augmentation for object detection explained: which transforms help, how mosaic and flips work, and how to avoid unrealistic ones that hurt."
 category: "Datasets and Training"
 date: 2026-10-24

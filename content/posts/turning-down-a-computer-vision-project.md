@@ -1,5 +1,5 @@
 ---
-title: "Turning Down a Computer Vision Project (and Offering Something Better)"
+title: "When to Turn Down a Computer Vision Project"
 description: "Some vision projects should not be accepted as asked. How to spot them, say no without losing the client, and offer a version that works."
 category: "Career and Freelancing"
 date: 2026-11-17

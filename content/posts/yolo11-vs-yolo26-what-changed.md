@@ -1,6 +1,6 @@
 ---
 title: "YOLO11 vs YOLO26: What Actually Changed and Whether to Switch"
-description: "YOLO11 vs YOLO26 compared using the official Ultralytics numbers: the optional NMS-free head, DFL removal, COCO accuracy, CPU speed, export, license, and when it is worth switching."
+description: "YOLO11 vs YOLO26 on official Ultralytics numbers: NMS-free head, DFL removal, COCO accuracy, CPU speed, export, licence and when to switch."
 category: "Model Selection"
 date: 2026-12-08
 tags: [yolo11, yolo26, ultralytics, nms-free, edge-ai, model-comparison]

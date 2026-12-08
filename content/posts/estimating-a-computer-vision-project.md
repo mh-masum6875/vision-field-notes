@@ -1,5 +1,5 @@
 ---
-title: "Estimating a Computer Vision Project: Where the Time Really Goes"
+title: "How to Estimate a Computer Vision Project's Time"
 description: "Model training is rarely the long part. How to estimate a vision project honestly: data access, labelling, integration, site testing and waiting."
 category: "Career and Freelancing"
 date: 2026-11-12

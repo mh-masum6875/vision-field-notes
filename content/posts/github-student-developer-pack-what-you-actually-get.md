@@ -1,6 +1,6 @@
 ---
-title: "GitHub Student Developer Pack: What You Actually Get and How to Apply"
-description: "What the GitHub Student Developer Pack includes in 2026: Copilot Student, GitHub Pro, Codespaces, JetBrains, Azure credit and a free domain. How to get verified, and how to use it for AI and computer vision projects."
+title: "GitHub Student Developer Pack: What You Get and How to Apply"
+description: "What the GitHub Student Developer Pack includes in 2026: Copilot, Codespaces, JetBrains, Azure credit and a free domain, and how to get verified."
 category: "AI Tools"
 date: 2026-12-06
 tags: [github-student-pack, free-tools, github-copilot, students, free-ai, developer-tools]

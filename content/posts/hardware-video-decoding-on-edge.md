@@ -1,5 +1,5 @@
 ---
-title: "Hardware Video Decoding: Why Decode Is Often the Real Bottleneck"
+title: "Hardware Video Decoding: The Hidden Edge Bottleneck"
 description: "Every stream is decoded at full resolution before the model sees it. Why decoding can cost more than inference, and how to use hardware decoders."
 category: "Edge Hardware and Deployment"
 date: 2026-11-08

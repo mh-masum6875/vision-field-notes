@@ -1,6 +1,6 @@
 ---
-title: "ONNX vs OpenVINO: What Each One Is and Which to Use for Detection"
-description: "ONNX vs OpenVINO is a comparison of two different things: a model format and an inference toolkit. What each one is, how they work together, which hardware favours which, and how to choose for YOLO detection."
+title: "ONNX vs OpenVINO: Differences and Which to Use"
+description: "ONNX is a model format and OpenVINO an inference toolkit. How they work together, which hardware favours which, and how to choose for YOLO."
 category: "Edge Hardware and Deployment"
 date: 2026-12-03
 tags: [onnx, openvino, onnx-runtime, inference, edge-ai, yolo]

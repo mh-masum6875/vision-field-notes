@@ -1,6 +1,6 @@
 ---
-title: "LightDecision-1: An Open Model That Picks One Option From an Image in a Single Pass"
-description: "LightDecision-1 is a new open-weight 4B and 27B model that scores a list of written options against an image or video frame. What it does, what the paper reports, and where it could and could not fit a vision pipeline."
+title: "LightDecision-1: Open Model That Picks an Option From Images"
+description: "LightDecision-1 is a new open-weight model that scores written options against an image or video frame. What it does and where it could fit."
 category: "Tools and Workflow"
 date: 2026-11-30
 tags: [news, multimodal, decision-model, open-weights, edge-ai]

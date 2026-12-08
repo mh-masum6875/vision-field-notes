@@ -1,6 +1,6 @@
 ---
-title: "Free LLM APIs for Developers in 2026: Gemini, Groq, OpenRouter and Their Limits"
-description: "Which LLM APIs have a real free tier in December 2026, what the limits look like, the privacy trade-off, and how to use free tokens for prototypes and computer vision projects without surprises."
+title: "Free LLM APIs in 2026: Gemini, Groq and OpenRouter Limits"
+description: "Which LLM APIs have a real free tier in December 2026, what the limits are, the privacy trade-off, and how to avoid surprises in prototypes."
 category: "AI Tools"
 date: 2026-12-06
 tags: [free-llm-api, gemini-api, groq, openrouter, free-ai, developer-tools]

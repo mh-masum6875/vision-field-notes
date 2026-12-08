@@ -63,8 +63,8 @@ To put a number on this, I timed one model through three runtimes on my own lapt
 
 Three things stood out:
 
-- **OpenVINO was the fastest here even though this is an AMD chip.** It is built for Intel hardware, but its CPU plugin runs on any x86-64 processor, so it is worth a test on AMD too.
-- **The performance hint mattered more than the choice of runtime.** With one frame at a time, the [`THROUGHPUT` hint](https://docs.openvino.ai/2026/openvino-workflow/running-inference/optimize-inference/high-level-performance-hints.html) was about twice as slow as `LATENCY`. That hint is meant for many requests in parallel, which is not what this test does.
+- **OpenVINO was the fastest here even though this is an AMD chip.** It is built for Intel hardware, and its [CPU plugin documentation](https://docs.openvino.ai/2026/openvino-workflow/running-inference/inference-devices-and-modes/cpu-device.html) names Intel x86-64 and Arm processors, not AMD. It still ran well here, so it is worth a test on AMD too.
+- **The performance hint mattered more than the choice of runtime.** With one frame at a time, the [`THROUGHPUT` hint](https://docs.openvino.ai/2026/openvino-workflow/running-inference/optimize-inference/high-level-performance-hints.html) was about 1.5 to 2 times slower than `LATENCY`. That hint is meant for many requests in parallel, which is not what this test does.
 - **OpenVINO was also the least steady.** Its median moved from 71 ms to 87 ms between runs and its slowest 5% of frames reached 90 to 176 ms. ONNX Runtime stayed within 2 ms run to run.
 
 The outputs agreed: the largest difference from the PyTorch output was 0.0008 for ONNX Runtime and 0.0013 for OpenVINO, on raw values that go up to several hundred, so no runtime changed the detections.

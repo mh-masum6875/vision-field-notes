@@ -32,7 +32,7 @@ A model is not just a weights file. It comes with class names, input size, pre-p
 
 Download the new package into a new folder, leaving the running version untouched. Verify a hash of every file against the manifest. If you can, sign packages and verify the signature, so a device only runs models you produced.
 
-Write files to a temporary name and rename when complete; a rename within the same filesystem is atomic, so a power cut leaves either the old file or the new one, never half of each.
+Write files to a temporary name, flush them to disk (`fsync`), and rename when complete; a rename within the same filesystem is atomic, so a power cut leaves either the old file or the new one, never half of each.
 
 ### 2. Self-test before switching
 
@@ -94,3 +94,5 @@ Operating system and driver updates are riskier than model updates, because a fa
 - Failure paths tested deliberately.
 
 Next steps: [Watchdogs and Self-Recovery for Unattended Edge Boxes](post:watchdogs-for-unattended-edge-boxes) and [Power, Cooling and Storage for a Reliable Edge AI Box](post:power-cooling-storage-edge-ai-box).
+
+Primary reference: [Linux rename(2) manual page](https://man7.org/linux/man-pages/man2/rename.2.html).

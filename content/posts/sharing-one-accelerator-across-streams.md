@@ -89,3 +89,5 @@ One shared model means one shared failure point. If the inference worker crashes
 - Isolate failures and health-check the inference worker.
 
 Next steps: [Scaling Video Analytics to Hundreds of Camera Streams](post:scaling-to-hundreds-of-camera-streams) and [CPU-Only Inference](post:cpu-only-inference-openvino-onnx-runtime).
+
+Primary reference: [NVIDIA DeepStream stream muxer documentation](https://docs.nvidia.com/deepstream/text/DS_plugin_gst-nvstreammux2).

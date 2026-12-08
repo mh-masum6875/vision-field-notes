@@ -99,3 +99,5 @@ Before using any teacher, take 200 to 300 human-labelled frames from your camera
 - Compare students trained with and without pseudo-labels on a clean test set.
 
 Next steps: [Hard Negative Mining from Production Footage](post:hard-negative-mining-from-production) and [Deduplicating Video Frames Before Labelling](post:deduplicating-video-frames-before-labelling).
+
+Primary reference: [CVAT automatic annotation documentation](https://docs.cvat.ai/docs/annotation/auto-annotation/automatic-annotation/).

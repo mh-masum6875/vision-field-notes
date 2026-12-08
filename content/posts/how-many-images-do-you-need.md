@@ -34,6 +34,8 @@ These are working rules of thumb from general practice, not guarantees. Treat th
 | Many classes or similar-looking classes | Often a thousand or more per class | Hard classes need more |
 | Multiple sites and cameras | Add data from every site | Do not assume one site generalises |
 
+These are minimums to start testing with. For best training results, [Ultralytics recommends](https://docs.ultralytics.com/yolov5/tutorials/tips-for-best-training-results) far more: at least 1,500 images and 10,000 labelled instances per class.
+
 Pretrained weights change the picture. Starting from a model trained on a large public dataset means you are adjusting an existing detector, not teaching one from nothing. That is why a few hundred images can give a usable first result. See [Fine-Tuning YOLO: Transfer Learning Explained](post:fine-tuning-yolo-transfer-learning).
 
 ## Collect for variety, not volume
@@ -116,3 +118,5 @@ Synthetic images can fill gaps for rare cases, but they rarely replace real foot
 Next steps: set up the data layout and run a first training in [Train YOLO on a Custom Dataset: A Step-by-Step Guide](post:train-yolo-on-a-custom-dataset), then audit your labels with [Annotation Mistakes That Quietly Ruin Your Model](post:annotation-mistakes-that-hurt-models).
 
 If your images come from video, decide the [sampling interval](post:choosing-a-frame-sampling-interval-for-datasets) first.
+
+Primary reference: [Ultralytics tips for best training results](https://docs.ultralytics.com/yolov5/tutorials/tips-for-best-training-results).

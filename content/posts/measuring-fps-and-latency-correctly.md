@@ -155,3 +155,5 @@ Without these, a number cannot be reproduced or compared. This also protects you
 ## Next steps
 
 Apply these methods in [Raspberry Pi vs Jetson Orin Nano for Object Detection](post:raspberry-pi-vs-jetson-orin-nano) and [Scaling Video Analytics to Hundreds of Camera Streams](post:scaling-to-hundreds-of-camera-streams).
+
+Primary reference: [Python time module documentation](https://docs.python.org/3/library/time.html#time.perf_counter).

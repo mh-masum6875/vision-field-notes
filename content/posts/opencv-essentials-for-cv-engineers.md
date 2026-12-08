@@ -148,3 +148,5 @@ if cv2.waitKey(1) & 0xFF == ord("q"):
 Next steps: [reading RTSP streams with OpenCV and FFmpeg](post:read-rtsp-streams-with-opencv), [setting up a clean Python environment for computer vision](post:python-environment-for-computer-vision).
 
 Where the library stops and a detector begins is the subject of [OpenCV vs YOLO](post:opencv-vs-yolo).
+
+Primary reference: [OpenCV documentation](https://docs.opencv.org/5.x/).

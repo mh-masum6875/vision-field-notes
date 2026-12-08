@@ -32,7 +32,7 @@ Treat annotator A as "ground truth" and annotator B as "predictions", and match 
 - **B only:** objects A missed or chose not to label.
 - **Class disagreements:** boxes that match in position but differ in class.
 
-From these, an agreement score: matched / (matched + A only + B only), which is like an F1 score between the two annotators. Since neither is the reference, swapping A and B gives the same counts with roles reversed, which is a good check of your code.
+From these, an agreement score: matched / (matched + A only + B only). It is close to an F1 score between the two annotators, only a little stricter. Since neither is the reference, swapping A and B gives the same counts with roles reversed, which is a good check of your code.
 
 For matched boxes, also look at the distribution of IoU between the two annotators. Its median says how consistently boxes are drawn.
 
@@ -65,7 +65,7 @@ This also changes how you treat the test set. For the test set especially, it is
 
 ## For classification and attributes
 
-For image-level labels or attributes, such as "helmet: yes/no" on a person crop, use simple agreement and Cohen's kappa. Kappa corrects for agreement expected by chance, which matters when one answer is much more common than the other: if 95% of people wear helmets, two annotators who always say "yes" agree 95% of the time while learning nothing. Kappa near 0 means chance-level agreement; near 1 means strong agreement.
+For image-level labels or attributes, such as "helmet: yes/no" on a person crop, use simple agreement and Cohen's kappa. Kappa corrects for agreement expected by chance, which matters when one answer is much more common than the other: if 95% of people wear helmets, two annotators who each say "yes" to 95% of crops at random, without looking, would still agree about 90% of the time. Kappa near 0 means chance-level agreement; near 1 means strong agreement.
 
 ## Common mistakes
 
@@ -86,3 +86,5 @@ For image-level labels or attributes, such as "helmet: yes/no" on a person crop,
 - Repeat the check during long labelling projects.
 
 Next steps: [Annotation Mistakes That Quietly Ruin Your Model](post:annotation-mistakes-that-hurt-models) and [Pseudo-Labelling with a Larger Model](post:pseudo-labelling-with-a-larger-model).
+
+Primary reference: [scikit-learn: Cohen's kappa](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html).

@@ -118,3 +118,5 @@ Be careful not to claim accuracy you have not measured on real held-out data. A 
 Next steps: [running object detection in the browser with ONNX Runtime Web](post:onnx-runtime-web-in-the-browser), [building a portfolio that gets clients](post:computer-vision-portfolio-that-gets-clients).
 
 Students can add a [free domain through the GitHub pack](post:free-domain-with-github-student-pack-tech-and-me).
+
+Primary reference: [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).

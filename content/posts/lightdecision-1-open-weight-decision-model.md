@@ -22,7 +22,7 @@ According to the paper:
 
 - **Separate branches for options.** Each option is encoded in its own branch that shares the same state and query. A permutation-equivariant attention head then compares the options with each other. The point is that reordering the options does not change the probability each one gets. The paper reports no selection flips and a very small probability drift when options are shuffled.
 - **Two training stages.** Supervised fine-tuning on hard and soft labels sets up the decision format. Reinforcement learning then trains for calibrated probabilities.
-- **Sizes and base.** There are 4B and 27B versions. The 4B model card lists Qwen3.5-4B as its parent. The 27B base is not stated in the parts of the paper I could read.
+- **Sizes and base.** There are 4B and 27B versions. The model cards list Qwen3.5-4B and Qwen3.5-27B as their parent models.
 
 ## What the authors report
 
@@ -43,7 +43,7 @@ Things to weigh before trying it:
 - **Option count.** The paper notes practical limits from the attention matrix as the number of options grows.
 - **Harder settings.** The authors say the model still struggles in longer-horizon and visually complex environments. The 4B model card also shows other 4B models doing better on some of its text metrics, so check the table for the one that matches your task.
 - **Calibration is a claim to test.** The model is trained for calibrated probabilities, but on your data it still needs checking. The same caution applies as for detectors: [a confidence score is not a probability](post:detector-confidence-is-not-a-probability) until you have measured it.
-- **Licence.** The repository code is MIT. The page says the model weights and runtime dependencies keep their own licences, and I did not find a separate weights licence stated. Check before building anything commercial on it.
+- **Licence.** The repository code is MIT, and both model cards also list MIT. The repository says the model weights and runtime dependencies keep their own licences, so check them before building anything commercial on it.
 
 ## How to try the 4B model
 

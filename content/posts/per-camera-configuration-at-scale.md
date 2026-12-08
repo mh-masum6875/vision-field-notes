@@ -49,9 +49,12 @@ Provide a command that prints the effective configuration for a camera. It is th
 Configuration errors should fail loudly at load time, not silently at 3 a.m. Define a schema and validate every file against it:
 
 ```python
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-class Zone(BaseModel):
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid")   # a misspelt key is an error
+
+class Zone(Strict):
     name: str
     points: list[tuple[float, float]]           # normalised 0..1 coordinates
 
@@ -64,7 +67,7 @@ class Zone(BaseModel):
             raise ValueError("zone points must be normalised to 0..1")
         return pts
 
-class Camera(BaseModel):
+class Camera(Strict):
     id: str
     stream: str
     zones: list[Zone] = []
@@ -116,3 +119,5 @@ Also detect configuration that no longer matches reality: a stream that now deli
 - Overrides reviewed regularly; mismatches with reality detected.
 
 Next steps: [Scaling Video Analytics to Hundreds of Camera Streams](post:scaling-to-hundreds-of-camera-streams) and [Handover Documentation for a Computer Vision System](post:handover-documentation-for-cv-systems).
+
+Primary reference: [Pydantic models documentation](https://pydantic.dev/docs/validation/latest/concepts/models/).

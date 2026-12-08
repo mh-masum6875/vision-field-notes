@@ -57,8 +57,8 @@ ax.text(3.0, 33, "nights:\nquiet, but fine", fontsize=10.5, color=INK2, ha="cent
         linespacing=1.35)
 
 false_fires = int(((counts < FIXED) & (np.arange(DAYS * H) < FAIL)).sum())
-caught = int(np.nanargmax((counts < floor) & (hours > FAIL)))
-ax.annotate(f"the baseline catches it\n{caught - FAIL} hour{'s' if caught - FAIL != 1 else ''} later",
+caught = int(np.nanargmax((counts < floor) & (hours >= FAIL)))
+ax.annotate("the baseline catches it\nin the first failing hour",
             xy=(caught, 1.5), xytext=(caught + 7, 26), fontsize=11.5,
             color=C[2], weight="bold", linespacing=1.35,
             arrowprops=dict(arrowstyle="->", color=C[2], lw=1.7,
@@ -74,7 +74,7 @@ ax.set_xlabel("")
 ax.legend(fontsize=10.5, loc="lower left", bbox_to_anchor=(0, 1.005), ncol=4)
 
 fig.suptitle(f"A fixed threshold fires {false_fires} times on ordinary quiet hours, "
-             f"and still misses the real failure",
+             f"so the real failure looks like just another one",
              x=0.01, ha="left", fontsize=14.5, weight="bold")
 fig.text(0.01, 0.925, "Simulated counts for a shop doorway, not a real camera.",
          ha="left", va="top", fontsize=11.5, color=INK2)

@@ -58,7 +58,7 @@ If you only want to try the model, a hosted API is the cheaper first step. My li
 A model that accepts video is interesting if you build camera analytics. A few details in the card matter:
 
 - With vLLM, the card says video is sampled at 2 frames per second by default. Anything that happens between samples may be missed.
-- You can change the sampling rate per request in vLLM, and the card says this is currently supported only there.
+- You can change the sampling rate per request in vLLM if the server is started with `--media-io-kwargs '{"video": {"num_frames": -1}}'`. The card says this is currently supported only in vLLM.
 - The shipped video size setting is deliberately conservative. For hour-long videos the card suggests raising `longest_edge`, which costs many more tokens.
 
 It is not a replacement for a detector that has to answer on every frame. A sensible use to test is a second look: your detector raises an event, and the model describes or checks that short clip. The same goes for reading text in a frame: compare it with a dedicated OCR step on your own footage before you rely on it.

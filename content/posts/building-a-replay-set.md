@@ -90,3 +90,5 @@ A summary such as "recall unchanged, false alerts down by two" can hide a swap: 
 - Never train on replay clips.
 
 Next steps: [Regression Tests for a Vision Pipeline](post:regression-tests-for-vision-pipelines) and [A Pre-Deployment Testing Checklist for Vision Models](post:pre-deployment-testing-checklist).
+
+Primary reference: [MediaMTX, an open-source media server](https://github.com/bluenviron/mediamtx).

@@ -97,3 +97,5 @@ Annotated recordings are still recordings of people. Apply the same access and r
 - Same privacy rules as for raw footage.
 
 Next steps: [OpenCV Essentials Every Computer Vision Engineer Needs](post:opencv-essentials-for-cv-engineers) and [Designing Alert Rules: Schedules, Cooldowns and Escalation](post:designing-alert-rules).
+
+Primary reference: [OpenCV drawing functions](https://docs.opencv.org/4.x/d6/d6e/group__imgproc__draw.html).

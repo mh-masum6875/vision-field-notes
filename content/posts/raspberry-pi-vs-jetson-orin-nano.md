@@ -45,6 +45,8 @@ Milliseconds per image at 640 pixels, inference only, from the Ultralytics [Rasp
 | Jetson Orin Nano Super, TensorRT FP16 | 4.57 | 7.17 |
 | Jetson Orin Nano Super, TensorRT INT8 | 3.80 | 5.25 |
 
+The Jetson guide also has a newer table for YOLO26n only (JetPack 7.2, Ultralytics 8.4.230) with different times, for example 3.80 ms for TensorRT FP16. The table above uses the older set because it covers both model sizes.
+
 INT8 is faster still, but the same guide shows lower accuracy for it. A Pi with an accelerator is a third option that this table does not cover; see [Raspberry Pi AI Kit and Hailo](post:raspberry-pi-ai-kit-hailo).
 
 ## When a Raspberry Pi is enough

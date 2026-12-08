@@ -109,3 +109,5 @@ If the contract includes a support period after handover, say what it covers and
 - A live walkthrough with the client's own person.
 
 Next steps: [Writing a Results Report a Non-Technical Client Will Read](post:writing-results-reports-for-clients) and [Agreeing a Measurable Target with a Client](post:agree-a-measurable-target-with-a-client).
+
+Primary reference: [Model Cards for Model Reporting](https://arxiv.org/abs/1810.03993).

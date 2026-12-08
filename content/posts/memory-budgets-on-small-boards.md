@@ -90,3 +90,5 @@ Adding swap stops immediate crashes, but on an SD card it is slow and wears the 
 - Leave a margin; do not rely on swap.
 
 Next steps: [Thermal Throttling on Edge Devices](post:thermal-throttling-on-edge-devices) and [Hardware Video Decoding on Edge Devices](post:hardware-video-decoding-on-edge).
+
+Primary reference: [Linux /proc/pid/status manual page](https://man7.org/linux/man-pages/man5/proc_pid_status.5.html).

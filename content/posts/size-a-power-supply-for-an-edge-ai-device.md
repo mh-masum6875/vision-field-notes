@@ -96,3 +96,5 @@ Before you leave the site, run a burn-in with the worst-case input and watch for
 ## Next steps
 
 If the box still misbehaves under load once power is fine, look at heat next: [Thermal Throttling on Edge Devices](post:thermal-throttling-on-edge-devices). When choosing the hardware in the first place, see [Raspberry Pi vs Jetson Orin Nano](post:raspberry-pi-vs-jetson-orin-nano).
+
+Primary reference: [Raspberry Pi documentation: power supply](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#power-supply).

@@ -114,3 +114,5 @@ Review the portfolio every few months. Remove old projects that no longer repres
 - A clean README and a demo tested on a fresh setup.
 
 Next steps: [host computer vision demos for free on GitHub Pages](post:host-cv-demos-free-on-github-pages), [freelancing in computer vision](post:freelancing-in-computer-vision).
+
+Primary reference: [Ultralytics licence options](https://www.ultralytics.com/license).

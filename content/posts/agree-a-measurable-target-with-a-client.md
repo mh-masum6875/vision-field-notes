@@ -53,7 +53,7 @@ Two traps catch people when setting the pass mark.
 
 ### Small test sets cannot prove high numbers
 
-If the test footage contains 20 real events, each one is 5% of event recall. One miss takes you from 100% to 95%. A pass mark of 95% on 20 events means "at most one miss", which is a coin toss for a good system.
+If the test footage contains 20 real events, each one is 5% of event recall. One miss takes you from 100% to 95%. A pass mark of 95% on 20 events means "at most one miss". A system that really catches 95% of events still fails that test about one time in four.
 
 And even a perfect result proves less than it seems. With zero misses in *n* events, the upper bound of a 95% confidence interval on the miss rate is about 3/*n* (the "rule of three").
 
@@ -99,3 +99,5 @@ A written target also helps you do the work:
 - Write down what happens if the mark is missed.
 
 Next steps: [Running a Pilot Deployment: Scope, Duration and Exit Criteria](post:running-a-pilot-deployment) and [Handover Documentation for a Computer Vision System](post:handover-documentation-for-cv-systems).
+
+Primary reference: [NIST handbook: confidence intervals for a proportion](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm).

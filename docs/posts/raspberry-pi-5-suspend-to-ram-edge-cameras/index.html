@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raspberry Pi 5 Suspend to RAM: Setup, Power Draw and Limits</title>
+<meta name="description" content="Raspberry Pi 5 now has a preview of suspend to RAM. How to enable it, what it draws, how to wake it, and what it means for camera projects.">
+<link rel="canonical" href="https://blog.mhmasum.dev/posts/raspberry-pi-5-suspend-to-ram-edge-cameras/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Raspberry Pi 5 Suspend to RAM: Setup, Power Draw and Limits"><meta property="og:description" content="Raspberry Pi 5 now has a preview of suspend to RAM. How to enable it, what it draws, how to wake it, and what it means for camera projects.">
+<meta property="og:url" content="https://blog.mhmasum.dev/posts/raspberry-pi-5-suspend-to-ram-edge-cameras/"><meta property="og:site_name" content="Vision Field Notes"><meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-08"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Edge Hardware and Deployment"><meta property="article:tag" content="raspberry-pi"><meta property="article:tag" content="edge-ai"><meta property="article:tag" content="power"><meta property="article:tag" content="deployment"><meta property="article:tag" content="low-power">
+<link rel="alternate" type="application/atom+xml" title="Vision Field Notes" href="https://blog.mhmasum.dev/feed.xml">
+
+<meta property="og:image" content="https://blog.mhmasum.dev/images/og-default.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6b5c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='white'/%3E%3C/svg%3E">
+<meta name="google-adsense-account" content="ca-pub-8216694597567079">
+<meta name="google-site-verification" content="B1rDBY5iKrbjTB8G4hetNb5K8bocBC1Rum9hT_1gCEc">
+<meta name="msvalidate.01" content="BA0AE5B7490FE459B84FB28AE503E3D1">
+<script>try{var t=localStorage.getItem("vfn-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+:root{--bg:#fbfbf9;--fg:#1c1f23;--mut:#5b6470;--line:#e3e4df;--card:#fff;--acc:#0b6b5c;--acc2:#e8f3f0;--code:#f1f2ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101315;--fg:#e6e8e6;--mut:#9aa3aa;--line:#262b2f;--card:#171b1e;--acc:#5fd0b9;--acc2:#16282a;--code:#1b2023}}
+:root[data-theme=dark]{--bg:#101315;--fg:#e6e8e6;--mut:#9aa3aa;--line:#262b2f;--card:#171b1e;--acc:#5fd0b9;--acc2:#16282a;--code:#1b2023}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+header.site .wrap{display:flex;align-items:center;gap:20px;min-height:58px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;color:var(--fg);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--acc)}
+nav.main{display:flex;gap:16px;flex:1;flex-wrap:wrap}
+nav.main a{color:var(--mut);text-decoration:none;font-size:15px}nav.main a:hover{color:var(--fg)}
+.search{position:relative}
+.search input{font:inherit;font-size:15px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);width:210px;max-width:100%}
+#results{position:absolute;right:0;top:42px;width:min(420px,92vw);background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.12);display:none;max-height:60vh;overflow:auto}
+#results a{display:block;padding:10px 14px;text-decoration:none;color:var(--fg);border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+#results a small{display:block;color:var(--mut)}#results a:last-child{border:0}#results a:hover{background:var(--acc2)}
+.hero{padding:56px 0 30px}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0 0 14px;letter-spacing:-.025em}
+.hero p{font-size:19px;color:var(--mut);max-width:640px;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 8px}
+.chips a{font-size:14px;padding:6px 13px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--fg);background:var(--card)}
+.chips a:hover{border-color:var(--acc);color:var(--acc)}
+h2.sec{font-size:22px;margin:42px 0 16px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;text-decoration:none;color:var(--fg);transition:border-color .15s}
+.card:hover{border-color:var(--acc)}
+.card .cat{font-size:12.5px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+.card h3{font-size:18px;line-height:1.3;margin:8px 0 8px}
+.card p{font-size:15px;color:var(--mut);margin:0 0 10px;line-height:1.55}
+.card .meta{font-size:13px;color:var(--mut)}
+article{max-width:720px;margin:0 auto;padding:40px 20px 30px}
+article h1{font-size:clamp(28px,4.4vw,40px);line-height:1.15;margin:8px 0 14px;letter-spacing:-.025em}
+.byline{color:var(--mut);font-size:14.5px;margin-bottom:26px}
+.crumb{font-size:14px;color:var(--mut)}.crumb a{color:var(--mut)}
+article h2{font-size:25px;margin:2.1em 0 .5em;line-height:1.25;letter-spacing:-.015em}
+article h3{font-size:20px;margin:1.7em 0 .4em}
+article p,article li{margin:0 0 1em}article ul,article ol{padding-left:1.3em}
+article img{max-width:100%}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:14.5px;line-height:1.55}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--code);padding:.1em .35em;border-radius:5px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:1.2em 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}th{background:var(--acc2)}
+blockquote{margin:1.2em 0;padding:.2em 1.1em;border-left:3px solid var(--acc);color:var(--mut)}
+.toc{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 18px;margin:0 0 28px;font-size:15px}
+.toc b{display:block;margin-bottom:4px}.toc ul{margin:0;padding-left:1.1em}.toc li{margin:2px 0}
+.note{background:var(--acc2);border-radius:10px;padding:11px 15px;font-size:14.5px;margin:0 0 26px;color:var(--fg)}
+.ad{margin:30px 0;min-height:90px;text-align:center}
+.related{max-width:1040px;margin:10px auto 0;padding:0 20px}
+footer.site{margin-top:70px;border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);font-size:14.5px}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer.site a{color:var(--mut)}
+.cookie{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.15);display:none;z-index:9}
+.cookie button{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;margin-right:8px}
+.cookie button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.listen{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-10px 0 26px}.listen[hidden],.listen [hidden]{display:none}.listen button{font:inherit;font-size:14.5px;padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}.listen button:hover{border-color:var(--acc)}.listen button.p{background:var(--acc);border-color:var(--acc);color:var(--bg)}.listen-note{color:var(--mut);font-size:13.5px}
+.comments{margin:40px 0 0}.comments h2{margin:0 0 4px}.comments .hint{color:var(--mut);font-size:14.5px;margin:0 0 14px}
+.author{margin:40px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15.5px}
+.author p{margin:6px 0 0}
+figure{margin:1.8em 0}figure img,figure video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.5}
+form.contact{display:grid;gap:14px;max-width:560px;margin:10px 0 26px}
+form.contact label{display:grid;gap:5px;font-size:15px;font-weight:600}
+form.contact input,form.contact select,form.contact textarea{font:inherit;font-weight:400;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+form.contact button{justify-self:start;font:inherit;font-weight:600;padding:9px 20px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+form.contact button:disabled{opacity:.6}.form-status{margin:0;font-size:15px}.hp{display:none}
+.pager{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}
+@media (max-width:700px){body{font-size:16.5px}header.site{position:static}header.site .wrap{gap:8px 14px;padding-top:10px;padding-bottom:10px}
+.search{order:2;flex:1;min-width:140px}.search input{width:100%}nav.main{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px;padding-bottom:2px;scrollbar-width:none}
+nav.main a{white-space:nowrap}}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:20}.skip:focus{left:8px}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+h2[id],h3[id]{scroll-margin-top:76px}
+.tools{display:flex;gap:8px;align-items:center}
+.iconbtn{font:inherit;font-size:14px;line-height:1;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}
+.iconbtn:hover{border-color:var(--acc)}.menubtn{display:none}
+.hero .lead{font-size:20px;color:var(--fg);max-width:680px;margin:0 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--fg)}
+.tile:hover{border-color:var(--acc)}.tile b{display:block;font-size:17px}.tile span{color:var(--mut);font-size:14px}
+.featured{display:block;background:var(--acc2);border:1px solid var(--line);border-radius:14px;padding:24px 26px;text-decoration:none;color:var(--fg)}
+.featured:hover{border-color:var(--acc)}.featured h3{font-size:26px;line-height:1.2;margin:8px 0;letter-spacing:-.015em}.featured p{margin:0 0 8px;color:var(--mut)}
+.path{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.path li{counter-increment:p;margin:0}.path a{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--fg);line-height:1.4;height:100%}
+.path a:hover{border-color:var(--acc)}.path a:before{content:counter(p);flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--bg);font-weight:700;font-size:14px;display:grid;place-items:center}
+.byline a{color:var(--mut)}
+.toc summary{cursor:pointer;font-weight:700}.toc details[open] summary{margin-bottom:6px}.featured .cat{font-size:12.5px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}.featured .meta{font-size:13px;color:var(--mut)}
+.author{display:flex;gap:16px;align-items:flex-start}.author .av{flex:none;width:48px;height:48px;border-radius:50%;background:var(--acc);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:18px}
+.author p{margin:4px 0 0}
+.prevnext{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 0}
+.prevnext a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--fg);background:var(--card);font-size:15px;line-height:1.4}
+.prevnext a:hover{border-color:var(--acc)}.prevnext small{display:block;color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}.prevnext .nx{text-align:right;grid-column:2}
+.footgrid{display:flex;flex-wrap:wrap;gap:6px 18px}
+@media (max-width:700px){.menubtn{display:inline-block}nav.main{display:none!important}nav.main.open{display:flex!important;flex-direction:column;flex-basis:100%;gap:0;order:5;overflow:visible}
+nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px}.tools{margin-left:auto}.search{order:4}.prevnext{grid-template-columns:1fr}.prevnext .nx{grid-column:1;text-align:left}
+.featured{padding:18px}.featured h3{font-size:22px}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Raspberry Pi 5 Suspend to RAM: Setup, Power Draw and Limits", "description": "Raspberry Pi 5 now has a preview of suspend to RAM. How to enable it, what it draws, how to wake it, and what it means for camera projects.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 986, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/raspberry-pi-5-suspend-to-ram-edge-cameras/", "image": null, "articleSection": "Edge Hardware and Deployment", "keywords": "raspberry-pi, edge-ai, power, deployment, low-power"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Edge Hardware and Deployment", "item": "https://blog.mhmasum.dev/category/edge-hardware-and-deployment/"}, {"@type": "ListItem", "position": 3, "name": "Raspberry Pi 5 Suspend to RAM: Setup, Power Draw and Limits"}]}]</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">Vision <span>Field Notes</span></a>
+<nav class="main" id="mainnav" aria-label="Main"><a href="/category/yolo-and-detection-basics/">YOLO Basics</a><a href="/category/datasets-and-training/">Training</a><a href="/category/edge-hardware-and-deployment/">Edge</a><a href="/category/video-analytics/">Video</a><a href="/category/tools-and-workflow/">Tools</a><a href="/category/ai-tools/">AI Tools</a><a href="/category/career-and-freelancing/">Career</a><a href="/start-here/">Start here</a><a href="/about/">About</a></nav>
+<div class="tools"><button class="iconbtn menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button><button class="iconbtn" id="themebtn" type="button" aria-label="Switch between light and dark mode">Theme</button></div>
+<div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
+</div></header>
+<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/edge-hardware-and-deployment/">Edge Hardware and Deployment</a> / <span aria-current="page">Raspberry Pi 5 Suspend to RAM: Setup, Power Draw and Limits</span></nav><h1>Raspberry Pi 5 Suspend to RAM: Setup, Power Draw and Limits</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-12-08">Published 2026-12-08</time> · 4 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
+<script>
+(function(){var S=window.speechSynthesis,box=document.getElementById('listen');
+if(!box||!S||!window.SpeechSynthesisUtterance)return;
+var play=document.getElementById('listen-play'),stop=document.getElementById('listen-stop'),note=document.getElementById('listen-note');
+var parts=[],i=0,state='idle',SKIP='.toc,.author,.comments,.note,.ad,.crumb,.byline,.listen,.related,pre,table,script';
+function collect(){var a=box.closest('article'),out=[],h=a.querySelector('h1');
+if(h)out.push(h.textContent.trim()+'.');
+a.querySelectorAll('h2,h3,p,li,figcaption').forEach(function(el){
+if(el.closest(SKIP))return;
+if(el.tagName==='P'&&el.closest('li'))return;
+if(el.tagName==='LI'&&el.parentElement.closest('li'))return;
+var c=el.cloneNode(true);c.querySelectorAll('pre,table,script').forEach(function(x){x.remove()});
+var t=c.textContent.replace(/\s+/g,' ').trim();if(!t)return;
+if(/^H[23]$/.test(el.tagName)){out.push(t+'.');return}
+t.replace(/([.!?]["')\]]*)\s+(?=[A-Z0-9"'(])/g,'$1|~|').split('|~|').forEach(function(x){x=x.trim();if(x)out.push(x)})});
+return out}
+function label(){play.innerHTML=state==='playing'?'&#10073;&#10073; Pause':state==='paused'?'&#9654; Resume':'&#9654; Listen to this article';
+stop.hidden=state==='idle';
+note.textContent=state==='idle'?'':"Read by your device's voice. Code and tables are skipped."}
+function reset(){state='idle';i=0;label()}
+function speak(){if(state!=='playing')return;if(i>=parts.length){reset();return}
+var u=new SpeechSynthesisUtterance(parts[i]);u.lang=document.documentElement.lang||'en';
+u.onend=function(){if(state!=='playing')return;i++;speak()};
+u.onerror=function(e){if(state!=='playing'||e.error==='interrupted'||e.error==='canceled')return;reset()};
+S.speak(u)}
+play.addEventListener('click',function(){
+if(state==='idle'){S.cancel();parts=collect();i=0;state='playing';label();speak()}
+else if(state==='playing'){state='paused';S.cancel();label()}
+else{state='playing';label();speak()}});
+stop.addEventListener('click',function(){state='idle';S.cancel();reset()});
+window.addEventListener('pagehide',function(){S.cancel()});
+S.cancel();box.hidden=false})();
+</script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#how-to-enable-it">How to enable it</a></li><li><a href="#how-much-power-it-saves">How much power it saves</a></li><li><a href="#what-can-wake-it">What can wake it</a></li><li><a href="#what-this-means-for-camera-and-vision-projects">What this means for camera and vision projects</a></li><li><a href="#what-is-still-unclear">What is still unclear</a></li><li><a href="#what-to-do-now">What to do now</a></li></ul></details></nav><p>The Raspberry Pi 5 can now sleep. On 7 December 2026, Raspberry Pi <a href="https://www.raspberrypi.com/news/suspend-to-ram-comes-to-raspberry-pi-5/">announced a preview of suspend to RAM</a> for the Pi 5, Compute Module 5, Pi 500 and Pi 500+. The company reports 230 to 370 mW on a Pi 5 while suspended. The board keeps your programs in memory and carries on where it stopped when it wakes. It is opt-in, it needs beta software, and the Pi cannot run your detector while it is asleep.</p>
+<p><em>Last checked 8 December 2026.</em></p>
+<h2 id="how-to-enable-it">How to enable it</h2>
+<p>You need the current 64-bit Raspberry Pi OS (Trixie). According to the announcement, SD card, eMMC and NVMe boot are fine, but USB boot and network boot are not recommended yet.</p>
+<ol>
+<li>Rewrite the bootloader. In Raspberry Pi Imager, write the bootloader recovery image to a spare SD card and boot from it once. The announcement says a normal A/B bootloader update is not enough.</li>
+<li>Run <code>sudo raspi-config</code>, open Advanced Options, then Beta access, and enable beta software.</li>
+<li>Update the system:</li>
+</ol>
+<pre><code class="language-bash">sudo apt update
+sudo apt full-upgrade
+</code></pre>
+<ol start="4">
+<li>Suspend from the shutdown menu on the desktop, or from a terminal:</li>
+</ol>
+<pre><code class="language-bash">systemctl suspend
+</code></pre>
+<p>Step 2 pulls in a pre-release kernel. I would not do this on a box that a customer depends on. Try it on a spare card first.</p>
+<h2 id="how-much-power-it-saves">How much power it saves</h2>
+<p>Raspberry Pi gives two figures: 230 to 370 mW at the board, and under 600 mW (typically 450 mW) measured at the wall with the official USB-C supply.</p>
+<p><a href="https://www.jeffgeerling.com/blog/2026/pi-5-suspend-to-ram/">Jeff Geerling's write-up</a> reports about 150 mW suspended, about 2.3 W idle on the desktop and about 1.3 W shut down with default settings, using a USB-C power analyser. He notes that engineers saw some chips draw more than others, so your board may differ.</p>
+<p>Here is rough arithmetic, not a measurement. Twelve hours at 2.3 W is about 28 Wh. Twelve hours at 0.37 W, the top of the official range, is under 5 Wh. A Pi running inference draws more than an idle one, so measure your own setup before you size a battery. My guide to <a href="/posts/size-a-power-supply-for-an-edge-ai-device/">sizing an edge AI power supply</a> explains how.</p>
+<p>Remember that cameras, switches and other hardware with their own supply keep drawing power while the Pi sleeps.</p>
+<h2 id="what-can-wake-it">What can wake it</h2>
+<ul>
+<li><strong>Power button.</strong> The basic method.</li>
+<li><strong>Real-time clock alarm.</strong> The Pi can wake at a set time. This is the useful one for unattended devices.</li>
+<li><strong>HDMI CEC or hot plug.</strong> Optional.</li>
+</ul>
+<p>A timed wake looks like this, using the commands from the official camera example. The first line clears any old alarm, the second sets one 60 seconds ahead:</p>
+<pre><code class="language-bash">echo 0 | sudo tee /sys/class/rtc/rtc0/wakealarm
+echo +60 | sudo tee /sys/class/rtc/rtc0/wakealarm
+sudo systemctl suspend
+</code></pre>
+<p>What does not work yet matters more for some projects. A Raspberry Pi engineer said in the comments that the power button is currently the only GPIO wake signal, and that waking from other pins might come later. So do not plan on wiring a motion sensor to any pin and having it wake the board. Geerling also reports that USB devices cannot wake it and that Wake-on-LAN does not work.</p>
+<h2 id="what-this-means-for-camera-and-vision-projects">What this means for camera and vision projects</h2>
+<p><strong>Good fit: scheduled capture.</strong> Time-lapse, a plant or tank check every few minutes, or counting only during opening hours. Wake on the clock, take a frame, run the model, save the result and sleep again. The official example does the capture part with picamera2.</p>
+<p><strong>Poor fit: always-on monitoring.</strong> If you must catch an event whenever it happens, a sleeping Pi will miss it. For that, lower the frame rate or process only part of the image instead. See <a href="/posts/crop-to-roi-before-inference/">cropping to a region of interest before inference</a>.</p>
+<p><strong>Test your reconnects.</strong> I would expect network streams to be broken after a long sleep, because the camera on the other end keeps running and will drop the session. Make sure your code notices a dead stream and opens it again. The patterns in <a href="/posts/handling-rtsp-dropouts-and-reconnects/">handling RTSP dropouts</a> apply directly.</p>
+<p><strong>Check your monitoring.</strong> A heartbeat alert will fire every night if it does not know the device sleeps on purpose. Teach it the schedule, and read <a href="/posts/watchdogs-for-unattended-edge-boxes/">watchdogs for unattended edge boxes</a> before you combine sleep with automatic reboots.</p>
+<p><strong>Plan for power loss.</strong> A Raspberry Pi engineer said the system syncs to disk before suspending, so the file system should survive a power cut during sleep, but unsaved data in your program is lost. Write results to disk before you suspend.</p>
+<h2 id="what-is-still-unclear">What is still unclear</h2>
+<ul>
+<li><strong>AI HAT and Hailo accelerators.</strong> The announcement does not say whether they resume cleanly. Run a long loop of suspend and wake on your own hardware and check that inference still works after each one.</li>
+<li><strong>USB cameras and storage.</strong> Test that each device comes back with the same name and settings.</li>
+<li><strong>Resume time on your setup.</strong> Geerling reports under a second on his Pi 5. Your application may take longer to be ready, for example while it reconnects a camera.</li>
+<li><strong>Release date.</strong> An engineer said the pre-release kernel should reach a production kernel "before too long". No date was given.</li>
+<li><strong>Older boards.</strong> The preview does not cover the Pi 4 or earlier, and staff comments suggest the same method will not work there.</li>
+</ul>
+<h2 id="what-to-do-now">What to do now</h2>
+<p>If your device only needs to work at set times, try the preview on a spare card and measure power with your real camera attached. If it is already deployed, wait for the production release. For the rest of the reliability basics, see <a href="/posts/power-cooling-storage-edge-ai-box/">power, cooling and storage for an edge AI box</a>.</p><aside class="author"><div class="av" aria-hidden="true">MM</div><div><b>About the author</b><p><a href="https://mhmasum.dev">Maidul Hasan Masum</a> is an AI engineer who builds and runs computer vision on live camera feeds. He writes this blog from that work. Read more <a href="/about/">about him</a> and how articles are written in the <a href="/editorial-policy/">editorial policy</a>, or see his <a href="https://mhmasum.dev">portfolio</a>.</p></div></aside><nav class="prevnext" aria-label="More articles"><a href="/posts/qwen4-35b-a3b-can-you-run-it-locally/"><small>Previous</small>Qwen4-35B-A3B: Can You Run It on Your Own Machine?</a><a class="nx" href="/posts/yolo11-vs-yolo26-what-changed/"><small>Next</small>YOLO11 vs YOLO26: What Actually Changed and Whether to Switch</a></nav><section class="comments"><h2>Comments</h2><p class="hint">Sign in with GitHub to leave a comment or a question.</p><script src="https://giscus.app/client.js" data-repo="mh-masum6875/vision-field-notes" data-repo-id="R_kgDOVWFgTQ" data-category="Announcements" data-category-id="DIC_kwDOVWFgTc4DLvHo" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script></section></article><div class="related"><h2 class="sec">Related articles</h2><div class="grid"><a class="card" href="/posts/size-a-power-supply-for-an-edge-ai-device/"><div class="cat">Edge Hardware and Deployment</div><h3>Edge AI Device Power Supply: How to Size It Correctly</h3><p>How to work out the power supply an edge AI device needs: add up peak loads, leave headroom, check cables and PoE budgets, and test under full load.</p><div class="meta">5 min read</div></a><a class="card" href="/posts/yolo-on-raspberry-pi-5/"><div class="cat">Edge Hardware and Deployment</div><h3>YOLO26 on Raspberry Pi 5: FPS by Export Format and Setup</h3><p>How fast is YOLO on a Raspberry Pi 5? Published YOLO26 timings for NCNN, ONNX, OpenVINO and PyTorch, plus setup, cooling and how to measure your own FPS.</p><div class="meta">8 min read</div></a><a class="card" href="/posts/updating-models-on-edge-devices/"><div class="cat">Edge Hardware and Deployment</div><h3>Updating Models on Edge Devices Without Bricking Them</h3><p>Pushing a new model to boxes you cannot reach is risky. Atomic switches, self-tests, staged rollouts and automatic rollback make updates safe and boring.</p><div class="meta">5 min read</div></a></div></div></main>
+<footer class="site"><div class="wrap">
+<div><div>© 2026 Maidul Hasan Masum</div><nav class="footgrid" aria-label="Site information"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/editorial-policy/">Editorial policy</a><a href="/privacy/">Privacy policy</a><a href="/disclaimer/">Disclaimer</a><a href="/disclosure/">Affiliate disclosure</a><a href="/feed.xml">Feed</a></nav></div>
+<div><a href="https://mhmasum.dev">Portfolio</a> · <a href="https://github.com/mh-masum6875">GitHub</a> · <a href="https://easiesttech.tech">Easiest Tech</a> · <a href="https://www.youtube.com/@easiesttech6875" rel="me">YouTube</a> · <a href="https://www.instagram.com/easiesttech/" rel="me">Instagram</a> · <a href="https://www.tiktok.com/@easiesttech" rel="me">TikTok</a> · <a href="https://www.facebook.com/easiesttech/" rel="me">Facebook</a></div>
+</div></footer>
+
+<script>window.BP="";
+(function(){var i=document.getElementById('q'),r=document.getElementById('results'),d=null;
+function load(){if(d)return Promise.resolve(d);return fetch(window.BP+'/search.json').then(function(x){return x.json()}).then(function(j){d=j;return j})}
+i.addEventListener('focus',load);
+i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();if(q.length<2){r.style.display='none';return}
+load().then(function(a){var t=q.split(/\s+/);var m=a.map(function(p){var h=(p.t+' '+p.d+' '+p.g).toLowerCase(),s=0;t.forEach(function(w){if(p.t.toLowerCase().indexOf(w)>-1)s+=3;if(h.indexOf(w)>-1)s+=1;else s-=10});return[s,p]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]}).slice(0,8);
+r.innerHTML=m.length?m.map(function(x){return'<a href="'+window.BP+'/posts/'+x[1].s+'/">'+x[1].t+'<small>'+x[1].c+'</small></a>'}).join(''):'<a>No matches</a>';r.style.display='block'})});
+document.addEventListener('click',function(e){if(!e.target.closest('.search'))r.style.display='none'})})();
+
+(function(){var m=document.getElementById('menubtn'),n=document.getElementById('mainnav'),t=document.getElementById('themebtn');
+m.addEventListener('click',function(){var o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)});
+t.addEventListener('click',function(){var d=document.documentElement,c=d.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),x=c==='dark'?'light':'dark';d.setAttribute('data-theme',x);try{localStorage.setItem('vfn-theme',x)}catch(e){}})})();</script>
+
+<script data-goatcounter="https://mhmasum6875.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+</body></html>

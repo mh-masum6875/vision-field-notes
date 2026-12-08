@@ -3,7 +3,7 @@ title: "ONNX Runtime vs OpenVINO on CPU: Which to Use and Tune"
 description: "ONNX Runtime or OpenVINO for CPU-only detection: export for both, set threads and precision, and measure which is faster on your machine."
 category: "Edge Hardware and Deployment"
 date: 2026-11-23
-updated: 2026-11-29
+updated: 2026-12-08
 tags: [cpu, openvino, onnx-runtime, inference, edge-ai]
 ---
 
@@ -49,6 +49,16 @@ The right-hand panel is the one to take to a budget conversation. Dropping from 
 
 It also runs the other way, which is the part people get caught by. Someone raises the input size to 1280 to help with small objects and quietly asks the machine for **four times** the work. Nothing errors. The queue just grows until frames start being dropped, and the symptom shows up somewhere else entirely.
 
+I checked that arithmetic against a real run. YOLO11s exported to ONNX at three sizes, timed with ONNX Runtime 1.32 on a Ryzen 5 4600H laptop (forward pass only, batch 1, best median of three short runs):
+
+| Input size | Pixels vs 640 | Median latency | Latency vs 640 |
+|---|---|---|---|
+| 320 | 0.25x | 34 ms | 0.23x |
+| 480 | 0.56x | 90 ms | 0.60x |
+| 640 | 1.00x | 151 ms | 1.00x |
+
+The measured cost follows the pixel count closely, so the chart above is a fair planning tool. Other programs were running on the laptop during this test, which is why 640 is slower here than on an idle machine; the ratios are the part to keep. The script is [in the blog's repository](https://github.com/mh-masum6875/vision-field-notes/blob/main/tools/bench/cpu_threads_and_sizes.py).
+
 Start with the smallest model and input size that meet your accuracy needs on your own footage, then move up only if necessary. [Input Resolution or Model Size](post:input-resolution-or-model-size) explains which to change first for small objects.
 
 ## Tune threads
@@ -73,6 +83,19 @@ The trade-off is between latency and throughput:
 - **Several inferences in parallel, each with fewer threads,** often gives higher total throughput across many cameras.
 
 Try a few combinations, for example one session with all physical cores, two sessions with half each, four with a quarter, and measure total frames per second across all cameras and latency per frame. Remember that decoding, pre-processing and tracking also need cores; reserve some for them. OpenVINO exposes similar choices through performance hints for latency or throughput.
+
+Here is what one session looked like on a 6-core, 12-thread Ryzen 5 4600H as I raised `intra_op_num_threads` (YOLO11s at 640, ONNX Runtime 1.32, best and worst median of three short runs):
+
+| Threads | Best median | Worst median |
+|---|---|---|
+| 1 | 372 ms | 422 ms |
+| 2 | 240 ms | 258 ms |
+| 4 | 161 ms | 177 ms |
+| 6 | 155 ms | 189 ms |
+| 8 | 150 ms | 164 ms |
+| 12 | 171 ms | 199 ms |
+
+Going from 1 to 4 threads cut latency by more than half. From 4 to 8 it gained about 7%, which is inside the run-to-run spread. Using all 12 logical threads was slower than using 8. So on this machine a single session stops paying back after about 4 threads, and the remaining cores are better spent on a second session or on decoding. The laptop was not idle during the test, so treat the shape as the result and measure your own box.
 
 Physical cores usually matter more than logical ones. Hyper-threading can help a little or not at all for this kind of work, so compare thread counts equal to physical and logical cores.
 

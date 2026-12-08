@@ -3,7 +3,7 @@ title: "Export YOLO to ONNX: Commands, Output Shape and Running It"
 description: "Export YOLO to ONNX with Ultralytics: the commands for dynamic, opset and INT8, what the output shape means, and how to run it with ONNX Runtime."
 category: "Edge Hardware and Deployment"
 date: 2026-10-24
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [onnx, onnxruntime, yolo, export, deployment]
 ---
 
@@ -48,6 +48,16 @@ For INT8, point `data` at your own dataset. Ultralytics warns if the calibration
 - `opset` is chosen for you from your PyTorch version. Set it only if your runtime rejects the file.
 
 If you are not sure about a flag in your version, check the Ultralytics documentation rather than guessing.
+
+Here is what the export gave me for YOLO11s with Ultralytics 8.4.211, opset 17 and `simplify=False`, so you know what to expect:
+
+| `imgsz` | Output shape | File size | Export time |
+|---|---|---|---|
+| 320 | (1, 84, 2100) | 37.9 MB | 2.7 s |
+| 480 | (1, 84, 4725) | 37.9 MB | 3.1 s |
+| 640 | (1, 84, 8400) | 37.9 MB | 2.3 s |
+
+The file size does not change with `imgsz`, because the weights are the same; only the number of predictions in the output does. The 84 is 4 box values plus 80 COCO classes, so your own model will show 4 plus your class count. I also fed the same input to the PyTorch model and to the ONNX file in ONNX Runtime 1.32: the largest difference between the two outputs was 0.0008, which is rounding noise. The timing script I used is [in the blog's repository](https://github.com/mh-masum6875/vision-field-notes/blob/main/tools/bench/cpu_threads_and_sizes.py).
 
 ## Step 2: inspect the model
 

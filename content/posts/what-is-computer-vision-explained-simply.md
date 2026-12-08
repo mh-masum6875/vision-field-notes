@@ -1,7 +1,7 @@
 ---
 title: "What Is Computer Vision? Explained Simply With Everyday Examples"
 description: "What is computer vision? A plain-English guide with everyday examples: how computers learn to see, what they can and cannot do, and how to try it yourself for free."
-category: "Computer Vision Basics"
+category: "YOLO and Detection Basics"
 date: 2027-01-16
 tags: [computer-vision, basics, beginners, ai, explained]
 ---

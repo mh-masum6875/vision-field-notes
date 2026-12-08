@@ -21,6 +21,8 @@ Ultralytics publishes these figures for YOLO26 detection on COCO at 640 pixels (
 | l | 55.0 | 286.2 | 6.2 | 24.8 | 86.8 |
 | x | 57.5 | 525.8 | 11.8 | 55.7 | 194.4 |
 
+The speeds were measured in the NMS-free mode (`nms=False`), but the mAP column is for the default mode. In NMS-free mode mAP is a little lower: 40.1, 47.8, 52.5, 54.4 and 56.9 from nano to extra large.
+
 Read it from the top down. Nano to small adds 7.7 points of mAP for a little over twice the CPU time. Large to extra large adds 2.5 points and nearly doubles it again. For a comparison with another family, see [YOLO26 vs RF-DETR](post:yolo26-vs-rf-detr).
 
 ## What the size letters change

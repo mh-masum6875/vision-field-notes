@@ -34,7 +34,7 @@ The harder part is that a few of your habits will mislead you. Code is determini
 
 **The real world changes under you.** Cameras get moved, cleaned or replaced, seasons change, and traffic patterns shift. A model that was good last quarter can drift without any code change. Watch the input conditions and the alert rates over time, not just whether the service is up.
 
-![Two columns. Carries over: version control, testing, profiling, deployment and monitoring. New: scores are not facts, data is part of the program, failure depends on conditions, pre-processing must match, and the world drifts.](img:computer-vision-for-software-engineers-what-carries-over-two-columns.png "Caption: Most of the engineering you know still applies. The new parts are about data and uncertainty.")
+![Two columns. Carries over: version control, testing, profiling, deployment and monitoring. New: scores are not facts, data is part of the program, failure depends on conditions, pre-processing must match, and the world drifts.](img:computer-vision-for-software-engineers-what-carries-over-two-columns.png "Most of the engineering you know still applies. The new parts are about data and uncertainty.")
 
 ## Common mistakes engineers make first
 

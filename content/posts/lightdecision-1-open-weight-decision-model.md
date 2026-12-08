@@ -14,7 +14,7 @@ You give it three things: a state (the paper says text, images or video frames),
 
 A typical request might look like this: a frame from a camera, the question "what should the robot do next?", and the options "wait", "move left", "pick up the box". The model scores all three at once.
 
-![A diagram. An image, a question and a list of written options go into the model. A single forward pass produces one probability per option, shown as four bars that add up to one.](img:lightdecision-1-open-weight-decision-model-one-pass.png "Caption: The model scores every written option at once instead of generating an answer token by token.")
+![A diagram. An image, a question and a list of written options go into the model. A single forward pass produces one probability per option, shown as four bars that add up to one.](img:lightdecision-1-open-weight-decision-model-one-pass.png "The model scores every written option at once instead of generating an answer token by token.")
 
 ## How it is built
 

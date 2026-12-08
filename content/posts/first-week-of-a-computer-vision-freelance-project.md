@@ -60,7 +60,7 @@ End the week with a short update to the client. Do not send a polished demo. Sen
 
 Putting bad news early is not a weakness. It is the part of the job clients value most, and it protects your reputation if the original idea turns out to be harder than it sounded. For estimating the work itself, see [Estimating a Computer Vision Project](post:estimating-a-computer-vision-project).
 
-![A five-day plan: day 1 get real footage, day 2 write the target down, day 3 set aside a test set, day 4 run a plain baseline, day 5 report back with surprises first.](img:first-week-of-a-computer-vision-freelance-project-five-days.png "Caption: Each day removes one kind of surprise before you spend time on training.")
+![A five-day plan: day 1 get real footage, day 2 write the target down, day 3 set aside a test set, day 4 run a plain baseline, day 5 report back with surprises first.](img:first-week-of-a-computer-vision-freelance-project-five-days.png "Each day removes one kind of surprise before you spend time on training.")
 
 ## Things to avoid in week one
 

@@ -21,16 +21,16 @@ So if you see `yolo27n.pt` in a tutorial today, it is a planned file name, not s
 
 ## What was announced
 
-According to Ultralytics' own summary of the event:
+According to Ultralytics' event summary and documentation page:
 
-- **Four model sizes:** n and s for edge devices, m for demanding detection tasks that still need real-time speed, and l for high-precision work. There is no x size this time.
+- **Four model sizes:** n and s for edge devices, m as the main choice for production GPUs, and l for work where accuracy matters most. There is no x size this time.
 - **Seven tasks:** object detection, instance segmentation, semantic segmentation, depth estimation, classification, pose estimation and oriented object detection, giving 28 models in total.
 - **An accuracy claim:** YOLO27l is described as the first Ultralytics model to pass 60 mAP on COCO. The event summary gave no benchmark table. The documentation page has since added one, labelled preliminary: 42.6, 50.1, 56.4 and 60.5 mAP50-95 on COCO at 640 pixels for the n, s, m and l detection models.
 - **YOLOE-27:** a new generation of the open-vocabulary models, which detect and segment objects from text or visual prompts.
 - **Domain models:** "YOLO27 Enterprise" variants pretrained for retail, warehousing, security and aerial imagery.
 - **Timing:** announced as "later this year", since moved to early 2027, with a waitlist. See the section above for the current status.
 
-The previous generation, YOLO26, released in January 2026, introduced an end-to-end head that can run without NMS and removed the distribution focal loss from the detection head, partly to make export simpler. The YOLO27 announcement did not describe its architecture in detail. The documentation page now describes two designs: the n and s models keep a CNN head, and the m and l models use a query-based decoder that needs no NMS.
+The previous generation, YOLO26, released in January 2026, introduced an end-to-end head that can run without NMS and removed the distribution focal loss from the detection head, partly to make export simpler. The YOLO27 announcement did not describe its architecture in detail. The documentation page now describes two designs: the n and s models keep a CNN head, and, for detection, instance segmentation and pose, the m and l models use a query-based decoder that needs no NMS.
 
 ## What is still unknown
 
@@ -48,7 +48,7 @@ Not on the announcement alone. A sensible plan:
 
 ![A flowchart. YOLO27 announced leads to change nothing in production, then wait for release. The first gate asks whether the licence fits your product; no exits to stop here. Yes leads to fine-tuning on your own data with the same dataset version, budget and image size, then comparing on your own test set at your operating threshold, per class and by object size. The second gate asks whether the gain is bigger than run-to-run noise; no exits to stay put. Yes leads to exporting and timing on the target device, then running the replay set at the event level, then rolling out in stages.](img:yolo27-announced-what-to-do-before-it-ships-decision-flow.png "The plan drawn as the gates it actually is. The mAP figure in the announcement appears nowhere in it.")
 
-Notice what is not on that chart: the 60 mAP claim. It does not appear at any gate, because it cannot answer any of the questions that decide this. The licence either fits your product or it does not. The model is either faster than run-to-run noise on your cameras or it is not.
+Notice what is not on that chart: the 60 mAP claim. It does not appear at any gate, because it cannot answer any of the questions that decide this. The licence either fits your product or it does not. The gain on your cameras is either bigger than run-to-run noise or it is not.
 
 1. **Do nothing to production now.** A model that is working on your cameras is worth more than a promised improvement.
 2. **When it ships, check the licence first.** If it does not fit your product, stop there.

@@ -39,7 +39,7 @@ Most edge platforms have dedicated video decoding hardware, separate from the CP
 - **NVIDIA Jetson** boards have hardware video decoders (NVDEC). They are used through NVIDIA's GStreamer elements, such as `nvv4l2decoder`, or through DeepStream. Check the decoder capability of your specific module in NVIDIA's documentation; some modules lack a hardware encoder but still decode in hardware.
 - **NVIDIA GPUs in servers** have NVDEC too, accessible through FFmpeg, GStreamer, DeepStream, or libraries built on them.
 - **Raspberry Pi 5** has a hardware decoder for H.265 (HEVC) but not for H.264, which is decoded on the CPU. If your cameras can send H.265, that matters a great deal on a Pi 5.
-- **Intel CPUs with integrated graphics** have Quick Sync video decoding, usable through VA-API or oneVPL with FFmpeg or GStreamer.
+- **Intel CPUs with integrated graphics** have Quick Sync video decoding, usable through VA-API or Intel VPL (formerly oneVPL) with FFmpeg or GStreamer.
 
 Platforms and software change, so check the current documentation for your exact board and OS image before planning around a decoder.
 
@@ -74,7 +74,7 @@ Often the cheapest decode is the one you do not do:
 
 ## Hardware decoders have limits too
 
-A hardware decoder has a maximum throughput, often specified as a number of streams at a resolution and frame rate, and a maximum number of simultaneous sessions. Both are in the platform's documentation. Plan within them with a margin, and test with the real number of streams, since running many streams at once is different from one stream at a high rate.
+A hardware decoder has a maximum throughput, often given as a number of streams at a resolution and frame rate. Memory, and on some platforms a session limit, can also cap the number of streams. Check the platform's documentation. Plan within them with a margin, and test with the real number of streams, since running many streams at once is different from one stream at a high rate.
 
 ## Checklist
 
@@ -85,6 +85,8 @@ A hardware decoder has a maximum throughput, often specified as a number of stre
 - Keep only the latest frame in capture buffers.
 - Minimise copies between decoder, CPU and accelerator.
 - Use substreams and lower camera frame rates where possible.
-- Stay within the decoder's stream and session limits.
+- Stay within the decoder's throughput and memory limits.
 
 Next steps: [Reading RTSP Streams with OpenCV and FFmpeg](post:read-rtsp-streams-with-opencv) and [Memory Budgets on Small Boards](post:memory-budgets-on-small-boards).
+
+Primary reference: NVIDIA's [Accelerated GStreamer guide for Jetson](https://docs.nvidia.com/jetson/archives/r39.2.1/DeveloperGuide/SD/Multimedia/AcceleratedGstreamer.html).

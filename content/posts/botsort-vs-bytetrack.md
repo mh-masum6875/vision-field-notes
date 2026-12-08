@@ -31,7 +31,7 @@ BoT-SORT (Aharon et al., "BoT-SORT: Robust Associations Multi-Pedestrian Trackin
 - **Optional re-identification (ReID).** An appearance model turns each detection into a feature vector. When overlap alone is ambiguous, the tracker can also ask whether the detection looks like the track.
 - **A different Kalman state.** It tracks box width and height directly, which the authors found fits boxes better than the older aspect-ratio form.
 
-![Two columns. ByteTrack: Kalman prediction, match high-score boxes, then match low-score boxes. BoT-SORT: the same three steps plus camera motion compensation before matching and an optional ReID appearance check.](img:botsort-vs-bytetrack-what-each-adds.png "Caption: BoT-SORT is ByteTrack plus two additions. Each addition costs time, so only pay for the one your footage needs.")
+![Two columns. ByteTrack: Kalman prediction, match high-score boxes, then match low-score boxes. BoT-SORT: the same three steps plus camera motion compensation before matching and an optional ReID appearance check.](img:botsort-vs-bytetrack-what-each-adds.png "BoT-SORT is ByteTrack plus two additions. Each addition costs time, so only pay for the one your footage needs.")
 
 ## How to choose
 

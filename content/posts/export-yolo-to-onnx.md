@@ -33,7 +33,7 @@ model.export(format="onnx", imgsz=640)
 This writes `best.onnx` next to the weights. The same thing from the command line, with the options people ask about most:
 
 ```bash
-yolo export model=best.pt format=onnx                      # FP32, fixed 640
+yolo export model=best.pt format=onnx                      # FP32, fixed size (your training imgsz, often 640)
 yolo export model=best.pt format=onnx dynamic=True         # variable batch and image size
 yolo export model=best.pt format=onnx opset=17             # older runtimes
 yolo export model=best.pt format=onnx quantize=8 data=data.yaml   # INT8, writes *_int8.onnx
@@ -43,7 +43,7 @@ For INT8, point `data` at your own dataset. Ultralytics warns if the calibration
 
 - `imgsz` sets the input size baked into the graph. Use the same size you trained and validated with.
 - `dynamic=True` allows variable input sizes. It is flexible, but fixed shapes are often simpler and can run better on some runtimes.
-- `simplify=True` runs a graph simplifier. It is commonly on by default for ONNX export, but check the current Ultralytics docs for the defaults in your version.
+- `simplify=True` runs a graph simplifier. It is on by default for ONNX export.
 - `quantize=16` exports in FP16, which is only useful on hardware that benefits from it. For CPU use, stay with FP32. Older guides use `half=True` and `int8=True`; the current documentation marks both as deprecated.
 - `opset` is chosen for you from your PyTorch version. Set it only if your runtime rejects the file.
 
@@ -69,9 +69,9 @@ For a standard Ultralytics detection model at 640 input, you typically see an in
 
 Note that this layout applies to the recent anchor-free Ultralytics detection models. Older YOLOv5 exports differ: they include an objectness value per prediction. Always print your own model's output shape and do not assume.
 
-### If your output is (1, 1000, 6)
+### If your output is (1, 300, 6) or (1, 1000, 6)
 
-YOLO26 can also be exported with a different output. With `nms=False` (the NMS-free head) or `nms=True` (NMS built into the graph), the output is one row per detection: `x1, y1, x2, y2, score, class`, in input-image pixels. The number of rows follows `max_det`. In that case, skip the transpose and NMS in step 5: keep rows above your score threshold, then undo the letterbox. The decoding code below is for the default export (`nms` unset). The [Ultralytics end-to-end guide](https://docs.ultralytics.com/guides/end2end-detection/) describes both.
+YOLO26 can also be exported with a different output. With `nms=False` (the NMS-free head) or `nms=True` (NMS built into the graph), the output is one row per detection: `x1, y1, x2, y2, score, class`, in input-image pixels. The number of rows follows `max_det`. In that case, skip the transpose and NMS in step 5: keep rows above your score threshold, then undo the letterbox. The decoding code below is for the default export (`nms` unset). This depends on your Ultralytics version: before 8.4.142 a default YOLO26 export already gave (1, 300, 6), and since 8.4.228 the default number of rows is 1000. Print your output shape first. The [Ultralytics end-to-end guide](https://docs.ultralytics.com/guides/end2end-detection/) describes both.
 
 ## Step 3: pre-processing
 
@@ -140,11 +140,11 @@ def postprocess(pred, scale, left, top, conf=0.25, iou=0.45):
     y1 = (cy - h / 2 - top) / scale
     boxes = np.stack([x1, y1, w / scale, h / scale], axis=1)
     idx = cv2.dnn.NMSBoxes(boxes.tolist(), conf_all.tolist(), conf, iou)
-    idx = np.array(idx).reshape(-1)
+    idx = np.array(idx, dtype=int).reshape(-1)
     return boxes[idx], conf_all[idx], cls[idx]
 ```
 
-`cv2.dnn.NMSBoxes` expects boxes as `[x, y, width, height]`, which is why the code builds them that way. This simple version applies NMS across all classes at once. Ultralytics runs NMS per class by default, so two overlapping boxes of different classes may behave differently. For details on how NMS works and what the thresholds mean, see [IoU and NMS explained](post:iou-and-nms-explained).
+This code does not clip boxes, so clip them to the image size before you crop or draw. `cv2.dnn.NMSBoxes` expects boxes as `[x, y, width, height]`, which is why the code builds them that way. This simple version applies NMS across all classes at once. Ultralytics runs NMS per class by default, so two overlapping boxes of different classes may behave differently. For details on how NMS works and what the thresholds mean, see [IoU and NMS explained](post:iou-and-nms-explained).
 
 ## Why results differ from `model.predict`
 
@@ -154,6 +154,7 @@ If your ONNX output does not match Ultralytics, check these in order:
 - **Stretched instead of letterboxed.** Boxes will be shifted or the wrong size.
 - **Missing /255 scaling.** Scores collapse.
 - **Box mapping errors.** Forgetting to remove padding or divide by scale.
+- **Different padding.** `model.predict` on a `.pt` file pads only to a rectangle by default. Use `rect=False` when you compare.
 - **Different thresholds.** Match the confidence and IoU thresholds you used in the comparison.
 - **Different input size.** The export `imgsz` must match what you feed.
 
@@ -187,3 +188,5 @@ Do not assume the exported model equals the original. Run your validation set th
 Continue with [TensorRT for YOLO](post:tensorrt-speedup-guide) if you have an NVIDIA GPU, [OpenVINO vs ONNX Runtime](post:cpu-only-inference-openvino-onnx-runtime) if you only have a CPU, or [INT8 Quantization for Detectors](post:int8-quantization-explained) to shrink the model further.
 
 Choosing where to run the file? [ONNX vs OpenVINO](post:onnx-vs-openvino) explains the difference.
+
+Primary reference: the [Ultralytics ONNX page](https://docs.ultralytics.com/integrations/onnx/).

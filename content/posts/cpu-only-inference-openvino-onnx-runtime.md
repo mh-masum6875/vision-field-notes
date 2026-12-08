@@ -25,7 +25,7 @@ Both run a trained model without the training framework. They differ in what the
 
 Two points clear up most of the confusion:
 
-- **It is not strictly either/or.** ONNX Runtime has an OpenVINO execution provider, so you can keep the ONNX Runtime API and still use OpenVINO underneath on Intel hardware.
+- **It is not strictly either/or.** ONNX Runtime has an OpenVINO execution provider, so you can keep the ONNX Runtime API and still use OpenVINO underneath on Intel hardware. The older built-in version of that provider is now deprecated, so install the separate plugin (`pip install onnxruntime-ep-openvino`). The [ONNX Runtime page](https://onnxruntime.ai/docs/execution-providers/OpenVINO-ExecutionProvider.html) explains it.
 - **Neither is faster in general.** Which one wins depends on the CPU, the model, the input size and the thread settings. On Intel CPUs OpenVINO is the first thing to test, because that is the hardware it is tuned for. On anything else, start with ONNX Runtime. Then measure both on the real machine before deciding.
 
 ## Pick the right runtime
@@ -62,7 +62,7 @@ import onnxruntime as ort
 
 opts = ort.SessionOptions()
 opts.intra_op_num_threads = 4          # threads used inside one inference
-opts.inter_op_num_threads = 1
+opts.inter_op_num_threads = 1  # only used in parallel execution mode
 opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
 sess = ort.InferenceSession("model.onnx", opts, providers=["CPUExecutionProvider"])
 ```

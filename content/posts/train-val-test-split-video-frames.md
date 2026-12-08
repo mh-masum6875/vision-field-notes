@@ -131,3 +131,5 @@ Do not be discouraged by a lower score after fixing the split. A lower honest nu
 Next steps: use the clean split in [Train YOLO on a Custom Dataset: A Step-by-Step Guide](post:train-yolo-on-a-custom-dataset), and learn to recognise the pattern leakage hides in [How to Spot Overfitting in Object Detection](post:spotting-overfitting-in-detection).
 
 **Tool:** I put the leakage checks from this post in a small open-source script, [yolo-dataset-audit](https://github.com/mh-masum6875/yolo-dataset-audit). It flags exact and near-duplicate images shared between train and val, plus the usual label errors.
+
+Primary reference: scikit-learn's [GroupShuffleSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupShuffleSplit.html), which keeps all samples of one group on the same side of a split.

@@ -26,7 +26,7 @@ After each training run, collect the worst results: missed objects, false detect
 
 This one habit will improve your results faster than any change of architecture. It also gives you something concrete to say when a client asks why the system missed an event. [What mAP Hides: Seven Things a Single Score Won't Tell You](post:what-map-hides) explains why the single number is not enough.
 
-![A loop of four steps: train, look at the failures, group them by cause, fix the data or the setup, then train again. A note says most gains come from the third and fourth steps.](img:improve-computer-vision-skills-loop.png "Caption: Improvement comes from the loop, and most of it from the steps that do not involve the model.")
+![A loop of four steps: train, look at the failures, group them by cause, fix the data or the setup, then train again. A note says most gains come from the third and fourth steps.](img:improve-computer-vision-skills-loop.png "Improvement comes from the loop, and most of it from the steps that do not involve the model.")
 
 ## 3. Read the code of the library you use
 

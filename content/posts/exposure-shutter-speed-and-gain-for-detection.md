@@ -30,7 +30,7 @@ blur_px = object_speed_px_per_s * exposure_time_s
 
 An example, with made-up numbers to show the idea: a person crosses a 1920 pixel wide frame in 4 seconds, which is about 480 pixels per second. With an exposure of 1/30 s, the blur is about 16 pixels. With 1/250 s it is about 2 pixels. The same walker is a smear in one case and nearly sharp in the other.
 
-![Line chart of motion blur in pixels against exposure time, for objects moving at 120, 480 and 960 pixels per second. Blur grows in a straight line with exposure time, so shorter exposures give much less blur, and faster objects blur more.](img:exposure-shutter-speed-and-gain-for-detection-blur-vs-exposure.png "Caption: Computed from blur = speed x exposure time, for three example speeds in the image. Halving the exposure time halves the blur.")
+![Line chart of motion blur in pixels against exposure time, for objects moving at 120, 480 and 960 pixels per second. Blur grows in a straight line with exposure time, so shorter exposures give much less blur, and faster objects blur more.](img:exposure-shutter-speed-and-gain-for-detection-blur-vs-exposure.png "Computed from blur = speed x exposure time, for three example speeds in the image. Halving the exposure time halves the blur.")
 
 Blur matters more when the object is already small. A 16 pixel smear on a 24 pixel person removes most of the shape. Check [how many pixels the object covers](post:how-many-pixels-on-target-camera-distance-and-lens) first, then decide how much blur you can accept.
 

@@ -15,7 +15,7 @@ This article explains how ONNX Runtime Web works, what to expect, how to prepare
 ONNX Runtime Web (the `onnxruntime-web` package) is a JavaScript build of ONNX Runtime. It loads an `.onnx` model and runs it using one of several execution backends:
 
 - **WASM (WebAssembly):** runs on the CPU. It works in almost every modern browser and is the safest default. It can use multiple threads and SIMD where the browser supports them.
-- **WebGL:** an older GPU path using graphics shaders.
+- **WebGL:** an older GPU path using graphics shaders. It is in maintenance mode, so use WebGPU for new work.
 - **WebGPU:** a newer GPU path. It can be much faster on supported browsers and devices, but support varies, so check the current browser compatibility and the ONNX Runtime Web documentation.
 
 You choose providers in order of preference, and the runtime falls back if one is unavailable. Which one wins depends on the browser, device and model, so test on the devices your users have.
@@ -51,7 +51,7 @@ const results = await session.run({ [session.inputNames[0]]: tensor });
 const output = results[session.outputNames[0]];
 ```
 
-Read `session.inputNames` and `session.outputNames` instead of hard-coding names, and check `output.dims` against what you expect. You can put `"webgpu"` before `"wasm"` in the provider list to try the GPU path first.
+Read `session.inputNames` and `session.outputNames` instead of hard-coding names, and check `output.dims` against what you expect. To try the GPU first, import from `onnxruntime-web/webgpu` and put `"webgpu"` before `"wasm"` in the provider list ([WebGPU guide](https://onnxruntime.ai/docs/tutorials/web/ep-webgpu.html)).
 
 ## Preparing the model
 

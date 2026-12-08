@@ -87,7 +87,7 @@ Start from a pretrained checkpoint rather than from scratch. Pretrained weights 
 ```python
 from ultralytics import YOLO
 
-model = YOLO("yolo11n.pt")
+model = YOLO("yolo26n.pt")
 results = model.train(
     data="data.yaml",
     epochs=100,
@@ -134,7 +134,7 @@ metrics = model.val()
 preds = model.predict("sample.jpg", conf=0.25)
 ```
 
-The run folder name may differ (`train2`, `train3` and so on), so use the path printed at the end of your run. The confidence value here is a starting point, not a recommendation. Tune it per use case; see [Confidence Thresholds: Tuning a Detector to Cut False Alarms](post:confidence-threshold-tuning).
+The run folder name may differ (`train-2`, `train-3` and so on; older versions used `train2`), so use the path printed at the end of your run. The confidence value here is a starting point, not a recommendation. Tune it per use case; see [Confidence Thresholds: Tuning a Detector to Cut False Alarms](post:confidence-threshold-tuning).
 
 ## Step 9: Improve in the right order
 

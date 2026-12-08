@@ -33,7 +33,7 @@ The rules:
 - Values are separated by whitespace.
 - An image with no objects needs no label file at all. It is then used as a background image.
 
-![An image with one box. The box centre is marked with x_center and y_center measured from the top-left corner, and width and height span the box. Below it, the label line reads: class, x_center, y_center, width, height, all divided by the image size.](img:yolo-dataset-format-explained-box.png "Caption: The four numbers describe the box centre and size as fractions of the image, so the same label stays valid when the image is resized.")
+![An image with one box. The box centre is marked with x_center and y_center measured from the top-left corner, and width and height span the box. Below it, the label line reads: class, x_center, y_center, width, height, all divided by the image size.](img:yolo-dataset-format-explained-box.png "The four numbers describe the box centre and size as fractions of the image, so the same label stays valid when the image is resized.")
 
 Normalising is what lets the trainer resize images freely. It is also the source of the most common mistake, covered below.
 

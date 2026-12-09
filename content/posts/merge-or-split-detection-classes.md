@@ -3,6 +3,7 @@ title: "Single-Class or Multi-Class Detection: Merge or Split?"
 description: "Should car, van and truck be one class or three? How to decide a detector's classes, and why labelling fine and training coarse keeps options open."
 category: "YOLO and Detection Basics"
 date: 2026-11-15
+updated: 2026-12-08
 tags: [classes, dataset-design, yolo, classification, labelling]
 ---
 

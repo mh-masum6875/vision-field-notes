@@ -3,6 +3,7 @@ title: "Alerts at the Wrong Time: Time Zones, DST and Camera Clocks"
 description: "Alerts that fire correctly but at the wrong time usually come from clocks: drifting cameras, servers in UTC, daylight saving. How to handle time properly."
 category: "Video Analytics"
 date: 2026-11-10
+updated: 2026-12-08
 tags: [time-zones, timestamps, alerts, ntp, video-analytics]
 ---
 

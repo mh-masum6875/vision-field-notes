@@ -3,6 +3,7 @@ title: "Deduplicating Video Frames Before Labelling"
 description: "Most frames from a fixed camera are near-copies. How to pick frames worth labelling with difference checks, hashes and embeddings, keeping rare cases."
 category: "Datasets and Training"
 date: 2026-11-14
+updated: 2026-12-08
 tags: [datasets, deduplication, labelling, video, sampling]
 ---
 

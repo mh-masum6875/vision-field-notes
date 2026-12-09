@@ -3,6 +3,7 @@ title: "Regression Tests for a Vision Pipeline"
 description: "Automated tests that catch broken pre-processing, export mismatches and alert-rule bugs before they reach a live camera, without flaky tolerances."
 category: "Tools and Workflow"
 date: 2026-11-01
+updated: 2026-12-08
 tags: [testing, pytest, regression, ci, production]
 ---
 

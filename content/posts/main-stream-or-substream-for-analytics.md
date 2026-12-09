@@ -3,6 +3,7 @@ title: "Main Stream or Substream for Video Analytics?"
 description: "IP cameras offer a full-quality main stream and a lighter substream. Which to analyse depends on object size, model input and decode budget."
 category: "Video Analytics"
 date: 2026-11-19
+updated: 2026-12-08
 tags: [rtsp, substream, resolution, bitrate, cameras]
 ---
 

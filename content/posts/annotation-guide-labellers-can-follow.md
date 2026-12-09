@@ -3,6 +3,7 @@ title: "Writing an Annotation Guide Labellers Can Follow"
 description: "Labels are only as consistent as the rules behind them. What to put in an annotation guide, how to show edge cases and how to keep it current."
 category: "Datasets and Training"
 date: 2026-11-06
+updated: 2026-12-08
 tags: [annotation, labelling, datasets, guidelines, quality]
 ---
 

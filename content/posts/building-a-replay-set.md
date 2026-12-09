@@ -3,6 +3,7 @@ title: "Building a Replay Set of Recorded Footage"
 description: "A small, curated library of recorded clips with known events lets you test every pipeline change against reality. What to include and how to keep it."
 category: "Tools and Workflow"
 date: 2026-11-10
+updated: 2026-12-08
 tags: [testing, replay, footage, regression, workflow]
 ---
 

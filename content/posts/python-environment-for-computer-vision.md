@@ -3,6 +3,7 @@ title: "Setting Up a Clean Python Environment for Computer Vision"
 description: "Set up a clean Python environment for computer vision: venv, pinned requirements, matching PyTorch to CUDA, and reproducible installs."
 category: "Tools and Workflow"
 date: 2026-10-24
+updated: 2026-12-08
 tags: [python, venv, pytorch, cuda, reproducibility]
 ---
 

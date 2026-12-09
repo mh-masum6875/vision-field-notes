@@ -3,6 +3,7 @@ title: "Managing Per-Camera Configuration at Scale"
 description: "Zones, thresholds, schedules and streams for hundreds of cameras: how to layer defaults and overrides, validate them and keep them versioned."
 category: "Tools and Workflow"
 date: 2026-11-21
+updated: 2026-12-08
 tags: [configuration, operations, cameras, scaling, workflow]
 ---
 

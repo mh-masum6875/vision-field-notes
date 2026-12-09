@@ -3,7 +3,7 @@ title: "YOLO26 on Raspberry Pi 5: FPS by Export Format and Setup"
 description: "How fast is YOLO on a Raspberry Pi 5? Published YOLO26 timings for NCNN, ONNX, OpenVINO and PyTorch, plus setup, cooling and how to measure your own FPS."
 category: "Edge Hardware and Deployment"
 date: 2026-10-24
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [raspberry-pi, yolo, edge-ai, deployment]
 ---
 

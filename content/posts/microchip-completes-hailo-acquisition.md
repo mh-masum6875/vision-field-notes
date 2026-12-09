@@ -3,6 +3,7 @@ title: "Microchip Buys Hailo: What It Means for Edge Vision"
 description: "Microchip closed its acquisition of edge AI chipmaker Hailo in September 2026. What is known, what is not, and how to manage accelerator vendor risk."
 category: "Edge Hardware and Deployment"
 date: 2026-11-06
+updated: 2026-12-08
 tags: [news, hailo, edge-ai, accelerators, vendor-risk]
 ---
 

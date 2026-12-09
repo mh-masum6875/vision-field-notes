@@ -3,6 +3,7 @@ title: "Dwell Time in Video Analytics: How to Measure It Correctly"
 description: "How to measure dwell time from tracked detections: define a visit, handle gaps and ID switches, and report medians and percentiles instead of one average."
 category: "Video Analytics"
 date: 2026-12-02
+updated: 2026-12-08
 tags: [dwell-time, tracking, retail-analytics, metrics, video-analytics]
 ---
 

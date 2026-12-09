@@ -3,6 +3,7 @@ title: "What mAP Hides: Seven Things a Single Score Won't Tell You"
 description: "mAP is a useful summary, but it hides the operating threshold, object size, error types and how the number was computed. Here is what to check next to it."
 category: "YOLO and Detection Basics"
 date: 2026-10-30
+updated: 2026-12-08
 tags: [map, evaluation, metrics, object-detection]
 ---
 

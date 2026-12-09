@@ -3,6 +3,7 @@ title: "Class Imbalance and Small Objects: Practical Fixes"
 description: "Fixes for class imbalance and small objects in detection: more data, tiling, higher resolution, sampling and the right metrics to judge progress."
 category: "Datasets and Training"
 date: 2026-10-24
+updated: 2026-12-08
 tags: [class-imbalance, small-objects, tiling, training]
 ---
 

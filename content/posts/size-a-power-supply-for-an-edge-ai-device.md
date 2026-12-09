@@ -3,6 +3,7 @@ title: "Edge AI Device Power Supply: How to Size It Correctly"
 description: "How to work out the power supply an edge AI device needs: add up peak loads, leave headroom, check cables and PoE budgets, and test under full load."
 category: "Edge Hardware and Deployment"
 date: 2026-12-02
+updated: 2026-12-08
 tags: [power, edge-ai, poe, raspberry-pi, jetson, reliability]
 ---
 

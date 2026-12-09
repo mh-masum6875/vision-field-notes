@@ -3,6 +3,7 @@ title: "Computer Vision for Software Engineers: What Carries Over"
 description: "Moving from software engineering to computer vision? Which habits carry over, which ideas are new, and the mistakes engineers make in their first vision project."
 category: "Career and Freelancing"
 date: 2026-11-30
+updated: 2026-12-08
 tags: [career, software-engineering, learning, testing, data]
 ---
 

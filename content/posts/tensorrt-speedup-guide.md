@@ -3,7 +3,7 @@ title: "TensorRT for YOLO: Export Commands, FP16, INT8 and Jetson"
 description: "TensorRT for YOLO explained: what it optimises, how to build an engine, FP16 and INT8 modes, portability limits and a safe workflow for NVIDIA GPUs."
 category: "Edge Hardware and Deployment"
 date: 2026-10-24
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [tensorrt, nvidia, yolo, optimization, jetson]
 ---
 

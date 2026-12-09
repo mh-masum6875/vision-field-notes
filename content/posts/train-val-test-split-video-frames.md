@@ -3,6 +3,7 @@ title: "Train/Validation Split for Video Frames: Stop Data Leakage"
 description: "Split video datasets by video, camera and time, not by random frame. Why a random split inflates your metrics, with a short script and a checklist."
 category: "Datasets and Training"
 date: 2026-10-24
+updated: 2026-12-08
 tags: [data-leakage, validation, video, dataset]
 ---
 

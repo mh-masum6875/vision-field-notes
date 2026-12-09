@@ -3,6 +3,7 @@ title: "Handling RTSP Dropouts: Reconnects and Health Checks"
 description: "Design an RTSP reader that survives camera and network failures: detect stalls, reconnect with backoff, report health, and avoid silent-freeze bugs."
 category: "Video Analytics"
 date: 2026-10-24
+updated: 2026-12-08
 tags: [rtsp, reliability, opencv, video-analytics, monitoring]
 ---
 

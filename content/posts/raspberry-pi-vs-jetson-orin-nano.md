@@ -3,7 +3,7 @@ title: "Raspberry Pi vs Jetson Orin Nano for Object Detection"
 description: "Raspberry Pi vs Jetson Orin Nano for object detection: how GPU, software stack, power, price and ecosystem should decide which board fits your project."
 category: "Edge Hardware and Deployment"
 date: 2026-10-24
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [raspberry-pi, jetson, edge-ai, object-detection]
 ---
 

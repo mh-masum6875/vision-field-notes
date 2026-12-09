@@ -3,6 +3,7 @@ title: "Camera Exposure, Shutter Speed and Gain for Detection"
 description: "How exposure time causes motion blur, why gain adds noise, and how to choose camera settings for detection instead of leaving everything on auto."
 category: "Edge Hardware and Deployment"
 date: 2026-11-30
+updated: 2026-12-08
 tags: [cameras, exposure, motion-blur, low-light, settings]
 ---
 

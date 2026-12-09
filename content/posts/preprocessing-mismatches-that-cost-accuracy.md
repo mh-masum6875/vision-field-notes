@@ -3,6 +3,7 @@ title: "Preprocessing Mismatches That Silently Cost Accuracy"
 description: "A model only works on inputs prepared the way it was trained. Resize method, colour order, normalisation and padding mismatches, and how to catch them."
 category: "YOLO and Detection Basics"
 date: 2026-11-09
+updated: 2026-12-08
 tags: [preprocessing, letterbox, deployment, onnx, debugging]
 ---
 

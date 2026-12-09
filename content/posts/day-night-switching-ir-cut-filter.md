@@ -3,6 +3,7 @@ title: "IR-Cut Filter Day/Night Switching: Why Detections Change"
 description: "When a camera switches to infrared night mode, the image changes completely. What that does to the model, why cameras flap at dusk, and what to do."
 category: "Video Analytics"
 date: 2026-11-07
+updated: 2026-12-08
 tags: [infrared, night, cameras, video-analytics, domain-shift]
 ---
 

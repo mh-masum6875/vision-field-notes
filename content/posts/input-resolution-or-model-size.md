@@ -3,6 +3,7 @@ title: "Input Resolution or Model Size for Small Objects?"
 description: "When a detector misses small objects, a bigger model and a bigger input both cost compute. Why input size usually helps more, and when it does not."
 category: "YOLO and Detection Basics"
 date: 2026-11-05
+updated: 2026-12-08
 tags: [small-objects, input-size, yolo, model-size, performance]
 ---
 

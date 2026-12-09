@@ -3,6 +3,7 @@ title: "How to Improve Computer Vision Skills: 7 Habits That Work"
 description: "Finished the courses and still feel stuck? Seven habits that build real computer vision skills: your own data, failure review, reading library code and more."
 category: "Career and Freelancing"
 date: 2026-11-29
+updated: 2026-12-08
 tags: [career, learning, computer-vision, skills, practice]
 ---
 

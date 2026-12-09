@@ -3,6 +3,7 @@ title: "Agreeing a Measurable Target with a Client Before You Start"
 description: "Turn 'it should work well' into a written acceptance test: what counts as an event, which footage, who labels it and what result counts as a pass."
 category: "Career and Freelancing"
 date: 2026-11-01
+updated: 2026-12-08
 tags: [clients, acceptance-testing, scoping, freelancing, metrics]
 ---
 

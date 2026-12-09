@@ -3,6 +3,7 @@ title: "Versioning Datasets and Models Together"
 description: "When a deployed model misbehaves, you need to know exactly which data, labels, code and settings made it. A light system for tracing every model back."
 category: "Tools and Workflow"
 date: 2026-11-05
+updated: 2026-12-08
 tags: [versioning, datasets, reproducibility, mlops, workflow]
 ---
 

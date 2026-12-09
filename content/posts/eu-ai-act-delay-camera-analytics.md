@@ -3,6 +3,7 @@ title: "The EU AI Act Delay: What Camera Analytics Teams Should Know"
 description: "The Digital Omnibus moved the EU AI Act's high-risk deadlines to December 2027. What changed, what did not, and what it means for video analytics."
 category: "Video Analytics"
 date: 2026-11-07
+updated: 2026-12-08
 tags: [news, eu-ai-act, regulation, privacy, video-analytics]
 ---
 

@@ -3,6 +3,7 @@ title: "Watchdogs and Self-Recovery for Unattended Edge Boxes"
 description: "An edge box nobody can reach must recover on its own. Hardware watchdogs, systemd restarts, application health checks and remote alerts, layered."
 category: "Edge Hardware and Deployment"
 date: 2026-11-14
+updated: 2026-12-08
 tags: [watchdog, systemd, reliability, edge-ai, operations]
 ---
 

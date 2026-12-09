@@ -3,6 +3,7 @@ title: "Pixels on Target: Camera Detection Distance and Lens Choice"
 description: "Work out how many pixels an object covers at a given distance from the lens, image width and field of view, and what happens to it when the model shrinks the frame."
 category: "Edge Hardware and Deployment"
 date: 2026-11-30
+updated: 2026-12-08
 tags: [cameras, lens, resolution, small-objects, planning]
 ---
 

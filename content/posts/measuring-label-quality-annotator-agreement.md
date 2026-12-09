@@ -3,6 +3,7 @@ title: "Measuring Label Quality with Annotator Agreement"
 description: "Double-label a sample, match the boxes and count disagreements. How to measure label quality, what it means for small objects, and what to do next."
 category: "Datasets and Training"
 date: 2026-11-08
+updated: 2026-12-08
 tags: [annotation, label-quality, datasets, evaluation, iou]
 ---
 

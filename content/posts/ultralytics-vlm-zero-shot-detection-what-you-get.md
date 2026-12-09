@@ -3,6 +3,7 @@ title: "Ultralytics VLM: What You Get, What It Costs and Its Limits"
 description: "Ultralytics VLM detects objects from class names alone. It is free for a limited time, has no public weights and runs on Ultralytics Platform."
 category: "YOLO and Detection Basics"
 date: 2026-12-07
+updated: 2026-12-08
 tags: [news, ultralytics, vlm, annotation, zero-shot, detection]
 ---
 

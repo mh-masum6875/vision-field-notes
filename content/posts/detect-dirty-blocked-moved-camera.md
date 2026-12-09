@@ -3,6 +3,7 @@ title: "Detecting a Dirty, Blocked or Moved Camera Automatically"
 description: "Cheap image checks that catch a blurred lens, a covered camera or a shifted view before they silently break analytics, tuned per camera."
 category: "Video Analytics"
 date: 2026-10-30
+updated: 2026-12-08
 tags: [camera-health, tamper-detection, monitoring, video-analytics, production]
 ---
 

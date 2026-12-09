@@ -3,7 +3,7 @@ title: "Fine-Tune YOLO on Your Own Data: Freeze Layers and Settings"
 description: "Fine-tuning YOLO with transfer learning: why pretrained weights work, how to freeze layers, learning rate choices, and when fine-tuning fails."
 category: "Datasets and Training"
 date: 2026-10-24
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [fine-tuning, transfer-learning, yolo, training]
 ---
 

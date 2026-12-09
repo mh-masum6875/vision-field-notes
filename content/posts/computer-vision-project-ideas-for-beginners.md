@@ -3,6 +3,7 @@ title: "10 Computer Vision Project Ideas for Beginners and Students"
 description: "Ten computer vision project ideas for beginners and final-year students, with tools, difficulty, what to measure and how to present each one."
 category: "Career and Freelancing"
 date: 2026-12-04
+updated: 2026-12-08
 tags: [computer-vision, project-ideas, beginners, final-year-project, yolo, opencv]
 ---
 

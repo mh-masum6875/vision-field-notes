@@ -3,6 +3,7 @@ title: "Measuring Video Analytics by Events, Not Frames"
 description: "Frame metrics miss what operators see. How to score video analytics by events: matching alerts to real events, recall, false alerts and delay."
 category: "Video Analytics"
 date: 2026-11-02
+updated: 2026-12-08
 tags: [evaluation, events, video-analytics, metrics, alerts]
 ---
 

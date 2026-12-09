@@ -3,6 +3,7 @@ title: "Computer Vision Tips for Freelancers: Your First Week"
 description: "A first-week plan for freelance computer vision work: get real footage, agree the target, build a quick baseline and report before training big."
 category: "Career and Freelancing"
 date: 2026-11-30
+updated: 2026-12-08
 tags: [freelancing, project-planning, data, clients, workflow]
 ---
 

@@ -3,6 +3,7 @@ title: "Privacy and Ethics in Camera Analytics"
 description: "Privacy and ethics for camera analytics: data minimisation, retention, signage, consent, bias and access control. General guidance, not legal advice."
 category: "Video Analytics"
 date: 2026-10-24
+updated: 2026-12-08
 tags: [privacy, ethics, data-minimisation, video-analytics, compliance]
 ---
 

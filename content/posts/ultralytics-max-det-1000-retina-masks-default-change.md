@@ -3,6 +3,7 @@ title: "Ultralytics 8.4.228: New max_det and retina_masks Defaults"
 description: "Ultralytics 8.4.228 changed two prediction defaults. What changed, what can break in exported models and segmentation code, and how to keep the old behaviour."
 category: "YOLO and Detection Basics"
 date: 2026-12-07
+updated: 2026-12-08
 tags: [news, ultralytics, yolo, export, segmentation]
 ---
 

@@ -3,6 +3,7 @@ title: "BoT-SORT vs ByteTrack: Choosing a Tracker in Ultralytics"
 description: "ByteTrack or BoT-SORT? What each tracker adds, when camera motion compensation and ReID are worth the cost, and how to switch and tune them in Ultralytics."
 category: "Video Analytics"
 date: 2026-11-29
+updated: 2026-12-08
 tags: [tracking, bytetrack, botsort, reid, yolo, video-analytics]
 ---
 

@@ -3,6 +3,7 @@ title: "Why a Detector's Confidence Is Not a Probability"
 description: "A box scored 0.8 is not right 80% of the time. What confidence scores are, why they shift between models and classes, and what that means for thresholds."
 category: "YOLO and Detection Basics"
 date: 2026-11-12
+updated: 2026-12-08
 tags: [confidence, calibration, thresholds, yolo, evaluation]
 ---
 

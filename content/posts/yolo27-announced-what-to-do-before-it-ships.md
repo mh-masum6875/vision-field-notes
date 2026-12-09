@@ -3,7 +3,7 @@ title: "YOLO27 Release Date: Now Expected in Early 2027"
 description: "Is YOLO27 out yet? No. As of December 2026 Ultralytics expects it in early 2027, with no exact date. What is published so far and how to evaluate it."
 category: "YOLO and Detection Basics"
 date: 2026-11-05
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [news, yolo27, ultralytics, model-selection, yolo]
 ---
 

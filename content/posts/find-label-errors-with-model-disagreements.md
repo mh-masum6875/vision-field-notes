@@ -3,6 +3,7 @@ title: "Find Label Errors in a Detection Dataset Using Your Model"
 description: "Run your trained detector over your own labels and review only where they disagree: a short method for finding missing, wrong and loose boxes."
 category: "Datasets and Training"
 date: 2026-12-02
+updated: 2026-12-08
 tags: [label-noise, dataset-quality, annotation, object-detection, data-cleaning]
 ---
 

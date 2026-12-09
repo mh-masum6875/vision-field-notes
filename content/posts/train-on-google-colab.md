@@ -3,6 +3,7 @@ title: "Training on Google Colab: Limits and Workarounds"
 description: "Train a YOLO model on Google Colab: what the free tier is good for, session limits, saving checkpoints to Drive, resuming runs and when to move on."
 category: "Tools and Workflow"
 date: 2026-10-24
+updated: 2026-12-08
 tags: [colab, training, yolo, gpu, workflow]
 ---
 

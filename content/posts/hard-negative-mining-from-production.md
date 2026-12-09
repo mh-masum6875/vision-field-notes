@@ -3,6 +3,7 @@ title: "Hard Negative Mining from Production Footage"
 description: "Turn the false alarms your cameras produce into training data: how to collect, review, label and balance hard negatives without breaking recall."
 category: "Datasets and Training"
 date: 2026-11-03
+updated: 2026-12-08
 tags: [hard-negatives, false-alarms, training-data, retraining, production]
 ---
 

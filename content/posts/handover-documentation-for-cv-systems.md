@@ -3,6 +3,7 @@ title: "Handover Documentation for a Computer Vision System"
 description: "What to hand over when a vision project ends so the client can run, monitor, retrain and fix it without you: the documents, files and records that matter."
 category: "Career and Freelancing"
 date: 2026-11-06
+updated: 2026-12-08
 tags: [handover, documentation, clients, freelancing, maintenance]
 ---
 

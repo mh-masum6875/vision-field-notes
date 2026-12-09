@@ -3,6 +3,7 @@ title: "Why Your Test Set Flatters You"
 description: "Test scores often come out higher than live performance. The usual causes are leakage, selective sampling, missing empty frames and a reused test set."
 category: "Datasets and Training"
 date: 2026-10-31
+updated: 2026-12-08
 tags: [evaluation, test-set, data-leakage, datasets]
 ---
 

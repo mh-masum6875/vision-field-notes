@@ -3,6 +3,7 @@ title: "Thermal Throttling on Edge Devices: How to Detect It"
 description: "Edge boards slow down when they get hot. How to see throttling on a Raspberry Pi or Jetson, how to test for it properly and how to leave enough headroom."
 category: "Edge Hardware and Deployment"
 date: 2026-10-31
+updated: 2026-12-08
 tags: [thermal, throttling, raspberry-pi, jetson, edge-ai]
 ---
 

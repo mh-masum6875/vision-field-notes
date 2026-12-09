@@ -3,6 +3,7 @@ title: "Writing a Results Report a Non-Technical Client Will Read"
 description: "How to report computer vision results to people who will never read a mAP table: lead with the answer, use their units, show examples and state limits."
 category: "Career and Freelancing"
 date: 2026-11-09
+updated: 2026-12-08
 tags: [clients, reporting, communication, freelancing, metrics]
 ---
 

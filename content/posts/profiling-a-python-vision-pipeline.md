@@ -3,6 +3,7 @@ title: "Profiling a Python Vision Pipeline to Find Bottlenecks"
 description: "Before optimising the model, find where the time actually goes. Stage timers, sampling profilers and the usual hidden costs in Python video pipelines."
 category: "Tools and Workflow"
 date: 2026-11-13
+updated: 2026-12-08
 tags: [profiling, performance, python, opencv, optimization]
 ---
 

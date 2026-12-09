@@ -3,6 +3,7 @@ title: "Comparing Two Detectors Fairly"
 description: "Before calling one detector better, hold data, settings and training budget equal, and check the gap is larger than test-set and seed noise."
 category: "YOLO and Detection Basics"
 date: 2026-11-02
+updated: 2026-12-08
 tags: [evaluation, benchmarking, statistics, yolo, model-selection]
 ---
 

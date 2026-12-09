@@ -3,6 +3,7 @@ title: "YOLO vs RT-DETR: How to Choose a Real-Time Object Detector"
 description: "YOLO vs RT-DETR compared on what the official docs state: NMS-free design, model sizes, speed claims and the checks to run on your own footage before you pick one."
 category: "YOLO and Detection Basics"
 date: 2026-12-02
+updated: 2026-12-08
 tags: [yolo, rt-detr, object-detection, nms, model-selection]
 ---
 

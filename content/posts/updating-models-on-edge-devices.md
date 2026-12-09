@@ -3,6 +3,7 @@ title: "Updating Models on Edge Devices Without Bricking Them"
 description: "Pushing a new model to boxes you cannot reach is risky. Atomic switches, self-tests, staged rollouts and automatic rollback make updates safe and boring."
 category: "Edge Hardware and Deployment"
 date: 2026-11-11
+updated: 2026-12-08
 tags: [edge-ai, deployment, updates, rollback, devops]
 ---
 

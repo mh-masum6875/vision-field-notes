@@ -3,6 +3,7 @@ title: "Metrics and Logging for a Vision Service"
 description: "Which numbers to collect from a live video analytics service, per camera and per stage, so you see problems before the client does, and how to log."
 category: "Tools and Workflow"
 date: 2026-11-07
+updated: 2026-12-08
 tags: [monitoring, logging, prometheus, observability, production]
 ---
 

@@ -3,6 +3,7 @@ title: "How Many Frames per Second Does Your Analytics Need?"
 description: "Analysing every frame is rarely necessary. How to pick an analysis frame rate from object speed, view size, filters and trackers, and test it."
 category: "Video Analytics"
 date: 2026-11-13
+updated: 2026-12-08
 tags: [frame-rate, performance, tracking, video-analytics, scaling]
 ---
 

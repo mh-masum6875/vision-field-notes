@@ -3,6 +3,7 @@ title: "Memory Budgets on Small Boards: What Actually Fits"
 description: "On a Pi or Jetson, memory often runs out before compute. Where it goes, from frame queues to runtimes and the model, and how to measure and cut it."
 category: "Edge Hardware and Deployment"
 date: 2026-11-04
+updated: 2026-12-08
 tags: [memory, raspberry-pi, jetson, edge-ai, optimization]
 ---
 

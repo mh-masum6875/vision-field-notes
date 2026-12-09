@@ -3,6 +3,7 @@ title: "YOLO26 vs RF-DETR: Accuracy, Latency and Licence Compared"
 description: "YOLO26 vs RF-DETR side by side: published COCO accuracy, T4 latency, parameter counts and licences for each size, and how to decide which to test first."
 category: "YOLO and Detection Basics"
 date: 2026-12-07
+updated: 2026-12-08
 tags: [yolo26, rf-detr, object-detection, model-comparison, licensing]
 ---
 

@@ -3,6 +3,7 @@ title: "Dockerize a Computer Vision App for Edge and Cloud"
 description: "Dockerize a computer vision app: Dockerfile patterns for OpenCV and ONNX Runtime, GPU access, smaller images, pinned versions and reproducible builds."
 category: "Edge Hardware and Deployment"
 date: 2026-10-24
+updated: 2026-12-08
 tags: [docker, deployment, opencv, onnxruntime, devops]
 ---
 

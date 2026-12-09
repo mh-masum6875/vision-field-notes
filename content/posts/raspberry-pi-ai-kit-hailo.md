@@ -3,6 +3,7 @@ title: "Raspberry Pi AI HAT+ and AI Kit: Is Hailo Worth It?"
 description: "The Raspberry Pi AI Kit is discontinued and the AI HAT+ replaces it. What a Hailo accelerator changes, the trade-offs, and when a CPU is enough."
 category: "Edge Hardware and Deployment"
 date: 2026-10-24
+updated: 2026-12-08
 tags: [raspberry-pi, hailo, accelerator, edge-ai]
 ---
 

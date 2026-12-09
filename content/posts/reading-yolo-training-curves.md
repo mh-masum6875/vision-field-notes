@@ -3,6 +3,7 @@ title: "Reading YOLO Training Curves: When to Stop and What to Change"
 description: "What YOLO loss and metric curves tell you, the shapes of overfitting and under-training, and the quirks in the curves that are not problems."
 category: "Datasets and Training"
 date: 2026-11-25
+updated: 2026-12-08
 tags: [training, yolo, overfitting, loss-curves, ultralytics]
 ---
 

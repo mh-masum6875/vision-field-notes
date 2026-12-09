@@ -3,7 +3,7 @@ title: "Confidence Thresholds: Tuning a Detector to Cut False Alarms"
 description: "Tuning a confidence threshold for a detector: read the precision-recall curve, tune per class, and cut false alarms without missing real events."
 category: "YOLO and Detection Basics"
 date: 2026-10-24
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [confidence-threshold, false-alarms, precision-recall, yolo]
 ---
 

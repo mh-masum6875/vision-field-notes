@@ -3,7 +3,7 @@ title: "YOLO n, s, m, l, x: Which Model Size Should You Use?"
 description: "YOLO nano, small, medium, large and extra large compared: official YOLO26 accuracy, speed and parameter figures, plus a method for choosing size and resolution."
 category: "YOLO and Detection Basics"
 date: 2026-10-24
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [yolo, model-size, input-resolution, edge-ai]
 ---
 

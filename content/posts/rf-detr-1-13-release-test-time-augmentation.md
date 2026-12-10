@@ -3,13 +3,15 @@ title: "RF-DETR 1.13.0: Test-Time Augmentation and Other Changes"
 description: "RF-DETR 1.13.0 adds opt-in TTA, drops transformers from the core install and reads rotated photos upright. What to check before upgrading."
 category: "YOLO and Detection Basics"
 date: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-10
 tags: [news, rf-detr, detection, inference, training]
 ---
 
 RF-DETR 1.13.0, released on 4 December 2026, changes three things most users will notice. You can now switch on test-time augmentation (TTA) at prediction time. A plain `pip install rfdetr` no longer pulls in `transformers`. And photos with a camera orientation tag are now read upright. The last two can affect code or labels you already have, so read them before you upgrade.
 
-*Last checked 7 December 2026.*
+*Last checked 10 December 2026.*
+
+**Update, 10 December 2026:** [RF-DETR 1.13.1](https://github.com/roboflow/rf-detr/releases/tag/1.13.1) came out on 8 December, so upgrade to that rather than 1.13.0. It fixes training: rotations and other geometric transforms in `aug_config` now run before the square resize, `predict()` and `export()` straight after `train()` use your best checkpoint, and `batch_size="auto"` measures the GPU you are training on. A run that does not train on a CUDA GPU now needs a whole number for `batch_size`. The release notes list no breaking changes, but some training results will differ from 1.13.0. Two of the smaller fixes in it, for the per-class AP plots and for reading annotation files as UTF-8 in the benchmark helpers, are my own contributions.
 
 The details below come from the [official release notes](https://github.com/roboflow/rf-detr/releases/tag/1.13.0) and the project's [TTA documentation](https://rfdetr.roboflow.com/latest/learn/tta/).
 

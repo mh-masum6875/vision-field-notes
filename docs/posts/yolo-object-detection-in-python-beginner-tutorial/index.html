@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YOLO Object Detection in Python: A Beginner Tutorial</title>
+<meta name="description" content="Run YOLO object detection in Python with Ultralytics: install, load yolo11n.pt, detect on images, video and webcam, read boxes, filter people, fix common errors.">
+<link rel="canonical" href="https://blog.mhmasum.dev/posts/yolo-object-detection-in-python-beginner-tutorial/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="YOLO Object Detection in Python: A Beginner Tutorial"><meta property="og:description" content="Run YOLO object detection in Python with Ultralytics: install, load yolo11n.pt, detect on images, video and webcam, read boxes, filter people, fix common errors.">
+<meta property="og:url" content="https://blog.mhmasum.dev/posts/yolo-object-detection-in-python-beginner-tutorial/"><meta property="og:site_name" content="Vision Field Notes"><meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-10"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="YOLO and Detection Basics"><meta property="article:tag" content="yolo"><meta property="article:tag" content="ultralytics"><meta property="article:tag" content="python"><meta property="article:tag" content="beginner"><meta property="article:tag" content="object-detection"><meta property="article:tag" content="yolo11">
+<link rel="alternate" type="application/atom+xml" title="Vision Field Notes" href="https://blog.mhmasum.dev/feed.xml">
+
+<meta property="og:image" content="https://blog.mhmasum.dev/images/og-default.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6b5c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='white'/%3E%3C/svg%3E">
+<meta name="google-adsense-account" content="ca-pub-8216694597567079">
+<meta name="google-site-verification" content="B1rDBY5iKrbjTB8G4hetNb5K8bocBC1Rum9hT_1gCEc">
+<meta name="msvalidate.01" content="BA0AE5B7490FE459B84FB28AE503E3D1">
+<script>try{var t=localStorage.getItem("vfn-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+:root{--bg:#fbfbf9;--fg:#1c1f23;--mut:#5b6470;--line:#e3e4df;--card:#fff;--acc:#0b6b5c;--acc2:#e8f3f0;--code:#f1f2ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101315;--fg:#e6e8e6;--mut:#9aa3aa;--line:#262b2f;--card:#171b1e;--acc:#5fd0b9;--acc2:#16282a;--code:#1b2023}}
+:root[data-theme=dark]{--bg:#101315;--fg:#e6e8e6;--mut:#9aa3aa;--line:#262b2f;--card:#171b1e;--acc:#5fd0b9;--acc2:#16282a;--code:#1b2023}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+header.site .wrap{display:flex;align-items:center;gap:20px;min-height:58px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;color:var(--fg);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--acc)}
+nav.main{display:flex;gap:16px;flex:1;flex-wrap:wrap}
+nav.main a{color:var(--mut);text-decoration:none;font-size:15px}nav.main a:hover{color:var(--fg)}
+.search{position:relative}
+.search input{font:inherit;font-size:15px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);width:210px;max-width:100%}
+#results{position:absolute;right:0;top:42px;width:min(420px,92vw);background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.12);display:none;max-height:60vh;overflow:auto}
+#results a{display:block;padding:10px 14px;text-decoration:none;color:var(--fg);border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+#results a small{display:block;color:var(--mut)}#results a:last-child{border:0}#results a:hover{background:var(--acc2)}
+.hero{padding:56px 0 30px}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0 0 14px;letter-spacing:-.025em}
+.hero p{font-size:19px;color:var(--mut);max-width:640px;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 8px}
+.chips a{font-size:14px;padding:6px 13px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--fg);background:var(--card)}
+.chips a:hover{border-color:var(--acc);color:var(--acc)}
+h2.sec{font-size:22px;margin:42px 0 16px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;text-decoration:none;color:var(--fg);transition:border-color .15s}
+.card:hover{border-color:var(--acc)}
+.card .cat{font-size:12.5px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+.card h3{font-size:18px;line-height:1.3;margin:8px 0 8px}
+.card p{font-size:15px;color:var(--mut);margin:0 0 10px;line-height:1.55}
+.card .meta{font-size:13px;color:var(--mut)}
+article{max-width:720px;margin:0 auto;padding:40px 20px 30px}
+article h1{font-size:clamp(28px,4.4vw,40px);line-height:1.15;margin:8px 0 14px;letter-spacing:-.025em}
+.byline{color:var(--mut);font-size:14.5px;margin-bottom:26px}
+.crumb{font-size:14px;color:var(--mut)}.crumb a{color:var(--mut)}
+article h2{font-size:25px;margin:2.1em 0 .5em;line-height:1.25;letter-spacing:-.015em}
+article h3{font-size:20px;margin:1.7em 0 .4em}
+article p,article li{margin:0 0 1em}article ul,article ol{padding-left:1.3em}
+article img{max-width:100%}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:14.5px;line-height:1.55}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--code);padding:.1em .35em;border-radius:5px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:1.2em 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}th{background:var(--acc2)}
+blockquote{margin:1.2em 0;padding:.2em 1.1em;border-left:3px solid var(--acc);color:var(--mut)}
+.toc{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 18px;margin:0 0 28px;font-size:15px}
+.toc b{display:block;margin-bottom:4px}.toc ul{margin:0;padding-left:1.1em}.toc li{margin:2px 0}
+.note{background:var(--acc2);border-radius:10px;padding:11px 15px;font-size:14.5px;margin:0 0 26px;color:var(--fg)}
+.ad{margin:30px 0;min-height:90px;text-align:center}
+.related{max-width:1040px;margin:10px auto 0;padding:0 20px}
+footer.site{margin-top:70px;border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);font-size:14.5px}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer.site a{color:var(--mut)}
+.cookie{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.15);display:none;z-index:9}
+.cookie button{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;margin-right:8px}
+.cookie button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.listen{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-10px 0 26px}.listen[hidden],.listen [hidden]{display:none}.listen button{font:inherit;font-size:14.5px;padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}.listen button:hover{border-color:var(--acc)}.listen button.p{background:var(--acc);border-color:var(--acc);color:var(--bg)}.listen-note{color:var(--mut);font-size:13.5px}
+.comments{margin:40px 0 0}.comments h2{margin:0 0 4px}.comments .hint{color:var(--mut);font-size:14.5px;margin:0 0 14px}
+.author{margin:40px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15.5px}
+.author p{margin:6px 0 0}
+figure{margin:1.8em 0}figure img,figure video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.5}
+form.contact{display:grid;gap:14px;max-width:560px;margin:10px 0 26px}
+form.contact label{display:grid;gap:5px;font-size:15px;font-weight:600}
+form.contact input,form.contact select,form.contact textarea{font:inherit;font-weight:400;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+form.contact button{justify-self:start;font:inherit;font-weight:600;padding:9px 20px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+form.contact button:disabled{opacity:.6}.form-status{margin:0;font-size:15px}.hp{display:none}
+.pager{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}
+@media (max-width:700px){body{font-size:16.5px}header.site{position:static}header.site .wrap{gap:8px 14px;padding-top:10px;padding-bottom:10px}
+.search{order:2;flex:1;min-width:140px}.search input{width:100%}nav.main{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px;padding-bottom:2px;scrollbar-width:none}
+nav.main a{white-space:nowrap}}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:20}.skip:focus{left:8px}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+h2[id],h3[id]{scroll-margin-top:76px}
+.tools{display:flex;gap:8px;align-items:center}
+.iconbtn{font:inherit;font-size:14px;line-height:1;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}
+.iconbtn:hover{border-color:var(--acc)}.menubtn{display:none}
+.hero .lead{font-size:20px;color:var(--fg);max-width:680px;margin:0 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--fg)}
+.tile:hover{border-color:var(--acc)}.tile b{display:block;font-size:17px}.tile span{color:var(--mut);font-size:14px}
+.featured{display:block;background:var(--acc2);border:1px solid var(--line);border-radius:14px;padding:24px 26px;text-decoration:none;color:var(--fg)}
+.featured:hover{border-color:var(--acc)}.featured h3{font-size:26px;line-height:1.2;margin:8px 0;letter-spacing:-.015em}.featured p{margin:0 0 8px;color:var(--mut)}
+.path{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.path li{counter-increment:p;margin:0}.path a{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--fg);line-height:1.4;height:100%}
+.path a:hover{border-color:var(--acc)}.path a:before{content:counter(p);flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--bg);font-weight:700;font-size:14px;display:grid;place-items:center}
+.byline a{color:var(--mut)}
+.toc summary{cursor:pointer;font-weight:700}.toc details[open] summary{margin-bottom:6px}.featured .cat{font-size:12.5px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}.featured .meta{font-size:13px;color:var(--mut)}
+.author{display:flex;gap:16px;align-items:flex-start}.author .av{flex:none;width:48px;height:48px;border-radius:50%;background:var(--acc);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:18px}
+.author p{margin:4px 0 0}
+.prevnext{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 0}
+.prevnext a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--fg);background:var(--card);font-size:15px;line-height:1.4}
+.prevnext a:hover{border-color:var(--acc)}.prevnext small{display:block;color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}.prevnext .nx{text-align:right;grid-column:2}
+.footgrid{display:flex;flex-wrap:wrap;gap:6px 18px}
+@media (max-width:700px){.menubtn{display:inline-block}nav.main{display:none!important}nav.main.open{display:flex!important;flex-direction:column;flex-basis:100%;gap:0;order:5;overflow:visible}
+nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px}.tools{margin-left:auto}.search{order:4}.prevnext{grid-template-columns:1fr}.prevnext .nx{grid-column:1;text-align:left}
+.featured{padding:18px}.featured h3{font-size:22px}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "YOLO Object Detection in Python: A Beginner Tutorial", "description": "Run YOLO object detection in Python with Ultralytics: install, load yolo11n.pt, detect on images, video and webcam, read boxes, filter people, fix common errors.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1204, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/yolo-object-detection-in-python-beginner-tutorial/", "image": null, "articleSection": "YOLO and Detection Basics", "keywords": "yolo, ultralytics, python, beginner, object-detection, yolo11"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "YOLO and Detection Basics", "item": "https://blog.mhmasum.dev/category/yolo-and-detection-basics/"}, {"@type": "ListItem", "position": 3, "name": "YOLO Object Detection in Python: A Beginner Tutorial"}]}]</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">Vision <span>Field Notes</span></a>
+<nav class="main" id="mainnav" aria-label="Main"><a href="/category/yolo-and-detection-basics/">YOLO Basics</a><a href="/category/datasets-and-training/">Training</a><a href="/category/edge-hardware-and-deployment/">Edge</a><a href="/category/video-analytics/">Video</a><a href="/category/tools-and-workflow/">Tools</a><a href="/category/ai-tools/">AI Tools</a><a href="/category/career-and-freelancing/">Career</a><a href="/start-here/">Start here</a><a href="/about/">About</a></nav>
+<div class="tools"><button class="iconbtn menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button><button class="iconbtn" id="themebtn" type="button" aria-label="Switch between light and dark mode">Theme</button></div>
+<div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
+</div></header>
+<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/yolo-and-detection-basics/">YOLO and Detection Basics</a> / <span aria-current="page">YOLO Object Detection in Python: A Beginner Tutorial</span></nav><h1>YOLO Object Detection in Python: A Beginner Tutorial</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-12-10">Published 2026-12-10</time> · 5 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
+<script>
+(function(){var S=window.speechSynthesis,box=document.getElementById('listen');
+if(!box||!S||!window.SpeechSynthesisUtterance)return;
+var play=document.getElementById('listen-play'),stop=document.getElementById('listen-stop'),note=document.getElementById('listen-note');
+var parts=[],i=0,state='idle',SKIP='.toc,.author,.comments,.note,.ad,.crumb,.byline,.listen,.related,pre,table,script';
+function collect(){var a=box.closest('article'),out=[],h=a.querySelector('h1');
+if(h)out.push(h.textContent.trim()+'.');
+a.querySelectorAll('h2,h3,p,li,figcaption').forEach(function(el){
+if(el.closest(SKIP))return;
+if(el.tagName==='P'&&el.closest('li'))return;
+if(el.tagName==='LI'&&el.parentElement.closest('li'))return;
+var c=el.cloneNode(true);c.querySelectorAll('pre,table,script').forEach(function(x){x.remove()});
+var t=c.textContent.replace(/\s+/g,' ').trim();if(!t)return;
+if(/^H[23]$/.test(el.tagName)){out.push(t+'.');return}
+t.replace(/([.!?]["')\]]*)\s+(?=[A-Z0-9"'(])/g,'$1|~|').split('|~|').forEach(function(x){x=x.trim();if(x)out.push(x)})});
+return out}
+function label(){play.innerHTML=state==='playing'?'&#10073;&#10073; Pause':state==='paused'?'&#9654; Resume':'&#9654; Listen to this article';
+stop.hidden=state==='idle';
+note.textContent=state==='idle'?'':"Read by your device's voice. Code and tables are skipped."}
+function reset(){state='idle';i=0;label()}
+function speak(){if(state!=='playing')return;if(i>=parts.length){reset();return}
+var u=new SpeechSynthesisUtterance(parts[i]);u.lang=document.documentElement.lang||'en';
+u.onend=function(){if(state!=='playing')return;i++;speak()};
+u.onerror=function(e){if(state!=='playing'||e.error==='interrupted'||e.error==='canceled')return;reset()};
+S.speak(u)}
+play.addEventListener('click',function(){
+if(state==='idle'){S.cancel();parts=collect();i=0;state='playing';label();speak()}
+else if(state==='playing'){state='paused';S.cancel();label()}
+else{state='playing';label();speak()}});
+stop.addEventListener('click',function(){state='idle';S.cancel();reset()});
+window.addEventListener('pagehide',function(){S.cancel()});
+S.cancel();box.hidden=false})();
+</script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#install">Install</a></li><li><a href="#load-a-pretrained-model">Load a pretrained model</a></li><li><a href="#detect-on-an-image">Detect on an image</a></li><li><a href="#read-the-results">Read the results</a></li><li><a href="#draw-and-save-your-own-output">Draw and save your own output</a></li><li><a href="#run-on-a-video-file">Run on a video file</a></li><li><a href="#run-on-a-webcam">Run on a webcam</a></li><li><a href="#keep-only-people">Keep only people</a></li><li><a href="#confidence-and-image-size">Confidence and image size</a></li><li><a href="#common-beginner-errors">Common beginner errors</a></li><li><a href="#where-to-go-next">Where to go next</a></li><li><a href="#try-it-without-installing-anything">Try it without installing anything</a></li></ul></details></nav><p>If you have never run an object detector, the shortest route is a pretrained YOLO model and about ten lines of Python. This tutorial takes you from an empty folder to detections on an image, a video file and a webcam, then shows how to read the results, keep only people, and fix the errors beginners usually hit.</p>
+<p>If you want the idea behind the model first, read <a href="/posts/what-is-yolo/">What Is YOLO? Object Detection Explained Without the Math</a>. Otherwise, let's run something.</p>
+<h2 id="install">Install</h2>
+<p>Make a clean environment first so the packages do not fight with other projects. <a href="/posts/python-environment-for-computer-vision/">Setting Up a Clean Python Environment for Computer Vision</a> covers that. Then:</p>
+<pre><code class="language-bash">pip install ultralytics
+</code></pre>
+<p>This also pulls in PyTorch and OpenCV. It can take a few minutes the first time.</p>
+<h2 id="load-a-pretrained-model">Load a pretrained model</h2>
+<pre><code class="language-python">from ultralytics import YOLO
+
+model = YOLO(&quot;yolo11n.pt&quot;)
+</code></pre>
+<p>The first call downloads the weights if they are not already on disk. <code>yolo11n.pt</code> is the nano model: the smallest and fastest, trained on the 80 COCO classes (person, car, dog and so on). It is the right size for learning and for a CPU. When you need more accuracy later, see <a href="/posts/choosing-yolo-model-size/">Nano, Small, Medium: How to Choose a YOLO Model Size</a>. Newer generations exist too, and <a href="/posts/yolo11-vs-yolo26-what-changed/">YOLO11 vs YOLO26: What Actually Changed and Whether to Switch</a> explains whether moving is worth it. The code below works the same way with either.</p>
+<h2 id="detect-on-an-image">Detect on an image</h2>
+<pre><code class="language-python">results = model(&quot;street.jpg&quot;)
+</code></pre>
+<p>Calling the model like a function runs prediction and returns a list with one <code>Results</code> object per image. <code>model.predict("street.jpg")</code> does the same thing, and I use it when I want to pass several arguments because it reads clearly.</p>
+<p>To see the result:</p>
+<pre><code class="language-python">result = results[0]
+result.show()                 # opens a window
+result.save(filename=&quot;out.jpg&quot;)  # writes the annotated image
+</code></pre>
+<h2 id="read-the-results">Read the results</h2>
+<p>The detections live in <code>result.boxes</code>:</p>
+<pre><code class="language-python">result = results[0]
+
+for box in result.boxes:
+    x1, y1, x2, y2 = box.xyxy[0].tolist()   # pixel corners
+    conf = float(box.conf[0])               # confidence, 0 to 1
+    cls_id = int(box.cls[0])                # class id
+    name = result.names[cls_id]             # id to name
+    print(f&quot;{name} {conf:.2f} at ({x1:.0f}, {y1:.0f}, {x2:.0f}, {y2:.0f})&quot;)
+</code></pre>
+<p>You can also take the whole batch at once:</p>
+<pre><code class="language-python">boxes = result.boxes.xyxy   # tensor, one row per detection
+confs = result.boxes.conf
+classes = result.boxes.cls
+</code></pre>
+<p>Three things to remember:</p>
+<ul>
+<li><code>xyxy</code> is top-left and bottom-right corners in pixels of the original image.</li>
+<li><code>conf</code> is a score, not a true probability. <a href="/posts/detector-confidence-is-not-a-probability/">Why a Detector's Confidence Is Not a Probability</a> explains why that matters once you start setting thresholds.</li>
+<li><code>cls</code> is a number. The mapping from number to name is in <code>result.names</code>, a dictionary such as <code>{0: 'person', 1: 'bicycle', ...}</code>.</li>
+</ul>
+<h2 id="draw-and-save-your-own-output">Draw and save your own output</h2>
+<p><code>result.plot()</code> returns the image with boxes and labels drawn on it, as a BGR NumPy array that OpenCV understands:</p>
+<pre><code class="language-python">import cv2
+
+annotated = result.plot()
+cv2.imwrite(&quot;annotated.jpg&quot;, annotated)
+</code></pre>
+<p>If you would rather draw it yourself, use the <code>xyxy</code> values with <code>cv2.rectangle</code> and <code>cv2.putText</code>. For the OpenCV side, see <a href="/posts/opencv-essentials-for-cv-engineers/">OpenCV Essentials Every Computer Vision Engineer Needs</a>.</p>
+<h2 id="run-on-a-video-file">Run on a video file</h2>
+<p>For video, pass <code>stream=True</code>:</p>
+<pre><code class="language-python">results = model(&quot;traffic.mp4&quot;, stream=True)
+
+for result in results:
+    frame = result.plot()
+    cv2.imshow(&quot;detections&quot;, frame)
+    if cv2.waitKey(1) &amp; 0xFF == ord(&quot;q&quot;):
+        break
+
+cv2.destroyAllWindows()
+</code></pre>
+<p>With <code>stream=True</code> you get a generator and the frames are processed one at a time. Without it, Ultralytics collects the results for the whole video in memory, which is a problem for a long file. If you only want an output file and no window, pass <code>save=True</code> to <code>model.predict</code> and the annotated video is written to a <code>runs/detect/predict</code> folder.</p>
+<h2 id="run-on-a-webcam">Run on a webcam</h2>
+<p>The source <code>0</code> means the first camera on the machine:</p>
+<pre><code class="language-python">results = model(source=0, stream=True)
+
+for result in results:
+    cv2.imshow(&quot;webcam&quot;, result.plot())
+    if cv2.waitKey(1) &amp; 0xFF == ord(&quot;q&quot;):
+        break
+
+cv2.destroyAllWindows()
+</code></pre>
+<p>An IP camera works the same way with an RTSP URL as the source, but streams drop and stall more than files do. Read <a href="/posts/read-rtsp-streams-with-opencv/">Reading RTSP Streams with OpenCV and FFmpeg</a> before you point this at a real camera.</p>
+<h2 id="keep-only-people">Keep only people</h2>
+<p>COCO class 0 is person, so:</p>
+<pre><code class="language-python">results = model.predict(&quot;street.jpg&quot;, classes=[0])
+</code></pre>
+<p><code>classes</code> takes a list of ids, so <code>classes=[0, 2]</code> would keep people and cars if you check the ids in <code>model.names</code> first. This is the simplest way to build something like a people counter, which is the next step in <a href="/posts/count-people-with-yolo-and-opencv-beginner-guide/">How to Count People with YOLO and OpenCV: A Beginner Walkthrough</a>.</p>
+<h2 id="confidence-and-image-size">Confidence and image size</h2>
+<p>Two arguments change the results more than anything else:</p>
+<pre><code class="language-python">results = model.predict(&quot;street.jpg&quot;, conf=0.4, imgsz=640)
+</code></pre>
+<ul>
+<li><code>conf</code> is the minimum confidence to keep a detection. The default is 0.25. Raising it removes weak detections and false alarms but may also drop real objects. <a href="/posts/confidence-threshold-tuning/">Confidence Thresholds: Tuning a Detector to Cut False Alarms</a> shows how to pick a value from your own footage instead of guessing.</li>
+<li><code>imgsz</code> is the size the image is resized to before the model sees it. Larger values help with small or distant objects but cost speed. <a href="/posts/input-resolution-or-model-size/">Input Resolution or Model Size: Which to Increase for Small Objects</a> walks through that trade-off.</li>
+</ul>
+<p>The overlap filter that removes duplicate boxes is also adjustable. If you see two boxes on one object, read <a href="/posts/iou-and-nms-explained/">IoU and Non-Maximum Suppression, Explained with Examples</a>.</p>
+<h2 id="common-beginner-errors">Common beginner errors</h2>
+<p><strong>Nothing is detected.</strong> Check the path first. A wrong filename for an image gives a clear error, but a wrong video path can just produce nothing. Use an absolute path while testing, and remember Windows paths need forward slashes or a raw string, such as <code>r"C:\videos\traffic.mp4"</code>. Then check that your <code>classes</code> filter is not excluding what you want, and that <code>conf</code> is not too high.</p>
+<p><strong>It is slow.</strong> By default Ultralytics uses a GPU if PyTorch can see one, and falls back to the CPU otherwise. If you installed a CPU-only build of PyTorch you will be on the CPU even with a GPU in the machine. You can force the choice with <code>device="cpu"</code> or <code>device=0</code>. To check what PyTorch sees:</p>
+<pre><code class="language-python">import torch
+print(torch.cuda.is_available())
+</code></pre>
+<p>If that prints <code>False</code> on a machine with an NVIDIA card, the usual cause is the wrong PyTorch build, and the fix is installing the CUDA build that matches your driver, following the instructions on the PyTorch site.</p>
+<p><strong>Wrong or missing class names.</strong> Names come from the model, not from your code. A model you trained yourself carries your own class list, so <code>result.names</code> will show your classes, not the 80 COCO ones. The ids are only meaningful for the model that produced them.</p>
+<p><strong>The window does not close or freezes.</strong> <code>cv2.imshow</code> needs a <code>cv2.waitKey</code> call to refresh. Without it the window shows nothing. Over SSH or in a notebook there is no display, so save frames with <code>cv2.imwrite</code> instead.</p>
+<p><strong>Out of memory on a long video.</strong> You forgot <code>stream=True</code>.</p>
+<h2 id="where-to-go-next">Where to go next</h2>
+<ol>
+<li>Compare model sizes on your own footage and measure speed properly. <a href="/posts/measuring-fps-and-latency-correctly/">Measuring FPS and Latency Correctly</a> shows how.</li>
+<li>Train the model on your own objects with <a href="/posts/train-yolo-on-a-custom-dataset/">Train YOLO on a Custom Dataset: A Step-by-Step Guide</a>.</li>
+<li>Export to ONNX for deployment with <a href="/posts/export-yolo-to-onnx/">Export YOLO to ONNX and Run It with ONNX Runtime</a>.</li>
+<li>Add tracking so objects keep an identity between frames: <a href="/posts/object-tracking-bytetrack-explained/">Object Tracking Explained: SORT, ByteTrack and Friends</a>.</li>
+</ol>
+<h2 id="try-it-without-installing-anything">Try it without installing anything</h2>
+<p>There is a free demo you can run in the browser at <a href="https://mhmasum.dev/cv-test-bench/">mhmasum.dev/cv-test-bench</a>. I also post short walkthroughs on the <a href="https://www.youtube.com/@easiesttech6875">Easiest Tech YouTube channel</a>.</p><aside class="author"><div class="av" aria-hidden="true">MM</div><div><b>About the author</b><p><a href="https://mhmasum.dev">Maidul Hasan Masum</a> is an AI engineer who builds and runs computer vision on live camera feeds. He writes this blog from that work. Read more <a href="/about/">about him</a> and how articles are written in the <a href="/editorial-policy/">editorial policy</a>, or see his <a href="https://mhmasum.dev">portfolio</a>.</p></div></aside><nav class="prevnext" aria-label="More articles"><a href="/posts/mongodb-atlas-student-credit-for-ai-projects/"><small>Previous</small>MongoDB Atlas for Students: $50 Credit and How to Use It in a CV Project</a></nav><section class="comments"><h2>Comments</h2><p class="hint">Sign in with GitHub to leave a comment or a question.</p><script src="https://giscus.app/client.js" data-repo="mh-masum6875/vision-field-notes" data-repo-id="R_kgDOVWFgTQ" data-category="Announcements" data-category-id="DIC_kwDOVWFgTc4DLvHo" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script></section></article><div class="related"><h2 class="sec">Related articles</h2><div class="grid"><a class="card" href="/posts/opencv-vs-yolo/"><div class="cat">YOLO and Detection Basics</div><h3>OpenCV vs YOLO: What Each One Does and How They Work Together</h3><p>OpenCV is a toolkit for images and video; YOLO is a detection model. What each does, where they overlap, and a simple way to combine them.</p><div class="meta">4 min read</div></a><a class="card" href="/posts/yolov5-vs-yolov8-vs-yolo11/"><div class="cat">YOLO and Detection Basics</div><h3>YOLOv5 vs YOLOv8 vs YOLO11 vs YOLO26: Which Should You Use?</h3><p>YOLOv5 vs YOLOv8 vs YOLO11, and where YOLO26 fits: workflow, speed and accuracy trade-offs, export, licence and how to decide.</p><div class="meta">8 min read</div></a><a class="card" href="/posts/yolo11-vs-yolo26-what-changed/"><div class="cat">YOLO and Detection Basics</div><h3>YOLO11 vs YOLO26: What Actually Changed and Whether to Switch</h3><p>YOLO11 vs YOLO26 on official Ultralytics numbers: NMS-free head, DFL removal, COCO accuracy, CPU speed, export, licence and when to switch.</p><div class="meta">4 min read</div></a></div></div></main>
+<footer class="site"><div class="wrap">
+<div><div>© 2026 Maidul Hasan Masum</div><nav class="footgrid" aria-label="Site information"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/editorial-policy/">Editorial policy</a><a href="/privacy/">Privacy policy</a><a href="/disclaimer/">Disclaimer</a><a href="/disclosure/">Affiliate disclosure</a><a href="/feed.xml">Feed</a></nav></div>
+<div><a href="https://mhmasum.dev">Portfolio</a> · <a href="https://github.com/mh-masum6875">GitHub</a> · <a href="https://easiesttech.tech">Easiest Tech</a> · <a href="https://www.youtube.com/@easiesttech6875" rel="me">YouTube</a> · <a href="https://www.instagram.com/easiesttech/" rel="me">Instagram</a> · <a href="https://www.tiktok.com/@easiesttech" rel="me">TikTok</a> · <a href="https://www.facebook.com/easiesttech/" rel="me">Facebook</a></div>
+</div></footer>
+
+<script>window.BP="";
+(function(){var i=document.getElementById('q'),r=document.getElementById('results'),d=null;
+function load(){if(d)return Promise.resolve(d);return fetch(window.BP+'/search.json').then(function(x){return x.json()}).then(function(j){d=j;return j})}
+i.addEventListener('focus',load);
+i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();if(q.length<2){r.style.display='none';return}
+load().then(function(a){var t=q.split(/\s+/);var m=a.map(function(p){var h=(p.t+' '+p.d+' '+p.g).toLowerCase(),s=0;t.forEach(function(w){if(p.t.toLowerCase().indexOf(w)>-1)s+=3;if(h.indexOf(w)>-1)s+=1;else s-=10});return[s,p]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]}).slice(0,8);
+r.innerHTML=m.length?m.map(function(x){return'<a href="'+window.BP+'/posts/'+x[1].s+'/">'+x[1].t+'<small>'+x[1].c+'</small></a>'}).join(''):'<a>No matches</a>';r.style.display='block'})});
+document.addEventListener('click',function(e){if(!e.target.closest('.search'))r.style.display='none'})})();
+
+(function(){var m=document.getElementById('menubtn'),n=document.getElementById('mainnav'),t=document.getElementById('themebtn');
+m.addEventListener('click',function(){var o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)});
+t.addEventListener('click',function(){var d=document.documentElement,c=d.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),x=c==='dark'?'light':'dark';d.setAttribute('data-theme',x);try{localStorage.setItem('vfn-theme',x)}catch(e){}})})();</script>
+
+<script data-goatcounter="https://mhmasum6875.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+</body></html>

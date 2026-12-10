@@ -3,12 +3,15 @@ title: "Ultralytics Tracker Is Now the Default in model.track()"
 description: "Ultralytics 8.4.231 makes the new Ultralytics Tracker the default. What changed, the vendor benchmarks, and how to keep ByteTrack or BoT-SORT."
 category: "Video Analytics"
 date: 2026-12-10
+updated: 2026-12-10
 tags: [ultralytics, tracking, bytetrack, botsort, reid, yolo]
 ---
 
 Since Ultralytics 8.4.231, released on 8 December 2026, `model.track()` uses a new tracker called Ultralytics Tracker unless you name another one. The company's tracking solutions, such as object counting, default to it too. If you upgrade and your code never set the `tracker` argument, your track IDs and counts can change. The previous default was TrackTrack, so pass `tracker="tracktrack.yaml"` if you want the old behaviour back.
 
 *Last checked 10 December 2026.*
+
+**Update, 10 December 2026:** [Ultralytics 8.4.233](https://github.com/ultralytics/ultralytics/releases/tag/v8.4.233) came out on 10 December and fixes two problems that the new default caused, so skip 8.4.231 and 8.4.232 if you can. First, when processed frames were one second or more apart, for example with `vid_stride` at or above the video frame rate or a 1 fps clip, the new tracker never confirmed a track, so every result came back with no IDs. The [fix](https://github.com/ultralytics/ultralytics/pull/27666) lets a track that keeps matching get its ID at any frame spacing, and the PR reports identical output for normal frame rates. Second, the blur, security alarm, parking and analytics solutions do not use track IDs, but the tracker default still held back their detections, so a single image or the first frame of a video came back empty. They now [run plain detection by default](https://github.com/ultralytics/ultralytics/pull/27662) unless you pass a `tracker`, and `total_tracks` for these four now counts boxes in the frame. Object counting still tracks by default.
 
 ## What changed
 

@@ -3,9 +3,11 @@ title: "BoT-SORT vs ByteTrack: Choosing a Tracker in Ultralytics"
 description: "ByteTrack or BoT-SORT? What each tracker adds, when camera motion compensation and ReID are worth the cost, and how to switch and tune them in Ultralytics."
 category: "Video Analytics"
 date: 2026-11-29
-updated: 2026-12-08
+updated: 2026-12-10
 tags: [tracking, bytetrack, botsort, reid, yolo, video-analytics]
 ---
+
+*Update, 10 December 2026: since Ultralytics 8.4.231, `model.track()` uses the new [Ultralytics Tracker](post:ultralytics-tracker-new-default-8-4-231) by default. ByteTrack and BoT-SORT are still included when you name them.*
 
 ByteTrack and BoT-SORT are the two trackers most people meet first, because both ship with Ultralytics and both are one argument away. They are closely related. BoT-SORT is built on top of ByteTrack and adds two things: compensation for camera movement, and an optional appearance model. Whether those additions help you depends almost entirely on your camera and your scene.
 
@@ -71,7 +73,7 @@ results = model.track("video.mp4", tracker="botsort.yaml")
 
 When you feed frames one at a time from your own loop, pass `persist=True` so the tracker keeps its state between calls. Use it only for consecutive frames of the same stream, and use a separate model instance per stream, otherwise tracks from one camera leak into another.
 
-One thing to check in your installed version: the tracker used when you pass no `tracker` argument has changed over time. At the time of writing, the documentation lists six built-in trackers (BoT-SORT, ByteTrack, OC-SORT, Deep OC-SORT, FastTracker and TrackTrack) and names TrackTrack as the default. If your results changed after an upgrade, this is a likely reason. Name the tracker explicitly in production code so an upgrade cannot change it under you.
+One thing to check in your installed version: the tracker used when you pass no `tracker` argument has changed over time. From version 8.4.231 the default is Ultralytics Tracker; before that the documentation named TrackTrack. If your results changed after an upgrade, this is a likely reason. Name the tracker explicitly in production code so an upgrade cannot change it under you.
 
 ## The settings that matter
 

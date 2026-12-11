@@ -221,7 +221,7 @@ Cons: needs a training setup, support in your framework, more time, and the trai
 <ul>
 <li><strong>NVIDIA GPUs and Jetson:</strong> TensorRT runs INT8 models. In current versions you calibrate and quantize the model first, for example with NVIDIA Model Optimizer, then build the engine. Older versions calibrate inside TensorRT. See <a href="/posts/tensorrt-speedup-guide/">TensorRT for YOLO</a>.</li>
 <li><strong>CPU with ONNX Runtime:</strong> it offers quantization tools for ONNX models, both static (with calibration) and dynamic. Check the current ONNX Runtime documentation for the supported operators and options.</li>
-<li><strong>Accelerators such as Hailo:</strong> the vendor toolchain quantizes during model compilation and asks for a calibration set. See <a href="/posts/raspberry-pi-ai-kit-hailo/">Raspberry Pi AI Kit and Hailo accelerators</a>.</li>
+<li><strong>Accelerators such as Hailo:</strong> the vendor toolchain quantizes during model compilation and asks for a calibration set. See <a href="/posts/raspberry-pi-ai-kit-hailo/">choosing an AI accelerator for Raspberry Pi</a>.</li>
 <li><strong>Ultralytics export:</strong> several export formats accept <code>quantize=8</code> (older versions used <code>int8=True</code>), with calibration images given through <code>data</code>. The exact behaviour and arguments differ by format and version, so read the current docs for your target.</li>
 </ul>
 <p>In every case, the pattern is the same: export, calibrate with representative images, validate, benchmark.</p>

@@ -3,15 +3,17 @@ title: "Ultralytics Tracker Is Now the Default in model.track()"
 description: "Ultralytics 8.4.231 makes the new Ultralytics Tracker the default. What changed, the vendor benchmarks, and how to keep ByteTrack or BoT-SORT."
 category: "Video Analytics"
 date: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 tags: [ultralytics, tracking, bytetrack, botsort, reid, yolo]
 ---
 
 Since Ultralytics 8.4.231, released on 8 December 2026, `model.track()` uses a new tracker called Ultralytics Tracker unless you name another one. The company's tracking solutions, such as object counting, default to it too. If you upgrade and your code never set the `tracker` argument, your track IDs and counts can change. The previous default was TrackTrack, so pass `tracker="tracktrack.yaml"` if you want the old behaviour back.
 
-*Last checked 10 December 2026.*
+*Last checked 11 December 2026.*
 
 **Update, 10 December 2026:** [Ultralytics 8.4.233](https://github.com/ultralytics/ultralytics/releases/tag/v8.4.233) came out on 10 December and fixes two problems that the new default caused, so skip 8.4.231 and 8.4.232 if you can. First, when processed frames were one second or more apart, for example with `vid_stride` at or above the video frame rate or a 1 fps clip, the new tracker never confirmed a track, so every result came back with no IDs. The [fix](https://github.com/ultralytics/ultralytics/pull/27666) lets a track that keeps matching get its ID at any frame spacing, and the PR reports identical output for normal frame rates. Second, the blur, security alarm, parking and analytics solutions do not use track IDs, but the tracker default still held back their detections, so a single image or the first frame of a video came back empty. They now [run plain detection by default](https://github.com/ultralytics/ultralytics/pull/27662) unless you pass a `tracker`, and `total_tracks` for these four now counts boxes in the frame. Object counting still tracks by default.
+
+**Update, 11 December 2026:** [Ultralytics 8.4.234](https://github.com/ultralytics/ultralytics/releases/tag/v8.4.234) answers the export question below. Exported models can now use appearance matching too, but only if you ask for it at export time with `embed=1`, for example `yolo export model=yolo26n.pt format=onnx embed=1` and then `yolo track model=yolo26n.onnx`. The export then carries an extra feature map after its normal outputs. An export made without `embed` still tracks with motion only, so models you exported before this release need to be exported again. According to the [pull request](https://github.com/ultralytics/ultralytics/pull/27625), this works for TorchScript, ONNX, OpenVINO, TensorRT, CoreML, SavedModel, LiteRT, PaddlePaddle, MNN, NCNN and a few others, on detect, segment, pose and OBB models. CoreML does not accept it together with `nms=True`. The extra map feeds the Ultralytics Tracker; BoT-SORT, TrackTrack and Deep OC-SORT with `model: auto` still fall back to a separate classifier on exports. The PR itself lists Edge TPU, Jetson and calibrated INT8 exports as not verified, and notes that OpenVINO did not reproduce the PyTorch track IDs on CPUs where it runs in bfloat16 or FP16. If you deploy on those, compare IDs on your own footage before trusting it.
 
 ## What changed
 
@@ -94,7 +96,7 @@ The same release also changes a few other things, including refreshed splits for
 
 ## What is still unclear
 
-- Which exported model formats get appearance matching.
+- How well appearance matching holds up on exported models on edge devices. As of 8.4.234 exports support it with `embed=1`, but Jetson and Edge TPU are not verified yet.
 - How it behaves on small edge hardware.
 - Whether independent tests will match the vendor's scores. I found none yet.
 

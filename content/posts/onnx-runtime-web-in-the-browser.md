@@ -3,7 +3,7 @@ title: "Running Object Detection in the Browser with ONNX Runtime Web"
 description: "Run object detection in the browser with ONNX Runtime Web: how WASM and WebGPU execution works, model size limits, pre-processing and privacy benefits."
 category: "Edge Hardware and Deployment"
 date: 2026-10-24
-updated: 2026-12-08
+updated: 2026-12-11
 tags: [onnx, browser, wasm, javascript, demos]
 ---
 
@@ -80,6 +80,30 @@ Use a fixed input shape unless you need otherwise, since fixed shapes are simple
 - **Camera access needs HTTPS** and user permission.
 - **Your code is public.** Anyone can download the model. Do not ship a model you cannot share. Remember licence terms: Ultralytics YOLO models are AGPL-3.0, with a commercial licence available from Ultralytics, so check the current licence before publishing a model in a public page.
 
+## What I measured in Chrome
+
+To put numbers on "speed varies", I timed YOLO11s in Chrome 158 on my own laptop: an AMD Ryzen 5 4600H (6 cores, 12 threads) with integrated Radeon graphics, Windows 11. The runtime is `onnxruntime-web` 1.31.1. The model is YOLO11s exported to ONNX at three fixed input sizes, a 38 MB file each. Each figure is the median of 30 forward passes after 5 warm-up passes, with a random input. It is the forward pass only, with no pre-processing, NMS or drawing.
+
+I ran every setup two or three times. The laptop was not idle and the runs differ, so the table gives the lowest and highest median I saw, not one tidy number.
+
+| Setup | 320x320 | 480x480 | 640x640 |
+|---|---|---|---|
+| WASM, 1 thread (page not cross-origin isolated) | 230 to 448 ms | 639 to 956 ms | 1241 to 1367 ms |
+| WASM, 4 threads (isolated, the runtime's default here) | 129 to 175 ms | 265 to 337 ms | 447 to 585 ms |
+| WASM, 8 threads (isolated, one run) | 131 ms | 240 ms | 306 ms |
+| WebGPU, integrated Radeon | 56 to 61 ms | 91 to 108 ms | 152 to 187 ms |
+
+What I take from it:
+
+- **The headers matter more than I expected.** The same page, model and laptop went from over a second per frame at 640 to about half a second, only because the server sent COOP and COEP and the runtime could use four threads.
+- **More threads helped the large input, not the small one.** Going from 4 to 8 threads did nothing at 320 and cut the 640 time by roughly a third. That is from a single 8-thread run, so treat it as a hint.
+- **WebGPU was the fastest by a wide margin, even on integrated graphics.** Chrome picked the integrated Radeon, not the laptop's NVIDIA card, and it was still about three times faster than 4-thread WASM at 640.
+- **The first WebGPU call is slow.** The first run of the first model took 2.7 seconds in one session and 0.2 seconds in another, against about 60 ms once warm. Run a warm-up pass before you show anything.
+- **The browser is well behind native.** The same 640 model takes about 118 ms in native ONNX Runtime on this CPU ([my CPU runtime comparison](post:onnx-vs-openvino)). 4-thread WASM was four to five times slower.
+- **Input size is the cheapest lever.** Dropping from 640 to 320 cut the time to about a third or less in every setup.
+
+On this laptop, YOLO11s at 640 on WASM is around one to two frames per second, which is fine for a photo upload and not for live video. At 320 with threads, or with WebGPU, it becomes usable for a camera demo. A phone will be slower than this, and I have not measured one. The page and the small server I used are in the blog's repository under `tools/bench/ortweb`.
+
 ## Privacy benefits
 
 Client-side inference means the image never leaves the device. For tools that handle photos of people, documents or private spaces, this is a strong benefit and a simple thing to explain to users: "Your image is processed in your browser and is not uploaded."
@@ -108,7 +132,7 @@ Browser inference is a poor fit when you need to process many camera streams, ru
 - ONNX Runtime Web runs ONNX models in the browser with WASM, and with GPU backends where supported.
 - You write pre-processing, decoding and NMS in JavaScript.
 - Model size drives load time and memory use, so pick the smallest model that works.
-- Speed depends heavily on the user's device; test on weak hardware.
+- Speed depends heavily on the user's device; test on weak hardware. On my laptop, YOLO11s at 640 took about 0.5 s with 4-thread WASM and under 0.2 s with WebGPU.
 - Multi-threading needs cross-origin isolation headers.
 - Client-side processing helps privacy, but describe your data flow accurately.
 - Check the model licence before publishing it in a public page.

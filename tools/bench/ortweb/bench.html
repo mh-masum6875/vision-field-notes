@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><title>ort-web bench</title><pre id="out">starting</pre>
+<script>
+const q = new URLSearchParams(location.search);
+const ep = q.get("ep") || "wasm";
+const s = document.createElement("script");
+s.src = ep === "webgpu" ? "ort/ort.webgpu.min.js" : "ort/ort.min.js";
+s.onload = run; document.head.appendChild(s);
+const pct = (a, p) => { const b = [...a].sort((x, y) => x - y); return b[Math.min(b.length - 1, Math.floor(p * b.length))]; };
+async function run() {
+  const out = document.getElementById("out");
+  const res = { ep, ortVersion: ort.env.versions && ort.env.versions.web, isolated: self.crossOriginIsolated,
+                cores: navigator.hardwareConcurrency, ua: navigator.userAgent, rows: [] };
+  try {
+    ort.env.wasm.wasmPaths = new URL("ort/", location.href).href;
+    if (q.get("threads")) ort.env.wasm.numThreads = +q.get("threads");
+    res.requestedThreads = ort.env.wasm.numThreads;
+    for (const size of (q.get("sizes") || "320,480,640").split(",").map(Number)) {
+      const t0 = performance.now();
+      const session = await ort.InferenceSession.create(`yolo11s_${size}.onnx`, { executionProviders: [ep] });
+      const load = performance.now() - t0;
+      const data = new Float32Array(3 * size * size); for (let i = 0; i < data.length; i++) data[i] = Math.random();
+      const feeds = { [session.inputNames[0]]: new ort.Tensor("float32", data, [1, 3, size, size]) };
+      const first0 = performance.now(); let o = await session.run(feeds); const first = performance.now() - first0;
+      for (let i = 0; i < 4; i++) await session.run(feeds);
+      const times = [];
+      for (let i = 0; i < +(q.get("n") || 30); i++) { const a = performance.now(); o = await session.run(feeds); times.push(performance.now() - a); }
+      res.rows.push({ size, loadMs: +load.toFixed(0), firstMs: +first.toFixed(1), medianMs: +pct(times, 0.5).toFixed(1),
+                      p95Ms: +pct(times, 0.95).toFixed(1), dims: o[session.outputNames[0]].dims });
+      res.threadsUsed = ort.env.wasm.numThreads;
+      out.textContent = JSON.stringify(res, null, 1);
+      await session.release();
+    }
+    res.done = true;
+  } catch (e) { res.error = String(e && e.message || e); }
+  window.__result = res; out.textContent = JSON.stringify(res, null, 1);
+}
+</script>

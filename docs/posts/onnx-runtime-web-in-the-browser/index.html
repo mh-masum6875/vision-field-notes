@@ -7,7 +7,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Running Object Detection in the Browser with ONNX Runtime Web"><meta property="og:description" content="Run object detection in the browser with ONNX Runtime Web: how WASM and WebGPU execution works, model size limits, pre-processing and privacy benefits.">
 <meta property="og:url" content="https://blog.mhmasum.dev/posts/onnx-runtime-web-in-the-browser/"><meta property="og:site_name" content="Vision Field Notes"><meta property="og:locale" content="en_US">
-<meta property="article:published_time" content="2026-10-24"><meta property="article:modified_time" content="2026-12-08"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Edge Hardware and Deployment"><meta property="article:tag" content="onnx"><meta property="article:tag" content="browser"><meta property="article:tag" content="wasm"><meta property="article:tag" content="javascript"><meta property="article:tag" content="demos">
+<meta property="article:published_time" content="2026-10-24"><meta property="article:modified_time" content="2026-12-11"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Edge Hardware and Deployment"><meta property="article:tag" content="onnx"><meta property="article:tag" content="browser"><meta property="article:tag" content="wasm"><meta property="article:tag" content="javascript"><meta property="article:tag" content="demos">
 <link rel="alternate" type="application/atom+xml" title="Vision Field Notes" href="https://blog.mhmasum.dev/feed.xml">
 
 <meta property="og:image" content="https://blog.mhmasum.dev/images/onnx-runtime-web-in-the-browser-provider-fallback.png"><meta name="twitter:card" content="summary_large_image">
@@ -115,7 +115,7 @@ h2[id],h3[id]{scroll-margin-top:76px}
 nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px}.tools{margin-left:auto}.search{order:4}.prevnext{grid-template-columns:1fr}.prevnext .nx{grid-column:1;text-align:left}
 .featured{padding:18px}.featured h3{font-size:22px}}
 </style>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Running Object Detection in the Browser with ONNX Runtime Web", "description": "Run object detection in the browser with ONNX Runtime Web: how WASM and WebGPU execution works, model size limits, pre-processing and privacy benefits.", "datePublished": "2026-10-24", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1446, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/onnx-runtime-web-in-the-browser/", "image": "https://blog.mhmasum.dev/images/onnx-runtime-web-in-the-browser-provider-fallback.png", "articleSection": "Edge Hardware and Deployment", "keywords": "onnx, browser, wasm, javascript, demos"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Edge Hardware and Deployment", "item": "https://blog.mhmasum.dev/category/edge-hardware-and-deployment/"}, {"@type": "ListItem", "position": 3, "name": "Running Object Detection in the Browser with ONNX Runtime Web"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Running Object Detection in the Browser with ONNX Runtime Web", "description": "Run object detection in the browser with ONNX Runtime Web: how WASM and WebGPU execution works, model size limits, pre-processing and privacy benefits.", "datePublished": "2026-10-24", "dateModified": "2026-12-11", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1966, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/onnx-runtime-web-in-the-browser/", "image": "https://blog.mhmasum.dev/images/onnx-runtime-web-in-the-browser-provider-fallback.png", "articleSection": "Edge Hardware and Deployment", "keywords": "onnx, browser, wasm, javascript, demos"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Edge Hardware and Deployment", "item": "https://blog.mhmasum.dev/category/edge-hardware-and-deployment/"}, {"@type": "ListItem", "position": 3, "name": "Running Object Detection in the Browser with ONNX Runtime Web"}]}]</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
@@ -124,7 +124,7 @@ nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px
 <div class="tools"><button class="iconbtn menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button><button class="iconbtn" id="themebtn" type="button" aria-label="Switch between light and dark mode">Theme</button></div>
 <div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
 </div></header>
-<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/edge-hardware-and-deployment/">Edge Hardware and Deployment</a> / <span aria-current="page">Running Object Detection in the Browser with ONNX Runtime Web</span></nav><h1>Running Object Detection in the Browser with ONNX Runtime Web</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-10-24">Published 2026-10-24</time> · <time datetime="2026-12-08">Updated 2026-12-08</time> · 7 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
+<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/edge-hardware-and-deployment/">Edge Hardware and Deployment</a> / <span aria-current="page">Running Object Detection in the Browser with ONNX Runtime Web</span></nav><h1>Running Object Detection in the Browser with ONNX Runtime Web</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-10-24">Published 2026-10-24</time> · <time datetime="2026-12-11">Updated 2026-12-11</time> · 9 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
 <script>
 (function(){var S=window.speechSynthesis,box=document.getElementById('listen');
 if(!box||!S||!window.SpeechSynthesisUtterance)return;
@@ -157,7 +157,7 @@ else{state='playing';label();speak()}});
 stop.addEventListener('click',function(){state='idle';S.cancel();reset()});
 window.addEventListener('pagehide',function(){S.cancel()});
 S.cancel();box.hidden=false})();
-</script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#how-it-works">How it works</a></li><li><a href="#the-pipeline">The pipeline</a></li><li><a href="#preparing-the-model">Preparing the model</a></li><li><a href="#limits-to-expect">Limits to expect</a></li><li><a href="#privacy-benefits">Privacy benefits</a></li><li><a href="#performance-tips">Performance tips</a></li><li><a href="#hosting">Hosting</a></li><li><a href="#when-to-use-something-else">When to use something else</a></li><li><a href="#key-points">Key points</a></li><li><a href="#next-steps">Next steps</a></li></ul></details></nav><p>You can run a trained detector entirely inside a web page. The model file downloads to the visitor's browser, and inference runs on their device. No server receives the images. This is useful for demos, privacy-sensitive tools and cheap hosting. It also has real limits, which you should know before you start.</p>
+</script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#how-it-works">How it works</a></li><li><a href="#the-pipeline">The pipeline</a></li><li><a href="#preparing-the-model">Preparing the model</a></li><li><a href="#limits-to-expect">Limits to expect</a></li><li><a href="#what-i-measured-in-chrome">What I measured in Chrome</a></li><li><a href="#privacy-benefits">Privacy benefits</a></li><li><a href="#performance-tips">Performance tips</a></li><li><a href="#hosting">Hosting</a></li><li><a href="#when-to-use-something-else">When to use something else</a></li><li><a href="#key-points">Key points</a></li><li><a href="#next-steps">Next steps</a></li></ul></details></nav><p>You can run a trained detector entirely inside a web page. The model file downloads to the visitor's browser, and inference runs on their device. No server receives the images. This is useful for demos, privacy-sensitive tools and cheap hosting. It also has real limits, which you should know before you start.</p>
 <p>This article explains how ONNX Runtime Web works, what to expect, how to prepare a model and what can go wrong.</p>
 <h2 id="how-it-works">How it works</h2>
 <p>ONNX Runtime Web (the <code>onnxruntime-web</code> package) is a JavaScript build of ONNX Runtime. It loads an <code>.onnx</code> model and runs it using one of several execution backends:</p>
@@ -213,6 +213,55 @@ const output = results[session.outputNames[0]];
 <li><strong>Camera access needs HTTPS</strong> and user permission.</li>
 <li><strong>Your code is public.</strong> Anyone can download the model. Do not ship a model you cannot share. Remember licence terms: Ultralytics YOLO models are AGPL-3.0, with a commercial licence available from Ultralytics, so check the current licence before publishing a model in a public page.</li>
 </ul>
+<h2 id="what-i-measured-in-chrome">What I measured in Chrome</h2>
+<p>To put numbers on "speed varies", I timed YOLO11s in Chrome 158 on my own laptop: an AMD Ryzen 5 4600H (6 cores, 12 threads) with integrated Radeon graphics, Windows 11. The runtime is <code>onnxruntime-web</code> 1.31.1. The model is YOLO11s exported to ONNX at three fixed input sizes, a 38 MB file each. Each figure is the median of 30 forward passes after 5 warm-up passes, with a random input. It is the forward pass only, with no pre-processing, NMS or drawing.</p>
+<p>I ran every setup two or three times. The laptop was not idle and the runs differ, so the table gives the lowest and highest median I saw, not one tidy number.</p>
+<table>
+<thead>
+<tr>
+<th>Setup</th>
+<th>320x320</th>
+<th>480x480</th>
+<th>640x640</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WASM, 1 thread (page not cross-origin isolated)</td>
+<td>230 to 448 ms</td>
+<td>639 to 956 ms</td>
+<td>1241 to 1367 ms</td>
+</tr>
+<tr>
+<td>WASM, 4 threads (isolated, the runtime's default here)</td>
+<td>129 to 175 ms</td>
+<td>265 to 337 ms</td>
+<td>447 to 585 ms</td>
+</tr>
+<tr>
+<td>WASM, 8 threads (isolated, one run)</td>
+<td>131 ms</td>
+<td>240 ms</td>
+<td>306 ms</td>
+</tr>
+<tr>
+<td>WebGPU, integrated Radeon</td>
+<td>56 to 61 ms</td>
+<td>91 to 108 ms</td>
+<td>152 to 187 ms</td>
+</tr>
+</tbody>
+</table>
+<p>What I take from it:</p>
+<ul>
+<li><strong>The headers matter more than I expected.</strong> The same page, model and laptop went from over a second per frame at 640 to about half a second, only because the server sent COOP and COEP and the runtime could use four threads.</li>
+<li><strong>More threads helped the large input, not the small one.</strong> Going from 4 to 8 threads did nothing at 320 and cut the 640 time by roughly a third. That is from a single 8-thread run, so treat it as a hint.</li>
+<li><strong>WebGPU was the fastest by a wide margin, even on integrated graphics.</strong> Chrome picked the integrated Radeon, not the laptop's NVIDIA card, and it was still about three times faster than 4-thread WASM at 640.</li>
+<li><strong>The first WebGPU call is slow.</strong> The first run of the first model took 2.7 seconds in one session and 0.2 seconds in another, against about 60 ms once warm. Run a warm-up pass before you show anything.</li>
+<li><strong>The browser is well behind native.</strong> The same 640 model takes about 118 ms in native ONNX Runtime on this CPU (<a href="/posts/onnx-vs-openvino/">my CPU runtime comparison</a>). 4-thread WASM was four to five times slower.</li>
+<li><strong>Input size is the cheapest lever.</strong> Dropping from 640 to 320 cut the time to about a third or less in every setup.</li>
+</ul>
+<p>On this laptop, YOLO11s at 640 on WASM is around one to two frames per second, which is fine for a photo upload and not for live video. At 320 with threads, or with WebGPU, it becomes usable for a camera demo. A phone will be slower than this, and I have not measured one. The page and the small server I used are in the blog's repository under <code>tools/bench/ortweb</code>.</p>
 <h2 id="privacy-benefits">Privacy benefits</h2>
 <p>Client-side inference means the image never leaves the device. For tools that handle photos of people, documents or private spaces, this is a strong benefit and a simple thing to explain to users: "Your image is processed in your browser and is not uploaded."</p>
 <p>Be accurate about it, though. State this only if it is true. If your page also sends analytics, error reports or results to a server, say so. Loading the page itself still lets the host see ordinary web traffic. For the wider picture on responsible camera systems, see <a href="/posts/privacy-and-ethics-camera-analytics/">privacy and ethics in camera analytics</a>.</p>
@@ -234,7 +283,7 @@ const output = results[session.outputNames[0]];
 <li>ONNX Runtime Web runs ONNX models in the browser with WASM, and with GPU backends where supported.</li>
 <li>You write pre-processing, decoding and NMS in JavaScript.</li>
 <li>Model size drives load time and memory use, so pick the smallest model that works.</li>
-<li>Speed depends heavily on the user's device; test on weak hardware.</li>
+<li>Speed depends heavily on the user's device; test on weak hardware. On my laptop, YOLO11s at 640 took about 0.5 s with 4-thread WASM and under 0.2 s with WebGPU.</li>
 <li>Multi-threading needs cross-origin isolation headers.</li>
 <li>Client-side processing helps privacy, but describe your data flow accurately.</li>
 <li>Check the model licence before publishing it in a public page.</li>

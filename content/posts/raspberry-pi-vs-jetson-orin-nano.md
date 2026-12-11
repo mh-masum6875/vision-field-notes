@@ -47,7 +47,7 @@ Milliseconds per image at 640 pixels, inference only, from the Ultralytics [Rasp
 
 The Jetson guide also has a newer table for YOLO26n only (JetPack 7.2, Ultralytics 8.4.230) with different times, for example 3.80 ms for TensorRT FP16. The table above uses the older set because it covers both model sizes.
 
-INT8 is faster still, but the same guide shows lower accuracy for it. A Pi with an accelerator is a third option that this table does not cover; see [Raspberry Pi AI Kit and Hailo](post:raspberry-pi-ai-kit-hailo).
+INT8 is faster still, but the same guide shows lower accuracy for it. A Pi with an accelerator is a third option that this table does not cover; see the [AI accelerators for Raspberry Pi compared](post:raspberry-pi-ai-kit-hailo).
 
 ## When a Raspberry Pi is enough
 
@@ -65,7 +65,7 @@ The key idea is that most real projects do not need every frame. A person walkin
 
 For a Pi, choose the smallest model that works, use a modest input size and export to a CPU-friendly format such as ONNX. The article on [running YOLO on a Raspberry Pi 5](post:yolo-on-raspberry-pi-5) covers that workflow in detail.
 
-If you want more speed without leaving the Pi, an accelerator add-on is an option. The [Raspberry Pi AI HAT+](aff:rpi_ai_hat) adds a Hailo accelerator (it replaces the discontinued AI Kit). That changes the picture, but it also changes the toolchain, because models must be compiled for the accelerator. See [Raspberry Pi AI Kit and Hailo accelerators](post:raspberry-pi-ai-kit-hailo) for the trade-offs.
+If you want more speed without leaving the Pi, an accelerator add-on is an option. The [Raspberry Pi AI HAT+](aff:rpi_ai_hat) adds a Hailo accelerator (it replaces the discontinued AI Kit). That changes the picture, but it also changes the toolchain, because models must be compiled for the accelerator. See [choosing an AI accelerator for Raspberry Pi](post:raspberry-pi-ai-kit-hailo) for the trade-offs.
 
 ## When a Jetson Orin Nano is the better choice
 

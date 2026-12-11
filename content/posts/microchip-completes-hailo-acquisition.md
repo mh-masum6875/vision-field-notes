@@ -60,7 +60,7 @@ Know which alternative you would move to, and test your model on it once: a Jets
 
 ## For Raspberry Pi users
 
-The AI Kit is no longer in production, and Raspberry Pi recommends the AI HAT+ boards for new builds. If you use either, nothing changes for working systems in the short term, based on the statements above. Keep your current software versions pinned on deployed devices, test updates on a spare board before rolling them out, and watch the official Raspberry Pi and Hailo channels for announcements. See [Raspberry Pi AI HAT+ and AI Kit: Is Hailo Worth It?](post:raspberry-pi-ai-kit-hailo).
+The AI Kit is no longer in production, and Raspberry Pi recommends the AI HAT+ boards for new builds. If you use either, nothing changes for working systems in the short term, based on the statements above. Keep your current software versions pinned on deployed devices, test updates on a spare board before rolling them out, and watch the official Raspberry Pi and Hailo channels for announcements. See [which AI accelerator to buy for a Raspberry Pi](post:raspberry-pi-ai-kit-hailo).
 
 ## Sources
 

@@ -23,7 +23,7 @@ Practical rules:
 
 - Use the manufacturer's recommended supply. For a Raspberry Pi 5, that means the [official power supply](aff:rpi_psu) or one that meets the current specification. Check the board's documentation for the required rating.
 - Use a short, good-quality cable.
-- Count peripherals. USB cameras, SSDs and accelerators all draw from the same supply.
+- Count peripherals. USB cameras, SSDs and [AI accelerators for the Raspberry Pi](post:raspberry-pi-ai-kit-hailo) all draw from the same supply.
 - If the board reports under-voltage, treat it as a real problem and not as a warning to ignore.
 
 On Raspberry Pi OS you can check throttling and under-voltage flags with `vcgencmd get_throttled`. Look this up in the current documentation to interpret the bit flags, and log the value over time in your health checks.

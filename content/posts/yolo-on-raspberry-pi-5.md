@@ -29,7 +29,7 @@ The Pi 5 has a quad-core Arm CPU and no dedicated neural accelerator. Standard Y
 
 - Small models at modest resolutions are practical. Large models are not.
 - Throughput is enough for many monitoring tasks that do not need every frame, such as counting or alerting a few times per second.
-- It is not a replacement for a GPU. If you need many streams or high frame rates at high resolution, look at an accelerator or a different board. See [Raspberry Pi vs Jetson Orin Nano for Object Detection](post:raspberry-pi-vs-jetson-orin-nano) and [Raspberry Pi AI HAT+ and AI Kit: Is Hailo Worth It?](post:raspberry-pi-ai-kit-hailo).
+- It is not a replacement for a GPU. If you need many streams or high frame rates at high resolution, look at an accelerator or a different board. See [Raspberry Pi vs Jetson Orin Nano for Object Detection](post:raspberry-pi-vs-jetson-orin-nano) and [which AI accelerator to buy for a Raspberry Pi](post:raspberry-pi-ai-kit-hailo).
 
 The right question is not whether the Pi can run YOLO, but whether it can run your model fast enough for your task. A parking-lot counter that updates a few times per second has very different needs from a real-time safety system.
 

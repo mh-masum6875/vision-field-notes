@@ -98,7 +98,7 @@ The tooling depends on the target:
 
 - **NVIDIA GPUs and Jetson:** TensorRT runs INT8 models. In current versions you calibrate and quantize the model first, for example with NVIDIA Model Optimizer, then build the engine. Older versions calibrate inside TensorRT. See [TensorRT for YOLO](post:tensorrt-speedup-guide).
 - **CPU with ONNX Runtime:** it offers quantization tools for ONNX models, both static (with calibration) and dynamic. Check the current ONNX Runtime documentation for the supported operators and options.
-- **Accelerators such as Hailo:** the vendor toolchain quantizes during model compilation and asks for a calibration set. See [Raspberry Pi AI Kit and Hailo accelerators](post:raspberry-pi-ai-kit-hailo).
+- **Accelerators such as Hailo:** the vendor toolchain quantizes during model compilation and asks for a calibration set. See [choosing an AI accelerator for Raspberry Pi](post:raspberry-pi-ai-kit-hailo).
 - **Ultralytics export:** several export formats accept `quantize=8` (older versions used `int8=True`), with calibration images given through `data`. The exact behaviour and arguments differ by format and version, so read the current docs for your target.
 
 In every case, the pattern is the same: export, calibrate with representative images, validate, benchmark.

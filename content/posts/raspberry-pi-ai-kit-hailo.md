@@ -1,21 +1,40 @@
 ---
-title: "Raspberry Pi AI HAT+ and AI Kit: Is Hailo Worth It?"
-description: "The Raspberry Pi AI Kit is discontinued and the AI HAT+ replaces it. What a Hailo accelerator changes, the trade-offs, and when a CPU is enough."
+title: "AI Accelerator for Raspberry Pi: Which One to Buy"
+description: "Choosing an AI accelerator for Raspberry Pi: AI HAT+, AI HAT+ 2 or AI Camera compared by price, speed rating and supported boards, and when you need none."
 category: "Edge Hardware and Deployment"
 date: 2026-10-24
-updated: 2026-12-08
+updated: 2026-12-11
 tags: [raspberry-pi, hailo, accelerator, edge-ai]
 ---
 
-A Raspberry Pi can run small object detectors on its CPU. An AI accelerator add-on promises much more throughput for a modest extra cost. Raspberry Pi first sold this as the AI Kit, a Hailo module on an M.2 board for the Raspberry Pi 5. The kit is [no longer in production](https://www.raspberrypi.com/documentation/accessories/ai-kit.html), and its replacement is the [AI HAT+](aff:rpi_ai_hat), with the Hailo chip built into the board. Is an accelerator worth buying? It depends on your workload, and on how much toolchain work you are willing to take on.
+For object detection on a Raspberry Pi 5, the usual AI accelerator to buy is the [AI HAT+](aff:rpi_ai_hat). If you also want to run small language models, you need the AI HAT+ 2. If you have an older or smaller Pi, the AI Camera is the official option that works with it. And if you only analyse one camera a few times per second, you may not need an accelerator at all.
 
-This article explains what an accelerator changes, what it costs you in effort and how to decide. It does not quote frame rates, because they depend on the model, input size, pipeline and software version. Where speed matters, measure it with your own model.
+## AI accelerators for Raspberry Pi compared
 
-## What the hardware is
+| Option | Chip and rating | Works with | Runs | List price (USD) |
+|---|---|---|---|---|
+| [AI HAT+](https://www.raspberrypi.com/products/ai-hat/) | Hailo-8L (13 TOPS) or Hailo-8 (26 TOPS) | Raspberry Pi 5 | Vision models | From $70 |
+| [AI HAT+ 2](https://www.raspberrypi.com/products/ai-hat-plus-2/) | Hailo-10H, 40 TOPS (INT4), 8GB own RAM | Raspberry Pi 5 | Vision models, small LLMs and VLMs | $200 |
+| [AI Camera](https://www.raspberrypi.com/products/ai-camera/) | Sony IMX500 sensor with built-in accelerator | All Raspberry Pi models | Vision models, on the camera itself | $70 |
+| [AI Kit](https://www.raspberrypi.com/documentation/accessories/ai-kit.html) | Hailo-8L, 13 TOPS | Raspberry Pi 5 | Vision models | No longer made |
 
-An AI HAT+ is a Hailo neural network accelerator on a board that connects to the Pi 5's PCIe interface. The 13 TOPS version uses the same Hailo-8L chip class as the old AI Kit, and Raspberry Pi describes the two as functionally equivalent. There is also a 26 TOPS version. The advice here applies to an AI Kit you already own too. Check the current product page for exact specifications, supported models and software requirements, since these details are updated over time.
+Prices are the ones on the official product pages on 11 December 2026. The AI HAT+ 2 [launched at $130](https://www.raspberrypi.com/news/introducing-the-raspberry-pi-ai-hat-plus-2-generative-ai-on-raspberry-pi-5/), so check what your local shop charges. Do not compare the TOPS figures directly across rows: the 40 TOPS rating is measured at INT4 precision, while the AI HAT+ works at INT8.
 
-The accelerator runs neural network inference. It does not replace the Pi's CPU. The CPU still handles the operating system, video decoding, your application logic, tracking, alerts and anything the accelerator does not support.
+## Which one should you buy?
+
+- **One or a few cameras, object detection or pose, on a Pi 5:** the AI HAT+. Start with 13 TOPS, and pick 26 TOPS if you already know you need larger models or more streams.
+- **Language or vision-language models on the Pi:** the AI HAT+ 2. It has its own memory, but the models it runs are small, in the range of a few billion parameters.
+- **A Pi 4, a Pi Zero or a compact build:** the AI Camera. Inference happens on the camera, so you are tied to that sensor and its lens, and it cannot process other video such as an IP camera stream.
+- **You already own an AI Kit:** keep using it. Raspberry Pi describes the 13 TOPS AI HAT+ as functionally equivalent.
+- **One slow stream and a simple task:** buy nothing yet, and [try YOLO on the Pi 5 CPU](post:yolo-on-raspberry-pi-5) first.
+
+What about the Google Coral USB stick that many older tutorials use? I would not start a new project with it. Google's [pycoral library repository was archived in July 2025](https://github.com/google-coral/pycoral), and users report that it [only supports Python up to 3.9](https://github.com/google-coral/pycoral/issues/137).
+
+This guide does not quote frame rates, because they depend on the model, input size, pipeline and software version. Where speed matters, measure it with your own model.
+
+## What an accelerator does and does not do
+
+An AI HAT+ is a Hailo neural network accelerator on a board that connects to the Pi 5's PCIe interface. The accelerator runs neural network inference. It does not replace the Pi's CPU. The CPU still handles the operating system, video decoding, your application logic, tracking, alerts and anything the accelerator does not support. The rest of this guide is about the Hailo boards.
 
 ## What changes compared with CPU inference
 

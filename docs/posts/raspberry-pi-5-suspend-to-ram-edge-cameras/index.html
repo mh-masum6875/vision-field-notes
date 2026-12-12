@@ -7,7 +7,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Raspberry Pi 5 Suspend to RAM: Setup, Power Draw and Limits"><meta property="og:description" content="Raspberry Pi 5 now has a preview of suspend to RAM. How to enable it, what it draws, how to wake it, and what it means for camera projects.">
 <meta property="og:url" content="https://blog.mhmasum.dev/posts/raspberry-pi-5-suspend-to-ram-edge-cameras/"><meta property="og:site_name" content="Vision Field Notes"><meta property="og:locale" content="en_US">
-<meta property="article:published_time" content="2026-12-08"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Edge Hardware and Deployment"><meta property="article:tag" content="raspberry-pi"><meta property="article:tag" content="edge-ai"><meta property="article:tag" content="power"><meta property="article:tag" content="deployment"><meta property="article:tag" content="low-power">
+<meta property="article:published_time" content="2026-12-08"><meta property="article:modified_time" content="2026-12-12"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Edge Hardware and Deployment"><meta property="article:tag" content="raspberry-pi"><meta property="article:tag" content="edge-ai"><meta property="article:tag" content="power"><meta property="article:tag" content="deployment"><meta property="article:tag" content="low-power">
 <link rel="alternate" type="application/atom+xml" title="Vision Field Notes" href="https://blog.mhmasum.dev/feed.xml">
 
 <meta property="og:image" content="https://blog.mhmasum.dev/images/og-default.png"><meta name="twitter:card" content="summary_large_image">
@@ -115,7 +115,7 @@ h2[id],h3[id]{scroll-margin-top:76px}
 nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px}.tools{margin-left:auto}.search{order:4}.prevnext{grid-template-columns:1fr}.prevnext .nx{grid-column:1;text-align:left}
 .featured{padding:18px}.featured h3{font-size:22px}}
 </style>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Raspberry Pi 5 Suspend to RAM: Setup, Power Draw and Limits", "description": "Raspberry Pi 5 now has a preview of suspend to RAM. How to enable it, what it draws, how to wake it, and what it means for camera projects.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 986, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/raspberry-pi-5-suspend-to-ram-edge-cameras/", "image": null, "articleSection": "Edge Hardware and Deployment", "keywords": "raspberry-pi, edge-ai, power, deployment, low-power"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Edge Hardware and Deployment", "item": "https://blog.mhmasum.dev/category/edge-hardware-and-deployment/"}, {"@type": "ListItem", "position": 3, "name": "Raspberry Pi 5 Suspend to RAM: Setup, Power Draw and Limits"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Raspberry Pi 5 Suspend to RAM: Setup, Power Draw and Limits", "description": "Raspberry Pi 5 now has a preview of suspend to RAM. How to enable it, what it draws, how to wake it, and what it means for camera projects.", "datePublished": "2026-12-08", "dateModified": "2026-12-12", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1417, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/raspberry-pi-5-suspend-to-ram-edge-cameras/", "image": null, "articleSection": "Edge Hardware and Deployment", "keywords": "raspberry-pi, edge-ai, power, deployment, low-power"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Edge Hardware and Deployment", "item": "https://blog.mhmasum.dev/category/edge-hardware-and-deployment/"}, {"@type": "ListItem", "position": 3, "name": "Raspberry Pi 5 Suspend to RAM: Setup, Power Draw and Limits"}]}]</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
@@ -124,7 +124,7 @@ nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px
 <div class="tools"><button class="iconbtn menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button><button class="iconbtn" id="themebtn" type="button" aria-label="Switch between light and dark mode">Theme</button></div>
 <div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
 </div></header>
-<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/edge-hardware-and-deployment/">Edge Hardware and Deployment</a> / <span aria-current="page">Raspberry Pi 5 Suspend to RAM: Setup, Power Draw and Limits</span></nav><h1>Raspberry Pi 5 Suspend to RAM: Setup, Power Draw and Limits</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-12-08">Published 2026-12-08</time> · 4 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
+<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/edge-hardware-and-deployment/">Edge Hardware and Deployment</a> / <span aria-current="page">Raspberry Pi 5 Suspend to RAM: Setup, Power Draw and Limits</span></nav><h1>Raspberry Pi 5 Suspend to RAM: Setup, Power Draw and Limits</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-12-08">Published 2026-12-08</time> · <time datetime="2026-12-12">Updated 2026-12-12</time> · 6 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
 <script>
 (function(){var S=window.speechSynthesis,box=document.getElementById('listen');
 if(!box||!S||!window.SpeechSynthesisUtterance)return;
@@ -158,7 +158,8 @@ stop.addEventListener('click',function(){state='idle';S.cancel();reset()});
 window.addEventListener('pagehide',function(){S.cancel()});
 S.cancel();box.hidden=false})();
 </script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#how-to-enable-it">How to enable it</a></li><li><a href="#how-much-power-it-saves">How much power it saves</a></li><li><a href="#what-can-wake-it">What can wake it</a></li><li><a href="#what-this-means-for-camera-and-vision-projects">What this means for camera and vision projects</a></li><li><a href="#what-is-still-unclear">What is still unclear</a></li><li><a href="#what-to-do-now">What to do now</a></li></ul></details></nav><p>The Raspberry Pi 5 can now sleep. On 7 December 2026, Raspberry Pi <a href="https://www.raspberrypi.com/news/suspend-to-ram-comes-to-raspberry-pi-5/">announced a preview of suspend to RAM</a> for the Pi 5, Compute Module 5, Pi 500 and Pi 500+. The company reports 230 to 370 mW on a Pi 5 while suspended. The board keeps your programs in memory and carries on where it stopped when it wakes. It is opt-in, it needs beta software, and the Pi cannot run your detector while it is asleep.</p>
-<p><em>Last checked 8 December 2026.</em></p>
+<p><em>Last checked 12 December 2026.</em></p>
+<p><strong>Update, 12 December 2026:</strong> Raspberry Pi has published <a href="https://www.raspberrypi.com/news/reducing-raspberry-pis-carbon-footprint-with-the-right-low-power-modes/">its own power measurements</a> for sleep, halt and idle on the Pi 5. Sleep came out at 0.35 W. A full halt with one bootloader setting changed drew even less, 0.12 W, but the board then has to boot from scratch. I added a section on <a href="#sleep-or-halt">choosing between sleep and halt</a> below.</p>
 <h2 id="how-to-enable-it">How to enable it</h2>
 <p>You need the current 64-bit Raspberry Pi OS (Trixie). According to the announcement, SD card, eMMC and NVMe boot are fine, but USB boot and network boot are not recommended yet.</p>
 <ol>
@@ -180,6 +181,60 @@ sudo apt full-upgrade
 <p><a href="https://www.jeffgeerling.com/blog/2026/pi-5-suspend-to-ram/">Jeff Geerling's write-up</a> reports about 150 mW suspended, about 2.3 W idle on the desktop and about 1.3 W shut down with default settings, using a USB-C power analyser. He notes that engineers saw some chips draw more than others, so your board may differ.</p>
 <p>Here is rough arithmetic, not a measurement. Twelve hours at 2.3 W is about 28 Wh. Twelve hours at 0.37 W, the top of the official range, is under 5 Wh. A Pi running inference draws more than an idle one, so measure your own setup before you size a battery. My guide to <a href="/posts/size-a-power-supply-for-an-edge-ai-device/">sizing an edge AI power supply</a> explains how.</p>
 <p>Remember that cameras, switches and other hardware with their own supply keep drawing power while the Pi sleeps.</p>
+<h2 id="sleep-or-halt">Sleep or halt: which one to use</h2>
+
+<p>On 11 December, Raspberry Pi published these figures for a Pi 5. They are averages from one board of each model, for the Pi alone, and sleep was measured with the preview software.</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Power</th>
+<th>When it wakes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Idle, display attached, no keyboard or mouse</td>
+<td>2.5 W</td>
+<td>Already running</td>
+</tr>
+<tr>
+<td>Halted, factory default</td>
+<td>1.39 W</td>
+<td>Full boot</td>
+</tr>
+<tr>
+<td>Sleep (suspend to RAM)</td>
+<td>0.35 W</td>
+<td>Resumes in a few seconds</td>
+</tr>
+<tr>
+<td>Halted with <code>POWER_OFF_ON_HALT=1</code></td>
+<td>0.12 W</td>
+<td>Full boot</td>
+</tr>
+</tbody>
+</table>
+<p>The surprise is the second row. A Pi 5 that you have shut down still draws more than half its idle power unless you change the bootloader setting. If your project already halts between jobs, fix that first. It does not need the beta software.</p>
+<p>Open the bootloader configuration:</p>
+<pre><code class="language-bash">sudo rpi-eeprom-config --edit
+</code></pre>
+<p>Then set these two lines, which the <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#real-time-clock-rtc">Raspberry Pi RTC documentation</a> gives for timed wake-ups:</p>
+<pre><code class="language-ini">POWER_OFF_ON_HALT=1
+WAKE_ON_GPIO=0
+</code></pre>
+<p>To halt now and start again in ten minutes:</p>
+<pre><code class="language-bash">echo +600 | sudo tee /sys/class/rtc/rtc0/wakealarm
+sudo halt
+</code></pre>
+<p>How I would choose:</p>
+<ul>
+<li><strong>A capture every few hours or once a day:</strong> halt with the setting above. A full boot hardly matters, and you stay on production software.</li>
+<li><strong>A capture every few minutes, or a user waiting at a screen:</strong> sleep. Booting, loading Python and loading a model each time costs time and energy, and that can cancel the lower halt figure.</li>
+<li><strong>In between:</strong> measure both. The gap between 0.35 W and 0.12 W is only about 5.5 Wh over a full day.</li>
+</ul>
+<p>Two cautions. The <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#POWER_OFF_ON_HALT">bootloader documentation</a> warns that this setting can cause problems with some HATs, because the 5 V supply stays on while the other outputs are off. Test it with your accelerator or camera HAT attached. After a halt your program also starts from nothing, so it must start on boot and read its state from disk.</p>
+<p>Raspberry Pi says a full white paper with more products is coming, but gives no date.</p>
 <h2 id="what-can-wake-it">What can wake it</h2>
 <ul>
 <li><strong>Power button.</strong> The basic method.</li>

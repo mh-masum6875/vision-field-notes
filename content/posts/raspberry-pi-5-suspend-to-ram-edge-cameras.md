@@ -3,12 +3,15 @@ title: "Raspberry Pi 5 Suspend to RAM: Setup, Power Draw and Limits"
 description: "Raspberry Pi 5 now has a preview of suspend to RAM. How to enable it, what it draws, how to wake it, and what it means for camera projects."
 category: "Edge Hardware and Deployment"
 date: 2026-12-08
+updated: 2026-12-12
 tags: [raspberry-pi, edge-ai, power, deployment, low-power]
 ---
 
 The Raspberry Pi 5 can now sleep. On 7 December 2026, Raspberry Pi [announced a preview of suspend to RAM](https://www.raspberrypi.com/news/suspend-to-ram-comes-to-raspberry-pi-5/) for the Pi 5, Compute Module 5, Pi 500 and Pi 500+. The company reports 230 to 370 mW on a Pi 5 while suspended. The board keeps your programs in memory and carries on where it stopped when it wakes. It is opt-in, it needs beta software, and the Pi cannot run your detector while it is asleep.
 
-*Last checked 8 December 2026.*
+*Last checked 12 December 2026.*
+
+**Update, 12 December 2026:** Raspberry Pi has published [its own power measurements](https://www.raspberrypi.com/news/reducing-raspberry-pis-carbon-footprint-with-the-right-low-power-modes/) for sleep, halt and idle on the Pi 5. Sleep came out at 0.35 W. A full halt with one bootloader setting changed drew even less, 0.12 W, but the board then has to boot from scratch. I added a section on [choosing between sleep and halt](#sleep-or-halt) below.
 
 ## How to enable it
 
@@ -40,6 +43,49 @@ Raspberry Pi gives two figures: 230 to 370 mW at the board, and under 600 mW (ty
 Here is rough arithmetic, not a measurement. Twelve hours at 2.3 W is about 28 Wh. Twelve hours at 0.37 W, the top of the official range, is under 5 Wh. A Pi running inference draws more than an idle one, so measure your own setup before you size a battery. My guide to [sizing an edge AI power supply](post:size-a-power-supply-for-an-edge-ai-device) explains how.
 
 Remember that cameras, switches and other hardware with their own supply keep drawing power while the Pi sleeps.
+
+<h2 id="sleep-or-halt">Sleep or halt: which one to use</h2>
+
+On 11 December, Raspberry Pi published these figures for a Pi 5. They are averages from one board of each model, for the Pi alone, and sleep was measured with the preview software.
+
+| State | Power | When it wakes |
+|---|---|---|
+| Idle, display attached, no keyboard or mouse | 2.5 W | Already running |
+| Halted, factory default | 1.39 W | Full boot |
+| Sleep (suspend to RAM) | 0.35 W | Resumes in a few seconds |
+| Halted with `POWER_OFF_ON_HALT=1` | 0.12 W | Full boot |
+
+The surprise is the second row. A Pi 5 that you have shut down still draws more than half its idle power unless you change the bootloader setting. If your project already halts between jobs, fix that first. It does not need the beta software.
+
+Open the bootloader configuration:
+
+```bash
+sudo rpi-eeprom-config --edit
+```
+
+Then set these two lines, which the [Raspberry Pi RTC documentation](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#real-time-clock-rtc) gives for timed wake-ups:
+
+```ini
+POWER_OFF_ON_HALT=1
+WAKE_ON_GPIO=0
+```
+
+To halt now and start again in ten minutes:
+
+```bash
+echo +600 | sudo tee /sys/class/rtc/rtc0/wakealarm
+sudo halt
+```
+
+How I would choose:
+
+- **A capture every few hours or once a day:** halt with the setting above. A full boot hardly matters, and you stay on production software.
+- **A capture every few minutes, or a user waiting at a screen:** sleep. Booting, loading Python and loading a model each time costs time and energy, and that can cancel the lower halt figure.
+- **In between:** measure both. The gap between 0.35 W and 0.12 W is only about 5.5 Wh over a full day.
+
+Two cautions. The [bootloader documentation](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#POWER_OFF_ON_HALT) warns that this setting can cause problems with some HATs, because the 5 V supply stays on while the other outputs are off. Test it with your accelerator or camera HAT attached. After a halt your program also starts from nothing, so it must start on boot and read its state from disk.
+
+Raspberry Pi says a full white paper with more products is coming, but gives no date.
 
 ## What can wake it
 

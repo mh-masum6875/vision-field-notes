@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://blog.mhmasum.dev/</loc><lastmod>2026-12-14</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/category/yolo-and-detection-basics/</loc><lastmod>2026-12-14</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/category/datasets-and-training/</loc><lastmod>2026-12-14</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/category/edge-hardware-and-deployment/</loc><lastmod>2026-12-14</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/category/video-analytics/</loc><lastmod>2026-12-14</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/category/tools-and-workflow/</loc><lastmod>2026-12-14</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/category/ai-tools/</loc><lastmod>2026-12-14</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/category/career-and-freelancing/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/category/yolo-and-detection-basics/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/category/datasets-and-training/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/category/edge-hardware-and-deployment/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/category/video-analytics/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/category/tools-and-workflow/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/category/ai-tools/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/category/career-and-freelancing/</loc><lastmod>2026-12-13</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/reproducible-training-runs/</loc><lastmod>2026-12-13</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/github-copilot-decision-models/</loc><lastmod>2026-12-13</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/gpt-5-and-o3-shut-down-what-to-change/</loc><lastmod>2026-12-13</lastmod></url>
@@ -157,11 +157,11 @@
 <url><loc>https://blog.mhmasum.dev/posts/annotation-mistakes-that-hurt-models/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/anchor-free-vs-anchor-based-detectors/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/raspberry-pi-ai-kit-hailo/</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/about/</loc><lastmod>2026-12-14</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/contact/</loc><lastmod>2026-12-14</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/disclaimer/</loc><lastmod>2026-12-14</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/disclosure/</loc><lastmod>2026-12-14</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/editorial-policy/</loc><lastmod>2026-12-14</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/privacy/</loc><lastmod>2026-12-14</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/start-here/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/about/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/contact/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/disclaimer/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/disclosure/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/editorial-policy/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/privacy/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/start-here/</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>

@@ -1,14 +1,17 @@
 ---
-title: "Supervision 0.33: Detection Fusion, and Why to Install 0.33.2"
-description: "Supervision 0.33 adds box fusion on sv.Detections and joint angles. 0.33.2 (10 Dec) fixes a path traversal in classification export."
+title: "Supervision 0.33: Detection Fusion and Which Patch to Install"
+description: "Supervision 0.33 adds box fusion on sv.Detections. Install 0.33.3 (13 Dec): it keeps the path traversal fix and adds more bug fixes."
 category: "Tools and Workflow"
 date: 2026-12-10
+updated: 2026-12-14
 tags: [news, supervision, roboflow, python, video-analytics]
 ---
 
 If you use Roboflow's `supervision` library, upgrade to 0.33.2, released on 10 December 2026. The 0.33 line arrived in three steps: 0.33.0 on 6 December added detection fusion and a few new tools, 0.33.1 on 9 December stopped video writing from silently producing broken files, and 0.33.2 closed a path traversal bug in classification export. There are no breaking changes in the usual sense, but a handful of calls that used to pass quietly now raise errors, so read the list below before you bump the version in a production pipeline.
 
-*Last checked 10 December 2026.*
+**Update, 14 December 2026.** [Supervision 0.33.3](https://github.com/roboflow/supervision/releases/tag/0.33.3) came out on 13 December. Install it instead of 0.33.2. It is a patch release, and the release notes say nothing was removed or deprecated, but a few outputs change. See [what 0.33.3 changes](#what-0333-changes).
+
+*Last checked 14 December 2026.*
 
 All details here come from the [official GitHub release notes](https://github.com/roboflow/supervision/releases), the [supervision changelog](https://supervision.roboflow.com/latest/changelog/) and the [PyPI page](https://pypi.org/project/supervision/). I have not benchmarked anything in this release myself.
 
@@ -30,6 +33,18 @@ This matters if you combine two detectors, or if you run test-time augmentation 
 
 **Line zones and metrics (0.33.2).** Per-class counts from `sv.LineZone` used NumPy integers as keys, so `json.dumps` failed on them. They are plain `int` now. Fractional tracker IDs no longer cause false crossings. Precision, recall, F1 and mean average recall no longer crash on an image where the model found nothing; those targets now count as missed. If you log counts from a [line-crossing counter](post:people-counting-line-crossing) to JSON, you can drop the conversion code.
 
+## What 0.33.3 changes
+
+According to the release notes, these are the changes most likely to matter in a video or dataset pipeline:
+
+- **JSON logging.** `sv.JSONSink` failed on NumPy dictionary keys, such as per-class counts built with `np.unique`. It failed on close, which left a truncated file and lost the buffered rows.
+- **Labels.** With `smart_position=True`, labels are now pushed apart only within the frame.
+- **Mask edge distance.** `sv.filter_segments_by_distance(mode="edge")` now measures the exact distance, so a segment near your threshold can be kept or dropped differently.
+- **VLM masks.** Polygon masks from Florence-2 and Gemini 3.6 and 3.7 are rounded to the nearest pixel, so they can move by up to one pixel.
+- **Dataset export.** Class IDs are checked before any image is copied. A COCO mask that is only one pixel thick is written with `iscrowd=1`, and `as_yolo` skips those by default, so a COCO to YOLO conversion drops them.
+
+The migration guide in the [release notes](https://github.com/roboflow/supervision/releases/tag/0.33.3) has the full list, including inputs that now raise errors.
+
 ## What can break when you upgrade
 
 The project says no API was removed in a breaking way, but these changes can make old code fail or behave differently:
@@ -47,7 +62,7 @@ Some imports from internal modules, such as `supervision.detection.utils.iou_and
 
 ## What I would do now
 
-1. Pin the version you have, then run your tests against 0.33.2 in a separate environment: `pip install -U "supervision==0.33.2"`.
+1. Pin the version you have, then run your tests against 0.33.3 in a separate environment: `pip install -U "supervision==0.33.3"`.
 2. Search your code for `mask_non_max_merge`, `DetectionsSmoother`, `OverlapFilter` and `as_folder_structure`. Those are the most likely places to break.
 3. If you write video with `VideoSink`, check that every frame you write matches the size you gave in `VideoInfo`. An error there now stops the job.
 4. If you track objects and count them, rerun a short clip and compare counts with the old version. The tracker ID fix should only remove false crossings, but it is worth confirming on your own footage. My notes on [tracker ID switches and double counting](post:tracker-id-switches-and-double-counting) cover how to check that.

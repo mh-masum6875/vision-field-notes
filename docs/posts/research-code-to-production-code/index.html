@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From Research Code to Production Code in Computer Vision</title>
+<meta name="description" content="A notebook that reaches a good score is not a system. What changes when vision code must run unattended for months, without a rewrite.">
+<link rel="canonical" href="https://blog.mhmasum.dev/posts/research-code-to-production-code/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="From Research Code to Production Code in Computer Vision"><meta property="og:description" content="A notebook that reaches a good score is not a system. What changes when vision code must run unattended for months, without a rewrite.">
+<meta property="og:url" content="https://blog.mhmasum.dev/posts/research-code-to-production-code/"><meta property="og:site_name" content="Vision Field Notes"><meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-15"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Career and Freelancing"><meta property="article:tag" content="production"><meta property="article:tag" content="software-engineering"><meta property="article:tag" content="research"><meta property="article:tag" content="career"><meta property="article:tag" content="workflow">
+<link rel="alternate" type="application/atom+xml" title="Vision Field Notes" href="https://blog.mhmasum.dev/feed.xml">
+
+<meta property="og:image" content="https://blog.mhmasum.dev/images/research-code-to-production-code-what-surrounds-it.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6b5c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='white'/%3E%3C/svg%3E">
+<meta name="google-adsense-account" content="ca-pub-8216694597567079">
+<meta name="google-site-verification" content="B1rDBY5iKrbjTB8G4hetNb5K8bocBC1Rum9hT_1gCEc">
+<meta name="msvalidate.01" content="BA0AE5B7490FE459B84FB28AE503E3D1">
+<script>try{var t=localStorage.getItem("vfn-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+:root{--bg:#fbfbf9;--fg:#1c1f23;--mut:#5b6470;--line:#e3e4df;--card:#fff;--acc:#0b6b5c;--acc2:#e8f3f0;--code:#f1f2ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101315;--fg:#e6e8e6;--mut:#9aa3aa;--line:#262b2f;--card:#171b1e;--acc:#5fd0b9;--acc2:#16282a;--code:#1b2023}}
+:root[data-theme=dark]{--bg:#101315;--fg:#e6e8e6;--mut:#9aa3aa;--line:#262b2f;--card:#171b1e;--acc:#5fd0b9;--acc2:#16282a;--code:#1b2023}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+header.site .wrap{display:flex;align-items:center;gap:20px;min-height:58px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;color:var(--fg);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--acc)}
+nav.main{display:flex;gap:16px;flex:1;flex-wrap:wrap}
+nav.main a{color:var(--mut);text-decoration:none;font-size:15px}nav.main a:hover{color:var(--fg)}
+.search{position:relative}
+.search input{font:inherit;font-size:15px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);width:210px;max-width:100%}
+#results{position:absolute;right:0;top:42px;width:min(420px,92vw);background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.12);display:none;max-height:60vh;overflow:auto}
+#results a{display:block;padding:10px 14px;text-decoration:none;color:var(--fg);border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+#results a small{display:block;color:var(--mut)}#results a:last-child{border:0}#results a:hover{background:var(--acc2)}
+.hero{padding:56px 0 30px}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0 0 14px;letter-spacing:-.025em}
+.hero p{font-size:19px;color:var(--mut);max-width:640px;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 8px}
+.chips a{font-size:14px;padding:6px 13px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--fg);background:var(--card)}
+.chips a:hover{border-color:var(--acc);color:var(--acc)}
+h2.sec{font-size:22px;margin:42px 0 16px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;text-decoration:none;color:var(--fg);transition:border-color .15s}
+.card:hover{border-color:var(--acc)}
+.card .cat{font-size:12.5px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+.card h3{font-size:18px;line-height:1.3;margin:8px 0 8px}
+.card p{font-size:15px;color:var(--mut);margin:0 0 10px;line-height:1.55}
+.card .meta{font-size:13px;color:var(--mut)}
+article{max-width:720px;margin:0 auto;padding:40px 20px 30px}
+article h1{font-size:clamp(28px,4.4vw,40px);line-height:1.15;margin:8px 0 14px;letter-spacing:-.025em}
+.byline{color:var(--mut);font-size:14.5px;margin-bottom:26px}
+.crumb{font-size:14px;color:var(--mut)}.crumb a{color:var(--mut)}
+article h2{font-size:25px;margin:2.1em 0 .5em;line-height:1.25;letter-spacing:-.015em}
+article h3{font-size:20px;margin:1.7em 0 .4em}
+article p,article li{margin:0 0 1em}article ul,article ol{padding-left:1.3em}
+article img{max-width:100%}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:14.5px;line-height:1.55}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--code);padding:.1em .35em;border-radius:5px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:1.2em 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}th{background:var(--acc2)}
+blockquote{margin:1.2em 0;padding:.2em 1.1em;border-left:3px solid var(--acc);color:var(--mut)}
+.toc{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 18px;margin:0 0 28px;font-size:15px}
+.toc b{display:block;margin-bottom:4px}.toc ul{margin:0;padding-left:1.1em}.toc li{margin:2px 0}
+.note{background:var(--acc2);border-radius:10px;padding:11px 15px;font-size:14.5px;margin:0 0 26px;color:var(--fg)}
+.ad{margin:30px 0;min-height:90px;text-align:center}
+.related{max-width:1040px;margin:10px auto 0;padding:0 20px}
+footer.site{margin-top:70px;border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);font-size:14.5px}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer.site a{color:var(--mut)}
+.cookie{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.15);display:none;z-index:9}
+.cookie button{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;margin-right:8px}
+.cookie button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.listen{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-10px 0 26px}.listen[hidden],.listen [hidden]{display:none}.listen button{font:inherit;font-size:14.5px;padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}.listen button:hover{border-color:var(--acc)}.listen button.p{background:var(--acc);border-color:var(--acc);color:var(--bg)}.listen-note{color:var(--mut);font-size:13.5px}
+.comments{margin:40px 0 0}.comments h2{margin:0 0 4px}.comments .hint{color:var(--mut);font-size:14.5px;margin:0 0 14px}
+.author{margin:40px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15.5px}
+.author p{margin:6px 0 0}
+figure{margin:1.8em 0}figure img,figure video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.5}
+form.contact{display:grid;gap:14px;max-width:560px;margin:10px 0 26px}
+form.contact label{display:grid;gap:5px;font-size:15px;font-weight:600}
+form.contact input,form.contact select,form.contact textarea{font:inherit;font-weight:400;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+form.contact button{justify-self:start;font:inherit;font-weight:600;padding:9px 20px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+form.contact button:disabled{opacity:.6}.form-status{margin:0;font-size:15px}.hp{display:none}
+.pager{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}
+@media (max-width:700px){body{font-size:16.5px}header.site{position:static}header.site .wrap{gap:8px 14px;padding-top:10px;padding-bottom:10px}
+.search{order:2;flex:1;min-width:140px}.search input{width:100%}nav.main{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px;padding-bottom:2px;scrollbar-width:none}
+nav.main a{white-space:nowrap}}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:20}.skip:focus{left:8px}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+h2[id],h3[id]{scroll-margin-top:76px}
+.tools{display:flex;gap:8px;align-items:center}
+.iconbtn{font:inherit;font-size:14px;line-height:1;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}
+.iconbtn:hover{border-color:var(--acc)}.menubtn{display:none}
+.hero .lead{font-size:20px;color:var(--fg);max-width:680px;margin:0 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--fg)}
+.tile:hover{border-color:var(--acc)}.tile b{display:block;font-size:17px}.tile span{color:var(--mut);font-size:14px}
+.featured{display:block;background:var(--acc2);border:1px solid var(--line);border-radius:14px;padding:24px 26px;text-decoration:none;color:var(--fg)}
+.featured:hover{border-color:var(--acc)}.featured h3{font-size:26px;line-height:1.2;margin:8px 0;letter-spacing:-.015em}.featured p{margin:0 0 8px;color:var(--mut)}
+.path{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.path li{counter-increment:p;margin:0}.path a{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--fg);line-height:1.4;height:100%}
+.path a:hover{border-color:var(--acc)}.path a:before{content:counter(p);flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--bg);font-weight:700;font-size:14px;display:grid;place-items:center}
+.byline a{color:var(--mut)}
+.toc summary{cursor:pointer;font-weight:700}.toc details[open] summary{margin-bottom:6px}.featured .cat{font-size:12.5px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}.featured .meta{font-size:13px;color:var(--mut)}
+.author{display:flex;gap:16px;align-items:flex-start}.author .av{flex:none;width:48px;height:48px;border-radius:50%;background:var(--acc);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:18px}
+.author p{margin:4px 0 0}
+.prevnext{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 0}
+.prevnext a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--fg);background:var(--card);font-size:15px;line-height:1.4}
+.prevnext a:hover{border-color:var(--acc)}.prevnext small{display:block;color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}.prevnext .nx{text-align:right;grid-column:2}
+.footgrid{display:flex;flex-wrap:wrap;gap:6px 18px}
+@media (max-width:700px){.menubtn{display:inline-block}nav.main{display:none!important}nav.main.open{display:flex!important;flex-direction:column;flex-basis:100%;gap:0;order:5;overflow:visible}
+nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px}.tools{margin-left:auto}.search{order:4}.prevnext{grid-template-columns:1fr}.prevnext .nx{grid-column:1;text-align:left}
+.featured{padding:18px}.featured h3{font-size:22px}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "From Research Code to Production Code in Computer Vision", "description": "A notebook that reaches a good score is not a system. What changes when vision code must run unattended for months, without a rewrite.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1229, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/research-code-to-production-code/", "image": "https://blog.mhmasum.dev/images/research-code-to-production-code-what-surrounds-it.png", "articleSection": "Career and Freelancing", "keywords": "production, software-engineering, research, career, workflow"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Career and Freelancing", "item": "https://blog.mhmasum.dev/category/career-and-freelancing/"}, {"@type": "ListItem", "position": 3, "name": "From Research Code to Production Code in Computer Vision"}]}]</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">Vision <span>Field Notes</span></a>
+<nav class="main" id="mainnav" aria-label="Main"><a href="/category/yolo-and-detection-basics/">YOLO Basics</a><a href="/category/datasets-and-training/">Training</a><a href="/category/edge-hardware-and-deployment/">Edge</a><a href="/category/video-analytics/">Video</a><a href="/category/tools-and-workflow/">Tools</a><a href="/category/ai-tools/">AI Tools</a><a href="/category/career-and-freelancing/">Career</a><a href="/start-here/">Start here</a><a href="/about/">About</a></nav>
+<div class="tools"><button class="iconbtn menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button><button class="iconbtn" id="themebtn" type="button" aria-label="Switch between light and dark mode">Theme</button></div>
+<div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
+</div></header>
+<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/career-and-freelancing/">Career and Freelancing</a> / <span aria-current="page">From Research Code to Production Code in Computer Vision</span></nav><h1>From Research Code to Production Code in Computer Vision</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-12-15">Published 2026-12-15</time> · 6 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
+<script>
+(function(){var S=window.speechSynthesis,box=document.getElementById('listen');
+if(!box||!S||!window.SpeechSynthesisUtterance)return;
+var play=document.getElementById('listen-play'),stop=document.getElementById('listen-stop'),note=document.getElementById('listen-note');
+var parts=[],i=0,state='idle',SKIP='.toc,.author,.comments,.note,.ad,.crumb,.byline,.listen,.related,pre,table,script';
+function collect(){var a=box.closest('article'),out=[],h=a.querySelector('h1');
+if(h)out.push(h.textContent.trim()+'.');
+a.querySelectorAll('h2,h3,p,li,figcaption').forEach(function(el){
+if(el.closest(SKIP))return;
+if(el.tagName==='P'&&el.closest('li'))return;
+if(el.tagName==='LI'&&el.parentElement.closest('li'))return;
+var c=el.cloneNode(true);c.querySelectorAll('pre,table,script').forEach(function(x){x.remove()});
+var t=c.textContent.replace(/\s+/g,' ').trim();if(!t)return;
+if(/^H[23]$/.test(el.tagName)){out.push(t+'.');return}
+t.replace(/([.!?]["')\]]*)\s+(?=[A-Z0-9"'(])/g,'$1|~|').split('|~|').forEach(function(x){x=x.trim();if(x)out.push(x)})});
+return out}
+function label(){play.innerHTML=state==='playing'?'&#10073;&#10073; Pause':state==='paused'?'&#9654; Resume':'&#9654; Listen to this article';
+stop.hidden=state==='idle';
+note.textContent=state==='idle'?'':"Read by your device's voice. Code and tables are skipped."}
+function reset(){state='idle';i=0;label()}
+function speak(){if(state!=='playing')return;if(i>=parts.length){reset();return}
+var u=new SpeechSynthesisUtterance(parts[i]);u.lang=document.documentElement.lang||'en';
+u.onend=function(){if(state!=='playing')return;i++;speak()};
+u.onerror=function(e){if(state!=='playing'||e.error==='interrupted'||e.error==='canceled')return;reset()};
+S.speak(u)}
+play.addEventListener('click',function(){
+if(state==='idle'){S.cancel();parts=collect();i=0;state='playing';label();speak()}
+else if(state==='playing'){state='paused';S.cancel();label()}
+else{state='playing';label();speak()}});
+stop.addEventListener('click',function(){state='idle';S.cancel();reset()});
+window.addEventListener('pagehide',function(){S.cancel()});
+S.cancel();box.hidden=false})();
+</script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#different-goals-different-code">Different goals, different code</a></li><li><a href="#what-production-code-needs-that-research-code-skips">What production code needs that research code skips</a></li><li><a href="#research-habits-worth-keeping">Research habits worth keeping</a></li><li><a href="#making-the-move-without-a-rewrite">Making the move without a rewrite</a></li><li><a href="#for-people-hiring-or-working-across-the-gap">For people hiring or working across the gap</a></li><li><a href="#checklist">Checklist</a></li></ul></details></nav><p>Many computer vision engineers come from research: a thesis, a lab, a set of experiments that ended in a table of results. The code that produced that table was written to answer a question once. Production code has a different job: run every day, on many cameras, for months, maintained by people who did not write it. The skills overlap, but the habits are different, and the gap surprises people moving in either direction.</p>
+<p>This article describes what changes when research code becomes production code, which habits to keep, and how to make the move gradually.</p>
+<h2 id="different-goals-different-code">Different goals, different code</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Research code</th>
+<th>Production code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goal</td>
+<td>Answer a question, report a result</td>
+<td>Deliver a service reliably</td>
+</tr>
+<tr>
+<td>Runs</td>
+<td>A few times, watched</td>
+<td>Continuously, unattended</td>
+</tr>
+<tr>
+<td>Inputs</td>
+<td>A known dataset</td>
+<td>Whatever the cameras send</td>
+</tr>
+<tr>
+<td>Failure</td>
+<td>Rerun the experiment</td>
+<td>Missed events, angry clients</td>
+</tr>
+<tr>
+<td>Readers</td>
+<td>The author, maybe reviewers</td>
+<td>A team, a client, a successor</td>
+</tr>
+<tr>
+<td>Lifetime</td>
+<td>Until the paper is done</td>
+<td>Years</td>
+</tr>
+</tbody>
+</table>
+<p>Neither kind of code is better. Research code that is over-engineered slows down experiments. Production code written like an experiment fails in ways nobody can debug. The skill is knowing which you are writing.</p>
+<figure><img alt="Two panels. The left shows stacked columns for research code and production code, broken into the method itself, handling bad input, running unattended and recovering, configuration, tests, and logging and metrics. The method block is drawn the same size in both columns. The research column totals 123 and is almost entirely the method; the production column totals 440, with the method at the bottom and five much larger blocks above it. The right panel shows the share of each codebase that is the method: 81% for research code and 23% for production code." src="/images/research-code-to-production-code-what-surrounds-it.png" width="2484" height="1306" loading="lazy"><figcaption>Illustrative proportions, not a line count from a real repository. The method block is deliberately identical in both columns.</figcaption></figure>
+<p>The orange block is the same height in both columns, and that is the whole picture. The clever part — the model, the loss, the thing the thesis was about — does not shrink and does not get rewritten. It goes from being <strong>81%</strong> of the codebase to <strong>23%</strong> of it.</p>
+<p>This is why the move feels disheartening from the research side: months of work on the interesting part, and it ends up as a quarter of the repository. It is also why it feels baffling from the other side, when an engineer asks why a working model needs another three months. Both are looking at the same orange block and counting differently.</p>
+<h2 id="what-production-code-needs-that-research-code-skips">What production code needs that research code skips</h2>
+<h3 id="handling-bad-input">Handling bad input</h3>
+<p>Research datasets are clean. Live streams are not: dropped connections, corrupted frames, frames of the wrong size, cameras that send nothing for an hour, timestamps that jump. Production code must expect all of it and keep running. See <a href="/posts/handling-rtsp-dropouts-and-reconnects/">Handling RTSP Dropouts</a>.</p>
+<h3 id="running-unattended">Running unattended</h3>
+<p>No one is watching the terminal. The code must start on boot, restart after crashes, report its health and log what it does. See <a href="/posts/watchdogs-for-unattended-edge-boxes/">Watchdogs and Self-Recovery for Unattended Edge Boxes</a> and <a href="/posts/metrics-and-logging-for-vision-services/">Metrics and Logging for a Vision Service</a>.</p>
+<h3 id="configuration-instead-of-edits">Configuration instead of edits</h3>
+<p>In research, changing a threshold means editing a line. In production, settings differ per camera and change without code changes. They belong in validated configuration files. See <a href="/posts/per-camera-configuration-at-scale/">Managing Per-Camera Configuration at Scale</a>.</p>
+<h3 id="tests">Tests</h3>
+<p>Research code is checked by looking at the results. Production code needs automated tests so that changes do not silently break it. See <a href="/posts/regression-tests-for-vision-pipelines/">Regression Tests for a Vision Pipeline</a>.</p>
+<h3 id="performance-as-a-requirement">Performance as a requirement</h3>
+<p>In research, a slow evaluation is an inconvenience. In production, speed decides how many cameras a box can handle and what the hardware costs. Measure and budget it. See <a href="/posts/profiling-a-python-vision-pipeline/">Profiling a Python Vision Pipeline</a>.</p>
+<h3 id="reproducible-environments-and-versions">Reproducible environments and versions</h3>
+<p>A production model must be traceable to its data and code, and the environment must be rebuildable months later. See <a href="/posts/versioning-datasets-and-models/">Versioning Datasets and Models Together</a>.</p>
+<h3 id="licences">Licences</h3>
+<p>Research code often uses whatever is available. Production code must respect the licences of models, libraries and datasets, especially for commercial use. See <a href="/posts/yolo-licenses-explained/">YOLO Licenses Explained</a>.</p>
+<h2 id="research-habits-worth-keeping">Research habits worth keeping</h2>
+<p>Production engineering can learn from research too:</p>
+<ul>
+<li><strong>Measure before believing.</strong> Researchers are trained to distrust a result without a baseline and an evaluation. Production teams that skip this ship changes that make things worse.</li>
+<li><strong>Look at the failures.</strong> Reading error cases one by one is a research habit that finds more problems than any dashboard.</li>
+<li><strong>Ablations.</strong> Changing one thing at a time and measuring it is the clearest way to know what helped.</li>
+<li><strong>Honest reporting.</strong> Stating limitations and uncertainty plainly builds trust with clients as much as with reviewers.</li>
+</ul>
+<h2 id="making-the-move-without-a-rewrite">Making the move without a rewrite</h2>
+<p>The worst approach is to keep a notebook as the production system. The second worst is a big rewrite that loses what the notebook got right. A gradual path works better:</p>
+<ol>
+<li><strong>Freeze what matters.</strong> Export the trained model, record the exact pre-processing and post-processing used in evaluation, and write tests that reproduce the evaluation outputs on a few images. See <a href="/posts/preprocessing-mismatches-that-cost-accuracy/">Preprocessing Mismatches That Silently Cost Accuracy</a>.</li>
+<li><strong>Extract functions.</strong> Move pre-processing, inference and post-processing out of notebook cells into a small package with clear inputs and outputs. Keep the notebook for exploration, importing the package.</li>
+<li><strong>Wrap the input.</strong> Replace "read images from a folder" with a stream reader that handles reconnects and timestamps.</li>
+<li><strong>Add state carefully.</strong> Tracking, rules and alerts are stateful and time-based. Write them as separate components with tests on synthetic tracks.</li>
+<li><strong>Add operations.</strong> Configuration, logging, metrics, health checks, a service definition.</li>
+<li><strong>Run on recorded footage before live cameras.</strong> A replay set catches most integration bugs safely. See <a href="/posts/building-a-replay-set/">Building a Replay Set of Recorded Footage</a>.</li>
+</ol>
+<p>At each step, the tests from step 1 confirm the model still behaves as it did in evaluation.</p>
+<h2 id="for-people-hiring-or-working-across-the-gap">For people hiring or working across the gap</h2>
+<p>If you lead a team with both backgrounds, pair them. Researchers bring evaluation rigour and model knowledge; engineers bring reliability and operations. A short written agreement about what "done" means for a model, such as tests passing, exported, versioned and evaluated at the operating threshold, removes much of the friction.</p>
+<p>If you are moving from research into industry yourself, a portfolio project that shows the production side, with a running service, tests and monitoring, often says more than another accuracy table. See <a href="/posts/computer-vision-portfolio-that-gets-clients/">Build a Computer Vision Portfolio That Gets Clients</a>.</p>
+<h2 id="checklist">Checklist</h2>
+<ul>
+<li>Know whether you are writing experiment code or production code.</li>
+<li>Expect bad input and keep running.</li>
+<li>Run as a service with health checks and logs.</li>
+<li>Move settings into validated configuration.</li>
+<li>Add automated tests, starting with evaluation parity.</li>
+<li>Treat speed as a requirement and measure it.</li>
+<li>Version models, data and environments; check licences.</li>
+<li>Keep the research habits: baselines, failure analysis, one change at a time.</li>
+</ul>
+<p>Next steps: <a href="/posts/computer-vision-engineer-roadmap/">Computer Vision Engineer Roadmap: What to Learn First</a> and Reading Computer Vision Papers as a Practitioner.</p><aside class="author"><div class="av" aria-hidden="true">MM</div><div><b>About the author</b><p><a href="https://mhmasum.dev">Maidul Hasan Masum</a> is an AI engineer who builds and runs computer vision on live camera feeds. He writes this blog from that work. Read more <a href="/about/">about him</a> and how articles are written in the <a href="/editorial-policy/">editorial policy</a>, or see his <a href="https://mhmasum.dev">portfolio</a>.</p></div></aside><nav class="prevnext" aria-label="More articles"><a href="/posts/reproducible-training-runs/"><small>Previous</small>Reproducible Training Runs: Seeds, Versions and What Still Varies</a></nav><section class="comments"><h2>Comments</h2><p class="hint">Sign in with GitHub to leave a comment or a question.</p><script src="https://giscus.app/client.js" data-repo="mh-masum6875/vision-field-notes" data-repo-id="R_kgDOVWFgTQ" data-category="Announcements" data-category-id="DIC_kwDOVWFgTc4DLvHo" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script></section></article><div class="related"><h2 class="sec">Related articles</h2><div class="grid"><a class="card" href="/posts/computer-vision-for-software-engineers-what-carries-over/"><div class="cat">Career and Freelancing</div><h3>Computer Vision for Software Engineers: What Carries Over</h3><p>Moving from software engineering to computer vision? Which habits carry over, which ideas are new, and the mistakes engineers make in their first vision project.</p><div class="meta">4 min read</div></a><a class="card" href="/posts/first-week-of-a-computer-vision-freelance-project/"><div class="cat">Career and Freelancing</div><h3>Computer Vision Tips for Freelancers: Your First Week</h3><p>A first-week plan for freelance computer vision work: get real footage, agree the target, build a quick baseline and report before training big.</p><div class="meta">5 min read</div></a><a class="card" href="/posts/improve-computer-vision-skills/"><div class="cat">Career and Freelancing</div><h3>How to Improve Computer Vision Skills: 7 Habits That Work</h3><p>Finished the courses and still feel stuck? Seven habits that build real computer vision skills: your own data, failure review, reading library code and more.</p><div class="meta">6 min read</div></a></div></div></main>
+<footer class="site"><div class="wrap">
+<div><div>© 2026 Maidul Hasan Masum</div><nav class="footgrid" aria-label="Site information"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/editorial-policy/">Editorial policy</a><a href="/privacy/">Privacy policy</a><a href="/disclaimer/">Disclaimer</a><a href="/disclosure/">Affiliate disclosure</a><a href="/feed.xml">Feed</a></nav></div>
+<div><a href="https://mhmasum.dev">Portfolio</a> · <a href="https://github.com/mh-masum6875">GitHub</a> · <a href="https://easiesttech.tech">Easiest Tech</a> · <a href="https://www.youtube.com/@easiesttech6875" rel="me">YouTube</a> · <a href="https://www.instagram.com/easiesttech/" rel="me">Instagram</a> · <a href="https://www.tiktok.com/@easiesttech" rel="me">TikTok</a> · <a href="https://www.facebook.com/easiesttech/" rel="me">Facebook</a></div>
+</div></footer>
+
+<script>window.BP="";
+(function(){var i=document.getElementById('q'),r=document.getElementById('results'),d=null;
+function load(){if(d)return Promise.resolve(d);return fetch(window.BP+'/search.json').then(function(x){return x.json()}).then(function(j){d=j;return j})}
+i.addEventListener('focus',load);
+i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();if(q.length<2){r.style.display='none';return}
+load().then(function(a){var t=q.split(/\s+/);var m=a.map(function(p){var h=(p.t+' '+p.d+' '+p.g).toLowerCase(),s=0;t.forEach(function(w){if(p.t.toLowerCase().indexOf(w)>-1)s+=3;if(h.indexOf(w)>-1)s+=1;else s-=10});return[s,p]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]}).slice(0,8);
+r.innerHTML=m.length?m.map(function(x){return'<a href="'+window.BP+'/posts/'+x[1].s+'/">'+x[1].t+'<small>'+x[1].c+'</small></a>'}).join(''):'<a>No matches</a>';r.style.display='block'})});
+document.addEventListener('click',function(e){if(!e.target.closest('.search'))r.style.display='none'})})();
+
+(function(){var m=document.getElementById('menubtn'),n=document.getElementById('mainnav'),t=document.getElementById('themebtn');
+m.addEventListener('click',function(){var o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)});
+t.addEventListener('click',function(){var d=document.documentElement,c=d.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),x=c==='dark'?'light':'dark';d.setAttribute('data-theme',x);try{localStorage.setItem('vfn-theme',x)}catch(e){}})})();</script>
+
+<script data-goatcounter="https://mhmasum6875.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+</body></html>

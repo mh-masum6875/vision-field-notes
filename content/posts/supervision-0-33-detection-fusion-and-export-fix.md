@@ -1,9 +1,9 @@
 ---
 title: "Supervision 0.33: Detection Fusion and Which Patch to Install"
-description: "Supervision 0.33 adds box fusion on sv.Detections. Install 0.33.3 (13 Dec): it keeps the path traversal fix and adds more bug fixes."
+description: "Supervision 0.33 adds box fusion on sv.Detections. Install 0.33.4 (14 Dec): it keeps the path traversal fix and stops more dataset data loss."
 category: "Tools and Workflow"
 date: 2026-12-10
-updated: 2026-12-14
+updated: 2026-12-15
 tags: [news, supervision, roboflow, python, video-analytics]
 ---
 
@@ -11,7 +11,9 @@ If you use Roboflow's `supervision` library, upgrade to 0.33.2, released on 10 D
 
 **Update, 14 December 2026.** [Supervision 0.33.3](https://github.com/roboflow/supervision/releases/tag/0.33.3) came out on 13 December. Install it instead of 0.33.2. It is a patch release, and the release notes say nothing was removed or deprecated, but a few outputs change. See [what 0.33.3 changes](#what-0333-changes).
 
-*Last checked 14 December 2026.*
+**Update, 15 December 2026.** [Supervision 0.33.4](https://github.com/roboflow/supervision/releases/tag/0.33.4) was published on 14 December (UTC). Install it instead of 0.33.3, especially if you export datasets. The release notes list no removals or deprecations, but some calls that used to finish now raise an error. See [what 0.33.4 changes](#what-0334-changes).
+
+*Last checked 15 December 2026.*
 
 All details here come from the [official GitHub release notes](https://github.com/roboflow/supervision/releases), the [supervision changelog](https://supervision.roboflow.com/latest/changelog/) and the [PyPI page](https://pypi.org/project/supervision/). I have not benchmarked anything in this release myself.
 
@@ -45,6 +47,18 @@ According to the release notes, these are the changes most likely to matter in a
 
 The migration guide in the [release notes](https://github.com/roboflow/supervision/releases/tag/0.33.3) has the full list, including inputs that now raise errors.
 
+## What 0.33.4 changes
+
+This patch is about datasets that were silently lost or mislabelled. According to the release notes:
+
+- **Classification export.** `as_folder_structure` now checks every destination before writing. Exporting back into the same folder after swapping labels used to overwrite one image with another. Now it raises `ValueError`. Two class names that map to one folder also raise.
+- **Detection and key point export.** The image exports (YOLO, COCO, Pascal VOC and others) raise instead of overwriting a source image through a link.
+- **Pascal VOC loading.** Labels now load when the image and XML names differ only in case. One XML file that would label two images, such as `frame.jpg` and `frame.png`, raises.
+- **COCO loading.** Duplicate image or category IDs raise instead of putting boxes on the wrong image or class.
+- **Depth lookups.** `sv.DepthMap.value_at` with `resolution_wh` can return a neighbouring pixel's value compared with 0.33.3 near a scaled pixel boundary.
+
+The simplest way to avoid the export errors is to export into a fresh, empty folder. If a load now fails, fix the duplicate IDs or file names in the dataset. It is also worth checking any [dataset version](post:versioning-datasets-and-models) you exported in place with an older release.
+
 ## What can break when you upgrade
 
 The project says no API was removed in a breaking way, but these changes can make old code fail or behave differently:
@@ -62,7 +76,7 @@ Some imports from internal modules, such as `supervision.detection.utils.iou_and
 
 ## What I would do now
 
-1. Pin the version you have, then run your tests against 0.33.3 in a separate environment: `pip install -U "supervision==0.33.3"`.
+1. Pin the version you have, then run your tests against 0.33.4 in a separate environment: `pip install -U "supervision==0.33.4"`.
 2. Search your code for `mask_non_max_merge`, `DetectionsSmoother`, `OverlapFilter` and `as_folder_structure`. Those are the most likely places to break.
 3. If you write video with `VideoSink`, check that every frame you write matches the size you gave in `VideoInfo`. An error there now stops the job.
 4. If you track objects and count them, rerun a short clip and compare counts with the old version. The tracker ID fix should only remove false crossings, but it is worth confirming on your own footage. My notes on [tracker ID switches and double counting](post:tracker-id-switches-and-double-counting) cover how to check that.

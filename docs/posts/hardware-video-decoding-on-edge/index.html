@@ -193,7 +193,7 @@ S.cancel();box.hidden=false})();
 )
 cap = cv2.VideoCapture(pipeline, cv2.CAP_GSTREAMER)
 </code></pre>
-<p>Note three things. The resize to 1280 × 720 happens in <code>nvvidconv</code>, on the hardware, before frames reach the CPU. <code>drop=true max-buffers=1</code> keeps only the latest frame, so latency does not build up. And OpenCV must be built with GStreamer support; check <code>cv2.getBuildInformation()</code>. Element names and options vary between platform software versions, so test the pipeline with <code>gst-launch-1.0</code> first. <a href="/posts/gstreamer-ffmpeg-or-opencv/">GStreamer, FFmpeg or OpenCV for Video Pipelines</a> compares the approaches.</p>
+<p>Note three things. The resize to 1280 × 720 happens in <code>nvvidconv</code>, on the hardware, before frames reach the CPU. <code>drop=true max-buffers=1</code> keeps only the latest frame, so latency does not build up. And OpenCV must be built with GStreamer support; check <code>cv2.getBuildInformation()</code>. Element names and options vary between platform software versions, so test the pipeline with <code>gst-launch-1.0</code> first. GStreamer, FFmpeg or OpenCV for Video Pipelines compares the approaches.</p>
 <h2 id="keep-frames-where-they-are">Keep frames where they are</h2>
 <p>Hardware decoders put frames in their own memory. Copying each frame to the CPU, converting it, then copying it to the GPU for inference wastes much of the gain. Frameworks such as DeepStream keep frames in GPU memory from decode through inference for this reason. If you build your own pipeline, minimise copies and conversions, and do the resize as early as possible, ideally in the decoder's own scaler.</p>
 <h2 id="reduce-the-work-before-decoding">Reduce the work before decoding</h2>

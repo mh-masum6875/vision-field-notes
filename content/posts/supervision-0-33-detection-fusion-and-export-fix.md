@@ -3,7 +3,7 @@ title: "Supervision 0.33: Detection Fusion and Which Patch to Install"
 description: "Supervision 0.33 adds box fusion on sv.Detections. Install 0.33.4 (14 Dec): it keeps the path traversal fix and stops more dataset data loss."
 category: "Tools and Workflow"
 date: 2026-12-10
-updated: 2026-12-15
+updated: 2026-12-17
 tags: [news, supervision, roboflow, python, video-analytics]
 ---
 
@@ -13,7 +13,9 @@ If you use Roboflow's `supervision` library, upgrade to 0.33.2, released on 10 D
 
 **Update, 15 December 2026.** [Supervision 0.33.4](https://github.com/roboflow/supervision/releases/tag/0.33.4) was published on 14 December (UTC). Install it instead of 0.33.3, especially if you export datasets. The release notes list no removals or deprecations, but some calls that used to finish now raise an error. See [what 0.33.4 changes](#what-0334-changes).
 
-*Last checked 15 December 2026.*
+**Update, 17 December 2026.** [Supervision 0.34.0](https://github.com/roboflow/supervision/releases/tag/0.34.0) was published on 16 December (UTC). It is a minor release with new features, and the release notes say no public API was removed. It lets one `sv.Detections` carry boxes, masks and key points, and adds a way to blur or pixelate everything outside your objects (`Detections.complement` with `use_mask=True`). The project reports mask and annotator pipelines running about 2x to 29x faster on its own tests, on one Apple M4 Max, with identical output; I have not measured this myself, so check your own footage. Some wrong results are fixed, for example the fractional `slice_wh` mask offset in `sv.InferenceSlicer`. Several old behaviours now warn and will change in 0.37.0: Pillow tiles, boolean slice sizes and boolean row indexing. Run your tests with warnings turned on before you upgrade from 0.33.4.
+
+*Last checked 17 December 2026.*
 
 All details here come from the [official GitHub release notes](https://github.com/roboflow/supervision/releases), the [supervision changelog](https://supervision.roboflow.com/latest/changelog/) and the [PyPI page](https://pypi.org/project/supervision/). I have not benchmarked anything in this release myself.
 

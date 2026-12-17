@@ -3,7 +3,7 @@ title: "Ultralytics Tracker Is Now the Default in model.track()"
 description: "Ultralytics 8.4.231 makes the new Ultralytics Tracker the default. What changed, the vendor benchmarks, and how to keep ByteTrack or BoT-SORT."
 category: "Video Analytics"
 date: 2026-12-10
-updated: 2026-12-14
+updated: 2026-12-17
 tags: [ultralytics, tracking, bytetrack, botsort, reid, yolo]
 ---
 
@@ -18,6 +18,8 @@ Since Ultralytics 8.4.231, released on 8 December 2026, `model.track()` uses a n
 **Update, 12 December 2026:** if you track only some classes, for example `classes=[0]` for people, upgrade to [Ultralytics 8.4.235](https://github.com/ultralytics/ultralytics/releases/tag/v8.4.235). Before it, the other classes were dropped before tracking, so the Ultralytics Tracker judged how crowded a scene was from your chosen class alone and could miss that it should switch to its crowd handling. It now counts every class as crowd evidence and still returns only the classes you asked for. The [pull request](https://github.com/ultralytics/ultralytics/pull/27691) reports that person tracking on MOT17 had scored about 3 HOTA lower with the filter on. That is the project's own measurement. Tracking without a `classes` filter is unchanged, and so are ByteTrack and BoT-SORT. Filtered counts in crowded scenes can differ after the upgrade, so compare them on a recorded clip.
 
 **Update, 13 December 2026:** if you lowered `new_track_thresh` to catch faint objects and they still got no ID, upgrade to [Ultralytics 8.4.237](https://github.com/ultralytics/ultralytics/releases/tag/v8.4.237). Before it, a steady detection scoring 0.45 could start a track with the threshold at 0.30 but never be confirmed in a sparse scene, because part of the confirmation test stayed tied to a score of 0.40. The [fix](https://github.com/ultralytics/ultralytics/pull/27709) makes that test follow your setting. The default of 0.55 behaves as before. The updated documentation suggests 0.30 for objects that are detected consistently at low confidence, with `conf` and `track_low_thresh` kept below the scores you want to track, and warns that lower values can bring more false positives and ID switches. The same release also drops empty segmentation masks before appearance matching.
+
+**Update, 16 December 2026:** [Ultralytics 8.4.244](https://github.com/ultralytics/ultralytics/releases/tag/v8.4.244) changes how the Ultralytics Tracker decides when to report an ID. According to the release notes and the [pull request](https://github.com/ultralytics/ultralytics/pull/27763), it now looks at motion, object size and the spread of detection scores. Reliable detections are matched first, weaker ones can still update tracks that already exist, and during overlaps a recent track can recover a same-class box that NMS suppressed. No new setting or dependency is needed, and `conf` still limits which boxes can start a track or appear in results. The project reports that, against 8.4.243, HOTA and IDF1 improved in 108 of 110 test settings, and at input size 640 average HOTA went from 37.81 to 42.16. Those are Ultralytics' own measurements on public benchmarks, not mine. Track IDs and counts can shift after the upgrade, so compare them on a recorded clip before you rely on them.
 
 
 ## What changed

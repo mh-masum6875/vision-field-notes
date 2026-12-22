@@ -598,6 +598,17 @@ urls = [("/", today)] + [(f"/category/{c['slug']}/", today) for c in catlist] + 
 if S.get("indexnow_key"):
     (OUT / f"{S['indexnow_key']}.txt").write_text(S["indexnow_key"])
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+# llms.txt: a plain index of the site for language-model crawlers (https://llmstxt.org)
+_llms = [f"# {S['name']}", "", f"> {S['tagline']}", "",
+         f"Written by {S['author']} ({S['author_url']}). Guides on object detection, datasets, edge deployment "
+         "and video analytics, with the code and measurements behind them.", ""]
+for c in catlist:
+    _llms += [f"## {c['name']}", ""]
+    _llms += [f"- [{p['title']}]({BASE}/posts/{p['slug']}/): {p['description']}" for p in cats[c["name"]]]
+    _llms.append("")
+_llms += ["## Site", "", f"- [About]({BASE}/about/)", f"- [Editorial policy]({BASE}/editorial-policy/)",
+          f"- [Feed]({BASE}/feed.xml)", f"- [Sitemap]({BASE}/sitemap.xml)", ""]
+(OUT / "llms.txt").write_text("\n".join(_llms), encoding="utf-8")
 (OUT / ".nojekyll").write_text("")
 
 # GitHub Pages reads the custom domain from docs/CNAME, and this script deletes

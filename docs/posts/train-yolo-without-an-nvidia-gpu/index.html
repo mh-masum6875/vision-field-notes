@@ -2,12 +2,12 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Train YOLO Without an NVIDIA GPU: Mac, AMD, Kaggle or CPU</title>
-<meta name="description" content="How to train YOLO without an NVIDIA graphics card: Apple Silicon with device=mps, AMD with ROCm on Linux, free Kaggle notebooks, or a CPU for small tests.">
+<meta name="description" content="How to train YOLO without an NVIDIA graphics card: Apple Silicon with device=mps, AMD with ROCm on Linux, free Kaggle and Colab notebooks with their limits, Intel, or a CPU for small tests.">
 <link rel="canonical" href="https://blog.mhmasum.dev/posts/train-yolo-without-an-nvidia-gpu/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Train YOLO Without an NVIDIA GPU: Mac, AMD, Kaggle or CPU"><meta property="og:description" content="How to train YOLO without an NVIDIA graphics card: Apple Silicon with device=mps, AMD with ROCm on Linux, free Kaggle notebooks, or a CPU for small tests.">
+<meta property="og:title" content="Train YOLO Without an NVIDIA GPU: Mac, AMD, Kaggle or CPU"><meta property="og:description" content="How to train YOLO without an NVIDIA graphics card: Apple Silicon with device=mps, AMD with ROCm on Linux, free Kaggle and Colab notebooks with their limits, Intel, or a CPU for small tests.">
 <meta property="og:url" content="https://blog.mhmasum.dev/posts/train-yolo-without-an-nvidia-gpu/"><meta property="og:site_name" content="Vision Field Notes"><meta property="og:locale" content="en_US">
-<meta property="article:published_time" content="2026-12-07"><meta property="article:modified_time" content="2026-12-08"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Datasets and Training"><meta property="article:tag" content="yolo"><meta property="article:tag" content="training"><meta property="article:tag" content="apple-silicon"><meta property="article:tag" content="amd"><meta property="article:tag" content="kaggle">
+<meta property="article:published_time" content="2026-12-07"><meta property="article:modified_time" content="2026-12-23"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Datasets and Training"><meta property="article:tag" content="yolo"><meta property="article:tag" content="training"><meta property="article:tag" content="apple-silicon"><meta property="article:tag" content="amd"><meta property="article:tag" content="kaggle">
 <link rel="alternate" type="application/atom+xml" title="Vision Field Notes" href="https://blog.mhmasum.dev/feed.xml">
 
 <meta property="og:image" content="https://blog.mhmasum.dev/images/train-yolo-without-nvidia-options.png"><meta name="twitter:card" content="summary_large_image">
@@ -115,7 +115,7 @@ h2[id],h3[id]{scroll-margin-top:76px}
 nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px}.tools{margin-left:auto}.search{order:4}.prevnext{grid-template-columns:1fr}.prevnext .nx{grid-column:1;text-align:left}
 .featured{padding:18px}.featured h3{font-size:22px}}
 </style>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Train YOLO Without an NVIDIA GPU: Mac, AMD, Kaggle or CPU", "description": "How to train YOLO without an NVIDIA graphics card: Apple Silicon with device=mps, AMD with ROCm on Linux, free Kaggle notebooks, or a CPU for small tests.", "datePublished": "2026-12-07", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 573, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/train-yolo-without-an-nvidia-gpu/", "image": "https://blog.mhmasum.dev/images/train-yolo-without-nvidia-options.png", "articleSection": "Datasets and Training", "keywords": "yolo, training, apple-silicon, amd, kaggle"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Datasets and Training", "item": "https://blog.mhmasum.dev/category/datasets-and-training/"}, {"@type": "ListItem", "position": 3, "name": "Train YOLO Without an NVIDIA GPU: Mac, AMD, Kaggle or CPU"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Train YOLO Without an NVIDIA GPU: Mac, AMD, Kaggle or CPU", "description": "How to train YOLO without an NVIDIA graphics card: Apple Silicon with device=mps, AMD with ROCm on Linux, free Kaggle and Colab notebooks with their limits, Intel, or a CPU for small tests.", "datePublished": "2026-12-07", "dateModified": "2026-12-23", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1311, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/train-yolo-without-an-nvidia-gpu/", "image": "https://blog.mhmasum.dev/images/train-yolo-without-nvidia-options.png", "articleSection": "Datasets and Training", "keywords": "yolo, training, apple-silicon, amd, kaggle"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Datasets and Training", "item": "https://blog.mhmasum.dev/category/datasets-and-training/"}, {"@type": "ListItem", "position": 3, "name": "Train YOLO Without an NVIDIA GPU: Mac, AMD, Kaggle or CPU"}]}]</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
@@ -124,7 +124,7 @@ nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px
 <div class="tools"><button class="iconbtn menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button><button class="iconbtn" id="themebtn" type="button" aria-label="Switch between light and dark mode">Theme</button></div>
 <div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
 </div></header>
-<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/datasets-and-training/">Datasets and Training</a> / <span aria-current="page">Train YOLO Without an NVIDIA GPU: Mac, AMD, Kaggle or CPU</span></nav><h1>Train YOLO Without an NVIDIA GPU: Mac, AMD, Kaggle or CPU</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-12-07">Published 2026-12-07</time> · <time datetime="2026-12-08">Updated 2026-12-08</time> · 3 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
+<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/datasets-and-training/">Datasets and Training</a> / <span aria-current="page">Train YOLO Without an NVIDIA GPU: Mac, AMD, Kaggle or CPU</span></nav><h1>Train YOLO Without an NVIDIA GPU: Mac, AMD, Kaggle or CPU</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-12-07">Published 2026-12-07</time> · <time datetime="2026-12-23">Updated 2026-12-23</time> · 6 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
 <script>
 (function(){var S=window.speechSynthesis,box=document.getElementById('listen');
 if(!box||!S||!window.SpeechSynthesisUtterance)return;
@@ -157,9 +157,11 @@ else{state='playing';label();speak()}});
 stop.addEventListener('click',function(){state='idle';S.cancel();reset()});
 window.addEventListener('pagehide',function(){S.cancel()});
 S.cancel();box.hidden=false})();
-</script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#apple-silicon-mac">Apple Silicon Mac</a></li><li><a href="#amd-gpu">AMD GPU</a></li><li><a href="#kaggle-notebooks">Kaggle notebooks</a></li><li><a href="#cpu-only">CPU only</a></li><li><a href="#if-a-run-stops-halfway">If a run stops halfway</a></li><li><a href="#which-one-to-pick">Which one to pick</a></li></ul></details></nav><p>You can train a YOLO model without an NVIDIA card. The options are an Apple Silicon Mac, a supported AMD GPU on Linux, a free cloud notebook, or your CPU for very small jobs. Which one makes sense depends on how much data you have and how long you can wait.</p>
-<p>The commands below follow the <a href="https://docs.ultralytics.com/modes/train/">Ultralytics training documentation</a>, read on 7 December 2026. I have not timed these options against each other, so you will find no speed claims here.</p>
+</script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#how-ultralytics-picks-a-device">How Ultralytics picks a device</a></li><li><a href="#apple-silicon-mac">Apple Silicon Mac</a></li><li><a href="#amd-gpu">AMD GPU</a></li><li><a href="#intel">Intel</a></li><li><a href="#kaggle-notebooks">Kaggle notebooks</a></li><li><a href="#google-colab">Google Colab</a></li><li><a href="#cpu-only">CPU only</a></li><li><a href="#free-options-compared">Free options compared</a></li><li><a href="#if-a-run-stops-halfway">If a run stops halfway</a></li><li><a href="#which-one-to-pick">Which one to pick</a></li></ul></details></nav><p>You can train a YOLO model without an NVIDIA card. The options are an Apple Silicon Mac, a supported AMD GPU on Linux, a free cloud notebook, or your CPU for very small jobs. Which one makes sense depends on how much data you have and how long you can wait.</p>
+<p>The commands below follow the <a href="https://docs.ultralytics.com/modes/train/">Ultralytics training documentation</a> and the Ultralytics integration guides linked in each section. I have not timed these options against each other, so you will find no speed claims here.</p>
 <figure><img alt="Decision diagram: Apple Silicon Mac uses device=mps, an AMD card on Linux uses ROCm with device=0, no suitable GPU means a Kaggle or Colab notebook, and a dataset check can run on the CPU." src="/images/train-yolo-without-nvidia-options.png" width="1800" height="976" loading="lazy"><figcaption>Four routes, depending on what you have.</figcaption></figure>
+<h2 id="how-ultralytics-picks-a-device">How Ultralytics picks a device</h2>
+<p>Per the training docs, if you pass no <code>device</code>, training uses the first available CUDA GPU and falls back to the CPU. The accepted values include CUDA IDs (<code>0</code> or <code>[0, 1]</code>), <code>'cpu'</code>, <code>'mps'</code> for Apple Silicon, and <code>'xpu:0'</code> for Intel. So on a Mac or an AMD card you have to say what you want. Two settings also matter on small machines: <code>batch</code> defaults to 16 and <code>workers</code> defaults to 8. If your data loader gives trouble, <code>workers=0</code> loads data in the main process.</p>
 <h2 id="apple-silicon-mac">Apple Silicon Mac</h2>
 <p>Pass <code>mps</code> as the device:</p>
 <pre><code class="language-bash">yolo detect train data=data.yaml model=yolo26n.pt epochs=100 imgsz=640 device=mps
@@ -170,31 +172,100 @@ S.cancel();box.hidden=false})();
 model = YOLO(&quot;yolo26n.pt&quot;)
 model.train(data=&quot;data.yaml&quot;, epochs=100, imgsz=640, device=&quot;mps&quot;)
 </code></pre>
-<p>If you leave <code>device</code> out, Ultralytics uses an NVIDIA-style GPU when it finds one and the CPU otherwise, so set <code>mps</code> yourself. Start with a short run of a few epochs. If it runs out of memory, lower <code>batch</code>.</p>
+<p>MPS is not selected automatically, so set it yourself. Start with a short run of a few epochs. If it runs out of memory, lower <code>batch</code>.</p>
+<p>Two details from the <a href="https://docs.ultralytics.com/guides/model-training-tips/">training tips guide</a> are worth knowing. On CPU and Apple silicon, AutoBatch does not size the batch for you: it warns and falls back to <code>batch=16</code>, so choose a value yourself. Mixed precision (AMP) is also skipped on CPU and Apple silicon. If you see an "operation not implemented for MPS" error, PyTorch's general advice is the <code>PYTORCH_ENABLE_MPS_FALLBACK=1</code> environment variable, which runs unsupported operations on the CPU. That comes from PyTorch-level guides such as <a href="https://huggingface.co/docs/transformers/main/perf_train_special">Hugging Face's Apple Silicon page</a>, not from Ultralytics, and I did not confirm the Ultralytics docs mention it.</p>
 <h2 id="amd-gpu">AMD GPU</h2>
-<p>AMD cards run through ROCm. The <a href="https://docs.ultralytics.com/integrations/amd/">Ultralytics AMD guide</a> targets 64-bit Linux with the <code>amdgpu</code> driver. Native Windows with DirectML is listed as not supported. Check AMD's compatibility list for your exact card before you spend an evening on it.</p>
-<p>Install the ROCm build of PyTorch as that guide describes, then install Ultralytics. One detail catches people: there is no <code>rocm</code> device. You still write <code>device=0</code>:</p>
+<p>AMD cards run through ROCm. The <a href="https://docs.ultralytics.com/integrations/amd/">Ultralytics AMD guide</a> targets Linux x86_64 with the <code>amdgpu</code> driver installed. It states that native Windows is not supported and that WSL2 has not been validated. DirectML is listed as having no training or prediction backend in the package. Check AMD's compatibility list for your exact card before you spend an evening on it.</p>
+<p>Install the ROCm build of PyTorch from AMD's wheel index as that guide describes, then install Ultralytics. One detail catches people: there is no <code>rocm</code> device. You still write <code>device=0</code>:</p>
 <pre><code class="language-bash">yolo detect train data=data.yaml model=yolo26n.pt epochs=100 imgsz=640 device=0
 </code></pre>
-<p>To check the install, <code>torch.cuda.is_available()</code> should return <code>True</code> and <code>torch.version.hip</code> should not be <code>None</code>. If training gives NaN losses or zero mAP, the guide suggests <code>amp=False</code>.</p>
+<p>To check the install:</p>
+<ul>
+<li><code>torch.cuda.is_available()</code> should return <code>True</code>.</li>
+<li><code>torch.version.hip</code> should not be <code>None</code>, which tells you it is a ROCm build and not a CPU or CUDA build.</li>
+<li>If <code>is_available()</code> returns <code>False</code>, the guide suggests confirming your GPU is in AMD's compatibility matrix and that your user can access <code>/dev/kfd</code> and <code>/dev/dri</code>, usually through the <code>video</code> and <code>render</code> groups.</li>
+</ul>
+<p>If training gives NaN losses or zero mAP, the guide suggests <code>amp=False</code>.</p>
+<h2 id="intel">Intel</h2>
+<p>The training docs list <code>xpu:0</code> as a device, and the <a href="https://docs.ultralytics.com/integrations/openvino/">Ultralytics OpenVINO guide</a> says that for a <code>.pt</code> model <code>device="xpu"</code> selects PyTorch's Intel GPU backend. That page gives no training walkthrough, so I cannot give you a verified recipe or tell you which Intel GPUs work. If you only want fast inference on an Intel CPU, that is a different job: export the model, as in <a href="/posts/cpu-only-inference-openvino-onnx-runtime/">CPU-only inference with OpenVINO and ONNX Runtime</a>.</p>
 <h2 id="kaggle-notebooks">Kaggle notebooks</h2>
-<p>Kaggle gives free notebooks with a GPU. In the notebook settings, turn on Internet and choose a GPU accelerator, then:</p>
+<p>The <a href="https://docs.ultralytics.com/integrations/kaggle/">Ultralytics Kaggle guide</a> lists these limits:</p>
+<ul>
+<li>GPU: two NVIDIA Tesla T4 cards (selected as "GPU T4 x2").</li>
+<li>Weekly quota: 30 GPU hours per week.</li>
+<li>Session length: 12 hours; interactive sessions stop after 20 idle minutes.</li>
+<li>Output: up to 20 GB in <code>/kaggle/working</code>, kept as the output of a Save &amp; Run All version.</li>
+</ul>
+<p>Kaggle sets these and can change them. The weekly limit is shown when you turn the GPU on.</p>
+<p>The steps from the guide: open Settings in the notebook editor, turn on Internet if it is off, then choose Accelerator &gt; GPU T4 x2. Kaggle restarts the session when you change the accelerator, so do this before installing packages. If the Internet option is missing and the GPU is greyed out, verify your phone number in your Kaggle account settings and reload. Then:</p>
 <pre><code class="language-python">!pip install ultralytics
+
+import ultralytics
+ultralytics.checks()   # should name a CUDA device such as a Tesla T4
 
 from ultralytics import YOLO
 model = YOLO(&quot;yolo26n.pt&quot;)
 model.train(data=&quot;/kaggle/input/your-dataset/data.yaml&quot;, epochs=100, imgsz=640)
 </code></pre>
-<p>The <a href="https://docs.ultralytics.com/integrations/kaggle/">Ultralytics Kaggle guide</a> states up to 30 GPU hours a week and 12 hours per session. Those limits belong to Kaggle and can change, so check your account page. Outputs written to the working directory are limited in size, so download <code>best.pt</code> when the run ends.</p>
-<p>Google Colab is the other common choice. I cover its limits and how to avoid losing work in <a href="/posts/train-on-google-colab/">training on Google Colab</a>.</p>
+<p>By default one GPU is used. Download <code>best.pt</code> and <code>last.pt</code> when the run ends, because working files only persist as the output of a saved version.</p>
+<h2 id="google-colab">Google Colab</h2>
+<p>The <a href="https://docs.ultralytics.com/integrations/google-colab/">Ultralytics Colab guide</a> says the free tier gives a T4 GPU when available, with about 15 GB of memory. A100, L4, H100 and G4 need a paid plan. A session lasts at most 12 hours on the free tier and stops earlier when idle, and Colab does not publish all its limits and can change them. Files under <code>/content</code> are deleted with the runtime, so only Google Drive (mounted at <code>/content/drive</code>) and files you download persist.</p>
+<p>To enable the GPU: Runtime, then Change runtime type, choose the T4 GPU and Save. Run <code>%pip install -U ultralytics</code> in its own cell, then check <code>torch.cuda.is_available()</code>. If it prints CPU, go back to the runtime setting.</p>
+<p>To keep results when the runtime ends, mount Drive and write runs there:</p>
+<pre><code class="language-python">from google.colab import drive
+drive.mount(&quot;/content/drive&quot;)
+
+from ultralytics import YOLO
+model = YOLO(&quot;yolo26n.pt&quot;)
+model.train(data=&quot;data.yaml&quot;, epochs=100, imgsz=640,
+            project=&quot;/content/drive/MyDrive/yolo_runs&quot;, name=&quot;exp1&quot;)
+</code></pre>
+<p>More on limits and avoiding lost work in <a href="/posts/train-on-google-colab/">training on Google Colab</a>.</p>
 <h2 id="cpu-only">CPU only</h2>
 <pre><code class="language-bash">yolo detect train data=data.yaml model=yolo26n.pt epochs=5 imgsz=640 device=cpu
 </code></pre>
 <p>Use this to check that your dataset loads and the labels are right. A full run on a few thousand images will usually take far too long to be practical. Time one epoch and multiply before you commit.</p>
+<h2 id="free-options-compared">Free options compared</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Device value</th>
+<th>Limits stated in the docs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple Silicon Mac</td>
+<td><code>mps</code></td>
+<td>AutoBatch not used (falls back to 16); no AMP</td>
+</tr>
+<tr>
+<td>AMD on Linux</td>
+<td><code>0</code></td>
+<td>Linux x86_64 only; no Windows, no DirectML</td>
+</tr>
+<tr>
+<td>Kaggle</td>
+<td>default</td>
+<td>30 GPU h/week, 12 h session, 20 GB output</td>
+</tr>
+<tr>
+<td>Colab free</td>
+<td>default</td>
+<td>T4, 12 h max, stops sooner when idle; <code>/content</code> is wiped</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td><code>cpu</code></td>
+<td>No speed limit stated, but slow in practice</td>
+</tr>
+</tbody>
+</table>
 <h2 id="if-a-run-stops-halfway">If a run stops halfway</h2>
 <pre><code class="language-bash">yolo train resume model=runs/detect/train/weights/last.pt
 </code></pre>
-<p>A checkpoint is written at the end of each epoch, so at least one epoch must have finished. On free notebooks, save <code>last.pt</code> somewhere that survives the session.</p>
+<p>The docs describe <code>resume</code> as continuing from <code>last.pt</code>, restoring weights, optimizer state and epoch count. A checkpoint is written at the end of each epoch, so at least one epoch must have finished. A run that stopped through early stopping counts as finished, so to keep training start a new run from <code>best.pt</code>. On free notebooks, save <code>last.pt</code> somewhere that survives the session.</p>
 <h2 id="which-one-to-pick">Which one to pick</h2>
 <table>
 <thead>
@@ -222,7 +293,8 @@ model.train(data=&quot;/kaggle/input/your-dataset/data.yaml&quot;, epochs=100, i
 </tr>
 </tbody>
 </table>
-<p>Before any of these, check the data itself. A badly split or badly labelled dataset wastes free hours and paid ones alike. See <a href="/posts/yolo-dataset-format-explained/">the YOLO dataset format</a> and <a href="/posts/train-val-test-split-video-frames/">splitting video frames without leakage</a>.</p><aside class="author"><div class="av" aria-hidden="true">MM</div><div><b>About the author</b><p><a href="https://mhmasum.dev">Maidul Hasan Masum</a> is an AI engineer who builds and runs computer vision on live camera feeds. He writes this blog from that work. Read more <a href="/about/">about him</a> and how articles are written in the <a href="/editorial-policy/">editorial policy</a>, or see his <a href="https://mhmasum.dev">portfolio</a>.</p></div></aside><nav class="prevnext" aria-label="More articles"><a href="/posts/sharing-one-accelerator-across-streams/"><small>Previous</small>Sharing One Accelerator Across Many Streams</a><a class="nx" href="/posts/ultralytics-max-det-1000-retina-masks-default-change/"><small>Next</small>Ultralytics 8.4.228: New max_det and retina_masks Defaults</a></nav><section class="comments"><h2>Comments</h2><p class="hint">Sign in with GitHub to leave a comment or a question.</p><script src="https://giscus.app/client.js" data-repo="mh-masum6875/vision-field-notes" data-repo-id="R_kgDOVWFgTQ" data-category="Announcements" data-category-id="DIC_kwDOVWFgTc4DLvHo" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script></section></article><div class="related"><h2 class="sec">Related articles</h2><div class="grid"><a class="card" href="/posts/yolo-dataset-format-explained/"><div class="cat">Datasets and Training</div><h3>YOLO Dataset Format: Labels, data.yaml and Common Mistakes</h3><p>The YOLO dataset format in full: label files, normalised boxes, folder layout and data.yaml, plus the mistakes that quietly ruin training and a script to catch them.</p><div class="meta">6 min read</div></a><a class="card" href="/posts/reading-yolo-training-curves/"><div class="cat">Datasets and Training</div><h3>Reading YOLO Training Curves: When to Stop and What to Change</h3><p>What YOLO loss and metric curves tell you, the shapes of overfitting and under-training, and the quirks in the curves that are not problems.</p><div class="meta">6 min read</div></a><a class="card" href="/posts/train-yolo-on-a-custom-dataset/"><div class="cat">Datasets and Training</div><h3>Train YOLO on a Custom Dataset: A Step-by-Step Guide</h3><p>Train YOLO on a custom dataset with Ultralytics: folder layout, data.yaml, the training command, reading results and the first improvements to try.</p><div class="meta">7 min read</div></a></div></div></main>
+<p>Before any of these, check the data itself. A badly split or badly labelled dataset wastes free hours and paid ones alike. See <a href="/posts/yolo-dataset-format-explained/">the YOLO dataset format</a> and <a href="/posts/train-val-test-split-video-frames/">splitting video frames without leakage</a>. If you are choosing a model for a small machine, <a href="/posts/choosing-yolo-model-size/">choosing a YOLO model size</a> helps, and <a href="/posts/train-yolo-on-a-custom-dataset/">train YOLO on a custom dataset</a> walks through a full run.</p>
+<p><em>Last checked: 23 December 2026.</em></p><aside class="author"><div class="av" aria-hidden="true">MM</div><div><b>About the author</b><p><a href="https://mhmasum.dev">Maidul Hasan Masum</a> is an AI engineer who builds and runs computer vision on live camera feeds. He writes this blog from that work. Read more <a href="/about/">about him</a> and how articles are written in the <a href="/editorial-policy/">editorial policy</a>, or see his <a href="https://mhmasum.dev">portfolio</a>.</p></div></aside><nav class="prevnext" aria-label="More articles"><a href="/posts/sharing-one-accelerator-across-streams/"><small>Previous</small>Sharing One Accelerator Across Many Streams</a><a class="nx" href="/posts/ultralytics-max-det-1000-retina-masks-default-change/"><small>Next</small>Ultralytics 8.4.228: New max_det and retina_masks Defaults</a></nav><section class="comments"><h2>Comments</h2><p class="hint">Sign in with GitHub to leave a comment or a question.</p><script src="https://giscus.app/client.js" data-repo="mh-masum6875/vision-field-notes" data-repo-id="R_kgDOVWFgTQ" data-category="Announcements" data-category-id="DIC_kwDOVWFgTc4DLvHo" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script></section></article><div class="related"><h2 class="sec">Related articles</h2><div class="grid"><a class="card" href="/posts/yolo-dataset-format-explained/"><div class="cat">Datasets and Training</div><h3>YOLO Dataset Format: Labels, data.yaml and Common Mistakes</h3><p>The YOLO dataset format in full: label files, normalised boxes, folder layout and data.yaml, plus the mistakes that quietly ruin training and a script to catch them.</p><div class="meta">6 min read</div></a><a class="card" href="/posts/reading-yolo-training-curves/"><div class="cat">Datasets and Training</div><h3>Reading YOLO Training Curves: When to Stop and What to Change</h3><p>What YOLO loss and metric curves tell you, the shapes of overfitting and under-training, and the quirks in the curves that are not problems.</p><div class="meta">6 min read</div></a><a class="card" href="/posts/train-yolo-on-a-custom-dataset/"><div class="cat">Datasets and Training</div><h3>Train YOLO on a Custom Dataset: A Step-by-Step Guide</h3><p>Train YOLO on a custom dataset with Ultralytics: folder layout, data.yaml, the training command, reading results and the first improvements to try.</p><div class="meta">7 min read</div></a></div></div></main>
 <footer class="site"><div class="wrap">
 <div><div>© 2026 Maidul Hasan Masum</div><nav class="footgrid" aria-label="Site information"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/editorial-policy/">Editorial policy</a><a href="/privacy/">Privacy policy</a><a href="/disclaimer/">Disclaimer</a><a href="/disclosure/">Affiliate disclosure</a><a href="/feed.xml">Feed</a></nav></div>
 <div><a href="https://mhmasum.dev">Portfolio</a> · <a href="https://github.com/mh-masum6875">GitHub</a> · <a href="https://easiesttech.tech">Easiest Tech</a> · <a href="https://www.youtube.com/@easiesttech6875" rel="me">YouTube</a> · <a href="https://www.instagram.com/easiesttech/" rel="me">Instagram</a> · <a href="https://www.tiktok.com/@easiesttech" rel="me">TikTok</a> · <a href="https://www.facebook.com/easiesttech/" rel="me">Facebook</a></div>

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Running Analytics on Fisheye and 360 Cameras | Vision Field Notes</title>
+<meta name="description" content="Detectors trained on rectilinear images do badly on fisheye footage. Dewarping, training on warped frames, and when each one is the right call.">
+<link rel="canonical" href="https://blog.mhmasum.dev/posts/fisheye-and-360-camera-analytics/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Running Analytics on Fisheye and 360 Cameras | Vision Field Notes"><meta property="og:description" content="Detectors trained on rectilinear images do badly on fisheye footage. Dewarping, training on warped frames, and when each one is the right call.">
+<meta property="og:url" content="https://blog.mhmasum.dev/posts/fisheye-and-360-camera-analytics/"><meta property="og:site_name" content="Vision Field Notes"><meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-23"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Video Analytics"><meta property="article:tag" content="fisheye"><meta property="article:tag" content="cameras"><meta property="article:tag" content="dewarping"><meta property="article:tag" content="detection"><meta property="article:tag" content="deployment">
+<link rel="alternate" type="application/atom+xml" title="Vision Field Notes" href="https://blog.mhmasum.dev/feed.xml">
+
+<meta property="og:image" content="https://blog.mhmasum.dev/images/fisheye-and-360-camera-analytics-radial-distortion.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6b5c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='white'/%3E%3C/svg%3E">
+<meta name="google-adsense-account" content="ca-pub-8216694597567079">
+<meta name="google-site-verification" content="B1rDBY5iKrbjTB8G4hetNb5K8bocBC1Rum9hT_1gCEc">
+<meta name="msvalidate.01" content="BA0AE5B7490FE459B84FB28AE503E3D1">
+<script>try{var t=localStorage.getItem("vfn-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+:root{--bg:#fbfbf9;--fg:#1c1f23;--mut:#5b6470;--line:#e3e4df;--card:#fff;--acc:#0b6b5c;--acc2:#e8f3f0;--code:#f1f2ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101315;--fg:#e6e8e6;--mut:#9aa3aa;--line:#262b2f;--card:#171b1e;--acc:#5fd0b9;--acc2:#16282a;--code:#1b2023}}
+:root[data-theme=dark]{--bg:#101315;--fg:#e6e8e6;--mut:#9aa3aa;--line:#262b2f;--card:#171b1e;--acc:#5fd0b9;--acc2:#16282a;--code:#1b2023}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+header.site .wrap{display:flex;align-items:center;gap:20px;min-height:58px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;color:var(--fg);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--acc)}
+nav.main{display:flex;gap:16px;flex:1;flex-wrap:wrap}
+nav.main a{color:var(--mut);text-decoration:none;font-size:15px}nav.main a:hover{color:var(--fg)}
+.search{position:relative}
+.search input{font:inherit;font-size:15px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);width:210px;max-width:100%}
+#results{position:absolute;right:0;top:42px;width:min(420px,92vw);background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.12);display:none;max-height:60vh;overflow:auto}
+#results a{display:block;padding:10px 14px;text-decoration:none;color:var(--fg);border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+#results a small{display:block;color:var(--mut)}#results a:last-child{border:0}#results a:hover{background:var(--acc2)}
+.hero{padding:56px 0 30px}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0 0 14px;letter-spacing:-.025em}
+.hero p{font-size:19px;color:var(--mut);max-width:640px;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 8px}
+.chips a{font-size:14px;padding:6px 13px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--fg);background:var(--card)}
+.chips a:hover{border-color:var(--acc);color:var(--acc)}
+h2.sec{font-size:22px;margin:42px 0 16px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;text-decoration:none;color:var(--fg);transition:border-color .15s}
+.card:hover{border-color:var(--acc)}
+.card .cat{font-size:12.5px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+.card h3{font-size:18px;line-height:1.3;margin:8px 0 8px}
+.card p{font-size:15px;color:var(--mut);margin:0 0 10px;line-height:1.55}
+.card .meta{font-size:13px;color:var(--mut)}
+article{max-width:720px;margin:0 auto;padding:40px 20px 30px}
+article h1{font-size:clamp(28px,4.4vw,40px);line-height:1.15;margin:8px 0 14px;letter-spacing:-.025em}
+.byline{color:var(--mut);font-size:14.5px;margin-bottom:26px}
+.crumb{font-size:14px;color:var(--mut)}.crumb a{color:var(--mut)}
+article h2{font-size:25px;margin:2.1em 0 .5em;line-height:1.25;letter-spacing:-.015em}
+article h3{font-size:20px;margin:1.7em 0 .4em}
+article p,article li{margin:0 0 1em}article ul,article ol{padding-left:1.3em}
+article img{max-width:100%}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:14.5px;line-height:1.55}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--code);padding:.1em .35em;border-radius:5px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:1.2em 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}th{background:var(--acc2)}
+blockquote{margin:1.2em 0;padding:.2em 1.1em;border-left:3px solid var(--acc);color:var(--mut)}
+.toc{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 18px;margin:0 0 28px;font-size:15px}
+.toc b{display:block;margin-bottom:4px}.toc ul{margin:0;padding-left:1.1em}.toc li{margin:2px 0}
+.note{background:var(--acc2);border-radius:10px;padding:11px 15px;font-size:14.5px;margin:0 0 26px;color:var(--fg)}
+.ad{margin:30px 0;min-height:90px;text-align:center}
+.related{max-width:1040px;margin:10px auto 0;padding:0 20px}
+footer.site{margin-top:70px;border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);font-size:14.5px}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer.site a{color:var(--mut)}
+.cookie{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.15);display:none;z-index:9}
+.cookie button{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;margin-right:8px}
+.cookie button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.listen{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-10px 0 26px}.listen[hidden],.listen [hidden]{display:none}.listen button{font:inherit;font-size:14.5px;padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}.listen button:hover{border-color:var(--acc)}.listen button.p{background:var(--acc);border-color:var(--acc);color:var(--bg)}.listen-note{color:var(--mut);font-size:13.5px}
+.comments{margin:40px 0 0}.comments h2{margin:0 0 4px}.comments .hint{color:var(--mut);font-size:14.5px;margin:0 0 14px}
+.author{margin:40px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15.5px}
+.author p{margin:6px 0 0}
+figure{margin:1.8em 0}figure img,figure video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.5}
+form.contact{display:grid;gap:14px;max-width:560px;margin:10px 0 26px}
+form.contact label{display:grid;gap:5px;font-size:15px;font-weight:600}
+form.contact input,form.contact select,form.contact textarea{font:inherit;font-weight:400;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+form.contact button{justify-self:start;font:inherit;font-weight:600;padding:9px 20px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+form.contact button:disabled{opacity:.6}.form-status{margin:0;font-size:15px}.hp{display:none}
+.pager{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}
+@media (max-width:700px){body{font-size:16.5px}header.site{position:static}header.site .wrap{gap:8px 14px;padding-top:10px;padding-bottom:10px}
+.search{order:2;flex:1;min-width:140px}.search input{width:100%}nav.main{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px;padding-bottom:2px;scrollbar-width:none}
+nav.main a{white-space:nowrap}}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:20}.skip:focus{left:8px}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+h2[id],h3[id]{scroll-margin-top:76px}
+.tools{display:flex;gap:8px;align-items:center}
+.iconbtn{font:inherit;font-size:14px;line-height:1;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}
+.iconbtn:hover{border-color:var(--acc)}.menubtn{display:none}
+.hero .lead{font-size:20px;color:var(--fg);max-width:680px;margin:0 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--fg)}
+.tile:hover{border-color:var(--acc)}.tile b{display:block;font-size:17px}.tile span{color:var(--mut);font-size:14px}
+.featured{display:block;background:var(--acc2);border:1px solid var(--line);border-radius:14px;padding:24px 26px;text-decoration:none;color:var(--fg)}
+.featured:hover{border-color:var(--acc)}.featured h3{font-size:26px;line-height:1.2;margin:8px 0;letter-spacing:-.015em}.featured p{margin:0 0 8px;color:var(--mut)}
+.path{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.path li{counter-increment:p;margin:0}.path a{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--fg);line-height:1.4;height:100%}
+.path a:hover{border-color:var(--acc)}.path a:before{content:counter(p);flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--bg);font-weight:700;font-size:14px;display:grid;place-items:center}
+.byline a{color:var(--mut)}
+.toc summary{cursor:pointer;font-weight:700}.toc details[open] summary{margin-bottom:6px}.featured .cat{font-size:12.5px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}.featured .meta{font-size:13px;color:var(--mut)}
+.author{display:flex;gap:16px;align-items:flex-start}.author .av{flex:none;width:48px;height:48px;border-radius:50%;background:var(--acc);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:18px}
+.author p{margin:4px 0 0}
+.prevnext{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 0}
+.prevnext a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--fg);background:var(--card);font-size:15px;line-height:1.4}
+.prevnext a:hover{border-color:var(--acc)}.prevnext small{display:block;color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}.prevnext .nx{text-align:right;grid-column:2}
+.footgrid{display:flex;flex-wrap:wrap;gap:6px 18px}
+@media (max-width:700px){.menubtn{display:inline-block}nav.main{display:none!important}nav.main.open{display:flex!important;flex-direction:column;flex-basis:100%;gap:0;order:5;overflow:visible}
+nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px}.tools{margin-left:auto}.search{order:4}.prevnext{grid-template-columns:1fr}.prevnext .nx{grid-column:1;text-align:left}
+.featured{padding:18px}.featured h3{font-size:22px}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Running Analytics on Fisheye and 360 Cameras", "description": "Detectors trained on rectilinear images do badly on fisheye footage. Dewarping, training on warped frames, and when each one is the right call.", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1295, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/fisheye-and-360-camera-analytics/", "image": "https://blog.mhmasum.dev/images/fisheye-and-360-camera-analytics-radial-distortion.png", "articleSection": "Video Analytics", "keywords": "fisheye, cameras, dewarping, detection, deployment"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Video Analytics", "item": "https://blog.mhmasum.dev/category/video-analytics/"}, {"@type": "ListItem", "position": 3, "name": "Running Analytics on Fisheye and 360 Cameras"}]}]</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">Vision <span>Field Notes</span></a>
+<nav class="main" id="mainnav" aria-label="Main"><a href="/category/yolo-and-detection-basics/">YOLO Basics</a><a href="/category/datasets-and-training/">Training</a><a href="/category/edge-hardware-and-deployment/">Edge</a><a href="/category/video-analytics/">Video</a><a href="/category/tools-and-workflow/">Tools</a><a href="/category/ai-tools/">AI Tools</a><a href="/category/career-and-freelancing/">Career</a><a href="/start-here/">Start here</a><a href="/about/">About</a></nav>
+<div class="tools"><button class="iconbtn menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button><button class="iconbtn" id="themebtn" type="button" aria-label="Switch between light and dark mode">Theme</button></div>
+<div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
+</div></header>
+<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/video-analytics/">Video Analytics</a> / <span aria-current="page">Running Analytics on Fisheye and 360 Cameras</span></nav><h1>Running Analytics on Fisheye and 360 Cameras</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-12-23">Published 2026-12-23</time> · 6 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
+<script>
+(function(){var S=window.speechSynthesis,box=document.getElementById('listen');
+if(!box||!S||!window.SpeechSynthesisUtterance)return;
+var play=document.getElementById('listen-play'),stop=document.getElementById('listen-stop'),note=document.getElementById('listen-note');
+var parts=[],i=0,state='idle',SKIP='.toc,.author,.comments,.note,.ad,.crumb,.byline,.listen,.related,pre,table,script';
+function collect(){var a=box.closest('article'),out=[],h=a.querySelector('h1');
+if(h)out.push(h.textContent.trim()+'.');
+a.querySelectorAll('h2,h3,p,li,figcaption').forEach(function(el){
+if(el.closest(SKIP))return;
+if(el.tagName==='P'&&el.closest('li'))return;
+if(el.tagName==='LI'&&el.parentElement.closest('li'))return;
+var c=el.cloneNode(true);c.querySelectorAll('pre,table,script').forEach(function(x){x.remove()});
+var t=c.textContent.replace(/\s+/g,' ').trim();if(!t)return;
+if(/^H[23]$/.test(el.tagName)){out.push(t+'.');return}
+t.replace(/([.!?]["')\]]*)\s+(?=[A-Z0-9"'(])/g,'$1|~|').split('|~|').forEach(function(x){x=x.trim();if(x)out.push(x)})});
+return out}
+function label(){play.innerHTML=state==='playing'?'&#10073;&#10073; Pause':state==='paused'?'&#9654; Resume':'&#9654; Listen to this article';
+stop.hidden=state==='idle';
+note.textContent=state==='idle'?'':"Read by your device's voice. Code and tables are skipped."}
+function reset(){state='idle';i=0;label()}
+function speak(){if(state!=='playing')return;if(i>=parts.length){reset();return}
+var u=new SpeechSynthesisUtterance(parts[i]);u.lang=document.documentElement.lang||'en';
+u.onend=function(){if(state!=='playing')return;i++;speak()};
+u.onerror=function(e){if(state!=='playing'||e.error==='interrupted'||e.error==='canceled')return;reset()};
+S.speak(u)}
+play.addEventListener('click',function(){
+if(state==='idle'){S.cancel();parts=collect();i=0;state='playing';label();speak()}
+else if(state==='playing'){state='paused';S.cancel();label()}
+else{state='playing';label();speak()}});
+stop.addEventListener('click',function(){state='idle';S.cancel();reset()});
+window.addEventListener('pagehide',function(){S.cancel()});
+S.cancel();box.hidden=false})();
+</script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#dewarp-first-then-detect">Dewarp first, then detect</a></li><li><a href="#train-on-the-warped-frames">Train on the warped frames</a></li><li><a href="#detect-on-the-warped-frame-reason-in-world-coordinates">Detect on the warped frame, reason in world coordinates</a></li><li><a href="#choosing-between-them">Choosing between them</a></li><li><a href="#things-that-catch-people-out">Things that catch people out</a></li><li><a href="#where-to-start">Where to start</a></li></ul></details></nav><p>A single fisheye camera on a ceiling can cover a room that would otherwise take four. That is why they keep turning up in retail, warehouses and offices. Then you point a detector at one and the results fall apart: people near the edge are bent sideways, boxes are enormous and wrong, and the counting logic you spent a week on returns nonsense.</p>
+<p>The problem is not the detector. It is that almost every public detection model was trained on rectilinear images, where straight lines in the world stay straight in the picture. A fisheye lens breaks that assumption on purpose, in exchange for a much wider field of view.</p>
+<figure><img alt="Two circular schematics of a ceiling fisheye view. On the left, three people are drawn: one directly under the camera appears as a round blob, and two further out are stretched along the radius, lying sideways relative to the frame. Each has an axis-aligned box drawn around it, labelled with how much of the box the person fills: 79% at the centre, 71% halfway out, and 51% at the rim. On the right, the same circle is divided into three arcs labelled with the three approaches: dewarp into virtual views, train on the warped frames, and detect warped then reason in world coordinates." src="/images/fisheye-and-360-camera-analytics-radial-distortion.png" width="2513" height="1317" loading="lazy"><figcaption>Schematic, not a real frame. The percentage is the person's area as a share of the axis-aligned box drawn around them.</figcaption></figure>
+<p>The left panel is the mechanical reason this hurts. Under the camera you see the top of a head and a tight box fits it. At the rim the same person lies diagonally across the frame, and the axis-aligned box the detector has to emit is <strong>about half floor</strong>.</p>
+<p>That matters beyond looking untidy. IoU against a ground-truth box is computed on those same loose boxes, so training signal and evaluation both degrade towards the rim. Non-maximum suppression also works on them, so two people standing near each other at the edge have boxes that overlap heavily even when the people do not, and one of them gets suppressed.</p>
+<p>There are three practical ways to deal with it. They suit different situations and it is worth knowing which one you are choosing.</p>
+<h2 id="dewarp-first-then-detect">Dewarp first, then detect</h2>
+<p>The obvious approach: convert the fisheye image into one or more flat views, then run a normal detector on those.</p>
+<p>For a ceiling-mounted camera the usual output is either a single panoramic strip or four "virtual cameras" pointing north, south, east and west. OpenCV's <code>fisheye</code> module will do the remapping once you have calibration parameters, and most camera vendors expose dewarped streams directly over RTSP.</p>
+<p>What makes this attractive is that everything downstream stays normal. Your detector, your tracker, your zone logic, your annotation tooling — all of it works on ordinary images.</p>
+<p>The costs are real though. Dewarping is a per-frame remap, which is cheap on a GPU and not free on a CPU. Running four virtual views means four detector passes instead of one, so your compute goes up roughly fourfold. And the stitching seams between views are a genuine source of tracking failures: a person walking from the north view into the east view is, as far as your tracker is concerned, one track ending and another starting.</p>
+<p>If you go this way, overlap the virtual views deliberately and handle the handover explicitly rather than hoping the tracker copes.</p>
+<h2 id="train-on-the-warped-frames">Train on the warped frames</h2>
+<p>The second option is to leave the image alone and teach the model what a fisheye person looks like.</p>
+<p>This works better than people expect. A detector is perfectly capable of learning that a person at the frame edge is a curved, radially-oriented blob, as long as you show it enough of them. What it cannot do is generalise there from rectilinear training data.</p>
+<p>The catch is annotation. You need your own labelled fisheye data, from cameras mounted the way yours are mounted. A ceiling fisheye at three metres and a wall fisheye at two metres produce different distortion, and a model trained on one will not transfer cleanly to the other.</p>
+<p>Axis-aligned boxes are also a poor fit for radially-oriented objects. A person standing at the edge of a ceiling fisheye occupies a box containing mostly floor. If your downstream logic cares about box area or overlap, that matters. Rotated boxes or segmentation masks fit the geometry much better, at the cost of a more expensive model and more expensive labelling.</p>
+<h2 id="detect-on-the-warped-frame-reason-in-world-coordinates">Detect on the warped frame, reason in world coordinates</h2>
+<p>The third approach is a hybrid, and for counting and zone work it is often the best of the three.</p>
+<p>Detect on the raw fisheye frame with a model trained for it, then project each detection's ground contact point through the calibration into floor coordinates. Do all your zone logic, distance measurement and tracking in that floor plane rather than in image space.</p>
+<p>This is more work up front: you need the camera intrinsics and the mounting height, and you need to be honest about the fact that the ground-point assumption fails for anything not standing on the floor. But once it works, your zones are drawn on a floor plan rather than a distorted image, distances are in metres, and a person walking across the room moves in a straight line in your coordinate system instead of an arc.</p>
+<p>For dwell time, occupancy and line crossing, reasoning on the floor plane removes a whole class of bugs that come from treating image pixels as if they were evenly spaced in the world.</p>
+<h2 id="choosing-between-them">Choosing between them</h2>
+<p>Dewarping is the right call when you are integrating with something that expects normal images, when you have GPU headroom, and when you do not have labelled fisheye data. It gets you working quickly.</p>
+<p>Training on warped frames is right when compute is tight, when you own the annotation pipeline, and when the camera geometry is consistent across the deployment.</p>
+<p>The floor-plane hybrid is right when the analytics are spatial — occupancy, zones, distances — and when you can get calibration. It is the most work and the most robust.</p>
+<h2 id="things-that-catch-people-out">Things that catch people out</h2>
+<p><strong>Vendor dewarping is not free and not always good.</strong> Some cameras do the remap on-board and hand you a clean panorama. Check what it costs in latency and whether the seam position is configurable, because a seam through the middle of a doorway will ruin counting.</p>
+<p><strong>Calibration drifts.</strong> A camera that gets knocked, or a mount that sags, invalidates your floor-plane projection silently. The detections still look fine; the metres are just wrong. Worth a periodic check against a known reference point.</p>
+<p><strong>The centre is not the same as the edge.</strong> Resolution per square metre of floor is far higher directly under a ceiling fisheye than at the periphery. A detector that works well in the middle of the frame may miss small objects at the edge simply because they occupy fewer pixels. Measure recall by radial zone, not just overall, or you will ship something that quietly fails around the walls.</p>
+<p><strong>Test with the mount you will ship.</strong> Distortion depends on the lens and the height. Footage from a tripod at eye level tells you very little about what a ceiling mount will do.</p>
+<h2 id="where-to-start">Where to start</h2>
+<p>If you are evaluating whether a fisheye deployment is viable at all, dewarp into four views and run your existing detector. It will be slower than the final system and good enough to answer the question.</p>
+<p>If the answer is yes and the project is going ahead, the floor-plane approach is usually where it ends up, because the analytics people actually want are spatial.</p><aside class="author"><div class="av" aria-hidden="true">MM</div><div><b>About the author</b><p><a href="https://mhmasum.dev">Maidul Hasan Masum</a> is an AI engineer who builds and runs computer vision on live camera feeds. He writes this blog from that work. Read more <a href="/about/">about him</a> and how articles are written in the <a href="/editorial-policy/">editorial policy</a>, or see his <a href="https://mhmasum.dev">portfolio</a>.</p></div></aside><nav class="prevnext" aria-label="More articles"><a href="/posts/detecting-model-drift-in-production/"><small>Previous</small>Detecting Model Drift in Production Without Labels</a></nav><section class="comments"><h2>Comments</h2><p class="hint">Sign in with GitHub to leave a comment or a question.</p><script src="https://giscus.app/client.js" data-repo="mh-masum6875/vision-field-notes" data-repo-id="R_kgDOVWFgTQ" data-category="Announcements" data-category-id="DIC_kwDOVWFgTc4DLvHo" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script></section></article><div class="related"><h2 class="sec">Related articles</h2><div class="grid"><a class="card" href="/posts/detecting-model-drift-in-production/"><div class="cat">Video Analytics</div><h3>Detecting Model Drift in Production Without Labels</h3><p>Your detector was fine in March and quietly worse by September. How to notice drift when nobody is labelling production footage.</p><div class="meta">5 min read</div></a><a class="card" href="/posts/main-stream-or-substream-for-analytics/"><div class="cat">Video Analytics</div><h3>Main Stream or Substream for Video Analytics?</h3><p>IP cameras offer a full-quality main stream and a lighter substream. Which to analyse depends on object size, model input and decode budget.</p><div class="meta">5 min read</div></a><a class="card" href="/posts/day-night-switching-ir-cut-filter/"><div class="cat">Video Analytics</div><h3>IR-Cut Filter Day/Night Switching: Why Detections Change</h3><p>When a camera switches to infrared night mode, the image changes completely. What that does to the model, why cameras flap at dusk, and what to do.</p><div class="meta">6 min read</div></a></div></div></main>
+<footer class="site"><div class="wrap">
+<div><div>© 2026 Maidul Hasan Masum</div><nav class="footgrid" aria-label="Site information"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/editorial-policy/">Editorial policy</a><a href="/privacy/">Privacy policy</a><a href="/disclaimer/">Disclaimer</a><a href="/disclosure/">Affiliate disclosure</a><a href="/feed.xml">Feed</a></nav></div>
+<div><a href="https://mhmasum.dev">Portfolio</a> · <a href="https://github.com/mh-masum6875">GitHub</a> · <a href="https://easiesttech.tech">Easiest Tech</a> · <a href="https://www.youtube.com/@easiesttech6875" rel="me">YouTube</a> · <a href="https://www.instagram.com/easiesttech/" rel="me">Instagram</a> · <a href="https://www.tiktok.com/@easiesttech" rel="me">TikTok</a> · <a href="https://www.facebook.com/easiesttech/" rel="me">Facebook</a></div>
+</div></footer>
+
+<script>window.BP="";
+(function(){var i=document.getElementById('q'),r=document.getElementById('results'),d=null;
+function load(){if(d)return Promise.resolve(d);return fetch(window.BP+'/search.json').then(function(x){return x.json()}).then(function(j){d=j;return j})}
+i.addEventListener('focus',load);
+i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();if(q.length<2){r.style.display='none';return}
+load().then(function(a){var t=q.split(/\s+/);var m=a.map(function(p){var h=(p.t+' '+p.d+' '+p.g).toLowerCase(),s=0;t.forEach(function(w){if(p.t.toLowerCase().indexOf(w)>-1)s+=3;if(h.indexOf(w)>-1)s+=1;else s-=10});return[s,p]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]}).slice(0,8);
+r.innerHTML=m.length?m.map(function(x){return'<a href="'+window.BP+'/posts/'+x[1].s+'/">'+x[1].t+'<small>'+x[1].c+'</small></a>'}).join(''):'<a>No matches</a>';r.style.display='block'})});
+document.addEventListener('click',function(e){if(!e.target.closest('.search'))r.style.display='none'})})();
+
+(function(){var m=document.getElementById('menubtn'),n=document.getElementById('mainnav'),t=document.getElementById('themebtn');
+m.addEventListener('click',function(){var o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)});
+t.addEventListener('click',function(){var d=document.documentElement,c=d.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),x=c==='dark'?'light':'dark';d.setAttribute('data-theme',x);try{localStorage.setItem('vfn-theme',x)}catch(e){}})})();</script>
+
+<script data-goatcounter="https://mhmasum6875.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+</body></html>

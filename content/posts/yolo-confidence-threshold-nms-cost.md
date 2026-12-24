@@ -12,7 +12,7 @@ That does not mean the threshold is free in every situation, and I will say wher
 
 ## What I measured
 
-- **Machine:** AMD Ryzen 5 4600H laptop, 6 cores and 12 threads, Windows 11, no GPU. I used the laptop for other things during the run, so absolute times drift between experiments. The same YOLO11s forward pass measured about 122 ms in one experiment and about 147 to 155 ms in others. Trust ratios and shapes more than single numbers.
+- **Machine:** AMD Ryzen 5 4600H laptop, 6 cores and 12 threads, Windows 11, CPU only (the laptop's RTX 3050 was not used). I used the laptop for other things during the run, so absolute times drift between experiments. The same YOLO11s forward pass measured about 122 ms in one experiment and about 147 to 155 ms in others. Trust ratios and shapes more than single numbers.
 - **Software:** Ultralytics 8.4.214, PyTorch 2.14.1 (CPU), OpenCV 5.0.0. This test uses PyTorch through Ultralytics, not ONNX Runtime.
 - **Model:** YOLO11s, stock weights, `imgsz=640`, `device="cpu"`.
 - **Image:** the single picture bus.jpg, predicted again and again.

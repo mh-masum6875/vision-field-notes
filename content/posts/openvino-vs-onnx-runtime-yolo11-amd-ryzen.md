@@ -10,7 +10,7 @@ OpenVINO is an Intel project, so the obvious question for anyone with an AMD lap
 
 ## What I measured
 
-- **Machine:** AMD Ryzen 5 4600H, 6 cores and 12 threads, Windows 11, no GPU.
+- **Machine:** AMD Ryzen 5 4600H, 6 cores and 12 threads, Windows 11, CPU only (the laptop's RTX 3050 was not used).
 - **Software:** OpenVINO 2026.5.1 and ONNX Runtime 1.32.0 in the same Python environment. YOLO11 exported with Ultralytics 8.4.214 to ONNX, opset 17, no simplify. Both runtimes loaded the **same `.onnx` file**.
 - **Settings:** 6 threads for both (`intra_op_num_threads` in ONNX Runtime, `INFERENCE_NUM_THREADS` in OpenVINO), OpenVINO with the `LATENCY` performance hint, batch 1, random input, forward pass only.
 - **Method:** 5 warm-up runs, then 20 timed runs, repeated 3 times. I report the best of the three medians and the worst of the three, so you can see the spread.

@@ -67,7 +67,7 @@ If the camera shifts, a fixed pixel crop now covers something else. A crop is a 
 
 ## A timing test: the crop was not automatically faster
 
-I shrank one photograph of a street (the `bus.jpg` sample that ships with Ultralytics, four people and a bus), pasted it at four sizes onto a flat grey 1920x1080 frame, and ran YOLO11s in PyTorch on a Ryzen 5 4600H laptop (6 cores, 12 threads, no GPU, Windows 11) with other programs running. The crop is a 640x640 square around the pasted picture. Confidence threshold 0.25.
+I shrank one photograph of a street (the `bus.jpg` sample that ships with Ultralytics, four people and a bus), pasted it at four sizes onto a flat grey 1920x1080 frame, and ran YOLO11s in PyTorch on a Ryzen 5 4600H laptop (6 cores, 12 threads, CPU only with the laptop's RTX 3050 left unused, Windows 11) with other programs running. The crop is a 640x640 square around the pasted picture. Confidence threshold 0.25.
 
 | Picture height in frame | Full frame at 640 | Crop at 640 | Crop at 480 | Crop at 320 |
 |---|---|---|---|---|

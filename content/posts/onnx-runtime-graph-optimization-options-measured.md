@@ -10,7 +10,7 @@ ONNX Runtime has a handful of session options that people copy from tutorials: t
 
 ## What I measured
 
-- **Machine:** AMD Ryzen 5 4600H laptop (6 cores, 12 threads), Windows 11, no GPU.
+- **Machine:** AMD Ryzen 5 4600H laptop (6 cores, 12 threads), Windows 11, CPU only (the laptop's RTX 3050 was not used).
 - **Software:** Ultralytics 8.4.214 (used for the export), ONNX Runtime 1.32.0, PyTorch 2.14.1 (CPU build).
 - **Model and input:** YOLO11s exported to ONNX at 640 x 640 (opset 17, no simplification), batch 1, random input, forward pass only.
 - **Common settings:** 6 intra-op threads, `inter_op_num_threads` set to 1, CPU execution provider.

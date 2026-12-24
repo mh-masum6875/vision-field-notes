@@ -12,7 +12,7 @@ The title is about this exact method on this exact CPU. It is not a claim that I
 
 ## What I measured
 
-- **Machine:** AMD Ryzen 5 4600H laptop, 6 cores and 12 threads, Windows 11, no GPU. I used the laptop for other things while the tests ran, so absolute times move between experiments. The same YOLO11s ONNX forward pass at 640 measured about 122 ms in one experiment and about 147 to 155 ms in others. Trust ratios and shapes more than single numbers.
+- **Machine:** AMD Ryzen 5 4600H laptop, 6 cores and 12 threads, Windows 11, CPU only (the laptop's RTX 3050 was not used). I used the laptop for other things while the tests ran, so absolute times move between experiments. The same YOLO11s ONNX forward pass at 640 measured about 122 ms in one experiment and about 147 to 155 ms in others. Trust ratios and shapes more than single numbers.
 - **Software:** Ultralytics 8.4.214, ONNX Runtime 1.32.0, PyTorch 2.14.1 (CPU), OpenCV 5.0.0.
 - **Model:** YOLO11s exported to ONNX at 640 x 640 (opset 17, no simplify), batch 1.
 - **Quantization:** `quantize_dynamic(..., weight_type=QuantType.QInt8)`. Weights are stored as 8-bit integers. I did not change any other option.

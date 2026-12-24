@@ -1,6 +1,6 @@
 ---
 title: "How Many FPS Does YOLO Get on a CPU? Measured on a Laptop"
-description: "YOLO11s timed on a Ryzen 5 4600H with no GPU: 6 FPS at 640, 10 at 480, 18 at 320, plus where the time per frame goes and how to repeat the test."
+description: "YOLO11s timed on a Ryzen 5 4600H, CPU only: 6 FPS at 640, 10 at 480, 18 at 320, plus where the time per frame goes and how to repeat the test."
 category: "Edge Hardware and Deployment"
 date: 2026-12-23
 updated: 2026-12-25

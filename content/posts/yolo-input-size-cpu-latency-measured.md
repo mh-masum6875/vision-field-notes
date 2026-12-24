@@ -10,7 +10,7 @@ The usual rule of thumb is that YOLO cost follows the number of pixels. Double t
 
 ## What I measured
 
-- **Machine:** AMD Ryzen 5 4600H laptop, 6 cores and 12 threads, Windows 11, no GPU.
+- **Machine:** AMD Ryzen 5 4600H laptop, 6 cores and 12 threads, Windows 11, CPU only (the laptop's RTX 3050 was not used).
 - **Software:** Ultralytics 8.4.214, ONNX Runtime 1.32.0, PyTorch 2.14.1 (CPU), OpenCV 5.0.0.
 - **Model:** YOLO11s, stock weights, exported to ONNX once per input size (320, 416, 480, 640, 800, 960, 1280), batch 1.
 - **Runtime settings:** ONNX Runtime with 6 intra-op threads and 1 inter-op thread, CPU provider.

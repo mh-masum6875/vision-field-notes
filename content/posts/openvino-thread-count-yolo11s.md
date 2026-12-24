@@ -10,7 +10,7 @@ In an earlier post I measured how many CPU threads ONNX Runtime needs for YOLO11
 
 ## What I measured
 
-- **Machine:** AMD Ryzen 5 4600H, 6 physical cores and 12 logical processors, Windows 11, no GPU.
+- **Machine:** AMD Ryzen 5 4600H, 6 physical cores and 12 logical processors, Windows 11, CPU only (the laptop's RTX 3050 was not used).
 - **Software:** OpenVINO 2026.5.1, YOLO11s exported to ONNX at 640 x 640 with Ultralytics 8.4.214 (opset 17), random input, forward pass only, batch 1.
 - **Settings:** `PERFORMANCE_HINT=LATENCY` with `INFERENCE_NUM_THREADS` set to 1, 2, 3, 4, 6, 8 and 12, one synchronous request.
 - **Method:** for each thread count, 5 warm-up runs and 15 timed runs, repeated 3 times. The line is the best of the three medians and the band reaches up to the worst.

@@ -16,7 +16,7 @@ The [CPU device page](https://docs.openvino.ai/2026/openvino-workflow/running-in
 
 ## What I measured
 
-- **Machine:** AMD Ryzen 5 4600H, 6 cores and 12 threads, Windows 11, no GPU.
+- **Machine:** AMD Ryzen 5 4600H, 6 cores and 12 threads, Windows 11, CPU only (the laptop's RTX 3050 was not used).
 - **Software:** OpenVINO 2026.5.1, YOLO11s exported to ONNX at 640 x 640 with Ultralytics 8.4.214 (opset 17), random input, forward pass only.
 - **Latency hint:** compiled with `PERFORMANCE_HINT=LATENCY` and `INFERENCE_NUM_THREADS=6`. OpenVINO reported 1 stream.
 - **Throughput hint:** compiled with `PERFORMANCE_HINT=THROUGHPUT` and **no thread setting**, so OpenVINO chose its own. It reported 4 streams and 4 as the optimal number of infer requests. Compiling took 560 ms.

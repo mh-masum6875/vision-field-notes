@@ -12,7 +12,7 @@ This is CPU only, one laptop, one model. It says nothing about GPUs.
 
 ## What I measured
 
-- **Machine:** AMD Ryzen 5 4600H laptop, 6 cores and 12 threads, Windows 11, no GPU.
+- **Machine:** AMD Ryzen 5 4600H laptop, 6 cores and 12 threads, Windows 11, CPU only (the laptop's RTX 3050 was not used).
 - **Software:** Ultralytics 8.4.214, ONNX Runtime 1.32.0, PyTorch 2.14.1 (CPU), OpenCV 5.0.0.
 - **Model:** YOLO11s, stock weights, exported to ONNX at 640 x 640 with a dynamic batch dimension, so one file serves every batch size.
 - **Runtime settings:** ONNX Runtime with 6 intra-op threads and 1 inter-op thread, CPU provider.

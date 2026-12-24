@@ -12,7 +12,7 @@ The short answer from this test: a gain of about 0.9 FPS on a base of about 9, a
 
 ## What I measured
 
-- **Machine:** AMD Ryzen 5 4600H laptop (6 cores, 12 threads), Windows 11, no GPU. Ultralytics 8.4.214 and ONNX Runtime 1.32.0 (the model was exported with Ultralytics; inference ran directly in ONNX Runtime).
+- **Machine:** AMD Ryzen 5 4600H laptop (6 cores, 12 threads), Windows 11, CPU only (the laptop's RTX 3050 was not used). Ultralytics 8.4.214 and ONNX Runtime 1.32.0 (the model was exported with Ultralytics; inference ran directly in ONNX Runtime).
 - **Model:** YOLO11s exported to ONNX at 480 x 480, ONNX Runtime with 4 intra-op threads.
 - **Input:** a 1080p H.264 test pattern clip made with ffmpeg, 12 seconds, 300 frames, read from a file. Not camera footage.
 - **Sequential loop:** `cap.read()`, resize to 480, convert to RGB and float, run the model, repeat.

@@ -12,7 +12,7 @@ One thing to be clear about before any numbers: **this test uses simulated detec
 
 ## What I measured
 
-- **Machine:** AMD Ryzen 5 4600H laptop (6 cores / 12 threads), Windows 11, no GPU. Ultralytics 8.4.214, using its `BYTETracker` and `BOTSORT` classes with the settings from the shipped `bytetrack.yaml` and `botsort.yaml`.
+- **Machine:** AMD Ryzen 5 4600H laptop (6 cores / 12 threads), Windows 11, CPU only (the laptop's RTX 3050 was not used). Ultralytics 8.4.214, using its `BYTETracker` and `BOTSORT` classes with the settings from the shipped `bytetrack.yaml` and `botsort.yaml`.
 - **The simulation:** N objects move as a random walk with slow drift across a 1280 x 720 frame, for 300 frames. Each frame, every object is detected with probability 0.9, so 10 percent of detections drop out at random. The box centres and sizes get small Gaussian jitter. On top of that, 2 false boxes appear at random places each frame, with low confidence (0.25 to 0.5). There is no detector, no real video and no appearance information.
 - **What was timed:** only the call to `tracker.update()`. The first 10 frames are dropped. The detector, drawing and everything else are not in these numbers.
 - **Three setups:** ByteTrack with its default settings, BoT-SORT with `gmc_method: none`, and BoT-SORT with its default `gmc_method: sparseOptFlow`.

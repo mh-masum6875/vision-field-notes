@@ -30,7 +30,7 @@ Each pass costs roughly in proportion to the number of pixels it processes, so a
 
 So the default Ultralytics TTA costs a little over twice a single pass. Variants that add larger scales, which help small objects, can cost four to seven times as much. There is also the merging step, and latency increases unless the passes run in parallel.
 
-I also timed it. PyTorch on a Ryzen 5 4600H laptop (6 cores, 12 threads, no GPU, Windows 11) with other programs running, input 640, confidence 0.25, best median of three rounds of ten runs. "Small" is the bus picture shrunk to a fifth and pasted on a grey 1080p frame.
+I also timed it. PyTorch on a Ryzen 5 4600H laptop (6 cores, 12 threads, CPU only with the laptop's RTX 3050 left unused, Windows 11) with other programs running, input 640, confidence 0.25, best median of three rounds of ten runs. "Small" is the bus picture shrunk to a fifth and pasted on a grey 1080p frame.
 
 | Model and image | Plain | `augment=True` | Times slower | People found, plain / TTA | Mean person confidence, plain / TTA |
 |---|---|---|---|---|---|

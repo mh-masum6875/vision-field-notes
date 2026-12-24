@@ -94,7 +94,7 @@ Here OpenCV handles the video and the window, and YOLO does the detecting.
 
 ## What each one costs per frame
 
-I timed two classic motion methods and one small detector on a 1280x720 frame (a photograph pasted on grey and shifted a few pixels each frame) on a Ryzen 5 4600H laptop (6 cores, 12 threads, no GPU, Windows 11) with other programs running. The OpenCV version was 5.0.0.
+I timed two classic motion methods and one small detector on a 1280x720 frame (a photograph pasted on grey and shifted a few pixels each frame) on a Ryzen 5 4600H laptop (6 cores, 12 threads, CPU only with the laptop's RTX 3050 left unused, Windows 11) with other programs running. The OpenCV version was 5.0.0.
 
 | Method | Best median per frame | Tells you |
 |---|---|---|

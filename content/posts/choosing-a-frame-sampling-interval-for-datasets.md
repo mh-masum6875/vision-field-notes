@@ -62,7 +62,7 @@ I ran this on a 10-second, 25 fps test clip I generated. With `every_s=2` it kep
 
 ## How long extraction takes: read, grab or seek
 
-I timed three ways of pulling every Nth frame from a 60 second 1080p H.264 clip (1,500 frames at 25 fps, an ffmpeg test pattern, not camera footage) on a Ryzen 5 4600H laptop (6 cores, 12 threads, no GPU, Windows 11) with other programs running. Median of three runs, keyframe every 250 frames:
+I timed three ways of pulling every Nth frame from a 60 second 1080p H.264 clip (1,500 frames at 25 fps, an ffmpeg test pattern, not camera footage) on a Ryzen 5 4600H laptop (6 cores, 12 threads, CPU only with the laptop's RTX 3050 left unused, Windows 11) with other programs running. Median of three runs, keyframe every 250 frames:
 
 | Kept | `read()` every frame | `grab()`, `retrieve()` if kept | Seek to each frame |
 |---|---|---|---|

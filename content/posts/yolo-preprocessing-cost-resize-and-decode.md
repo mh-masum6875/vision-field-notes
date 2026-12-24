@@ -12,7 +12,7 @@ All of this is on one machine, so read the shapes more than the single numbers.
 
 ## What I measured
 
-- **Machine:** AMD Ryzen 5 4600H laptop, 6 cores and 12 threads, Windows 11, no GPU. I used the laptop for other things while the tests ran, so absolute times move between experiments hours apart. The same YOLO11s ONNX forward pass at 640 measured about 122 ms in one experiment and about 147 to 155 ms in others. That is the yardstick I compare against below.
+- **Machine:** AMD Ryzen 5 4600H laptop, 6 cores and 12 threads, Windows 11, CPU only (the laptop's RTX 3050 was not used). I used the laptop for other things while the tests ran, so absolute times move between experiments hours apart. The same YOLO11s ONNX forward pass at 640 measured about 122 ms in one experiment and about 147 to 155 ms in others. That is the yardstick I compare against below.
 - **Software:** OpenCV 5.0.0 (`cv2`), Ultralytics 8.4.214, ONNX Runtime 1.32.0, PyTorch 2.14.1 CPU.
 - **Test frames:** this is the important caveat. The frames are **bus.jpg upscaled to 1280x720, 1920x1080 and 3840x2160**, not real camera frames. The resize numbers depend on frame size, not on content, so I trust them more. The JPEG and PNG decode times depend on image content and noise, and an upscaled picture is unusually smooth. Treat decode times as indicative only. A real camera frame with sensor noise would likely be bigger and slower to decode.
 - **Resize:** each source size shrunk to 640x360 with four interpolation modes: `INTER_NEAREST`, `INTER_LINEAR`, `INTER_AREA` and `INTER_CUBIC`. 10 warm-up and 100 timed resizes, best of 3 medians.

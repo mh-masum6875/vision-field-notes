@@ -58,7 +58,7 @@ Line-crossing counters have a similar problem: with a large stride the object ca
 
 ## What a stride actually buys on a CPU
 
-I ran YOLO11n (ONNX Runtime, 640 input) on every Nth frame of a 20 second 1280x720 test pattern clip on a Ryzen 5 4600H laptop (6 cores, 12 threads, no GPU, Windows 11) with other programs running. Skipped frames were passed over with `grab()`. The times include decode, preprocessing and postprocessing, but no tracker.
+I ran YOLO11n (ONNX Runtime, 640 input) on every Nth frame of a 20 second 1280x720 test pattern clip on a Ryzen 5 4600H laptop (6 cores, 12 threads, CPU only with the laptop's RTX 3050 left unused, Windows 11) with other programs running. Skipped frames were passed over with `grab()`. The times include decode, preprocessing and postprocessing, but no tracker.
 
 | Detector runs on | Detector calls for 500 frames | Source frames per second | Time per source frame |
 |---|---|---|---|

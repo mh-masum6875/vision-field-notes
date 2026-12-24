@@ -3,7 +3,7 @@ title: "Test-Time Augmentation for Detection: Worth the Cost?"
 description: "Running a detector on flipped and rescaled copies can raise accuracy at two or more times the compute. Where TTA helps, where it hurts."
 category: "YOLO and Detection Basics"
 date: 2026-11-29
-updated: 2026-12-08
+updated: 2026-12-25
 tags: [tta, augmentation, inference, accuracy, yolo]
 ---
 
@@ -29,6 +29,21 @@ Each pass costs roughly in proportion to the number of pixels it processes, so a
 ![Horizontal bars of relative inference compute: single pass 1.00x, adding a horizontal flip 2.00x, the Ultralytics augment option with scales 1.0, 0.83 flipped and 0.67 2.14x, scales 1.0, 1.25 and 1.5 4.81x, and scales 1.0 and 1.5 each with a flip 6.50x.](img:test-time-augmentation-for-detection-cost.png "Arithmetic, not a benchmark: the sum of squared scales over the passes, ignoring the extra cost of merging boxes. Real timings depend on hardware, batching and post-processing.")
 
 So the default Ultralytics TTA costs a little over twice a single pass. Variants that add larger scales, which help small objects, can cost four to seven times as much. There is also the merging step, and latency increases unless the passes run in parallel.
+
+I also timed it. PyTorch on a Ryzen 5 4600H laptop (6 cores, 12 threads, no GPU, Windows 11) with other programs running, input 640, confidence 0.25, best median of three rounds of ten runs. "Small" is the bus picture shrunk to a fifth and pasted on a grey 1080p frame.
+
+| Model and image | Plain | `augment=True` | Times slower | People found, plain / TTA | Mean person confidence, plain / TTA |
+|---|---|---|---|---|---|
+| YOLO11n, bus | 91 ms | 152 ms | 1.7 | 4 / 4 | 0.81 / 0.81 |
+| YOLO11n, zidane | 49 ms | 137 ms | 2.8 | 2 / 2 | 0.81 / 0.89 |
+| YOLO11n, small | 67 ms | 186 ms | 2.8 | 2 / 2 | 0.29 / 0.29 |
+| YOLO11s, bus | 149 ms | 360 ms | 2.4 | 4 / 4 | 0.83 / 0.85 |
+| YOLO11s, zidane | 140 ms | 346 ms | 2.5 | 2 / 2 | 0.88 / 0.93 |
+| YOLO11s, small | 130 ms | 275 ms | 2.1 | 3 / 3 | 0.56 / 0.61 |
+
+![Grouped bars comparing inference time with and without test-time augmentation](img:test-time-augmentation-for-detection-measured.png)
+
+The real cost ran from 1.7 to 2.8 times, around the 2.14 that the arithmetic gives. It did not find one extra person in any of the six cases. Some confidence scores went up a little, which matters only if your threshold sits near them. Three images cannot say anything about accuracy in general, only that the price is real and the gain did not show up here. Script: [week_suite4.py](https://github.com/mh-masum6875/vision-field-notes/blob/main/tools/bench/week_suite4.py). Numbers: `tta.json` in the [results folder](https://github.com/mh-masum6875/vision-field-notes/tree/main/tools/bench/results_2026-12-25b).
 
 ## Where it helps
 

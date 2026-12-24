@@ -3,7 +3,7 @@ title: "Frame Skipping: What It Does to Tracking and Counts"
 description: "Processing every Nth frame saves compute but lowers box overlap. When trackers start losing objects, and how to choose a stride."
 category: "Video Analytics"
 date: 2026-12-06
-updated: 2026-12-08
+updated: 2026-12-25
 tags: [tracking, frame-skipping, vid-stride, compute, video-analytics]
 ---
 
@@ -55,6 +55,24 @@ Line-crossing counters have a similar problem: with a large stride the object ca
 2. Divide the narrowest object width by two and by that speed. That is a rough upper limit for the stride.
 3. Run both strides over a recorded clip with known counts (see [Building a Replay Set](post:building-a-replay-set)) and compare counts, not just speed.
 4. If the stride you need is too small to meet the compute budget, consider other ways to save: a smaller model, a lower input size, or hardware decoding. [Profiling a Python Vision Pipeline](post:profiling-a-python-vision-pipeline) helps find where the time goes before you throw frames away.
+
+## What a stride actually buys on a CPU
+
+I ran YOLO11n (ONNX Runtime, 640 input) on every Nth frame of a 20 second 1280x720 test pattern clip on a Ryzen 5 4600H laptop (6 cores, 12 threads, no GPU, Windows 11) with other programs running. Skipped frames were passed over with `grab()`. The times include decode, preprocessing and postprocessing, but no tracker.
+
+| Detector runs on | Detector calls for 500 frames | Source frames per second | Time per source frame |
+|---|---|---|---|
+| Every frame | 500 | 14.2 | 70.5 ms |
+| Every 2nd | 250 | 23.5 | 42.5 ms |
+| Every 3rd | 167 | 39.9 | 25.0 ms |
+| Every 5th | 100 | 70.9 | 14.1 ms |
+| Every 10th | 50 | 130.1 | 7.7 ms |
+
+![Bar chart of source frames handled per second at each stride, with a line at 25 fps](img:frame-skipping-and-tracking-measured.png)
+
+For a 25 fps camera this laptop needed a stride of 3. Stride 2 came close and would still fall further behind every second, which is worse than it sounds on a live stream. Stride 3 at 25 fps is 0.12 seconds between detections, so compare that with the object speeds in your scene using the formula above.
+
+A test pattern has nothing for the detector to find, so a busy scene will add some postprocessing time. Script: [week_suite4.py](https://github.com/mh-masum6875/vision-field-notes/blob/main/tools/bench/week_suite4.py). Numbers: `frame_skipping.json` in the [results folder](https://github.com/mh-masum6875/vision-field-notes/tree/main/tools/bench/results_2026-12-25b).
 
 ## A middle path
 

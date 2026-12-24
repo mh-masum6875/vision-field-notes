@@ -3,7 +3,7 @@ title: "How Often to Sample Video Frames for a Detection Dataset"
 description: "Choose a video frame sampling interval by time, not frame count: how many frames you get, why neighbours add little, and when to sample more densely."
 category: "Datasets and Training"
 date: 2026-12-04
-updated: 2026-12-08
+updated: 2026-12-25
 tags: [dataset, frame-sampling, video, labelling, data-collection]
 ---
 
@@ -59,6 +59,24 @@ def sample_every_seconds(path, every_s):
 ```
 
 I ran this on a 10-second, 25 fps test clip I generated. With `every_s=2` it kept frames 0, 50, 100, 150 and 200, and with `every_s=0.5` it kept 20 frames, as expected. If your camera has a variable frame rate, the container's reported fps is only an average. In that case use the presentation timestamp of each frame, for example with PyAV or ffmpeg, instead of `idx / fps`.
+
+## How long extraction takes: read, grab or seek
+
+I timed three ways of pulling every Nth frame from a 60 second 1080p H.264 clip (1,500 frames at 25 fps, an ffmpeg test pattern, not camera footage) on a Ryzen 5 4600H laptop (6 cores, 12 threads, no GPU, Windows 11) with other programs running. Median of three runs, keyframe every 250 frames:
+
+| Kept | `read()` every frame | `grab()`, `retrieve()` if kept | Seek to each frame |
+|---|---|---|---|
+| Every 5th (0.2 s apart) | 14.8 s | 3.6 s | 65.4 s |
+| Every 25th (1 s apart) | 10.5 s | 2.2 s | 12.6 s |
+| Every 125th (5 s apart) | 10.9 s | 1.8 s | 2.7 s |
+
+![Grouped bars of extraction time for read, grab then retrieve, and seek at three sampling steps](img:choosing-a-frame-sampling-interval-for-datasets-measured.png)
+
+`grab()` moves to the next frame without converting it into an image you can use, and `retrieve()` does that conversion only for the frames you keep. Here that was about four to six times faster than calling `read()` on everything. It is a one line change in the loop above.
+
+Seeking with `CAP_PROP_POS_FRAMES` has to decode forward from the previous keyframe, so it was the slowest choice for short intervals. With a second copy of the clip that had a keyframe every 25 frames, seeking took 19.7, 3.6 and 0.7 seconds for the same three rows, so it only won at the widest interval. Every frame I got by seeking matched the frame from sequential reading in these two files. That is two test files, not a promise for your codec, so check it on yours.
+
+The script is [week_suite4.py](https://github.com/mh-masum6875/vision-field-notes/blob/main/tools/bench/week_suite4.py) and the numbers are in `frame_sampling.json` in the [results folder](https://github.com/mh-masum6875/vision-field-notes/tree/main/tools/bench/results_2026-12-25b).
 
 ## Do not sample evenly across everything
 

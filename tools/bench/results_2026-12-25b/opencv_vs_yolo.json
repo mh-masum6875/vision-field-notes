@@ -1,0 +1,35 @@
+{
+ "env": {
+  "ultralytics": "8.4.214",
+  "onnxruntime": "1.32.0",
+  "torch": "2.14.1+cu126",
+  "opencv": "5.0.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Ryzen 5 4600H (6 cores / 12 threads)"
+ },
+ "frame": "1280x720 grey canvas with bus.jpg pasted at 0.45, shifted 6 px per frame",
+ "in_main_package": {
+  "HOGDescriptor": false,
+  "CascadeClassifier": false
+ },
+ "results": {
+  "frame_difference": {
+   "best_median_ms": 8.95,
+   "worst_median_ms": 11.74
+  },
+  "mog2_background_subtraction": {
+   "best_median_ms": 38.05,
+   "worst_median_ms": 42.27
+  },
+  "yolo11n_onnx_640": {
+   "best_median_ms": 132.75,
+   "worst_median_ms": 183.25
+  },
+  "yolo_on_frame0": {
+   "persons": 4,
+   "bus": 1,
+   "boxes": 5,
+   "mean_person_conf": 0.665
+  }
+ }
+}

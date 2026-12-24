@@ -3,7 +3,7 @@ title: "OpenCV vs YOLO: What Each One Does and How They Work Together"
 description: "OpenCV is a toolkit for images and video; YOLO is a detection model. What each does, where they overlap, and a simple way to combine them."
 category: "YOLO and Detection Basics"
 date: 2026-12-02
-updated: 2026-12-08
+updated: 2026-12-25
 tags: [opencv, yolo, object-detection, beginners, python]
 ---
 
@@ -91,6 +91,22 @@ cv2.destroyAllWindows()
 ```
 
 Here OpenCV handles the video and the window, and YOLO does the detecting.
+
+## What each one costs per frame
+
+I timed two classic motion methods and one small detector on a 1280x720 frame (a photograph pasted on grey and shifted a few pixels each frame) on a Ryzen 5 4600H laptop (6 cores, 12 threads, no GPU, Windows 11) with other programs running. The OpenCV version was 5.0.0.
+
+| Method | Best median per frame | Tells you |
+|---|---|---|
+| Frame difference with contours | 9 ms | Where pixels changed since the last frame |
+| MOG2 background subtraction with contours | 38 ms | Where pixels differ from a learned background |
+| YOLO11n, ONNX Runtime, 640 | 133 ms | Boxes with class names (4 people and a bus here) |
+
+![Horizontal bars of time per frame for frame difference, MOG2 and YOLO11n](img:opencv-vs-yolo-measured.png)
+
+The absolute numbers move with whatever else the laptop is doing (in another run the same YOLO11n model took about 70 ms per frame), so take the order and the rough gap, not the exact values. A cheap motion check in front of the detector is worth trying on a camera that watches an empty corridor most of the day. It saves nothing when something is always moving.
+
+One thing I found while doing this: `cv2.HOGDescriptor` and `cv2.CascadeClassifier` were both missing from the OpenCV 5.0.0 install I used, so older tutorials built on them will fail with an `AttributeError` unless you add the contrib package. Script: [week_suite4.py](https://github.com/mh-masum6875/vision-field-notes/blob/main/tools/bench/week_suite4.py). Numbers: `opencv_vs_yolo.json` in the [results folder](https://github.com/mh-masum6875/vision-field-notes/tree/main/tools/bench/results_2026-12-25b).
 
 ## How to decide
 

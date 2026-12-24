@@ -3,7 +3,7 @@ title: "Crop to a Region of Interest Before Inference: Pitfalls"
 description: "Cropping to a region of interest can save compute and cut false alarms, but box coordinates, edge cuts and object size change. How to avoid bugs."
 category: "Video Analytics"
 date: 2026-12-02
-updated: 2026-12-08
+updated: 2026-12-25
 tags: [roi, cropping, inference, coordinates, video-analytics]
 ---
 
@@ -64,6 +64,23 @@ A detector trained on full scenes learned objects in context. A tight crop can r
 ## Trap 4: the crop moves
 
 If the camera shifts, a fixed pixel crop now covers something else. A crop is a stored pixel rectangle, so it breaks the same way a zone does. See [Detecting a Dirty, Blocked or Moved Camera](post:detect-dirty-blocked-moved-camera) for a check you can run.
+
+## A timing test: the crop was not automatically faster
+
+I shrank one photograph of a street (the `bus.jpg` sample that ships with Ultralytics, four people and a bus), pasted it at four sizes onto a flat grey 1920x1080 frame, and ran YOLO11s in PyTorch on a Ryzen 5 4600H laptop (6 cores, 12 threads, no GPU, Windows 11) with other programs running. The crop is a 640x640 square around the pasted picture. Confidence threshold 0.25.
+
+| Picture height in frame | Full frame at 640 | Crop at 640 | Crop at 480 | Crop at 320 |
+|---|---|---|---|---|
+| 162 px | 97 ms, 4 people | 151 ms, 3 | 105 ms, 3 | 59 ms, 3 |
+| 270 px | 102 ms, 3 people | 166 ms, 4 | 106 ms, 3 | 89 ms, 4 |
+| 378 px | 124 ms, 3 people | 185 ms, 4 | 110 ms, 4 | 85 ms, 4 |
+| 540 px | 138 ms, 3 people | 153 ms, 4 | 97 ms, 4 | 59 ms, 4 |
+
+![Grouped bars of time per frame for full frame and three crop input sizes](img:crop-to-roi-before-inference-measured.png)
+
+The crop at 640 was slower than the full frame in every row. Ultralytics letterboxes a 16:9 frame to about 640x384 before the model sees it, while a square crop stays 640x640, which is about 1.7 times as many pixels. A crop saves time when you also lower the input size, or when the crop has a shape that pads less.
+
+On detections the result is mixed. At the smallest size the full frame found all four people but with a mean confidence of 0.40, and the crop found three at 0.79. At the three larger sizes the crop at 640 found all four and the full frame found three. This is one photograph on a grey background, so read it as a reason to test, not as a rule. Script: [week_suite4.py](https://github.com/mh-masum6875/vision-field-notes/blob/main/tools/bench/week_suite4.py). Numbers: `crop_roi.json` in the [results folder](https://github.com/mh-masum6875/vision-field-notes/tree/main/tools/bench/results_2026-12-25b).
 
 ## Crop or mask?
 

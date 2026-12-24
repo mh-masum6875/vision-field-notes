@@ -1,0 +1,36 @@
+{
+ "env": {
+  "openvino": "2026.5.1-23908-ab249a03430-releases/2026/5.1",
+  "onnxruntime": "1.32.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Ryzen 5 4600H (6 cores / 12 threads)"
+ },
+ "model": "yolo11s",
+ "input": 640,
+ "results": {
+  "latency_hint_single": {
+   "best_median_ms": 130.7,
+   "worst_median_ms": 138.8,
+   "p95_ms": 147.4
+  },
+  "latency_hint_streams": 1,
+  "throughput_compile_ms": 560,
+  "throughput_hint_streams": 4,
+  "throughput_hint_optimal_requests": 4,
+  "throughput_hint_single": {
+   "best_median_ms": 163.8,
+   "worst_median_ms": 172.2,
+   "p95_ms": 184.4
+  },
+  "throughput_hint_async_images_per_s": [
+   12.2,
+   11.6,
+   11.7
+  ],
+  "latency_hint_queue1_images_per_s": [
+   7.5,
+   7.7,
+   8.2
+  ]
+ }
+}

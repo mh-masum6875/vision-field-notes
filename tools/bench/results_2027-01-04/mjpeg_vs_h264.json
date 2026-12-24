@@ -1,0 +1,42 @@
+{
+ "env": {
+  "cv2": "5.0.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Ryzen 5 4600H (6 cores / 12 threads)"
+ },
+ "note": "synthetic 720p25 test pattern, files not streams; no network, no camera. A local RTSP first-frame test was tried with ffmpeg in listen mode and OpenCV never connected within 30 s, so it is not reported",
+ "files": {
+  "h264_main_3M": {
+   "file_mb": 3.62,
+   "mbit_per_s": 3.0,
+   "decode_fps_best": 231.5,
+   "decode_fps_worst": 209.1,
+   "frames": 250,
+   "psnr_db_vs_source": 44.682
+  },
+  "h264_main_1M": {
+   "file_mb": 1.2,
+   "mbit_per_s": 1.0,
+   "decode_fps_best": 223.4,
+   "decode_fps_worst": 176.8,
+   "frames": 250,
+   "psnr_db_vs_source": 37.887776
+  },
+  "mjpeg_q3": {
+   "file_mb": 14.43,
+   "mbit_per_s": 12.1,
+   "decode_fps_best": 113.4,
+   "decode_fps_worst": 95.8,
+   "frames": 250,
+   "psnr_db_vs_source": 47.657402
+  },
+  "mjpeg_q8": {
+   "file_mb": 8.87,
+   "mbit_per_s": 7.4,
+   "decode_fps_best": 137.2,
+   "decode_fps_worst": 131.5,
+   "frames": 250,
+   "psnr_db_vs_source": 40.378294
+  }
+ }
+}

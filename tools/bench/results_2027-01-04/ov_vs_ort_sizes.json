@@ -1,0 +1,48 @@
+{
+ "env": {
+  "openvino": "2026.5.1-23908-ab249a03430-releases/2026/5.1",
+  "onnxruntime": "1.32.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Ryzen 5 4600H (6 cores / 12 threads)"
+ },
+ "model": "yolo11s",
+ "threads": 6,
+ "results": {
+  "320": {
+   "onnxruntime": {
+    "best_median_ms": 38.3,
+    "worst_median_ms": 40.2,
+    "p95_ms": 44.3
+   },
+   "openvino": {
+    "best_median_ms": 32.9,
+    "worst_median_ms": 53.4,
+    "p95_ms": 69.1
+   }
+  },
+  "480": {
+   "onnxruntime": {
+    "best_median_ms": 80.5,
+    "worst_median_ms": 85.6,
+    "p95_ms": 95.2
+   },
+   "openvino": {
+    "best_median_ms": 91.4,
+    "worst_median_ms": 94.9,
+    "p95_ms": 102.3
+   }
+  },
+  "640": {
+   "onnxruntime": {
+    "best_median_ms": 148.1,
+    "worst_median_ms": 150.3,
+    "p95_ms": 165.3
+   },
+   "openvino": {
+    "best_median_ms": 152.8,
+    "worst_median_ms": 158.3,
+    "p95_ms": 184.6
+   }
+  }
+ }
+}

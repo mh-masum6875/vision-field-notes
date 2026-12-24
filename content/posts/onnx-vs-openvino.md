@@ -3,7 +3,7 @@ title: "ONNX vs OpenVINO: Differences and Which to Use"
 description: "ONNX is a model format and OpenVINO an inference toolkit. How they work together, which hardware favours which, and how to choose for YOLO."
 category: "Edge Hardware and Deployment"
 date: 2026-12-03
-updated: 2026-12-08
+updated: 2026-12-25
 tags: [onnx, openvino, onnx-runtime, inference, edge-ai, yolo]
 ---
 
@@ -68,6 +68,8 @@ Three things stood out:
 - **OpenVINO was also the least steady.** Its median moved from 71 ms to 87 ms between runs and its slowest 5% of frames reached 90 to 176 ms. ONNX Runtime stayed within 2 ms run to run.
 
 The outputs agreed: the largest difference from the PyTorch output was 0.0008 for ONNX Runtime and 0.0013 for OpenVINO, on raw values that go up to several hundred, so no runtime changed the detections.
+
+**Update, 25 December 2026:** I repeated the OpenVINO measurement on the same laptop while other programs were running. With the latency hint it gave 137 to 166 ms for YOLO11s at 640 (three repeats each, with default threads, 6 threads and no settings), while ONNX Runtime gave about 145 ms. So I could not reproduce the 71 to 87 ms above, and in that busier run OpenVINO was not faster than ONNX Runtime. I do not know the cause; the machine being busier is a guess I have not tested. Treat the OpenVINO figures in the table as a best case and see [OpenVINO vs ONNX Runtime for YOLO11 on an AMD Ryzen CPU](post:openvino-vs-onnx-runtime-yolo11-amd-ryzen) for the full re-test.
 
 This is one model on one laptop, so read it as a worked example and not a ranking. The script is [in the blog's repository](https://github.com/mh-masum6875/vision-field-notes/blob/main/tools/bench/cpu_runtimes.py); run it on your own machine and expect different numbers.
 

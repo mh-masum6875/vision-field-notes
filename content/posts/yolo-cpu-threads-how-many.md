@@ -3,6 +3,7 @@ title: "How Many CPU Threads Does YOLO Need? A Measured Sweep"
 description: "YOLO11s timed on a 6-core laptop CPU with 1 to 12 threads, in ONNX Runtime and PyTorch: where adding threads stops helping and when it starts to hurt."
 category: "Edge Hardware and Deployment"
 date: 2026-12-24
+updated: 2026-12-25
 tags: [yolo, cpu, threads, onnx-runtime, pytorch, benchmark, latency]
 ---
 
@@ -48,6 +49,17 @@ tags: [yolo, cpu, threads, onnx-runtime, pytorch, benchmark, latency]
 - **Several streams on one machine:** do not give each stream all the cores. Two processes that each use 12 threads fight each other. Splitting the cores, for example 2 or 3 threads per stream, can give a better total than one fast stream and several starved ones. The [capacity thinking in this article](post:scaling-to-hundreds-of-camera-streams) is the place to start, and the per-stream cost comes from a test like this one.
 - **Check what else runs.** Your own decoder, tracker and alert code also need CPU. Leave a core or two for them and measure the whole loop, as in [how many FPS YOLO gets on a CPU](post:yolo-cpu-fps-measured-on-a-laptop).
 - **Read the spread, not only the best number.** Three repeats of the same run differed by up to 40 ms at 12 threads in ONNX Runtime. A single quick timing could have given a very different answer. See [Measuring FPS and Latency Correctly](post:measuring-fps-and-latency-correctly).
+
+## Follow-ups
+
+I kept measuring on the same laptop after this sweep. These posts build on it:
+
+- [How Many Threads Does OpenVINO Need for YOLO11s?](post:openvino-thread-count-yolo11s) repeats the thread sweep with OpenVINO, so you can compare its curve with the ONNX Runtime one here.
+- [OpenVINO vs ONNX Runtime for YOLO11 on an AMD Ryzen CPU](post:openvino-vs-onnx-runtime-yolo11-amd-ryzen) times both runtimes on the same files. OpenVINO won on the nano model and ONNX Runtime on the small and medium ones.
+- [ONNX Runtime Graph Optimization Options, Measured](post:onnx-runtime-graph-optimization-options-measured) tests the optimization levels and the parallel execution mode. In that test the default level took about 140 ms per frame against 215 ms with optimization off.
+- [YOLO Batch Size and CPU Throughput](post:yolo-batch-size-cpu-throughput) asks whether a bigger batch uses the cores better. On this CPU it did not: about 122 ms per image at batch 1 and 134 to 137 ms at batches of 8 and 16.
+
+A note on comparing numbers across these posts. The later ONNX Runtime tests used 6 threads, which is the physical core count and the row in the table above where ONNX Runtime took 117 ms. They gave somewhat different times for the same model and size, around 147 to 155 ms for YOLO11s at 640. I was using the laptop for other work during every run, so the same setting measured differently on different days. That is why I keep repeating that the shape of a curve and the ratios between settings are worth more than any single millisecond value.
 
 ## Limits of this test
 

@@ -3,6 +3,7 @@ title: "How Many FPS Does YOLO Get on a CPU? Measured on a Laptop"
 description: "YOLO11s timed on a Ryzen 5 4600H with no GPU: 6 FPS at 640, 10 at 480, 18 at 320, plus where the time per frame goes and how to repeat the test."
 category: "Edge Hardware and Deployment"
 date: 2026-12-23
+updated: 2026-12-25
 tags: [yolo, cpu, fps, latency, benchmark, pytorch, edge-ai]
 ---
 
@@ -43,6 +44,28 @@ Three things stand out.
 - The 95th percentile times in my run were much worse than the median (for example about 350 ms at 640). I was using the laptop for other things while it ran, so tail latency here says more about my laptop than about YOLO. For a service that must never stall, measure on a quiet machine and look at the tail, as [Profiling a Python Vision Pipeline](post:profiling-a-python-vision-pipeline) explains.
 - It is one model size. For how the YOLO11 sizes compare on accuracy and published speed, see [Choosing a YOLO Model Size](post:choosing-yolo-model-size).
 
+## What I measured afterwards
+
+I ran several follow-up tests on the same laptop. Each one answers a question this post raised. The numbers in the tables above are unchanged; the follow-ups are separate posts with their own tables.
+
+- **How many threads?** [How Many CPU Threads Does YOLO Need?](post:yolo-cpu-threads-how-many) found that YOLO11s in ONNX Runtime went from 367 ms with one thread to 117 ms with six and 99 ms with twelve, while PyTorch was best at eight threads and got worse at twelve.
+- **Input size.** [YOLO Input Size and CPU Latency](post:yolo-input-size-cpu-latency-measured) timed ONNX Runtime at 42.5 ms for 320, 146.7 ms for 640 and 627 ms for 1280, and in the middle of that range the time followed the pixel count within a few percent.
+- **Batching.** [YOLO Batch Size and CPU Throughput](post:yolo-batch-size-cpu-throughput) found about 122 ms per image at batch 1 and 134 to 137 ms per image at batches of 8 and 16, so batching did not help on this CPU and added waiting time.
+- **Graph optimization.** [ONNX Runtime Graph Optimization Options, Measured](post:onnx-runtime-graph-optimization-options-measured) found 215 ms per frame with optimization off and 140 ms with the default level, about 35 percent less.
+- **PyTorch against ONNX Runtime.** [PyTorch vs ONNX Runtime for YOLO11 n, s and m](post:pytorch-vs-onnx-runtime-yolo11-n-s-m) found ONNX Runtime about 2.1, 2.8 and 1.8 times faster than PyTorch for the three sizes.
+
+The second point confirms what I said above about input size, and the last one supports the advice to move off plain PyTorch if you need more speed.
+
+### How the later numbers differ
+
+Please do not line the later tables up against this one. Three things differ.
+
+1. **Runtime.** This post times a PyTorch loop that includes JPEG decoding, preprocessing and box extraction. The later posts mostly time ONNX Runtime and only the forward pass, on random input.
+2. **Settings.** The later ONNX Runtime runs used 6 threads, and YOLO11s at 640 took about 147 to 155 ms in them. That is close to the 152 ms "inference only" figure here, but it is a different runtime and a different measurement, so the match is not a result.
+3. **The laptop itself.** I used it for other things during every run, and the same model measured differently hours apart. The PyTorch comparison post notes that YOLO11s in PyTorch took 197 ms in the thread sweep and 429 ms in a later run. So absolute milliseconds moved from run to run, and ratios and shapes are the safer thing to take away.
+
+If you want one number for planning, run the script on your own machine and look at the whole loop, as described below.
+
 ## Repeat it on your machine
 
 The script is [in the blog's repository](https://github.com/mh-masum6875/vision-field-notes/blob/main/tools/bench/cpu_pipeline_breakdown.py). It needs `ultralytics` installed. Run it with your own weights and a path for the results:
@@ -56,3 +79,5 @@ It prints the median preprocess, inference and postprocess times, the whole-loop
 ## Summary
 
 On a six-core laptop CPU, YOLO11s in plain PyTorch ran at about 6 FPS at 640, 10 at 480 and 18 at 320, counting image decoding and box extraction. If you need more, shrink the input, move to ONNX Runtime or OpenVINO, or use a smaller model, and measure each change on your own hardware.
+
+*Last checked: 25 December 2026. The measurements above were not repeated; the follow-up links were added on this date.*

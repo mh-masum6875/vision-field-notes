@@ -86,6 +86,7 @@ Written by Maidul Hasan Masum (https://mhmasum.dev). Guides on object detection,
 - [Updating Models on Edge Devices Without Bricking Them](https://blog.mhmasum.dev/posts/updating-models-on-edge-devices/): Pushing a new model to boxes you cannot reach is risky. Atomic switches, self-tests, staged rollouts and automatic rollback make updates safe and boring.
 - [Watchdogs and Self-Recovery for Unattended Edge Boxes](https://blog.mhmasum.dev/posts/watchdogs-for-unattended-edge-boxes/): An edge box nobody can reach must recover on its own. Hardware watchdogs, systemd restarts, application health checks and remote alerts, layered.
 - [How Many FPS Does YOLO Get on a CPU? Measured on a Laptop](https://blog.mhmasum.dev/posts/yolo-cpu-fps-measured-on-a-laptop/): YOLO11s timed on a Ryzen 5 4600H with no GPU: 6 FPS at 640, 10 at 480, 18 at 320, plus where the time per frame goes and how to repeat the test.
+- [How Many CPU Threads Does YOLO Need? A Measured Sweep](https://blog.mhmasum.dev/posts/yolo-cpu-threads-how-many/): YOLO11s timed on a 6-core laptop CPU with 1 to 12 threads, in ONNX Runtime and PyTorch: where adding threads stops helping and when it starts to hurt.
 - [YOLO26 on Raspberry Pi 5: FPS by Export Format and Setup](https://blog.mhmasum.dev/posts/yolo-on-raspberry-pi-5/): How fast is YOLO on a Raspberry Pi 5? Published YOLO26 timings for NCNN, ONNX, OpenVINO and PyTorch, plus setup, cooling and how to measure your own FPS.
 
 ## Video Analytics

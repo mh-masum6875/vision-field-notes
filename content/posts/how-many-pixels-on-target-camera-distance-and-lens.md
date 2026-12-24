@@ -29,7 +29,7 @@ Then the width of an object in the image is approximately:
 object_px = focal_px * object_width_m / distance_m
 ```
 
-This assumes the object faces the camera and sits near the centre, so treat it as a planning estimate. Wide lenses stretch objects near the edges, and a person seen at an angle is narrower than a person seen head-on. Lens distortion changes things further, especially on very wide lenses.
+This assumes the object faces the camera and sits near the centre, so treat it as a planning estimate. Wide lenses stretch objects near the edges, and a person seen at an angle is narrower than a person seen head-on. Lens distortion changes things further, especially on very wide lenses. For a fisheye lens the estimate breaks down further; see [analytics on fisheye and 360 cameras](post:fisheye-and-360-camera-analytics).
 
 ## A worked example
 
@@ -44,7 +44,7 @@ The narrower lens gives more pixels on the person, but it also sees a smaller pa
 
 ## Then the model shrinks the frame
 
-Most detectors do not read your full-resolution frame. They resize it to a fixed input size, often a few hundred pixels across. If the frame is 1920 wide and the model input is 640 wide, everything shrinks to one third. The 24 pixel person in the wide-lens example becomes about 8 pixels at the model's input.
+Most detectors do not read your full-resolution frame. They resize it to a fixed input size, often a few hundred pixels across. If the frame is 1920 wide and the model input is 640 wide, everything shrinks to one third. The 24 pixel person in the wide-lens example becomes about 8 pixels at the model's input. Reading text needs even more pixels per character; see [reading text from video](post:ocr-in-video-pipelines).
 
 So two checks matter, not one:
 

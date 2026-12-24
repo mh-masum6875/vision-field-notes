@@ -7,7 +7,7 @@ updated: 2026-12-08
 tags: [benchmarking, fps, latency, performance]
 ---
 
-"How fast is it?" sounds like a simple question. In computer vision it rarely is. A single FPS number can mean the model's forward pass, the whole pipeline from camera to alert, or an average over a lucky run. Numbers shared online often leave out which one they mean, and that makes them hard to compare.
+"How fast is it?" sounds like a simple question. In computer vision it rarely is. A single FPS number can mean the model's forward pass, the whole pipeline from camera to alert, or an average over a lucky run. Numbers shared online often leave out which one they mean, and that makes them hard to compare. For a worked example on a laptop CPU, see [how many FPS YOLO gets on a CPU](post:yolo-cpu-fps-measured-on-a-laptop).
 
 This article shows how to measure speed in a way you can trust, using your own model on your own hardware.
 

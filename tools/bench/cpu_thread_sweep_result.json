@@ -1,0 +1,66 @@
+{
+ "ort": "1.32.0",
+ "torch": "2.14.1+cu126",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "logical_cpus": 12,
+ "onnxruntime": {
+  "1": {
+   "best_median_ms": 367.3,
+   "worst_median_ms": 412.6
+  },
+  "2": {
+   "best_median_ms": 188.7,
+   "worst_median_ms": 207.9
+  },
+  "3": {
+   "best_median_ms": 167.6,
+   "worst_median_ms": 177.4
+  },
+  "4": {
+   "best_median_ms": 137.8,
+   "worst_median_ms": 158.5
+  },
+  "6": {
+   "best_median_ms": 116.8,
+   "worst_median_ms": 130.9
+  },
+  "8": {
+   "best_median_ms": 102.6,
+   "worst_median_ms": 103.5
+  },
+  "12": {
+   "best_median_ms": 99.4,
+   "worst_median_ms": 141.6
+  }
+ },
+ "pytorch": {
+  "1": {
+   "best_median_ms": 517.7,
+   "worst_median_ms": 678.8
+  },
+  "2": {
+   "best_median_ms": 312.2,
+   "worst_median_ms": 348.3
+  },
+  "3": {
+   "best_median_ms": 265.3,
+   "worst_median_ms": 297.5
+  },
+  "4": {
+   "best_median_ms": 248.6,
+   "worst_median_ms": 256.9
+  },
+  "6": {
+   "best_median_ms": 196.7,
+   "worst_median_ms": 210.2
+  },
+  "8": {
+   "best_median_ms": 174.2,
+   "worst_median_ms": 183.3
+  },
+  "12": {
+   "best_median_ms": 211.6,
+   "worst_median_ms": 240.6
+  }
+ }
+}

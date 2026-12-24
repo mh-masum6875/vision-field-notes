@@ -27,7 +27,7 @@ The model sees the frame resized to its input size. If the model input is 640 pi
 
 ![Left: bar chart of the height of a person who is 5 percent of the frame height, at the model input, for four stream resolutions. At a 640 input the person is 18 pixels tall for every stream. At a 1280 input the 640 by 360 stream gives only 18 pixels of real detail, even if upscaled and 36 pixels for 720p, 1080p and 4K. Right: megapixels per second to decode at 15 frames per second, from 3 for 640 by 360 to 124 for 4K.](img:main-stream-or-substream-for-analytics-resolution.png "Arithmetic, not a measurement. With a 640 input, a 640 by 360 substream gives the model exactly the same pixels as the 4K main stream, with one thirty-sixth of the pixels to decode. Upscaling a small stream adds no detail.")
 
-So the rule of thumb is: **the stream only needs to be as large as the model input can use.** For a 640 model on a 16:9 camera, a stream around 640 pixels wide already provides everything the model will see. For a 1280 model, a 720p stream does.
+So the rule of thumb is: **the stream only needs to be as large as the model input can use.** For a 640 model on a 16:9 camera, a stream around 640 pixels wide already provides everything the model will see. For a 1280 model, a 720p stream does. The rule is stricter for text, since [reading plates and container numbers](post:ocr-in-video-pipelines) needs enough pixels on each character.
 
 There are exceptions:
 

@@ -17,7 +17,7 @@ Image classification answers one question: what is in this picture? Object detec
 
 Older detection approaches worked in two stages. First they proposed regions that might contain an object. Then they looked at each region again and classified it. That works, but it repeats a lot of computation and it is slow.
 
-YOLO takes a different route. It runs the whole image through one neural network and predicts boxes and classes directly. That is the "once" in the name. The single pass is why YOLO models became popular for video, robots and small devices, where speed matters.
+YOLO takes a different route. It runs the whole image through one neural network and predicts boxes and classes directly. That is the "once" in the name. The single pass is why YOLO models became popular for video, robots and small devices, where speed matters. To try it yourself, follow [YOLO object detection in Python](post:yolo-object-detection-in-python-beginner-tutorial).
 
 ## How a single pass works
 

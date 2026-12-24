@@ -24,7 +24,7 @@ YOLO26 adds an optional one-to-one head that outputs final predictions without N
 
 ### No Distribution Focal Loss
 
-YOLO26 removes DFL from the box regression. The docs say this reduces head complexity while keeping an unconstrained regression range, and that DFL relies on softmax operations that many low-power accelerators handle poorly. In practice this should make exporting and quantizing easier on small devices. It is a claim to test on your own hardware, not one to assume.
+YOLO26 removes DFL from the box regression. The docs say this reduces head complexity while keeping an unconstrained regression range, and that DFL relies on softmax operations that many low-power accelerators handle poorly. In practice this should make exporting and quantizing easier on small devices. It is a claim to test on your own hardware, not one to assume. Newer Ultralytics releases also changed prediction defaults; see [Ultralytics 8.4.228: new max_det and retina_masks defaults](post:ultralytics-max-det-1000-retina-masks-default-change).
 
 ## Accuracy on COCO
 

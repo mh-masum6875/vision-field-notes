@@ -83,6 +83,6 @@ If TTA wins on accuracy per unit of compute for your use, use it. If a larger mo
 - Re-tune thresholds when switching TTA on or off.
 - Compare against a larger model or input at the same cost.
 
-Next steps: [Nano, Small, Medium: How to Choose a YOLO Model Size](post:choosing-yolo-model-size) and [Comparing Two Detectors Fairly](post:comparing-two-detectors-fairly).
+Next steps: [Nano, Small, Medium: How to Choose a YOLO Model Size](post:choosing-yolo-model-size) and [Comparing Two Detectors Fairly](post:comparing-two-detectors-fairly). RF-DETR 1.13.0 adds opt-in TTA; see [what changed in that release](post:rf-detr-1-13-release-test-time-augmentation).
 
 Primary reference: [Ultralytics test-time augmentation source code](https://github.com/ultralytics/ultralytics/blob/main/ultralytics/nn/tasks.py).

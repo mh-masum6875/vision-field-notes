@@ -7,7 +7,7 @@ updated: 2026-12-08
 tags: [career, roadmap, learning, computer-vision, deployment]
 ---
 
-There is no shortage of things to learn in computer vision. The risk is learning them in the wrong order, spending months on theory with nothing built, or the opposite: copying notebooks without understanding why they work.
+There is no shortage of things to learn in computer vision. The risk is learning them in the wrong order, spending months on theory with nothing built, or the opposite: copying notebooks without understanding why they work. If you already work as a software engineer, [what carries over from software engineering](post:computer-vision-for-software-engineers-what-carries-over) shows which of your habits you can reuse.
 
 This roadmap is based on what the job tends to require in production: getting a model to work on real cameras, reliably, on real hardware. The author has more than three years of production computer vision experience, so the order below reflects that kind of work. It is one view, not the only valid path. Adjust it to your goals.
 

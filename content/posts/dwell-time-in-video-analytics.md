@@ -7,7 +7,7 @@ updated: 2026-12-08
 tags: [dwell-time, tracking, retail-analytics, metrics, video-analytics]
 ---
 
-Dwell time is how long a person or object stays in an area. Shops use it to see how long customers stand at a display, sites use it to spot loitering, and queue systems use it to estimate waiting. It sounds like a single subtraction, exit time minus entry time, and the first version of it usually looks right on a demo clip.
+Dwell time is how long a person or object stays in an area. Shops use it to see how long customers stand at a display, sites use it to spot loitering, and queue systems use it to estimate waiting. It sounds like a single subtraction, exit time minus entry time, and the first version of it usually looks right on a demo clip. The same measurement underlies [queue length and wait time monitoring](post:queue-length-and-wait-time-monitoring-with-cameras).
 
 <figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/z4jRcYavfXs" title="Watch: a dwell-time alert in 20 seconds" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: a dwell-time alert in 20 seconds. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a></figcaption></figure>
 
@@ -37,7 +37,7 @@ Choose the grace period from your footage, not from a guess. Too short and visit
 
 ### 2. ID switches
 
-When the tracker gives the same person a new ID, the new ID looks like a new visit that starts in the middle of the zone. One long visit again becomes two short ones. This is covered in [Tracker ID Switches and Double Counting](post:tracker-id-switches-and-double-counting). A cheap safeguard is to treat a track that starts inside the zone, far from any entrance, as a continuation of a recent track that ended nearby, rather than a new arrival.
+When the tracker gives the same person a new ID, the new ID looks like a new visit that starts in the middle of the zone. One long visit again becomes two short ones. This is covered in [Tracker ID Switches and Double Counting](post:tracker-id-switches-and-double-counting). A cheap safeguard is to treat a track that starts inside the zone, far from any entrance, as a continuation of a recent track that ended nearby, rather than a new arrival. If the person moves between cameras, see [following a person across cameras](post:multi-camera-handover-and-reid).
 
 ### 3. Sampling and frame rate
 

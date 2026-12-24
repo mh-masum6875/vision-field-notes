@@ -74,7 +74,7 @@ After retraining, measure on fixed test sets:
 
 The third row needs deliberate effort. Collect real examples that resemble your negatives: people standing near mannequins, people partly hidden by coats. These are the cases a model trained on many negatives starts to miss.
 
-If false alarms fall and recall holds, deploy to a few cameras first and watch the alert rates before rolling out. [Measuring Video Analytics by Events, Not Frames](post:evaluate-video-analytics-by-events) gives the event-level scoring.
+If false alarms fall and recall holds, deploy to a few cameras first and watch the alert rates before rolling out. [Measuring Video Analytics by Events, Not Frames](post:evaluate-video-analytics-by-events) gives the event-level scoring. Watching those alert rates over the following months is part of [detecting model drift in production](post:detecting-model-drift-in-production).
 
 ## Do not forget the misses
 

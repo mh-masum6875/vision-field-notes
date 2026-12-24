@@ -6,7 +6,7 @@ date: 2027-01-16
 tags: [computer-vision, basics, beginners, ai, explained]
 ---
 
-Your phone unlocks when it sees your face. A parking barrier opens when it reads a number plate. A shop knows how many people walked in today. All of this is **computer vision**: teaching a computer to understand pictures and video.
+Your phone unlocks when it sees your face. A parking barrier opens when it reads a number plate. A shop knows how many people walked in today. All of this is **computer vision**: teaching a computer to understand pictures and video. Counting people is explained step by step in [how cameras count people](post:how-do-cameras-count-people-step-by-step).
 
 You do not need maths or coding to follow this post. Grab a coffee.
 

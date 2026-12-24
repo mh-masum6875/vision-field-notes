@@ -6,7 +6,7 @@ date: 2026-11-30
 tags: [test-set, night, weather, evaluation, datasets]
 ---
 
-Most test sets are dominated by daytime footage in good weather, because that is what is easiest to collect and label. A model can score well on such a set and still be weak for the many hours a day the cameras spend in infrared night mode, in rain or in low sun. The overall number averages the weakness away.
+Most test sets are dominated by daytime footage in good weather, because that is what is easiest to collect and label. A model can score well on such a set and still be weak for the many hours a day the cameras spend in infrared night mode, in rain or in low sun. The overall number averages the weakness away. Thermal cameras are one option for darkness and smoke; see [thermal cameras for detection](post:thermal-cameras-for-detection).
 
 A dedicated test set for hard conditions makes the weakness visible and measurable. This article covers what to put in one, how to collect it, how to label it, and how to use it.
 

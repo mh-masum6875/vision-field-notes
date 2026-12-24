@@ -6,7 +6,7 @@ date: 2026-11-27
 tags: [site-survey, scoping, cameras, clients, freelancing]
 ---
 
-Most failed camera analytics projects were decided before any code was written. The cameras were too far away, pointed into the sun, set to record at a low bitrate, or connected through a network that could not carry the streams. A few hours spent looking at the site would have revealed it, and changed the proposal, the price or the decision to take the work.
+Most failed camera analytics projects were decided before any code was written. The cameras were too far away, pointed into the sun, set to record at a low bitrate, or connected through a network that could not carry the streams. A few hours spent looking at the site would have revealed it, and changed the proposal, the price or the decision to take the work. If the site has PTZ cameras, read [PTZ cameras and analytics](post:ptz-cameras-and-analytics) before you promise anything.
 
 This article is a practical survey checklist: what to look at on site or remotely, what to record, and what to ask, before promising any result.
 
@@ -73,7 +73,7 @@ Low-bitrate substreams and unsynchronised clocks are found on many sites and are
 - Are cameras on a separate network or VLAN? Who can grant access, and how long will that take?
 - Is internet access allowed for updates and alert delivery, or must the system work offline?
 
-These questions often take longer to answer than the technical work, so ask them first. See [Power, Cooling and Storage for a Reliable Edge AI Box](post:power-cooling-storage-edge-ai-box).
+These questions often take longer to answer than the technical work, so ask them first. See [Power, Cooling and Storage for a Reliable Edge AI Box](post:power-cooling-storage-edge-ai-box). For the network side, see [PoE vs Wi-Fi IP cameras for video analytics](post:poe-vs-wifi-ip-cameras-for-video-analytics).
 
 ## 6. Integration
 

@@ -110,7 +110,7 @@ Never ship a counter based on how the demo looks. Validate it like this:
 3. Run your counter and compare in and out separately.
 4. Look at each error to find its cause: missed detection, ID switch, group, jitter.
 
-Report error as the difference between the system count and the manual count over a meaningful number of crossings, per direction. A single total can hide errors that cancel each other out (one missed in and one false in). Because accuracy depends on camera placement and traffic, a figure from one site does not transfer to another, so validate on each installation.
+Report error as the difference between the system count and the manual count over a meaningful number of crossings, per direction. A single total can hide errors that cancel each other out (one missed in and one false in). Because accuracy depends on camera placement and traffic, a figure from one site does not transfer to another, so validate on each installation. The same method applies to vehicles; see [counting vehicles with YOLO and OpenCV](post:count-vehicles-with-yolo-and-opencv-traffic-counting) for lanes and vehicle classes.
 
 Also test with the frame rate you will actually use. If you skip frames to save compute, a fast walker may move too far between frames for the tracker to link them.
 

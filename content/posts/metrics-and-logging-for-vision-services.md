@@ -47,7 +47,7 @@ So alert on absence:
 - No alerts delivered for unusually long, compared with that camera's history.
 - No metrics received from a device at all.
 
-The detection-count check needs care, because a quiet scene is normal at night or at weekends. Compare with the same hour on previous days, not with a fixed number.
+The detection-count check needs care, because a quiet scene is normal at night or at weekends. Compare with the same hour on previous days, not with a fixed number. To notice a slow decline in quality without labels, see [detecting model drift in production](post:detecting-model-drift-in-production).
 
 ![A line chart of detections per hour from one camera over four days. The count peaks around 60 each afternoon and falls to near zero every night. A dotted red line marks a fixed threshold of five, which the real counts drop below on every one of the quiet nights, 30 hours in total. A dashed green line shows the average for the same hour over the previous three days, and a shaded band marks a quarter of that value. Partway through day four the camera goes blind and the count drops to zero while the dashed baseline continues to rise toward its usual afternoon peak, so the count falls through the shaded band in the first failing hour.](img:metrics-and-logging-for-vision-services-alert-on-absence.png "Simulated counts for a shop doorway, not a real camera. The fixed threshold and the baseline are given the same data; only the comparison differs.")
 

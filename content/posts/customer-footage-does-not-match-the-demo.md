@@ -20,7 +20,7 @@ Demo footage is chosen to show the system at its best, even when nobody means it
 - **High bitrate,** because it was recorded for viewing, not for a 24-hour recorder.
 - **Common objects,** of the kind found in public datasets.
 
-Real site cameras are installed for coverage and for security staff, not for models. They are mounted high to see over shelves, use wide lenses to cover more area, run substreams at low bitrate to save storage, and switch to monochrome infrared at night. Every one of these makes detection harder.
+Real site cameras are installed for coverage and for security staff, not for models. They are mounted high to see over shelves, use wide lenses to cover more area, run substreams at low bitrate to save storage, and switch to monochrome infrared at night. Every one of these makes detection harder. Compression alone can cost accuracy; see [what video compression does to your detector](post:video-compression-and-detection-accuracy).
 
 ## Measure the gap in the first week
 

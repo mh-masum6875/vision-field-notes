@@ -7,7 +7,7 @@ updated: 2026-12-14
 tags: [onnx, onnxruntime, yolo, export, deployment]
 ---
 
-ONNX (Open Neural Network Exchange) is a common file format for neural networks. Exporting a trained YOLO model to ONNX lets you run it without PyTorch, on many kinds of hardware, through runtimes such as ONNX Runtime. It is also the usual first step before TensorRT or other accelerators.
+ONNX (Open Neural Network Exchange) is a common file format for neural networks. Exporting a trained YOLO model to ONNX lets you run it without PyTorch, on many kinds of hardware, through runtimes such as ONNX Runtime. It is also the usual first step before TensorRT or other accelerators. Some boards use their own export format instead; [exporting YOLO to the RDK X5](post:export-yolo-to-rdk-x5-ultralytics) is one example.
 
 **Update, 14 December 2026.** [Ultralytics 8.4.238](https://github.com/ultralytics/ultralytics/releases/tag/v8.4.238) (14 December) fixes a timing bug when `predict` runs an ONNX model on a GPU. With IO binding, ONNX Runtime could start reading the input before PyTorch had finished writing it, which occasionally gave wrong detections. The [fix](https://github.com/ultralytics/ultralytics/pull/27716) waits for those writes before each run. The pull request reports how often it happens depends on the machine, and it was tested on one NVIDIA card model only. If you run `.onnx` files on a GPU through Ultralytics, upgrade. The plain CPU code below does not use IO binding. If your own code binds GPU tensors written by PyTorch, synchronise the CUDA stream before calling `run_with_iobinding`. The same release reports faster `yolo predict` startup and faster saving of predicted video. *Last checked 14 December 2026.*
 

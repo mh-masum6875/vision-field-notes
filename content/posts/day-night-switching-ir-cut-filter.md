@@ -32,7 +32,7 @@ The night image differs from the day image in several ways at once:
 - **More noise and smearing.** Higher gain adds noise; stronger noise reduction and longer exposures smear moving objects.
 - **New false alarm sources.** Insects, spider webs and rain drops near the lens reflect the illuminator and appear as bright moving shapes. These are a classic cause of night-time false alarms.
 
-The result is a domain shift that happens twice a day, on every camera. A detector can be strong by day and noticeably weaker at night, and an average over 24 hours hides it.
+The result is a domain shift that happens twice a day, on every camera. A detector can be strong by day and noticeably weaker at night, and an average over 24 hours hides it. A different option is a thermal camera; see [thermal cameras for detection](post:thermal-cameras-for-detection) for what transfers.
 
 ## Flapping at dusk
 

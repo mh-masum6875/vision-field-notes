@@ -36,7 +36,7 @@ GitHub Copilot is an AI assistant inside your code editor. It suggests the next 
 - **Sign-in in VS Code fails.** Make sure you use the same GitHub account that holds the student plan, and sign out and in again.
 - **It worked and then stopped.** Student access ends when you are no longer verified, so renew when your verification expires, while you still study.
 
-Plan prices and allowances change, so read the Copilot plan page on GitHub for the current limits.
+Plan prices and allowances change, so read the Copilot plan page on GitHub for the current limits. Copilot also has decision models that return probabilities; see [GitHub Copilot decision models](post:github-copilot-decision-models).
 
 ## Three ways to use it
 

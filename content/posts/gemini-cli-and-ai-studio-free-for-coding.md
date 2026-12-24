@@ -11,7 +11,7 @@ Google has many free AI offers, and pages about them mix up old and new facts. T
 
 ## 1. The Gemini app free plan
 
-You can chat with Gemini for free with a Google account. Limits apply to the best models and to heavy features, and I did not find a fixed number to quote. Good for everyday questions, drafts and learning.
+You can chat with Gemini for free with a Google account. Limits apply to the best models and to heavy features, and I did not find a fixed number to quote. Good for everyday questions, drafts and learning. For image generation, see [Nano Banana 3, free in the Gemini app and paid in the API](post:nano-banana-3-free-in-gemini-paid-in-the-api).
 
 ## 2. Google AI Studio and the Gemini API free tier
 

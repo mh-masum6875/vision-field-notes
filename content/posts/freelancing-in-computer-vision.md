@@ -34,7 +34,7 @@ There is no secret. The usual sources are:
 - **Content and open work.** Articles, demos and open-source tools show how you think. Clients who find you this way are often better matched.
 - **Agencies and software companies.** They sometimes need a specialist for one part of a project and subcontract it.
 
-Expect slow early weeks. Treat the first few jobs as a way to build references, but do not work for free on large pieces.
+Expect slow early weeks. Treat the first few jobs as a way to build references, but do not work for free on large pieces. Once a client says yes, [the first week of a freelance project](post:first-week-of-a-computer-vision-freelance-project) is worth planning in advance.
 
 ## Scope before you price
 

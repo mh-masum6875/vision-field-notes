@@ -9,7 +9,7 @@ tags: [debugging, visualisation, opencv, video-analytics, workflow]
 
 When an alert looks wrong, the first thing anyone does is watch the video. If the video shows only boxes and class names, the question "why did it alert?" stays unanswered: was it the detector, the tracker, the zone, the timer or the schedule? A well-designed debug overlay puts the whole decision on the screen, so the answer takes seconds instead of an afternoon in the logs.
 
-This article describes what to draw on a debug overlay, how to keep it readable, and how to use it without slowing down production.
+This article describes what to draw on a debug overlay, how to keep it readable, and how to use it without slowing down production. If you draw with the supervision library, check [which 0.33 patch to install](post:supervision-0-33-detection-fusion-and-export-fix) first.
 
 ## What a debug overlay is for
 

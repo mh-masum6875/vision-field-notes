@@ -45,7 +45,7 @@ The model finds each object and also gives its exact outline as a mask. Two peop
 - **Labels needed:** a polygon or mask for each object. Costly.
 - **Good for:** counting touching objects, measuring object size or shape, and cutting an object out.
 
-Pose estimation and oriented boxes are related tasks. The Ultralytics package supports several of these, which makes it easy to try neighbouring tasks.
+Pose estimation and oriented boxes are related tasks. The Ultralytics package supports several of these, which makes it easy to try neighbouring tasks. For turning keypoints into behaviour alerts, see [using pose estimation for behaviour](post:pose-estimation-for-behaviour).
 
 ![Schematic of one scene, three round fruits on a belt with two of them touching, shown four ways. Classification: a single label, fruit 0.97, for the whole image. Detection: a box around each fruit, with the boxes of the two touching fruits overlapping. Semantic segmentation: all fruit pixels in one orange colour, so the two touching fruits form one region. Instance segmentation: each fruit filled with its own colour.](img:classification-vs-detection-vs-segmentation-four-tasks.png "A schematic, not model output. Note the two touching fruits: detection and instance segmentation keep them apart, while semantic segmentation merges them into one region.")
 

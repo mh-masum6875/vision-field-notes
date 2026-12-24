@@ -77,7 +77,7 @@ Again, compare with the camera's own day and night baselines rather than fixed n
 
 ## Check 3: the view has moved
 
-A camera that has turned by a few degrees still produces a good, sharp image. Sharpness and brightness checks miss it completely. But every zone and line drawn on that camera is now in the wrong place, and [zone intrusion](post:zone-intrusion-and-dwell-time) and [line-crossing counts](post:people-counting-line-crossing) go wrong without any visible error.
+A camera that has turned by a few degrees still produces a good, sharp image. Sharpness and brightness checks miss it completely. But every zone and line drawn on that camera is now in the wrong place, and [zone intrusion](post:zone-intrusion-and-dwell-time) and [line-crossing counts](post:people-counting-line-crossing) go wrong without any visible error. A PTZ camera moves on purpose, which affects this check; see [PTZ cameras and analytics](post:ptz-cameras-and-analytics).
 
 To catch it, keep a reference frame from when the zones were drawn and compare the current view with it:
 

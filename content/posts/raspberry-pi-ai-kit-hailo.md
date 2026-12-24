@@ -34,13 +34,13 @@ This guide does not quote frame rates, because they depend on the model, input s
 
 ## What an accelerator does and does not do
 
-An AI HAT+ is a Hailo neural network accelerator on a board that connects to the Pi 5's PCIe interface. The accelerator runs neural network inference. It does not replace the Pi's CPU. The CPU still handles the operating system, video decoding, your application logic, tracking, alerts and anything the accelerator does not support. The rest of this guide is about the Hailo boards.
+An AI HAT+ is a Hailo neural network accelerator on a board that connects to the Pi 5's PCIe interface. The accelerator runs neural network inference. It does not replace the Pi's CPU. The CPU still handles the operating system, video decoding, your application logic, tracking, alerts and anything the accelerator does not support. The rest of this guide is about the Hailo boards. For the corporate side, see [what Microchip buying Hailo means for edge vision](post:microchip-completes-hailo-acquisition).
 
 ## What changes compared with CPU inference
 
 ### Throughput and headroom
 
-On a CPU, a detector competes with everything else on the board. With an accelerator, inference moves to dedicated hardware, which frees the CPU for decoding, tracking and logic. For projects with several streams or higher resolution, this can be the difference between working and not working. For projects with one low-rate stream, it may make no practical difference.
+On a CPU, a detector competes with everything else on the board. With an accelerator, inference moves to dedicated hardware, which frees the CPU for decoding, tracking and logic. For projects with several streams or higher resolution, this can be the difference between working and not working. For projects with one low-rate stream, it may make no practical difference. Other boards ship their own accelerator and export route, such as the BPU on the RDK X5 in [exporting YOLO to the RDK X5](post:export-yolo-to-rdk-x5-ultralytics).
 
 ![Two rows of six pipeline stages: video decode, pre-process, inference, post-process with NMS, tracking and rules, and alerts and storage. In the CPU-only row all six are blue (Pi CPU). In the accelerator row only inference is yellow (accelerator), the other five remain on the CPU.](img:raspberry-pi-ai-kit-hailo-pipeline-split.png "The accelerator takes over inference only. Decoding, pre- and post-processing, tracking and alerts still run on the Pi CPU, so measure the whole pipeline.")
 

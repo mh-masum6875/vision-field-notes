@@ -7,7 +7,7 @@ updated: 2026-12-08
 tags: [computer-vision, project-ideas, beginners, final-year-project, yolo, opencv]
 ---
 
-Most lists of computer vision project ideas stop at the title: "face detection", "object counting", "traffic analysis". The hard part is choosing something small enough to finish and specific enough that you can show it works. This list gives ten projects, what each one teaches, and the one thing to measure so that the result is evidence, not a demo video.
+Most lists of computer vision project ideas stop at the title: "face detection", "object counting", "traffic analysis". The hard part is choosing something small enough to finish and specific enough that you can show it works. This list gives ten projects, what each one teaches, and the one thing to measure so that the result is evidence, not a demo video. If computer vision is new to you, start with [what computer vision is](post:what-is-computer-vision-explained-simply).
 
 If you are still deciding whether to learn this field at all, read [Computer Vision Engineer Roadmap](post:computer-vision-engineer-roadmap) first. If you want the finished project to help you find clients, pair this with [Build a Computer Vision Portfolio That Gets Clients](post:computer-vision-portfolio-that-gets-clients).
 

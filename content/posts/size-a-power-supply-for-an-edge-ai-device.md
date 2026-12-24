@@ -59,7 +59,7 @@ A thin or very long DC cable can drop enough voltage to starve a board that draw
 
 ## Step 4: if the power comes over Ethernet
 
-Power over Ethernet is convenient for cameras and for small edge boxes, but every PoE standard has a ceiling. The figures below are the power available at the powered device, after cable losses, as published in the IEEE standards.
+Power over Ethernet is convenient for cameras and for small edge boxes, but every PoE standard has a ceiling. The figures below are the power available at the powered device, after cable losses, as published in the IEEE standards. For how PoE compares with Wi-Fi for cameras, see [PoE vs Wi-Fi IP cameras for video analytics](post:poe-vs-wifi-ip-cameras-for-video-analytics).
 
 ![Maximum power at the powered device for each PoE standard](img:size-a-power-supply-for-an-edge-ai-device-poe-budget.png)
 

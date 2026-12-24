@@ -85,7 +85,7 @@ Count accuracy is easy to state and easy to measure:
 3. Compare the system's count per time interval, for example per 15 minutes, with the manual count.
 4. Look at the error by interval. Over-counting in busy periods points to fragmentation; under-counting in busy periods points to merges or missed detections.
 
-For deeper analysis, label tracks on a short clip and compute standard multi-object tracking metrics, such as the number of ID switches and IDF1, which measures how consistently identities are kept. Tools exist for this, but for a counting system the interval comparison usually tells you enough. Keep these clips in your replay set; see [Building a Replay Set of Recorded Footage](post:building-a-replay-set).
+For deeper analysis, label tracks on a short clip and compute standard multi-object tracking metrics, such as the number of ID switches and IDF1, which measures how consistently identities are kept. Tools exist for this, but for a counting system the interval comparison usually tells you enough. Keep these clips in your replay set; see [Building a Replay Set of Recorded Footage](post:building-a-replay-set). Drawing track IDs on the video also makes switches easy to see; see [debug overlays that help](post:debug-overlays-that-help).
 
 ## Fix in this order
 

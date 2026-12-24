@@ -14,13 +14,13 @@ This article explains why cameras do this, how it breaks a pipeline, how to dete
 
 ## Why cameras slow down in the dark
 
-A camera's exposure time cannot be longer than the interval between frames. At 25 frames per second, each frame can be exposed for at most 40 ms. In a dark scene that may not be enough light, so many IP cameras offer a low-light mode, often called slow shutter or something similar, that lowers the frame rate to allow longer exposures. At 12.5 fps, exposures of up to 80 ms become possible.
+A camera's exposure time cannot be longer than the interval between frames. At 25 frames per second, each frame can be exposed for at most 40 ms. In a dark scene that may not be enough light, so many IP cameras offer a low-light mode, often called slow shutter or something similar, that lowers the frame rate to allow longer exposures. At 12.5 fps, exposures of up to 80 ms become possible. See [camera exposure, shutter speed and gain for detection](post:exposure-shutter-speed-and-gain-for-detection) for how these settings change the image.
 
 The setting differs by manufacturer and model, and it is often on by default. Some cameras also change frame rate for other reasons: to keep the bitrate under a limit, when a second client connects, or after a firmware update. You cannot assume the frame rate set in the camera's web page is the frame rate you receive at 3 a.m.
 
 ## What breaks
 
-Anything written in frames rather than seconds changes meaning when the frame rate changes.
+Anything written in frames rather than seconds changes meaning when the frame rate changes. Skipping frames has a similar effect on tracking; see [frame skipping and tracking](post:frame-skipping-and-tracking).
 
 ![Left: tick marks showing frame arrivals over two seconds, 50 ticks for day at 25 fps and 25 ticks for night at 12.5 fps. Right: horizontal bars for the real time covered by 50 frames: 2.0 seconds at 25 fps, 3.3 at 15, 4.0 at 12.5, 6.2 at 8 and 10.0 at 5.](img:variable-frame-rate-at-night-frames-vs-time.png "Arithmetic, not a measurement. A rule that requires a person in a zone for 50 frames means two seconds by day and four seconds at night if the camera halves its frame rate.")
 

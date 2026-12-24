@@ -7,7 +7,7 @@ updated: 2026-12-08
 tags: [tracking, bytetrack, sort, yolo, video-analytics]
 ---
 
-A detector looks at each frame alone. It can tell you there are three people in the picture, but not that the person at the left in frame 100 is the same person at the right in frame 130. A tracker supplies that continuity by giving each object an ID that persists over time. You need this for counting, dwell time, speed estimation, and any rule that depends on what an object did rather than where it is.
+A detector looks at each frame alone. It can tell you there are three people in the picture, but not that the person at the left in frame 100 is the same person at the right in frame 130. A tracker supplies that continuity by giving each object an ID that persists over time. You need this for counting, dwell time, speed estimation, and any rule that depends on what an object did rather than where it is. This article is about one camera; for matching people between cameras, see [following a person across cameras](post:multi-camera-handover-and-reid).
 
 ## The tracking-by-detection idea
 
@@ -30,7 +30,7 @@ This prediction is why a tracker can keep following a person who is briefly miss
 
 ## Association: matching boxes
 
-Matching needs a cost between every track and every detection. SORT uses IoU (intersection over union) between the predicted box and the detected box. If you need a refresher on IoU, read [IoU and Non-Maximum Suppression, Explained with Examples](post:iou-and-nms-explained). A solver for the assignment problem (the Hungarian algorithm) then finds the best one-to-one matching, and pairs below a minimum IoU are rejected.
+Matching needs a cost between every track and every detection. SORT uses IoU (intersection over union) between the predicted box and the detected box. If you need a refresher on IoU, read [IoU and Non-Maximum Suppression, Explained with Examples](post:iou-and-nms-explained). A solver for the assignment problem (the Hungarian algorithm) then finds the best one-to-one matching, and pairs below a minimum IoU are rejected. In Ultralytics, [the default tracker changed in 8.4.231](post:ultralytics-tracker-new-default-8-4-231), so check which one your version uses.
 
 This works well when objects move modestly between frames and do not overlap much. It struggles when the camera frame rate is low (objects jump far between frames), when objects cross each other, and when detections flicker.
 

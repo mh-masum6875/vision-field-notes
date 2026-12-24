@@ -9,7 +9,7 @@ tags: [memory, raspberry-pi, jetson, edge-ai, optimization]
 
 On a small board, the first limit you hit is often memory, not speed. The pipeline runs fine with two cameras, then with the fourth the process is killed without a Python traceback, or the board starts swapping and everything slows to a crawl. The model itself is rarely the culprit. Frames, buffers and libraries usually are.
 
-This article goes through where memory goes in a detection pipeline on a device such as a Raspberry Pi or a Jetson, how to measure it, and how to bring it down.
+This article goes through where memory goes in a detection pipeline on a device such as a Raspberry Pi or a Jetson, how to measure it, and how to bring it down. Local language models run into the same limit; see [Qwen4-35B-A3B on your own machine](post:qwen4-35b-a3b-can-you-run-it-locally) for a model whose common downloads are about 36 GB.
 
 ## Know what you have
 

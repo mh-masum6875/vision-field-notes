@@ -22,7 +22,7 @@ If your code still calls `gemini-2.5-flash` or `gemini-2.5-pro` on the Gemini AP
 
 The risk with automatic routing is that nothing may look wrong. A request that worked in November can still return an answer, from a different model, with different wording, length and behaviour. If you built a prompt around one model and parse its reply with code, test it again.
 
-Note also that the Pro replacement is a Flash model and the Flash replacement is a Flash-Lite model. Do not assume the result is as good for your task, or that it is worse. Measure it.
+Note also that the Pro replacement is a Flash model and the Flash replacement is a Flash-Lite model. Do not assume the result is as good for your task, or that it is worse. Measure it. OpenAI retired model IDs as well; see [GPT-5 and o3 shut down in the API](post:gpt-5-and-o3-shut-down-what-to-change).
 
 ## What can break
 

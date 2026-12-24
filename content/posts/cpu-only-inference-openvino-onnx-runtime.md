@@ -9,7 +9,7 @@ tags: [cpu, openvino, onnx-runtime, inference, edge-ai]
 
 Not every site has a GPU, and not every project can justify one. Many deployments end up on an industrial PC, a small-form-factor office machine or an existing server, with nothing but an x86 CPU. Detectors can run there, and for a modest number of cameras at sensible frame rates they often run well enough. But the gap between a naive setup and a tuned one is large.
 
-This article covers the practical steps for CPU-only detection: choosing a runtime, exporting the model, tuning threads, choosing input size and precision, and measuring capacity honestly.
+This article covers the practical steps for CPU-only detection: choosing a runtime, exporting the model, tuning threads, choosing input size and precision, and measuring capacity honestly. For measured numbers on a laptop CPU, see [how many FPS YOLO gets on a CPU](post:yolo-cpu-fps-measured-on-a-laptop).
 
 ## OpenVINO vs ONNX Runtime at a glance
 
@@ -35,7 +35,7 @@ Running inference through a training framework on a CPU works but is rarely the 
 - **OpenVINO** is Intel's toolkit for optimised inference on Intel CPUs, integrated GPUs and NPUs. It converts models to its own format and applies optimisations for that hardware.
 - **ONNX Runtime** runs ONNX models on many platforms, with a default CPU execution provider and optional providers for other hardware, including an OpenVINO provider.
 
-Ultralytics can export directly to both formats (`format="onnx"` and `format="openvino"`). On an Intel CPU, try both. On other x86 CPUs, ONNX Runtime's default CPU provider is the safe starting point; check OpenVINO's documentation for which processors it supports before relying on it. See [Export YOLO to ONNX and Run It with ONNX Runtime](post:export-yolo-to-onnx).
+Ultralytics can export directly to both formats (`format="onnx"` and `format="openvino"`). On an Intel CPU, try both. On other x86 CPUs, ONNX Runtime's default CPU provider is the safe starting point; check OpenVINO's documentation for which processors it supports before relying on it. See [Export YOLO to ONNX and Run It with ONNX Runtime](post:export-yolo-to-onnx). Before you upgrade OpenVINO, read [OpenVINO 2026.5: what to check](post:openvino-2026-5-what-changed-before-you-upgrade).
 
 Whatever you choose, measure on the exact machine you will deploy on. CPU inference speed varies with core count, instruction set support, memory bandwidth and cache sizes, so numbers from another CPU do not transfer well.
 

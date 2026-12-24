@@ -7,7 +7,7 @@ updated: 2026-12-08
 tags: [evaluation, benchmarking, statistics, yolo, model-selection]
 ---
 
-"Model B scores two points higher than model A, so we switch." This is one of the most common decisions in applied computer vision, and one of the most often wrong. The two points may come from a different image size, a different evaluation setting, a lucky training run or a test set too small to tell the difference.
+"Model B scores two points higher than model A, so we switch." This is one of the most common decisions in applied computer vision, and one of the most often wrong. The two points may come from a different image size, a different evaluation setting, a lucky training run or a test set too small to tell the difference. The same checks apply when a paper claims a gain; see [reading computer vision papers as a practitioner](post:reading-papers-as-a-practitioner).
 
 This article lists what must be held equal for a comparison to mean anything, and how to tell whether the remaining difference is real.
 

@@ -63,7 +63,7 @@ Choose the band edges per class, by checking a few hundred boxes and seeing wher
 
 ### 3. Hunt for misses separately
 
-Reviewing proposed boxes only catches false positives. To catch misses, review a sample of images completely, as if labelling from scratch, and count the objects the teacher missed. If the miss rate is high for some condition, such as night or far away, label that condition by hand.
+Reviewing proposed boxes only catches false positives. To catch misses, review a sample of images completely, as if labelling from scratch, and count the objects the teacher missed. If the miss rate is high for some condition, such as night or far away, label that condition by hand. To decide which images to send for review in the first place, see [active learning for detection](post:active-learning-for-detection).
 
 ### 4. Keep the test set human-labelled
 

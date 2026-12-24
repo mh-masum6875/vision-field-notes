@@ -7,7 +7,7 @@ updated: 2026-12-08
 tags: [zones, dwell-time, intrusion-detection, opencv, alerts]
 ---
 
-Zone rules are the workhorse of video analytics. "Alert if a person enters this area." "Alert if a vehicle stays here longer than ten minutes." "Alert if nobody is at the station." In workplace safety, traffic, retail and waste management, many requirements reduce to these ideas: an object, a region, and sometimes a time. The geometry is easy. The reliability comes from handling the details.
+Zone rules are the workhorse of video analytics. "Alert if a person enters this area." "Alert if a vehicle stays here longer than ten minutes." "Alert if nobody is at the station." In workplace safety, traffic, retail and waste management, many requirements reduce to these ideas: an object, a region, and sometimes a time. The geometry is easy. The reliability comes from handling the details. When a box is not enough to describe the behaviour, see [pose estimation for behaviour](post:pose-estimation-for-behaviour).
 
 <figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/PVHRGIYk79w" title="Watch: a zone alert fires when someone steps inside" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: a zone alert fires when someone steps inside. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a></figcaption></figure>
 
@@ -55,7 +55,7 @@ For a floor-marked danger area, the bottom centre matches what people mean by "s
 
 An intrusion alert should fire on the transition from outside to inside, not on every frame that someone is inside. Keep per-track state: was the track inside last frame? If not, and it is inside now, that is an entry event. You can also generate an exit event on the opposite change.
 
-This needs stable IDs. See [Object Tracking Explained: SORT, ByteTrack and Friends](post:object-tracking-bytetrack-explained). Without tracking, you can still raise a state-based alert ("at least one person in zone for N consecutive frames"), but you cannot tell a new arrival from someone who has been there for an hour.
+This needs stable IDs. See [Object Tracking Explained: SORT, ByteTrack and Friends](post:object-tracking-bytetrack-explained). Without tracking, you can still raise a state-based alert ("at least one person in zone for N consecutive frames"), but you cannot tell a new arrival from someone who has been there for an hour. The same zone and tracking ideas are used to measure queues; see [queue length and wait time monitoring](post:queue-length-and-wait-time-monitoring-with-cameras).
 
 Add a short confirmation requirement. Instead of alerting on the first frame inside, require the object to be inside for a number of consecutive frames or a short duration. This removes alerts from one-frame false detections and boxes that briefly clip a corner.
 

@@ -67,7 +67,7 @@ If the camera shifts, a fixed pixel crop now covers something else. A crop is a 
 
 ## Crop or mask?
 
-Cropping removes pixels outside a rectangle. If the region is not a rectangle, you can still crop to its bounding box and then drop detections whose test point is outside the polygon. That keeps the model input simple and puts the shape logic where it is easy to read. [Zone Intrusion and Dwell Time Alerts](post:zone-intrusion-and-dwell-time) covers the point-in-polygon part. Blacking out the pixels outside the polygon is another option, but it adds hard edges the model never saw in training, so test it before trusting it.
+Cropping removes pixels outside a rectangle. If the region is not a rectangle, you can still crop to its bounding box and then drop detections whose test point is outside the polygon. That keeps the model input simple and puts the shape logic where it is easy to read. [Zone Intrusion and Dwell Time Alerts](post:zone-intrusion-and-dwell-time) covers the point-in-polygon part. Blacking out the pixels outside the polygon is another option, but it adds hard edges the model never saw in training, so test it before trusting it. On fisheye footage the region may need dewarping first; see [fisheye and 360 camera analytics](post:fisheye-and-360-camera-analytics).
 
 ## Checklist
 

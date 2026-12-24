@@ -29,7 +29,7 @@ Then look at per-class precision and recall after training. A class with low rec
 
 ### Step 2: collect targeted data
 
-The most reliable fix is more real examples of the rare class, especially in varied conditions. Search your footage for the rare event, take frames from different cameras and times, and label them. If events are rare in live footage, consider running a rough model to find candidate clips, then review by hand.
+The most reliable fix is more real examples of the rare class, especially in varied conditions. Search your footage for the rare event, take frames from different cameras and times, and label them. If events are rare in live footage, consider running a rough model to find candidate clips, then review by hand. When real examples are not available, [synthetic data](post:synthetic-data-for-detection) can fill gaps, with risks of its own.
 
 Remember that rare events may be rare in validation too. Make sure the validation set contains enough examples of the rare class to give a meaningful number.
 

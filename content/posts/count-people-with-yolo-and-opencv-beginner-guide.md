@@ -11,7 +11,7 @@ tags: [people-counting, yolo, opencv, tracking, beginner, video-analytics]
 
 People counting is the first video analytics project most people try, and it is a good one. It touches every important idea: detection, tracking, geometry and the gap between a demo that looks right and a count you can trust. This guide walks through the pieces in order, without assuming you have built a pipeline before.
 
-If you only want the line-crossing logic in depth, read [People Counting with Line Crossing](post:people-counting-line-crossing). This article is the wider beginner map.
+If you only want the line-crossing logic in depth, read [People Counting with Line Crossing](post:people-counting-line-crossing). This article is the wider beginner map. The same approach works for traffic; see [counting vehicles with YOLO and OpenCV](post:count-vehicles-with-yolo-and-opencv-traffic-counting).
 
 ## The four steps
 
@@ -50,7 +50,7 @@ Three details save you a lot of trouble:
 
 ## Step 4: show and store the count
 
-Draw the line, the boxes and the running totals on the frame with OpenCV so you can see what the system sees. For a real deployment, also write counts to a file or database with a timestamp. A number on a screen cannot be checked later.
+Draw the line, the boxes and the running totals on the frame with OpenCV so you can see what the system sees. For a real deployment, also write counts to a file or database with a timestamp. A number on a screen cannot be checked later. If you use the supervision library for this, see [which Supervision 0.33 patch to install](post:supervision-0-33-detection-fusion-and-export-fix).
 
 ## Check it against reality
 

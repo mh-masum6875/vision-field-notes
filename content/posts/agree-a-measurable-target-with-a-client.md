@@ -64,7 +64,7 @@ So either collect enough events to support the number you want to claim, or set 
 
 ### Do not promise numbers before seeing footage
 
-A target agreed before anyone has looked at the client's cameras is a guess. Put a short paid discovery phase first: review sample footage, run a baseline model, and only then agree the pass mark. [Freelancing in Computer Vision](post:freelancing-in-computer-vision) describes this phase structure, and [When the Customer's Footage Doesn't Match the Demo](post:customer-footage-does-not-match-the-demo) covers what to do when the footage turns out to be harder than expected.
+A target agreed before anyone has looked at the client's cameras is a guess. Put a short paid discovery phase first: review sample footage, run a baseline model, and only then agree the pass mark. [Freelancing in Computer Vision](post:freelancing-in-computer-vision) describes this phase structure, and [When the Customer's Footage Doesn't Match the Demo](post:customer-footage-does-not-match-the-demo) covers what to do when the footage turns out to be harder than expected. The [first-week plan for a freelance project](post:first-week-of-a-computer-vision-freelance-project) shows how to fit that discovery into the first days.
 
 ## A short example
 

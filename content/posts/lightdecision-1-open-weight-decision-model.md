@@ -35,7 +35,7 @@ None of these numbers say anything about detection, tracking or counting. They a
 
 ## Where it might fit, and where it will not
 
-It could suit work where the real question is a choice rather than a location: picking the next action for a robot, picking which of several labels or descriptions fits a scene, or ranking candidate answers. If your project is a detector with a threshold, this is not a replacement. A detector tells you where things are. This model tells you which written option best fits the state you gave it.
+It could suit work where the real question is a choice rather than a location: picking the next action for a robot, picking which of several labels or descriptions fits a scene, or ranking candidate answers. If your project is a detector with a threshold, this is not a replacement. A detector tells you where things are. This model tells you which written option best fits the state you gave it. For a hosted model that reads video, see [GPT-6.3 Astra video understanding](post:gpt-6-3-astra-video-understanding-cost-and-access).
 
 Things to weigh before trying it:
 

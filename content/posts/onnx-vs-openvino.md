@@ -7,7 +7,7 @@ updated: 2026-12-08
 tags: [onnx, openvino, onnx-runtime, inference, edge-ai, yolo]
 ---
 
-"ONNX vs OpenVINO" is one of the most searched comparisons in edge deployment, and it is a little misleading. ONNX is mainly a model *format*. OpenVINO is an inference *toolkit* from Intel. They are not direct rivals, and in many setups you use both: export a model to ONNX, then run it through OpenVINO.
+"ONNX vs OpenVINO" is one of the most searched comparisons in edge deployment, and it is a little misleading. ONNX is mainly a model *format*. OpenVINO is an inference *toolkit* from Intel. They are not direct rivals, and in many setups you use both: export a model to ONNX, then run it through OpenVINO. If you already use OpenVINO, check [what changed in OpenVINO 2026.5](post:openvino-2026-5-what-changed-before-you-upgrade) before you upgrade.
 
 This article separates the pieces, shows where they overlap, and gives a simple way to choose for a YOLO detector. For CPU tuning details, see [ONNX Runtime vs OpenVINO on CPU: Which to Use and How to Tune It](post:cpu-only-inference-openvino-onnx-runtime).
 

@@ -7,7 +7,7 @@ updated: 2026-12-08
 tags: [raspberry-pi, yolo, edge-ai, deployment]
 ---
 
-The [Raspberry Pi 5](aff:rpi5) is a capable small board and a popular first step into edge AI. It can run YOLO detection on its CPU. Whether that is fast enough depends on the model, the input size, the export format and what else the board is doing. This article sets realistic expectations, walks through a sensible setup, and shows how to measure performance yourself rather than relying on someone else's numbers.
+The [Raspberry Pi 5](aff:rpi5) is a capable small board and a popular first step into edge AI. It can run YOLO detection on its CPU. Whether that is fast enough depends on the model, the input size, the export format and what else the board is doing. This article sets realistic expectations, walks through a sensible setup, and shows how to measure performance yourself rather than relying on someone else's numbers. For idle power draw, see [Raspberry Pi 5 suspend to RAM](post:raspberry-pi-5-suspend-to-ram-edge-cameras).
 
 ## YOLO26 speed on a Raspberry Pi 5: the published figures
 

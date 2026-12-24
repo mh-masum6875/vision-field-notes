@@ -9,7 +9,7 @@ tags: [datasets, deduplication, labelling, video, sampling]
 
 A fixed camera produces tens of thousands of frames an hour, and most of them look almost exactly like the one before. Label them all and you pay to draw the same boxes again and again, while the model learns little from the repeats. Sample naively, say one frame every few seconds, and you waste labels on an empty scene for most of the day and miss the few seconds when something interesting happened.
 
-This article covers practical ways to choose frames for labelling from video: removing near-duplicates, keeping variety, and not losing the rare cases that matter most.
+This article covers practical ways to choose frames for labelling from video: removing near-duplicates, keeping variety, and not losing the rare cases that matter most. Once you have a first model, [choosing what to label next with active learning](post:active-learning-for-detection) shows how to pick frames by uncertainty.
 
 ## Why duplicates hurt
 

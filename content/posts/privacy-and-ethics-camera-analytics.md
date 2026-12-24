@@ -7,9 +7,9 @@ updated: 2026-12-08
 tags: [privacy, ethics, data-minimisation, video-analytics, compliance]
 ---
 
-Camera analytics turns video of real people into data. Even a simple people counter processes images of individuals, and a badly designed system can collect far more than it needs. Engineers often treat privacy as a legal department problem. In practice, many of the most effective privacy protections are design decisions that only the engineers can make: what to store, what to discard, who can see it, and what the system is allowed to infer.
+Camera analytics turns video of real people into data. Even a simple people counter processes images of individuals, and a badly designed system can collect far more than it needs. Engineers often treat privacy as a legal department problem. In practice, many of the most effective privacy protections are design decisions that only the engineers can make: what to store, what to discard, who can see it, and what the system is allowed to infer. The [step-by-step explanation of how cameras count people](post:how-do-cameras-count-people-step-by-step) shows what such a counter actually does.
 
-This article is general engineering guidance, not legal advice. Laws about cameras, biometric data and workplace monitoring differ a great deal by country and region, and they change. Talk to a qualified professional and check the rules that apply to your site before you deploy.
+This article is general engineering guidance, not legal advice. Laws about cameras, biometric data and workplace monitoring differ a great deal by country and region, and they change. Talk to a qualified professional and check the rules that apply to your site before you deploy. For one current example of changing rules, see [the EU AI Act delay and camera analytics](post:eu-ai-act-delay-camera-analytics).
 
 ## Start with the purpose
 

@@ -31,7 +31,7 @@ This one habit will improve your results faster than any change of architecture.
 
 ## 3. Read the code of the library you use
 
-At some point the documentation runs out and the only answer is in the source. Being comfortable there is a large part of what separates someone who uses a library from someone who can fix a problem with it.
+At some point the documentation runs out and the only answer is in the source. Being comfortable there is a large part of what separates someone who uses a library from someone who can fix a problem with it. Engineers coming from other software work may find [what carries over to computer vision](post:computer-vision-for-software-engineers-what-carries-over) a useful companion here.
 
 Start small. Pick one function you call often, such as the one that loads labels or applies non-maximum suppression, and read it until you could explain it. Then follow one call it makes. You do not need to understand the whole project.
 

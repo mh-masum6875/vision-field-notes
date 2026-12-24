@@ -32,7 +32,7 @@ This is the one with a deadline, so it comes first. Google's [announcement](http
 - A valid payment method is required at sign-up. When the year ends, billing starts automatically at $19.99 a month for AI Pro or $4.99 a month for AI Plus (or the local equivalent), unless you cancel. You can cancel at any time.
 - The claim page is one.google.com/ai-student, and verification goes through SheerID.
 
-Google's own [student page](https://gemini.google/students/) showed a different message when I checked: it said an earlier student offer "ended on December 9, 2025" and was not available in my region. That page looks region dependent, so do not assume the offer is open in your country until the claim page lets you start.
+Google's own [student page](https://gemini.google/students/) showed a different message when I checked: it said an earlier student offer "ended on December 9, 2025" and was not available in my region. That page looks region dependent, so do not assume the offer is open in your country until the claim page lets you start. For image generation, [Nano Banana 3](post:nano-banana-3-free-in-gemini-paid-in-the-api) is free in the Gemini app but paid in the API.
 
 Practical advice:
 
@@ -45,7 +45,7 @@ Practical advice:
 
 If you are verified in the [GitHub Student Developer Pack](post:github-student-developer-pack-what-you-actually-get), GitHub's [plans page](https://docs.github.com/en/copilot/get-started/plans) lists Copilot Student as available to verified students at no cost. The same page says it uses automatic model selection only and includes an allowance of GitHub AI Credits, but it does not give a number. The pack page says it includes unlimited code completions. For comparison, the same page says Copilot Free is limited to 2,000 completions a month.
 
-For setup steps and tips, read [GitHub Copilot Student: Free Setup and Tips](post:github-copilot-student-free-setup-and-tips).
+For setup steps and tips, read [GitHub Copilot Student: Free Setup and Tips](post:github-copilot-student-free-setup-and-tips). Copilot also offers decision models that return probabilities instead of chat replies; see [GitHub Copilot decision models](post:github-copilot-decision-models).
 
 ## Other AI offers inside the GitHub pack
 

@@ -64,7 +64,7 @@ def test_dwell_alert_fires_once_after_threshold():
     assert 10.0 <= events[0].time <= 10.5
 ```
 
-Write tests for the edges: a person who leaves at 9.9 seconds, a track ID that switches in the middle, a frame rate that changes, a timestamp that jumps backwards, an event that spans midnight. Rule bugs found this way cost seconds to fix. Found in production they cost an angry phone call. [Zone Intrusion and Dwell Time Alerts](post:zone-intrusion-and-dwell-time) covers the rules themselves.
+Write tests for the edges: a person who leaves at 9.9 seconds, a track ID that switches in the middle, a frame rate that changes, a timestamp that jumps backwards, an event that spans midnight. Rule bugs found this way cost seconds to fix. Found in production they cost an angry phone call. [Zone Intrusion and Dwell Time Alerts](post:zone-intrusion-and-dwell-time) covers the rules themselves. These tests are part of moving [from research code to production code](post:research-code-to-production-code).
 
 ## Layer 3: golden images
 

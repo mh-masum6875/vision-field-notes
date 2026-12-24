@@ -9,7 +9,7 @@ tags: [dataset, object-detection, training, yolo]
 
 Everyone asks this early, and everyone wants a number. The honest answer is that no single number is correct. A detector for one clean object on a fixed camera needs far fewer images than a detector for ten similar-looking classes in changing weather. What you can do is build a method that tells you, with evidence, whether you have enough.
 
-This article gives rough starting points, explains what really drives the requirement, and shows a simple way to decide when to stop collecting.
+This article gives rough starting points, explains what really drives the requirement, and shows a simple way to decide when to stop collecting. When real images are hard to get, [synthetic data](post:synthetic-data-for-detection) can help, with limits.
 
 ## Why there is no fixed number
 

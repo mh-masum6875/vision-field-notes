@@ -6,7 +6,7 @@ date: 2026-12-11
 tags: [pilot, deployment, clients, evaluation, project-management]
 ---
 
-Between a promising prototype and a full rollout sits the pilot: a real deployment, on real cameras, used by real people, at a small scale. Done well, it answers whether the system works on this site for these users before the client pays for everything. Done badly, it drifts on for months as a free trial that nobody owns, and ends without a decision.
+Between a promising prototype and a full rollout sits the pilot: a real deployment, on real cameras, used by real people, at a small scale. Done well, it answers whether the system works on this site for these users before the client pays for everything. Done badly, it drifts on for months as a free trial that nobody owns, and ends without a decision. If the pilot involves cameras in the EU, read [what the EU AI Act delay means for camera analytics teams](post:eu-ai-act-delay-camera-analytics) while you scope it.
 
 This article covers how to design a pilot that ends in a clear decision: what to include, how long to run it, how to run shadow mode and live mode, and how to write exit criteria.
 

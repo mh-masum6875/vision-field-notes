@@ -11,7 +11,7 @@ After training a detector you get a table of numbers: precision, recall, mAP50, 
 
 <figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/Uwxf59z08Sk" title="Watch: precision vs recall in 20 seconds" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: precision vs recall in 20 seconds. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a> or <a href="https://www.facebook.com/easiesttech/">follow Easiest Tech on Facebook</a></figcaption></figure>
 
-This article explains each metric in plain terms, shows how to get them from Ultralytics, and gives a way to choose.
+This article explains each metric in plain terms, shows how to get them from Ultralytics, and gives a way to choose. If other terms here are unfamiliar, the [computer vision glossary for beginners](post:computer-vision-glossary-for-beginners) gives short definitions.
 
 ## Start with the three outcomes
 

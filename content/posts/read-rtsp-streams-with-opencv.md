@@ -11,7 +11,7 @@ Most IP cameras and NVRs expose video over RTSP. Reading that stream with OpenCV
 
 ## What RTSP actually is
 
-RTSP is a control protocol. It negotiates a session with the camera, and the video itself travels as RTP packets, either over UDP or interleaved inside the same TCP connection. The video is usually H.264 or H.265. OpenCV does not decode this itself. It hands the work to a backend, most often FFmpeg in the pip wheels, and sometimes GStreamer if your build includes it.
+RTSP is a control protocol. It negotiates a session with the camera, and the video itself travels as RTP packets, either over UDP or interleaved inside the same TCP connection. The video is usually H.264 or H.265. OpenCV does not decode this itself. It hands the work to a backend, most often FFmpeg in the pip wheels, and sometimes GStreamer if your build includes it. For choosing between OpenCV, FFmpeg and GStreamer for this job, see [GStreamer, FFmpeg or OpenCV for video pipelines](post:gstreamer-ffmpeg-or-opencv).
 
 That matters because most behaviour you will fight (buffering, timeouts, transport choice) belongs to the backend, not to OpenCV's Python API.
 

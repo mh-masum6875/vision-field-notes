@@ -60,7 +60,7 @@ Plan for it before it happens.
 
 ## When to pay a little
 
-A small paid amount can be better than stacking free tiers. On OpenRouter, buying at least 10 credits lifts the free-model cap from 50 to 1,000 requests a day, according to its limits page. On Google, Tier 1 starts with a prepay of usually $5. Paid Gemini services are also covered by different data terms, as noted above. Decide based on whether you need more requests or more privacy. Do not build a paid product on a free tier.
+A small paid amount can be better than stacking free tiers. On OpenRouter, buying at least 10 credits lifts the free-model cap from 50 to 1,000 requests a day, according to its limits page. On Google, Tier 1 starts with a prepay of usually $5. Paid Gemini services are also covered by different data terms, as noted above. Decide based on whether you need more requests or more privacy. Do not build a paid product on a free tier. Running an open model yourself is another route; see [Qwen4-35B-A3B on your own machine](post:qwen4-35b-a3b-can-you-run-it-locally) for what that takes.
 
 ## Keep it local when you can
 

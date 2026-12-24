@@ -9,7 +9,7 @@ tags: [free-llm-api, gemini-api, groq, openrouter, free-ai, developer-tools]
 
 Many LLM providers let you call a model for free. It is enough to learn, build a prototype or add a small feature to a project. It is not enough for a product with real traffic. This post explains what is on offer, what the limits mean, and what to do when you hit them.
 
-Numbers change often and different sites quote different figures, so the figures below come from each provider's own documentation, linked in each section. Model lists and limits move quickly, so look at the live page before you plan around a number.
+Numbers change often and different sites quote different figures, so the figures below come from each provider's own documentation, linked in each section. Model lists and limits move quickly, so look at the live page before you plan around a number. Model IDs change too; see [GPT-5 and o3 shutting down in the API](post:gpt-5-and-o3-shut-down-what-to-change) for a recent example.
 
 <figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/OS5mbrB7sz8" title="Free LLM APIs: what to expect" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: Free LLM APIs: what to expect. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a></figcaption></figure>
 
@@ -24,7 +24,7 @@ Numbers change often and different sites quote different figures, so the figures
 
 ## Google AI Studio (Gemini API)
 
-The [Gemini API pricing page](https://aistudio.google.com/docs/pricing) marks which models are "Free of charge" on the free tier, and which are "Not available" there. At the time of checking, some smaller Flash and Flash-Lite models had a free tier, while some Pro and image models did not. The page also describes the free tier as "Content used to improve our products" and the paid tier as content not used to improve them. So do not send private data on the free tier.
+The [Gemini API pricing page](https://aistudio.google.com/docs/pricing) marks which models are "Free of charge" on the free tier, and which are "Not available" there. At the time of checking, some smaller Flash and Flash-Lite models had a free tier, while some Pro and image models did not. The page also describes the free tier as "Content used to improve our products" and the paid tier as content not used to improve them. So do not send private data on the free tier. For a pricing change that affects Gemini 4 prompt caching, see [Gemini 4 cache write charges from January 2027](post:gemini-4-cache-write-charge-january-2027).
 
 The [rate limit docs](https://aistudio.google.com/docs/rate-limits) explain how limits work:
 

@@ -7,7 +7,7 @@ updated: 2026-12-08
 tags: [learning, books, courses, career, computer-vision]
 ---
 
-There are many computer vision books and courses, and the best one depends on where you are now. This article does not give a ranked list of titles, because the market changes, new editions appear, and a ranking from a blog post goes out of date quickly. Instead it shows how to choose, what to look for, and how to combine resources with practice so you actually learn.
+There are many computer vision books and courses, and the best one depends on where you are now. This article does not give a ranked list of titles, because the market changes, new editions appear, and a ranking from a blog post goes out of date quickly. Instead it shows how to choose, what to look for, and how to combine resources with practice so you actually learn. If a course uses terms you do not know yet, keep the [computer vision glossary for beginners](post:computer-vision-glossary-for-beginners) open next to it.
 
 Always check the current edition, the publication date, and recent reviews before you buy anything.
 

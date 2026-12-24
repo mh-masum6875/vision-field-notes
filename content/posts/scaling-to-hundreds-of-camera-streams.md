@@ -19,7 +19,7 @@ Start with a simple calculation per stream:
 - Post-processing, tracking and rule cost.
 - Network bandwidth per stream.
 
-Multiply by the number of streams and compare with what one machine can do. You get the machine count, and you learn which resource is the constraint. Measure each cost on your real hardware with a proper method; see [Measuring FPS and Latency Correctly](post:measuring-fps-and-latency-correctly). A common surprise is that video decoding of many streams consumes a large part of the CPU before the GPU is even busy.
+Multiply by the number of streams and compare with what one machine can do. You get the machine count, and you learn which resource is the constraint. Measure each cost on your real hardware with a proper method; see [Measuring FPS and Latency Correctly](post:measuring-fps-and-latency-correctly). A common surprise is that video decoding of many streams consumes a large part of the CPU before the GPU is even busy. For the cloud-or-edge question, [building the cost model](post:edge-vs-cloud-cost-model) puts these costs side by side.
 
 ## Reduce the work before adding hardware
 

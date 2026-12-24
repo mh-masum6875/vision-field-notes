@@ -19,7 +19,7 @@ There are two sizes, according to the [Ultralytics VLM page](https://www.ultraly
 - In Batch Annotation, to label a whole dataset.
 - Through `POST /v1/predict`, with `model` set to one of the two IDs and a list of classes.
 
-The company's press release also says Enterprise customers can run it on their own premises.
+The company's press release also says Enterprise customers can run it on their own premises. A different kind of model, [LightDecision-1](post:lightdecision-1-open-weight-decision-model), picks an option from a list instead of drawing boxes.
 
 There is a live session about it on 9 December 2026, listed on the [event page](https://www.ultralytics.com/events/live-session/introducing-ultralytics-vlm). More detail may come out there.
 
@@ -53,7 +53,7 @@ The docs add a warning that I would take seriously. Models that find nearly ever
 
 ## What it costs
 
-Ultralytics says it is free for a limited time on every Platform plan, including the free one. The docs say Batch Annotation and the API calls cost nothing with either model during that period. No end date is given, and no price for afterwards. Check the [pricing page](https://www.ultralytics.com/pricing) before you plan a large labelling job around it. Offers can differ by account and change without much notice.
+Ultralytics says it is free for a limited time on every Platform plan, including the free one. The docs say Batch Annotation and the API calls cost nothing with either model during that period. No end date is given, and no price for afterwards. Check the [pricing page](https://www.ultralytics.com/pricing) before you plan a large labelling job around it. Offers can differ by account and change without much notice. For a hosted model that reads video and bills per clip, see [GPT-6.3 Astra video understanding](post:gpt-6-3-astra-video-understanding-cost-and-access).
 
 ## Who this affects
 

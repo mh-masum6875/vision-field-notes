@@ -1,6 +1,6 @@
 ---
 title: "Google's Free AI for Developers: AI Studio and Gemini API"
-description: "Google's free AI options in late 2026: AI Studio and the Gemini API free tier with its limits and data terms, what happened to free Gemini CLI, Gemini Notebook, Cloud credit and the student offer."
+description: "Google's free AI options in late 2026: AI Studio and the Gemini API free tier with limits and data terms, what happened to free Gemini CLI, and the student offer."
 category: "AI Tools"
 date: 2026-12-08
 updated: 2026-12-23

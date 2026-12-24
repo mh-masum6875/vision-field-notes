@@ -1,5 +1,5 @@
 ---
-title: "Resize, Decode and Convert: What YOLO Preprocessing Costs on a CPU"
+title: "Resize, Decode and Convert: YOLO Preprocessing Cost on a CPU"
 description: "Measured on a laptop CPU: OpenCV resize by interpolation at 720p, 1080p and 4K, JPEG vs PNG decode, BGR to RGB and float conversion, against a ~125 ms YOLO pass."
 category: "Edge Hardware and Deployment"
 date: 2026-12-30

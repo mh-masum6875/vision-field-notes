@@ -1,5 +1,5 @@
 ---
-title: "YOLO11n, s, m and l on a CPU: Measured Latency, Size and Speed Ratios"
+title: "YOLO11n, s, m and l on a CPU: Measured Latency and Size"
 description: "YOLO11n, s, m and l timed in ONNX Runtime on a 6-core laptop CPU: 68, 154, 376 and 489 ms per frame, file sizes, parameters and what the ratios mean."
 category: "Edge Hardware and Deployment"
 date: 2026-12-28

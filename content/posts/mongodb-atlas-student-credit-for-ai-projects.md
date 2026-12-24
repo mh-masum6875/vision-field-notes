@@ -1,6 +1,6 @@
 ---
 title: "MongoDB Atlas for Students: $50 Credit for a CV Project"
-description: "What the GitHub Student Developer Pack offers from MongoDB Atlas, how to claim and apply the code, what the free M0 cluster limits are, and a simple way to store counts and alerts from a computer vision project without storing video."
+description: "What the GitHub Student Pack offers from MongoDB Atlas, how to claim the code, the free M0 cluster limits, and a simple way to store counts and alerts without video."
 category: "AI Tools"
 date: 2026-12-10
 updated: 2026-12-23

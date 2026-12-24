@@ -1,5 +1,5 @@
 ---
-title: "How Fast Does OpenCV Decode 1080p, 720p and 360p Video? H.264 and H.265 Measured"
+title: "How Fast Does OpenCV Decode 1080p, 720p and 360p H.264 and H.265?"
 description: "OpenCV VideoCapture read speed on a Ryzen 5 laptop: 194 FPS at 1080p H.264, 402 at 720p, 2,131 at 360p, with and without a resize, and what it means for YOLO."
 category: "Edge Hardware and Deployment"
 date: 2026-12-31

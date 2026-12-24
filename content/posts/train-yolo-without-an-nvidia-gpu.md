@@ -1,6 +1,6 @@
 ---
 title: "Train YOLO Without an NVIDIA GPU: Mac, AMD, Kaggle or CPU"
-description: "How to train YOLO without an NVIDIA graphics card: Apple Silicon with device=mps, AMD with ROCm on Linux, free Kaggle and Colab notebooks with their limits, Intel, or a CPU for small tests."
+description: "How to train YOLO without an NVIDIA GPU: Apple Silicon with mps, AMD ROCm on Linux, free Kaggle and Colab notebooks and their limits, Intel, or a CPU for small tests."
 category: "Datasets and Training"
 date: 2026-12-07
 updated: 2026-12-23

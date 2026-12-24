@@ -1,5 +1,5 @@
 ---
-title: "OpenVINO Latency vs Throughput Hint on YOLO11s: One Image or Many?"
+title: "OpenVINO Latency vs Throughput Hint on YOLO11s: Which to Use?"
 description: "OpenVINO's two performance hints timed on YOLO11s on a Ryzen CPU: the throughput hint made one image 25% slower and a stream of images about 1.5 times faster."
 category: "Edge Hardware and Deployment"
 date: 2027-01-06

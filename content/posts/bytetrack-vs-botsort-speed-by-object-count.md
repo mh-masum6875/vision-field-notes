@@ -1,5 +1,5 @@
 ---
-title: "ByteTrack vs BoT-SORT: Tracker Speed by Number of Objects, Measured"
+title: "ByteTrack vs BoT-SORT: Tracker Speed by Object Count, Measured"
 description: "Tracker update time for ByteTrack and BoT-SORT with 5 to 200 simulated objects: BoT-SORT's default motion compensation adds about 11 ms per frame on this laptop."
 category: "Video Analytics"
 date: 2027-01-10

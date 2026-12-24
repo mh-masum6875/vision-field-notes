@@ -1,6 +1,6 @@
 ---
-title: "How to Count Vehicles with YOLO and OpenCV: Traffic Counting Basics"
-description: "A practical guide to counting vehicles with YOLO and OpenCV: pick the classes, track each vehicle, count by lane and direction, and avoid the camera and tracking mistakes that skew the numbers."
+title: "How to Count Vehicles with YOLO and OpenCV: Traffic Basics"
+description: "Count vehicles with YOLO and OpenCV: pick the classes, track each vehicle, count by lane and direction, and avoid the camera and tracking mistakes that skew counts."
 category: "Video Analytics"
 date: 2027-01-12
 tags: [vehicle-counting, traffic-counting, yolo, opencv, tracking, video-analytics]

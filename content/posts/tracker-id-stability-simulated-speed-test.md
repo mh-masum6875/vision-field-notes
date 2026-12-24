@@ -1,6 +1,6 @@
 ---
-title: "Do Tracker IDs Split When Objects Move Faster? A Simulated Test of ByteTrack and BoT-SORT"
-description: "A simulated stress test of track ID splitting: ByteTrack and BoT-SORT kept IDs perfect at three speeds and split about 15 percent at the fastest. What that means for counts."
+title: "Do Tracker IDs Split at Higher Speeds? ByteTrack vs BoT-SORT Test"
+description: "A simulated test of track ID splitting: ByteTrack and BoT-SORT kept IDs perfect at three speeds and split about 15 percent at the fastest. What it means for counts."
 category: "Video Analytics"
 date: 2027-01-12
 tags: [tracking, bytetrack, botsort, counting, id-switch, benchmark, simulation]

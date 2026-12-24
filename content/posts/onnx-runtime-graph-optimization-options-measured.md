@@ -1,5 +1,5 @@
 ---
-title: "ONNX Runtime Graph Optimization and Threading Options Measured on YOLO11s"
+title: "ONNX Runtime Graph Optimization and Threads on YOLO11s, Measured"
 description: "YOLO11s on a laptop CPU: ONNX Runtime graph optimization off 215 ms, default 140 ms, plus parallel execution mode and spinning off, with the noise shown."
 category: "Edge Hardware and Deployment"
 date: 2027-01-01

@@ -1,6 +1,6 @@
 ---
 title: "Azure for Students: $100 Credit Without a Credit Card"
-description: "What Azure for Students gives you: the $100 credit, who qualifies, the free services and their limits, what happens when the credit ends, and how to use it on a computer vision project."
+description: "What Azure for Students gives you: the $100 credit, who qualifies, the free services and limits, what happens when the credit ends, and use on a vision project."
 category: "AI Tools"
 date: 2026-12-07
 updated: 2026-12-23

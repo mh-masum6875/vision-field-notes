@@ -1,6 +1,6 @@
 ---
 title: "GitHub Codespaces for Students: Free Cloud Coding for AI Projects"
-description: "What GitHub Codespaces is, the monthly free quota in numbers, what happens when it runs out, and how to run a YOLO or OpenCV project in the browser when your laptop is too weak."
+description: "What GitHub Codespaces is, the monthly free quota in numbers, what happens when it runs out, and how to run YOLO or OpenCV in the browser on a weak laptop."
 category: "AI Tools"
 date: 2026-12-09
 updated: 2026-12-23

@@ -1,5 +1,5 @@
 ---
-title: "MJPEG vs H.264: File Size and Decode Cost for Video Analytics, Measured"
+title: "MJPEG vs H.264: File Size and Decode Cost, Measured"
 description: "Four encodes of a 720p test clip: MJPEG files were 2.5 to 12 times larger than H.264 and decoded about half as fast in OpenCV on a Ryzen 5 laptop."
 category: "Edge Hardware and Deployment"
 date: 2027-01-14

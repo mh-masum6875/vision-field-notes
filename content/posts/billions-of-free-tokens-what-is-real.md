@@ -1,6 +1,6 @@
 ---
 title: "Billions of Free AI Tokens? What Is Real and What Is Hype"
-description: "Claims of billions of free LLM tokens spread fast. Here is how they are counted, what the real free tiers allow in December 2026, the privacy trade-off, and how to use free tokens for learning without getting stuck."
+description: "Claims of billions of free LLM tokens spread fast. How they are counted, what real free tiers allow in December 2026, the privacy trade-off, and how to use them."
 category: "AI Tools"
 date: 2026-12-09
 updated: 2026-12-23

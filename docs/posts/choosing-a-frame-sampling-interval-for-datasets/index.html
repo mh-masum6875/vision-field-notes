@@ -7,7 +7,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="How Often to Sample Video Frames for a Detection Dataset"><meta property="og:description" content="Choose a video frame sampling interval by time, not frame count: how many frames you get, why neighbours add little, and when to sample more densely.">
 <meta property="og:url" content="https://blog.mhmasum.dev/posts/choosing-a-frame-sampling-interval-for-datasets/"><meta property="og:site_name" content="Vision Field Notes"><meta property="og:locale" content="en_US">
-<meta property="article:published_time" content="2026-12-04"><meta property="article:modified_time" content="2026-12-08"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Datasets and Training"><meta property="article:tag" content="dataset"><meta property="article:tag" content="frame-sampling"><meta property="article:tag" content="video"><meta property="article:tag" content="labelling"><meta property="article:tag" content="data-collection">
+<meta property="article:published_time" content="2026-12-04"><meta property="article:modified_time" content="2026-12-25"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Datasets and Training"><meta property="article:tag" content="dataset"><meta property="article:tag" content="frame-sampling"><meta property="article:tag" content="video"><meta property="article:tag" content="labelling"><meta property="article:tag" content="data-collection">
 <link rel="alternate" type="application/atom+xml" title="Vision Field Notes" href="https://blog.mhmasum.dev/feed.xml">
 
 <meta property="og:image" content="https://blog.mhmasum.dev/images/choosing-a-frame-sampling-interval-for-datasets-frames-per-hour.png"><meta name="twitter:card" content="summary_large_image">
@@ -115,7 +115,7 @@ h2[id],h3[id]{scroll-margin-top:76px}
 nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px}.tools{margin-left:auto}.search{order:4}.prevnext{grid-template-columns:1fr}.prevnext .nx{grid-column:1;text-align:left}
 .featured{padding:18px}.featured h3{font-size:22px}}
 </style>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "How Often to Sample Video Frames for a Detection Dataset", "description": "Choose a video frame sampling interval by time, not frame count: how many frames you get, why neighbours add little, and when to sample more densely.", "datePublished": "2026-12-04", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 863, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/choosing-a-frame-sampling-interval-for-datasets/", "image": "https://blog.mhmasum.dev/images/choosing-a-frame-sampling-interval-for-datasets-frames-per-hour.png", "articleSection": "Datasets and Training", "keywords": "dataset, frame-sampling, video, labelling, data-collection"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Datasets and Training", "item": "https://blog.mhmasum.dev/category/datasets-and-training/"}, {"@type": "ListItem", "position": 3, "name": "How Often to Sample Video Frames for a Detection Dataset"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "How Often to Sample Video Frames for a Detection Dataset", "description": "Choose a video frame sampling interval by time, not frame count: how many frames you get, why neighbours add little, and when to sample more densely.", "datePublished": "2026-12-04", "dateModified": "2026-12-25", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1192, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/choosing-a-frame-sampling-interval-for-datasets/", "image": "https://blog.mhmasum.dev/images/choosing-a-frame-sampling-interval-for-datasets-frames-per-hour.png", "articleSection": "Datasets and Training", "keywords": "dataset, frame-sampling, video, labelling, data-collection"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Datasets and Training", "item": "https://blog.mhmasum.dev/category/datasets-and-training/"}, {"@type": "ListItem", "position": 3, "name": "How Often to Sample Video Frames for a Detection Dataset"}]}]</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
@@ -124,7 +124,7 @@ nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px
 <div class="tools"><button class="iconbtn menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button><button class="iconbtn" id="themebtn" type="button" aria-label="Switch between light and dark mode">Theme</button></div>
 <div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
 </div></header>
-<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/datasets-and-training/">Datasets and Training</a> / <span aria-current="page">How Often to Sample Video Frames for a Detection Dataset</span></nav><h1>How Often to Sample Video Frames for a Detection Dataset</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-12-04">Published 2026-12-04</time> · <time datetime="2026-12-08">Updated 2026-12-08</time> · 4 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
+<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/datasets-and-training/">Datasets and Training</a> / <span aria-current="page">How Often to Sample Video Frames for a Detection Dataset</span></nav><h1>How Often to Sample Video Frames for a Detection Dataset</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-12-04">Published 2026-12-04</time> · <time datetime="2026-12-25">Updated 2026-12-25</time> · 5 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
 <script>
 (function(){var S=window.speechSynthesis,box=document.getElementById('listen');
 if(!box||!S||!window.SpeechSynthesisUtterance)return;
@@ -157,7 +157,7 @@ else{state='playing';label();speak()}});
 stop.addEventListener('click',function(){state='idle';S.cancel();reset()});
 window.addEventListener('pagehide',function(){S.cancel()});
 S.cancel();box.hidden=false})();
-</script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#think-in-seconds-not-frames">Think in seconds, not frames</a></li><li><a href="#why-close-neighbours-add-little">Why close neighbours add little</a></li><li><a href="#reading-by-time-in-code">Reading by time in code</a></li><li><a href="#do-not-sample-evenly-across-everything">Do not sample evenly across everything</a></li><li><a href="#record-the-sampling-plan">Record the sampling plan</a></li><li><a href="#checklist">Checklist</a></li></ul></details></nav><p>You have hours of recorded video and you need images to label. The first decision is how often to take a frame. Too often and you pay a labeller to draw the same box fifty times. Too rarely and you miss the rare situations the model needs. There is no universal right number, but there is a sensible way to choose one.</p>
+</script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#think-in-seconds-not-frames">Think in seconds, not frames</a></li><li><a href="#why-close-neighbours-add-little">Why close neighbours add little</a></li><li><a href="#reading-by-time-in-code">Reading by time in code</a></li><li><a href="#how-long-extraction-takes-read-grab-or-seek">How long extraction takes: read, grab or seek</a></li><li><a href="#do-not-sample-evenly-across-everything">Do not sample evenly across everything</a></li><li><a href="#record-the-sampling-plan">Record the sampling plan</a></li><li><a href="#checklist">Checklist</a></li></ul></details></nav><p>You have hours of recorded video and you need images to label. The first decision is how often to take a frame. Too often and you pay a labeller to draw the same box fifty times. Too rarely and you miss the rare situations the model needs. There is no universal right number, but there is a sensible way to choose one.</p>
 <h2 id="think-in-seconds-not-frames">Think in seconds, not frames</h2>
 <p>"Every 10th frame" means something different on a 30 fps camera, a 15 fps camera and a camera that drops to 5 fps at night (see <a href="/posts/variable-frame-rate-at-night/">When the Camera Changes Its Frame Rate at Night</a>). "One frame every 2 seconds" means the same thing on all of them, so use seconds in your plan and your config.</p>
 <p>The arithmetic is simple. One hour is 3,600 seconds, so sampling every N seconds gives 3,600 / N frames per hour of video, whatever the frame rate.</p>
@@ -196,6 +196,42 @@ def sample_every_seconds(path, every_s):
     return kept
 </code></pre>
 <p>I ran this on a 10-second, 25 fps test clip I generated. With <code>every_s=2</code> it kept frames 0, 50, 100, 150 and 200, and with <code>every_s=0.5</code> it kept 20 frames, as expected. If your camera has a variable frame rate, the container's reported fps is only an average. In that case use the presentation timestamp of each frame, for example with PyAV or ffmpeg, instead of <code>idx / fps</code>.</p>
+<h2 id="how-long-extraction-takes-read-grab-or-seek">How long extraction takes: read, grab or seek</h2>
+<p>I timed three ways of pulling every Nth frame from a 60 second 1080p H.264 clip (1,500 frames at 25 fps, an ffmpeg test pattern, not camera footage) on a Ryzen 5 4600H laptop (6 cores, 12 threads, no GPU, Windows 11) with other programs running. Median of three runs, keyframe every 250 frames:</p>
+<table>
+<thead>
+<tr>
+<th>Kept</th>
+<th><code>read()</code> every frame</th>
+<th><code>grab()</code>, <code>retrieve()</code> if kept</th>
+<th>Seek to each frame</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every 5th (0.2 s apart)</td>
+<td>14.8 s</td>
+<td>3.6 s</td>
+<td>65.4 s</td>
+</tr>
+<tr>
+<td>Every 25th (1 s apart)</td>
+<td>10.5 s</td>
+<td>2.2 s</td>
+<td>12.6 s</td>
+</tr>
+<tr>
+<td>Every 125th (5 s apart)</td>
+<td>10.9 s</td>
+<td>1.8 s</td>
+<td>2.7 s</td>
+</tr>
+</tbody>
+</table>
+<figure><img alt="Grouped bars of extraction time for read, grab then retrieve, and seek at three sampling steps" src="/images/choosing-a-frame-sampling-interval-for-datasets-measured.png" width="2969" height="2010" loading="lazy"></figure>
+<p><code>grab()</code> moves to the next frame without converting it into an image you can use, and <code>retrieve()</code> does that conversion only for the frames you keep. Here that was about four to six times faster than calling <code>read()</code> on everything. It is a one line change in the loop above.</p>
+<p>Seeking with <code>CAP_PROP_POS_FRAMES</code> has to decode forward from the previous keyframe, so it was the slowest choice for short intervals. With a second copy of the clip that had a keyframe every 25 frames, seeking took 19.7, 3.6 and 0.7 seconds for the same three rows, so it only won at the widest interval. Every frame I got by seeking matched the frame from sequential reading in these two files. That is two test files, not a promise for your codec, so check it on yours.</p>
+<p>The script is <a href="https://github.com/mh-masum6875/vision-field-notes/blob/main/tools/bench/week_suite4.py">week_suite4.py</a> and the numbers are in <code>frame_sampling.json</code> in the <a href="https://github.com/mh-masum6875/vision-field-notes/tree/main/tools/bench/results_2026-12-25b">results folder</a>.</p>
 <h2 id="do-not-sample-evenly-across-everything">Do not sample evenly across everything</h2>
 <p>Even sampling over all the footage wastes labels on the common case. Three adjustments help:</p>
 <ol>

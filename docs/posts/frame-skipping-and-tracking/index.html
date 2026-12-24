@@ -7,7 +7,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Frame Skipping: What It Does to Tracking and Counts"><meta property="og:description" content="Processing every Nth frame saves compute but lowers box overlap. When trackers start losing objects, and how to choose a stride.">
 <meta property="og:url" content="https://blog.mhmasum.dev/posts/frame-skipping-and-tracking/"><meta property="og:site_name" content="Vision Field Notes"><meta property="og:locale" content="en_US">
-<meta property="article:published_time" content="2026-12-06"><meta property="article:modified_time" content="2026-12-08"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Video Analytics"><meta property="article:tag" content="tracking"><meta property="article:tag" content="frame-skipping"><meta property="article:tag" content="vid-stride"><meta property="article:tag" content="compute"><meta property="article:tag" content="video-analytics">
+<meta property="article:published_time" content="2026-12-06"><meta property="article:modified_time" content="2026-12-25"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Video Analytics"><meta property="article:tag" content="tracking"><meta property="article:tag" content="frame-skipping"><meta property="article:tag" content="vid-stride"><meta property="article:tag" content="compute"><meta property="article:tag" content="video-analytics">
 <link rel="alternate" type="application/atom+xml" title="Vision Field Notes" href="https://blog.mhmasum.dev/feed.xml">
 
 <meta property="og:image" content="https://blog.mhmasum.dev/images/frame-skipping-and-tracking-iou.png"><meta name="twitter:card" content="summary_large_image">
@@ -115,7 +115,7 @@ h2[id],h3[id]{scroll-margin-top:76px}
 nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px}.tools{margin-left:auto}.search{order:4}.prevnext{grid-template-columns:1fr}.prevnext .nx{grid-column:1;text-align:left}
 .featured{padding:18px}.featured h3{font-size:22px}}
 </style>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Frame Skipping: What It Does to Tracking and Counts", "description": "Processing every Nth frame saves compute but lowers box overlap. When trackers start losing objects, and how to choose a stride.", "datePublished": "2026-12-06", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1119, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/frame-skipping-and-tracking/", "image": "https://blog.mhmasum.dev/images/frame-skipping-and-tracking-iou.png", "articleSection": "Video Analytics", "keywords": "tracking, frame-skipping, vid-stride, compute, video-analytics"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Video Analytics", "item": "https://blog.mhmasum.dev/category/video-analytics/"}, {"@type": "ListItem", "position": 3, "name": "Frame Skipping: What It Does to Tracking and Counts"}]}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "Watch: what skipping frames does to tracking", "description": "Processing every Nth frame saves compute but lowers box overlap. When trackers start losing objects, and how to choose a stride.", "thumbnailUrl": "https://i.ytimg.com/vi/SgkXvCZYBTg/hqdefault.jpg", "uploadDate": "2026-12-08", "embedUrl": "https://www.youtube.com/embed/SgkXvCZYBTg", "contentUrl": "https://www.youtube.com/shorts/SgkXvCZYBTg", "isFamilyFriendly": true}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Frame Skipping: What It Does to Tracking and Counts", "description": "Processing every Nth frame saves compute but lowers box overlap. When trackers start losing objects, and how to choose a stride.", "datePublished": "2026-12-06", "dateModified": "2026-12-25", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1378, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/frame-skipping-and-tracking/", "image": "https://blog.mhmasum.dev/images/frame-skipping-and-tracking-iou.png", "articleSection": "Video Analytics", "keywords": "tracking, frame-skipping, vid-stride, compute, video-analytics"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Video Analytics", "item": "https://blog.mhmasum.dev/category/video-analytics/"}, {"@type": "ListItem", "position": 3, "name": "Frame Skipping: What It Does to Tracking and Counts"}]}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "Watch: what skipping frames does to tracking", "description": "Processing every Nth frame saves compute but lowers box overlap. When trackers start losing objects, and how to choose a stride.", "thumbnailUrl": "https://i.ytimg.com/vi/SgkXvCZYBTg/hqdefault.jpg", "uploadDate": "2026-12-25", "embedUrl": "https://www.youtube.com/embed/SgkXvCZYBTg", "contentUrl": "https://www.youtube.com/shorts/SgkXvCZYBTg", "isFamilyFriendly": true}]</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
@@ -124,7 +124,7 @@ nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px
 <div class="tools"><button class="iconbtn menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button><button class="iconbtn" id="themebtn" type="button" aria-label="Switch between light and dark mode">Theme</button></div>
 <div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
 </div></header>
-<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/video-analytics/">Video Analytics</a> / <span aria-current="page">Frame Skipping: What It Does to Tracking and Counts</span></nav><h1>Frame Skipping: What It Does to Tracking and Counts</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-12-06">Published 2026-12-06</time> · <time datetime="2026-12-08">Updated 2026-12-08</time> · 5 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
+<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/video-analytics/">Video Analytics</a> / <span aria-current="page">Frame Skipping: What It Does to Tracking and Counts</span></nav><h1>Frame Skipping: What It Does to Tracking and Counts</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-12-06">Published 2026-12-06</time> · <time datetime="2026-12-25">Updated 2026-12-25</time> · 6 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
 <script>
 (function(){var S=window.speechSynthesis,box=document.getElementById('listen');
 if(!box||!S||!window.SpeechSynthesisUtterance)return;
@@ -157,7 +157,7 @@ else{state='playing';label();speak()}});
 stop.addEventListener('click',function(){state='idle';S.cancel();reset()});
 window.addEventListener('pagehide',function(){S.cancel()});
 S.cancel();box.hidden=false})();
-</script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#what-the-tracker-needs">What the tracker needs</a></li><li><a href="#a-small-calculation">A small calculation</a></li><li><a href="#why-width-matters-so-much">Why width matters so much</a></li><li><a href="#stride-is-also-a-time-gap">Stride is also a time gap</a></li><li><a href="#choosing-a-stride">Choosing a stride</a></li><li><a href="#a-middle-path">A middle path</a></li><li><a href="#checklist">Checklist</a></li></ul></details></nav><p>When a pipeline cannot keep up with the camera, the easiest fix is to process only every second or third frame. Ultralytics exposes this as the <code>vid_stride</code> argument: the docs describe it as the frame stride for video inputs, which skips frames to speed up processing at the cost of temporal resolution, and the default of 1 processes every frame. Other tools have the same idea.</p>
+</script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#what-the-tracker-needs">What the tracker needs</a></li><li><a href="#a-small-calculation">A small calculation</a></li><li><a href="#why-width-matters-so-much">Why width matters so much</a></li><li><a href="#stride-is-also-a-time-gap">Stride is also a time gap</a></li><li><a href="#choosing-a-stride">Choosing a stride</a></li><li><a href="#what-a-stride-actually-buys-on-a-cpu">What a stride actually buys on a CPU</a></li><li><a href="#a-middle-path">A middle path</a></li><li><a href="#checklist">Checklist</a></li></ul></details></nav><p>When a pipeline cannot keep up with the camera, the easiest fix is to process only every second or third frame. Ultralytics exposes this as the <code>vid_stride</code> argument: the docs describe it as the frame stride for video inputs, which skips frames to speed up processing at the cost of temporal resolution, and the default of 1 processes every frame. Other tools have the same idea.</p>
 <figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/SgkXvCZYBTg" title="Watch: what skipping frames does to tracking" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: what skipping frames does to tracking. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a> or <a href="https://www.facebook.com/easiesttech/">follow Easiest Tech on Facebook</a></figcaption></figure>
 
 <p>For plain detection this is often harmless. For tracking and counting it changes the maths the tracker relies on, and the damage depends on how fast things move. This post shows why with simple geometry, so you can estimate a safe stride before testing on real footage.</p>
@@ -189,6 +189,53 @@ S.cancel();box.hidden=false})();
 <li>Run both strides over a recorded clip with known counts (see <a href="/posts/building-a-replay-set/">Building a Replay Set</a>) and compare counts, not just speed.</li>
 <li>If the stride you need is too small to meet the compute budget, consider other ways to save: a smaller model, a lower input size, or hardware decoding. <a href="/posts/profiling-a-python-vision-pipeline/">Profiling a Python Vision Pipeline</a> helps find where the time goes before you throw frames away.</li>
 </ol>
+<h2 id="what-a-stride-actually-buys-on-a-cpu">What a stride actually buys on a CPU</h2>
+<p>I ran YOLO11n (ONNX Runtime, 640 input) on every Nth frame of a 20 second 1280x720 test pattern clip on a Ryzen 5 4600H laptop (6 cores, 12 threads, no GPU, Windows 11) with other programs running. Skipped frames were passed over with <code>grab()</code>. The times include decode, preprocessing and postprocessing, but no tracker.</p>
+<table>
+<thead>
+<tr>
+<th>Detector runs on</th>
+<th>Detector calls for 500 frames</th>
+<th>Source frames per second</th>
+<th>Time per source frame</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every frame</td>
+<td>500</td>
+<td>14.2</td>
+<td>70.5 ms</td>
+</tr>
+<tr>
+<td>Every 2nd</td>
+<td>250</td>
+<td>23.5</td>
+<td>42.5 ms</td>
+</tr>
+<tr>
+<td>Every 3rd</td>
+<td>167</td>
+<td>39.9</td>
+<td>25.0 ms</td>
+</tr>
+<tr>
+<td>Every 5th</td>
+<td>100</td>
+<td>70.9</td>
+<td>14.1 ms</td>
+</tr>
+<tr>
+<td>Every 10th</td>
+<td>50</td>
+<td>130.1</td>
+<td>7.7 ms</td>
+</tr>
+</tbody>
+</table>
+<figure><img alt="Bar chart of source frames handled per second at each stride, with a line at 25 fps" src="/images/frame-skipping-and-tracking-measured.png" width="2981" height="1735" loading="lazy"></figure>
+<p>For a 25 fps camera this laptop needed a stride of 3. Stride 2 came close and would still fall further behind every second, which is worse than it sounds on a live stream. Stride 3 at 25 fps is 0.12 seconds between detections, so compare that with the object speeds in your scene using the formula above.</p>
+<p>A test pattern has nothing for the detector to find, so a busy scene will add some postprocessing time. Script: <a href="https://github.com/mh-masum6875/vision-field-notes/blob/main/tools/bench/week_suite4.py">week_suite4.py</a>. Numbers: <code>frame_skipping.json</code> in the <a href="https://github.com/mh-masum6875/vision-field-notes/tree/main/tools/bench/results_2026-12-25b">results folder</a>.</p>
 <h2 id="a-middle-path">A middle path</h2>
 <p>You do not have to skip evenly. Run the detector on every Nth frame and let the tracker's motion model predict in between, or run a cheap motion check on every frame and trigger the detector only when something moves. Both keep the object's path continuous at a lower cost. Either way, test it with counts from a replay set, since the result depends on your scene.</p>
 <h2 id="checklist">Checklist</h2>

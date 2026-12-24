@@ -1,0 +1,47 @@
+{
+ "env": {
+  "ultralytics": "8.4.214",
+  "onnxruntime": "1.32.0",
+  "torch": "2.14.1+cu126",
+  "cv2": "5.0.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Ryzen 5 4600H (6 cores / 12 threads)",
+  "ort_threads": 6
+ },
+ "input": 640,
+ "batch": 1,
+ "results": {
+  "yolo11n": {
+   "best_median_ms": 67.75,
+   "worst_median_ms": 75.81,
+   "p95_ms": 103.93,
+   "onnx_mb": 10.2,
+   "params_m": 2.6,
+   "candidates_over_0.25_on_bus_jpg": 52
+  },
+  "yolo11s": {
+   "best_median_ms": 153.71,
+   "worst_median_ms": 159.1,
+   "p95_ms": 195.89,
+   "onnx_mb": 36.3,
+   "params_m": 9.5,
+   "candidates_over_0.25_on_bus_jpg": 49
+  },
+  "yolo11m": {
+   "best_median_ms": 376.27,
+   "worst_median_ms": 412.45,
+   "p95_ms": 615.91,
+   "onnx_mb": 76.9,
+   "params_m": 20.1,
+   "candidates_over_0.25_on_bus_jpg": 50
+  },
+  "yolo11l": {
+   "best_median_ms": 489.37,
+   "worst_median_ms": 532.2,
+   "p95_ms": 714.42,
+   "onnx_mb": 97.0,
+   "params_m": 25.4,
+   "candidates_over_0.25_on_bus_jpg": 50
+  }
+ }
+}

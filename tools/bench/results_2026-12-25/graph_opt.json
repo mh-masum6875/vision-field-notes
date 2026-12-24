@@ -1,0 +1,36 @@
+{
+ "env": {
+  "ultralytics": "8.4.214",
+  "onnxruntime": "1.32.0",
+  "torch": "2.14.1+cu126",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Ryzen 5 4600H (6 cores / 12 threads)"
+ },
+ "model": "yolo11s",
+ "results": {
+  "disable_all": {
+   "best_median_ms": 214.7,
+   "worst_median_ms": 231.1
+  },
+  "basic": {
+   "best_median_ms": 204.5,
+   "worst_median_ms": 308.0
+  },
+  "extended": {
+   "best_median_ms": 188.1,
+   "worst_median_ms": 252.7
+  },
+  "all_default": {
+   "best_median_ms": 140.1,
+   "worst_median_ms": 179.7
+  },
+  "parallel_execution_mode": {
+   "best_median_ms": 181.9,
+   "worst_median_ms": 194.8
+  },
+  "spinning_off": {
+   "best_median_ms": 176.0,
+   "worst_median_ms": 183.0
+  }
+ }
+}

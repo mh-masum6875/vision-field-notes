@@ -1,0 +1,46 @@
+{
+ "env": {
+  "ultralytics": "8.4.214",
+  "onnxruntime": "1.32.0",
+  "torch": "2.14.1+cu126",
+  "cv2": "5.0.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Ryzen 5 4600H (6 cores / 12 threads)",
+  "ort_threads": 6
+ },
+ "clips": "ffmpeg testsrc2 test pattern, 12 s at 25 fps; not camera footage",
+ "results": {
+  "360p_h264": {
+   "read_only_fps_best": 2131.4,
+   "read_only_fps_worst": 1938.4,
+   "read_and_resize_640x360_fps_best": 1851.3,
+   "read_and_resize_640x360_fps_worst": 1748.4,
+   "frames": 300,
+   "file_mb": 1.42
+  },
+  "720p_h264": {
+   "read_only_fps_best": 402.0,
+   "read_only_fps_worst": 394.9,
+   "read_and_resize_640x360_fps_best": 327.2,
+   "read_and_resize_640x360_fps_worst": 314.2,
+   "frames": 300,
+   "file_mb": 4.37
+  },
+  "1080p_h264": {
+   "read_only_fps_best": 194.0,
+   "read_only_fps_worst": 184.7,
+   "read_and_resize_640x360_fps_best": 151.7,
+   "read_and_resize_640x360_fps_worst": 140.6,
+   "frames": 300,
+   "file_mb": 8.74
+  },
+  "1080p_h265": {
+   "read_only_fps_best": 173.7,
+   "read_only_fps_worst": 167.9,
+   "read_and_resize_640x360_fps_best": 146.5,
+   "read_and_resize_640x360_fps_worst": 134.3,
+   "frames": 300,
+   "file_mb": 8.7
+  }
+ }
+}

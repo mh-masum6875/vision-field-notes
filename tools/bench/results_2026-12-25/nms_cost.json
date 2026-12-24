@@ -1,0 +1,47 @@
+{
+ "env": {
+  "ultralytics": "8.4.214",
+  "onnxruntime": "1.32.0",
+  "torch": "2.14.1+cu126",
+  "cv2": "5.0.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Ryzen 5 4600H (6 cores / 12 threads)",
+  "ort_threads": 6
+ },
+ "model": "yolo11s",
+ "imgsz": 640,
+ "device": "cpu (PyTorch)",
+ "image": "bus.jpg",
+ "results": {
+  "0.5": {
+   "postprocess_ms_median": 1.51,
+   "postprocess_ms_max": 3.98,
+   "inference_ms_median": 123.8,
+   "boxes_median": 5
+  },
+  "0.25": {
+   "postprocess_ms_median": 1.37,
+   "postprocess_ms_max": 4.08,
+   "inference_ms_median": 124.8,
+   "boxes_median": 5
+  },
+  "0.1": {
+   "postprocess_ms_median": 1.35,
+   "postprocess_ms_max": 6.61,
+   "inference_ms_median": 127.8,
+   "boxes_median": 5
+  },
+  "0.01": {
+   "postprocess_ms_median": 1.5,
+   "postprocess_ms_max": 2.53,
+   "inference_ms_median": 125.0,
+   "boxes_median": 25
+  },
+  "0.001": {
+   "postprocess_ms_median": 1.75,
+   "postprocess_ms_max": 2.44,
+   "inference_ms_median": 126.1,
+   "boxes_median": 94
+  }
+ }
+}

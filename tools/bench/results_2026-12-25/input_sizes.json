@@ -1,0 +1,56 @@
+{
+ "env": {
+  "ultralytics": "8.4.214",
+  "onnxruntime": "1.32.0",
+  "torch": "2.14.1+cu126",
+  "cv2": "5.0.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Ryzen 5 4600H (6 cores / 12 threads)",
+  "ort_threads": 6
+ },
+ "model": "yolo11s",
+ "results": {
+  "320": {
+   "best_median_ms": 42.48,
+   "worst_median_ms": 66.72,
+   "p95_ms": 111.06,
+   "candidates_over_0.25_on_bus_jpg": 53
+  },
+  "416": {
+   "best_median_ms": 63.71,
+   "worst_median_ms": 68.76,
+   "p95_ms": 85.81,
+   "candidates_over_0.25_on_bus_jpg": 52
+  },
+  "480": {
+   "best_median_ms": 80.52,
+   "worst_median_ms": 82.92,
+   "p95_ms": 89.18,
+   "candidates_over_0.25_on_bus_jpg": 49
+  },
+  "640": {
+   "best_median_ms": 146.72,
+   "worst_median_ms": 152.49,
+   "p95_ms": 183.58,
+   "candidates_over_0.25_on_bus_jpg": 49
+  },
+  "800": {
+   "best_median_ms": 230.27,
+   "worst_median_ms": 234.1,
+   "p95_ms": 244.32,
+   "candidates_over_0.25_on_bus_jpg": 44
+  },
+  "960": {
+   "best_median_ms": 338.45,
+   "worst_median_ms": 340.66,
+   "p95_ms": 351.78,
+   "candidates_over_0.25_on_bus_jpg": 41
+  },
+  "1280": {
+   "best_median_ms": 627.15,
+   "worst_median_ms": 654.68,
+   "p95_ms": 747.79,
+   "candidates_over_0.25_on_bus_jpg": 47
+  }
+ }
+}

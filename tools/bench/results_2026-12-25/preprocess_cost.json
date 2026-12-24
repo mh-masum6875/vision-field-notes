@@ -1,0 +1,40 @@
+{
+ "env": {
+  "ultralytics": "8.4.214",
+  "onnxruntime": "1.32.0",
+  "torch": "2.14.1+cu126",
+  "cv2": "5.0.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Ryzen 5 4600H (6 cores / 12 threads)",
+  "ort_threads": 6
+ },
+ "note": "bus.jpg upscaled to each frame size (not a real camera frame)",
+ "results": {
+  "720p_resize_to_640x360_nearest": 0.47,
+  "720p_resize_to_640x360_linear": 0.36,
+  "720p_resize_to_640x360_area": 0.37,
+  "720p_resize_to_640x360_cubic": 1.23,
+  "720p_jpeg_decode": 6.21,
+  "720p_png_decode": 19.23,
+  "720p_jpeg_kb": 280,
+  "720p_png_kb": 1481,
+  "1080p_resize_to_640x360_nearest": 0.52,
+  "1080p_resize_to_640x360_linear": 0.86,
+  "1080p_resize_to_640x360_area": 4.56,
+  "1080p_resize_to_640x360_cubic": 1.96,
+  "1080p_jpeg_decode": 10.29,
+  "1080p_png_decode": 39.51,
+  "1080p_jpeg_kb": 502,
+  "1080p_png_kb": 2800,
+  "4K_resize_to_640x360_nearest": 0.47,
+  "4K_resize_to_640x360_linear": 0.95,
+  "4K_resize_to_640x360_area": 13.0,
+  "4K_resize_to_640x360_cubic": 2.64,
+  "4K_jpeg_decode": 39.6,
+  "4K_png_decode": 160.24,
+  "4K_jpeg_kb": 1296,
+  "4K_png_kb": 7951,
+  "bgr2rgb_640": 0.43,
+  "to_float_chw_640": 5.88
+ }
+}

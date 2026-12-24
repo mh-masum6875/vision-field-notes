@@ -1,0 +1,43 @@
+{
+ "env": {
+  "ultralytics": "8.4.214",
+  "onnxruntime": "1.32.0",
+  "torch": "2.14.1+cu126",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Ryzen 5 4600H (6 cores / 12 threads)"
+ },
+ "input": 640,
+ "threads": 6,
+ "results": {
+  "yolo11n": {
+   "pytorch": {
+    "best_median_ms": 171.4,
+    "worst_median_ms": 234.9
+   },
+   "onnxruntime": {
+    "best_median_ms": 81.4,
+    "worst_median_ms": 90.5
+   }
+  },
+  "yolo11s": {
+   "pytorch": {
+    "best_median_ms": 428.8,
+    "worst_median_ms": 563.4
+   },
+   "onnxruntime": {
+    "best_median_ms": 155.5,
+    "worst_median_ms": 179.6
+   }
+  },
+  "yolo11m": {
+   "pytorch": {
+    "best_median_ms": 653.8,
+    "worst_median_ms": 732.1
+   },
+   "onnxruntime": {
+    "best_median_ms": 369.0,
+    "worst_median_ms": 387.8
+   }
+  }
+ }
+}

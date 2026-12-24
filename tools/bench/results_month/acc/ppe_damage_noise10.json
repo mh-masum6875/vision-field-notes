@@ -1,0 +1,51 @@
+{
+ "dataset": "ppe",
+ "images": 209,
+ "weights": "ppe-yolo11s.pt",
+ "args": {
+  "conf": 0.001,
+  "iou": 0.7,
+  "max_det": 300,
+  "device": 0,
+  "imgsz": 640
+ },
+ "ultralytics": "8.4.214",
+ "torch": "2.14.1+cu126",
+ "median_ms_reported": 33.36,
+ "wall_seconds": 16,
+ "detections": 9859,
+ "AP": 0.4108,
+ "AP50": 0.7722,
+ "AP75": 0.3808,
+ "AP_small": 0.107,
+ "AP_medium": 0.3096,
+ "AP_large": 0.4503,
+ "AR1": 0.258,
+ "AR10": 0.53,
+ "AR100": 0.542,
+ "AR_small": 0.1667,
+ "AR_medium": 0.4778,
+ "AR_large": 0.5413,
+ "per_class": {
+  "helmet": {
+   "AP": 0.4863,
+   "AP50": 0.9006
+  },
+  "no-helmet": {
+   "AP": 0.2247,
+   "AP50": 0.5427
+  },
+  "no-vest": {
+   "AP": 0.3247,
+   "AP50": 0.6942
+  },
+  "person": {
+   "AP": 0.577,
+   "AP50": 0.8875
+  },
+  "vest": {
+   "AP": 0.4412,
+   "AP50": 0.8357
+  }
+ }
+}

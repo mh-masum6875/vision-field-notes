@@ -1,0 +1,261 @@
+{
+ "dataset": "ppe",
+ "images": 209,
+ "weights": "ppe-yolo11s.pt",
+ "args": {
+  "conf": 0.001,
+  "iou": 0.7,
+  "max_det": 300,
+  "device": 0,
+  "imgsz": 640
+ },
+ "ultralytics": "8.4.214",
+ "torch": "2.14.1+cu126",
+ "median_ms_reported": 32.76,
+ "wall_seconds": 17,
+ "detections": 10346,
+ "AP": 0.4383,
+ "AP50": 0.8075,
+ "AP75": 0.4088,
+ "AP_small": 0.1292,
+ "AP_medium": 0.3355,
+ "AP_large": 0.4809,
+ "AR1": 0.2751,
+ "AR10": 0.5549,
+ "AR100": 0.5656,
+ "AR_small": 0.1718,
+ "AR_medium": 0.5049,
+ "AR_large": 0.5675,
+ "per_class": {
+  "helmet": {
+   "AP": 0.4991,
+   "AP50": 0.9112
+  },
+  "no-helmet": {
+   "AP": 0.246,
+   "AP50": 0.6051
+  },
+  "no-vest": {
+   "AP": 0.361,
+   "AP50": 0.7438
+  },
+  "person": {
+   "AP": 0.6034,
+   "AP50": 0.9066
+  },
+  "vest": {
+   "AP": 0.4818,
+   "AP50": 0.8709
+  }
+ },
+ "thresholds": {
+  "0.05": {
+   "all": {
+    "precision": 0.6129,
+    "recall": 0.9253,
+    "f1": 0.7373,
+    "boxes": 2020,
+    "false": 782
+   },
+   "person": {
+    "precision": 0.6376,
+    "recall": 0.9473,
+    "f1": 0.7622,
+    "boxes": 676,
+    "false": 245
+   }
+  },
+  "0.1": {
+   "all": {
+    "precision": 0.6932,
+    "recall": 0.9185,
+    "f1": 0.7901,
+    "boxes": 1773,
+    "false": 544
+   },
+   "person": {
+    "precision": 0.7254,
+    "recall": 0.9407,
+    "f1": 0.8191,
+    "boxes": 590,
+    "false": 162
+   }
+  },
+  "0.15": {
+   "all": {
+    "precision": 0.7356,
+    "recall": 0.9088,
+    "f1": 0.8131,
+    "boxes": 1653,
+    "false": 437
+   },
+   "person": {
+    "precision": 0.7755,
+    "recall": 0.9341,
+    "f1": 0.8475,
+    "boxes": 548,
+    "false": 123
+   }
+  },
+  "0.2": {
+   "all": {
+    "precision": 0.7697,
+    "recall": 0.8991,
+    "f1": 0.8294,
+    "boxes": 1563,
+    "false": 360
+   },
+   "person": {
+    "precision": 0.8011,
+    "recall": 0.9297,
+    "f1": 0.8606,
+    "boxes": 528,
+    "false": 105
+   }
+  },
+  "0.25": {
+   "all": {
+    "precision": 0.7971,
+    "recall": 0.8894,
+    "f1": 0.8407,
+    "boxes": 1493,
+    "false": 303
+   },
+   "person": {
+    "precision": 0.8246,
+    "recall": 0.9297,
+    "f1": 0.874,
+    "boxes": 513,
+    "false": 90
+   }
+  },
+  "0.3": {
+   "all": {
+    "precision": 0.8248,
+    "recall": 0.8797,
+    "f1": 0.8514,
+    "boxes": 1427,
+    "false": 250
+   },
+   "person": {
+    "precision": 0.8522,
+    "recall": 0.9253,
+    "f1": 0.8872,
+    "boxes": 494,
+    "false": 73
+   }
+  },
+  "0.35": {
+   "all": {
+    "precision": 0.8486,
+    "recall": 0.867,
+    "f1": 0.8577,
+    "boxes": 1367,
+    "false": 207
+   },
+   "person": {
+    "precision": 0.8732,
+    "recall": 0.9231,
+    "f1": 0.8974,
+    "boxes": 481,
+    "false": 61
+   }
+  },
+  "0.4": {
+   "all": {
+    "precision": 0.8672,
+    "recall": 0.8543,
+    "f1": 0.8607,
+    "boxes": 1318,
+    "false": 175
+   },
+   "person": {
+    "precision": 0.8887,
+    "recall": 0.9121,
+    "f1": 0.9002,
+    "boxes": 467,
+    "false": 52
+   }
+  },
+  "0.45": {
+   "all": {
+    "precision": 0.8838,
+    "recall": 0.8296,
+    "f1": 0.8558,
+    "boxes": 1256,
+    "false": 146
+   },
+   "person": {
+    "precision": 0.8998,
+    "recall": 0.9077,
+    "f1": 0.9037,
+    "boxes": 459,
+    "false": 46
+   }
+  },
+  "0.5": {
+   "all": {
+    "precision": 0.9003,
+    "recall": 0.8027,
+    "f1": 0.8487,
+    "boxes": 1193,
+    "false": 119
+   },
+   "person": {
+    "precision": 0.9154,
+    "recall": 0.9033,
+    "f1": 0.9093,
+    "boxes": 449,
+    "false": 38
+   }
+  },
+  "0.6": {
+   "all": {
+    "precision": 0.9227,
+    "recall": 0.7138,
+    "f1": 0.8049,
+    "boxes": 1035,
+    "false": 80
+   },
+   "person": {
+    "precision": 0.9291,
+    "recall": 0.8637,
+    "f1": 0.8952,
+    "boxes": 423,
+    "false": 30
+   }
+  },
+  "0.7": {
+   "all": {
+    "precision": 0.9428,
+    "recall": 0.5546,
+    "f1": 0.6984,
+    "boxes": 787,
+    "false": 45
+   },
+   "person": {
+    "precision": 0.9378,
+    "recall": 0.7626,
+    "f1": 0.8412,
+    "boxes": 370,
+    "false": 23
+   }
+  },
+  "0.8": {
+   "all": {
+    "precision": 0.96,
+    "recall": 0.2332,
+    "f1": 0.3752,
+    "boxes": 325,
+    "false": 13
+   },
+   "person": {
+    "precision": 0.9498,
+    "recall": 0.4571,
+    "f1": 0.6172,
+    "boxes": 219,
+    "false": 11
+   }
+  }
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "env": {
+  "opencv": "5.0.0",
+  "onnxruntime": "1.32.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Ryzen 5 4600H (6 cores / 12 threads)",
+  "cpu_busy_percent_before": 5.6
+ },
+ "images": "300 val2017 photographs",
+ "results": {
+  "100": {
+   "mean_kb": 224.8,
+   "mean_psnr_db": 39.95,
+   "encode": {
+    "best_median_ms": 1.396,
+    "worst_median_ms": 1.402
+   },
+   "decode": {
+    "best_median_ms": 2.117,
+    "worst_median_ms": 2.149
+   }
+  },
+  "95": {
+   "mean_kb": 123.4,
+   "mean_psnr_db": 38.05,
+   "encode": {
+    "best_median_ms": 1.067,
+    "worst_median_ms": 1.071
+   },
+   "decode": {
+    "best_median_ms": 1.477,
+    "worst_median_ms": 1.482
+   }
+  },
+  "90": {
+   "mean_kb": 82.7,
+   "mean_psnr_db": 35.95,
+   "encode": {
+    "best_median_ms": 0.914,
+    "worst_median_ms": 0.918
+   },
+   "decode": {
+    "best_median_ms": 1.194,
+    "worst_median_ms": 1.2
+   }
+  },
+  "80": {
+   "mean_kb": 57.8,
+   "mean_psnr_db": 33.09,
+   "encode": {
+    "best_median_ms": 0.816,
+    "worst_median_ms": 0.835
+   },
+   "decode": {
+    "best_median_ms": 1.015,
+    "worst_median_ms": 1.034
+   }
+  },
+  "70": {
+   "mean_kb": 44.4,
+   "mean_psnr_db": 31.86,
+   "encode": {
+    "best_median_ms": 0.77,
+    "worst_median_ms": 0.778
+   },
+   "decode": {
+    "best_median_ms": 0.922,
+    "worst_median_ms": 0.933
+   }
+  },
+  "50": {
+   "mean_kb": 32.2,
+   "mean_psnr_db": 30.22,
+   "encode": {
+    "best_median_ms": 0.71,
+    "worst_median_ms": 0.717
+   },
+   "decode": {
+    "best_median_ms": 0.809,
+    "worst_median_ms": 0.811
+   }
+  },
+  "30": {
+   "mean_kb": 23.2,
+   "mean_psnr_db": 28.74,
+   "encode": {
+    "best_median_ms": 0.655,
+    "worst_median_ms": 0.663
+   },
+   "decode": {
+    "best_median_ms": 0.726,
+    "worst_median_ms": 0.731
+   }
+  },
+  "10": {
+   "mean_kb": 11.7,
+   "mean_psnr_db": 25.56,
+   "encode": {
+    "best_median_ms": 0.596,
+    "worst_median_ms": 0.616
+   },
+   "decode": {
+    "best_median_ms": 0.616,
+    "worst_median_ms": 0.626
+   }
+  },
+  "png": {
+   "mean_kb": 498.3,
+   "encode": {
+    "best_median_ms": 12.494,
+    "worst_median_ms": 12.494
+   },
+   "decode": {
+    "best_median_ms": 4.849,
+    "worst_median_ms": 4.849
+   }
+  },
+  "webp80": {
+   "mean_kb": 47.1,
+   "mean_psnr_db": 34.34,
+   "encode": {
+    "best_median_ms": 27.773,
+    "worst_median_ms": 27.773
+   },
+   "decode": {
+    "best_median_ms": 3.829,
+    "worst_median_ms": 3.829
+   }
+  }
+ }
+}

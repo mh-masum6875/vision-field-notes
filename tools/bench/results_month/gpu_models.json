@@ -1,0 +1,65 @@
+{
+ "env": {
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "driver": "566.07",
+  "torch": "2.14.1+cu126",
+  "cuda": "12.6",
+  "ultralytics": "8.4.214",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Ryzen 5 4600H",
+  "cpu_busy_percent_at_save": 6.2
+ },
+ "input": 640,
+ "batch": 1,
+ "note": "model forward only, no preprocessing or NMS",
+ "results": {
+  "yolo11n": {
+   "fp32": {
+    "best_median_ms": 12.34,
+    "worst_median_ms": 12.68,
+    "peak_tensor_mb": 66
+   },
+   "fp16": {
+    "best_median_ms": 13.2,
+    "worst_median_ms": 13.59,
+    "peak_tensor_mb": 49
+   }
+  },
+  "yolo11s": {
+   "fp32": {
+    "best_median_ms": 12.61,
+    "worst_median_ms": 13.37,
+    "peak_tensor_mb": 115
+   },
+   "fp16": {
+    "best_median_ms": 13.38,
+    "worst_median_ms": 13.84,
+    "peak_tensor_mb": 113
+   }
+  },
+  "yolo11m": {
+   "fp32": {
+    "best_median_ms": 25.45,
+    "worst_median_ms": 26.13,
+    "peak_tensor_mb": 250
+   },
+   "fp16": {
+    "best_median_ms": 16.47,
+    "worst_median_ms": 17.02,
+    "peak_tensor_mb": 249
+   }
+  },
+  "yolo11l": {
+   "fp32": {
+    "best_median_ms": 35.64,
+    "worst_median_ms": 36.69,
+    "peak_tensor_mb": 402
+   },
+   "fp16": {
+    "best_median_ms": 24.72,
+    "worst_median_ms": 28.21,
+    "peak_tensor_mb": 127
+   }
+  }
+ }
+}

@@ -1,0 +1,158 @@
+{
+ "env": {
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "driver": "566.07",
+  "torch": "2.14.1+cu126",
+  "cuda": "12.6",
+  "ultralytics": "8.4.214",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Ryzen 5 4600H",
+  "cpu_busy_percent_at_save": 5.2
+ },
+ "results": {
+  "yolo11n_320": {
+   "fp32": {
+    "best_median_ms": 13.63,
+    "worst_median_ms": 14.28,
+    "peak_tensor_mb": 165
+   },
+   "fp16": {
+    "best_median_ms": 13.55,
+    "worst_median_ms": 13.82,
+    "peak_tensor_mb": 167
+   }
+  },
+  "yolo11n_480": {
+   "fp32": {
+    "best_median_ms": 12.55,
+    "worst_median_ms": 13.23,
+    "peak_tensor_mb": 187
+   },
+   "fp16": {
+    "best_median_ms": 13.69,
+    "worst_median_ms": 13.92,
+    "peak_tensor_mb": 186
+   }
+  },
+  "yolo11n_640": {
+   "fp32": {
+    "best_median_ms": 12.5,
+    "worst_median_ms": 12.85,
+    "peak_tensor_mb": 213
+   },
+   "fp16": {
+    "best_median_ms": 13.19,
+    "worst_median_ms": 13.56,
+    "peak_tensor_mb": 206
+   }
+  },
+  "yolo11n_800": {
+   "fp32": {
+    "best_median_ms": 12.04,
+    "worst_median_ms": 12.07,
+    "peak_tensor_mb": 79
+   },
+   "fp16": {
+    "best_median_ms": 13.38,
+    "worst_median_ms": 13.6,
+    "peak_tensor_mb": 66
+   }
+  },
+  "yolo11n_960": {
+   "fp32": {
+    "best_median_ms": 12.55,
+    "worst_median_ms": 12.61,
+    "peak_tensor_mb": 110
+   },
+   "fp16": {
+    "best_median_ms": 13.3,
+    "worst_median_ms": 13.49,
+    "peak_tensor_mb": 89
+   }
+  },
+  "yolo11n_1280": {
+   "fp32": {
+    "best_median_ms": 21.79,
+    "worst_median_ms": 21.81,
+    "peak_tensor_mb": 168
+   },
+   "fp16": {
+    "best_median_ms": 13.75,
+    "worst_median_ms": 13.76,
+    "peak_tensor_mb": 125
+   }
+  },
+  "yolo11s_320": {
+   "fp32": {
+    "best_median_ms": 13.26,
+    "worst_median_ms": 14.71,
+    "peak_tensor_mb": 123
+   },
+   "fp16": {
+    "best_median_ms": 13.54,
+    "worst_median_ms": 13.76,
+    "peak_tensor_mb": 136
+   }
+  },
+  "yolo11s_480": {
+   "fp32": {
+    "best_median_ms": 12.73,
+    "worst_median_ms": 12.8,
+    "peak_tensor_mb": 191
+   },
+   "fp16": {
+    "best_median_ms": 14.09,
+    "worst_median_ms": 14.21,
+    "peak_tensor_mb": 63
+   }
+  },
+  "yolo11s_640": {
+   "fp32": {
+    "best_median_ms": 13.19,
+    "worst_median_ms": 13.31,
+    "peak_tensor_mb": 129
+   },
+   "fp16": {
+    "best_median_ms": 13.03,
+    "worst_median_ms": 16.02,
+    "peak_tensor_mb": 127
+   }
+  },
+  "yolo11s_800": {
+   "fp32": {
+    "best_median_ms": 19.77,
+    "worst_median_ms": 19.8,
+    "peak_tensor_mb": 209
+   },
+   "fp16": {
+    "best_median_ms": 12.66,
+    "worst_median_ms": 12.67,
+    "peak_tensor_mb": 193
+   }
+  },
+  "yolo11s_960": {
+   "fp32": {
+    "best_median_ms": 26.32,
+    "worst_median_ms": 26.33,
+    "peak_tensor_mb": 291
+   },
+   "fp16": {
+    "best_median_ms": 16.24,
+    "worst_median_ms": 16.28,
+    "peak_tensor_mb": 262
+   }
+  },
+  "yolo11s_1280": {
+   "fp32": {
+    "best_median_ms": 46.31,
+    "worst_median_ms": 46.82,
+    "peak_tensor_mb": 421
+   },
+   "fp16": {
+    "best_median_ms": 26.77,
+    "worst_median_ms": 27.18,
+    "peak_tensor_mb": 354
+   }
+  }
+ }
+}

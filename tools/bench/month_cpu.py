@@ -166,7 +166,7 @@ s.run(None, {s.get_inputs()[0].name: x}); r["after_first_run"] = mb()
 print(json.dumps(r))
 '''
     res = {}
-    for m in ("yolo11n.onnx", "yolo11s.onnx"):
+    for m in ("yolo11s.onnx",):
         o = subprocess.run([sys.executable, "-c", code, str(work / m)], capture_output=True, text=True)
         res[m] = json.loads(o.stdout.strip().splitlines()[-1]); print(m, res[m], flush=True)
     save("import_memory", {"note": "resident memory in MB after each step, in that order", "results": res})

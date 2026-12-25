@@ -1,0 +1,22 @@
+{
+ "env": {
+  "opencv": "5.0.0",
+  "onnxruntime": "1.32.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Ryzen 5 4600H (6 cores / 12 threads)",
+  "cpu_busy_percent_before": 4.4
+ },
+ "results": {
+  "yolo11s.onnx": {
+   "onnxruntime": {
+    "best_median_ms": 94.171,
+    "worst_median_ms": 109.591
+   },
+   "opencv_dnn": {
+    "best_median_ms": 138.011,
+    "worst_median_ms": 139.763
+   },
+   "max_abs_output_difference": 0.000885009765625
+  }
+ }
+}

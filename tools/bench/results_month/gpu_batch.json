@@ -1,0 +1,231 @@
+{
+ "env": {
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "driver": "566.07",
+  "torch": "2.14.1+cu126",
+  "cuda": "12.6",
+  "ultralytics": "8.4.214",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Ryzen 5 4600H",
+  "cpu_busy_percent_at_save": 8.7
+ },
+ "input": 640,
+ "results": {
+  "yolo11n_fp32_b1": {
+   "best_median_ms": 13.76,
+   "worst_median_ms": 14.41,
+   "peak_tensor_mb": 114,
+   "images_per_second": 72.7
+  },
+  "yolo11n_fp32_b2": {
+   "best_median_ms": 12.05,
+   "worst_median_ms": 13.17,
+   "peak_tensor_mb": 148,
+   "images_per_second": 166.0
+  },
+  "yolo11n_fp32_b4": {
+   "best_median_ms": 21.51,
+   "worst_median_ms": 22.22,
+   "peak_tensor_mb": 205,
+   "images_per_second": 186.0
+  },
+  "yolo11n_fp32_b8": {
+   "best_median_ms": 41.83,
+   "worst_median_ms": 41.84,
+   "peak_tensor_mb": 309,
+   "images_per_second": 191.3
+  },
+  "yolo11n_fp32_b16": {
+   "best_median_ms": 81.12,
+   "worst_median_ms": 81.13,
+   "peak_tensor_mb": 507,
+   "images_per_second": 197.2
+  },
+  "yolo11n_fp32_b32": {
+   "best_median_ms": 157.71,
+   "worst_median_ms": 157.72,
+   "peak_tensor_mb": 890,
+   "images_per_second": 202.9
+  },
+  "yolo11n_fp16_b1": {
+   "best_median_ms": 16.03,
+   "worst_median_ms": 19.03,
+   "peak_tensor_mb": 157,
+   "images_per_second": 62.4
+  },
+  "yolo11n_fp16_b2": {
+   "best_median_ms": 13.37,
+   "worst_median_ms": 13.68,
+   "peak_tensor_mb": 174,
+   "images_per_second": 149.6
+  },
+  "yolo11n_fp16_b4": {
+   "best_median_ms": 14.42,
+   "worst_median_ms": 15.1,
+   "peak_tensor_mb": 202,
+   "images_per_second": 277.4
+  },
+  "yolo11n_fp16_b8": {
+   "best_median_ms": 24.3,
+   "worst_median_ms": 26.87,
+   "peak_tensor_mb": 131,
+   "images_per_second": 329.2
+  },
+  "yolo11n_fp16_b16": {
+   "best_median_ms": 51.16,
+   "worst_median_ms": 52.95,
+   "peak_tensor_mb": 230,
+   "images_per_second": 312.7
+  },
+  "yolo11n_fp16_b32": {
+   "best_median_ms": 101.16,
+   "worst_median_ms": 101.16,
+   "peak_tensor_mb": 423,
+   "images_per_second": 316.3
+  },
+  "yolo11s_fp32_b1": {
+   "best_median_ms": 12.14,
+   "worst_median_ms": 13.23,
+   "peak_tensor_mb": 125,
+   "images_per_second": 82.4
+  },
+  "yolo11s_fp32_b2": {
+   "best_median_ms": 23.98,
+   "worst_median_ms": 24.01,
+   "peak_tensor_mb": 204,
+   "images_per_second": 83.4
+  },
+  "yolo11s_fp32_b4": {
+   "best_median_ms": 45.81,
+   "worst_median_ms": 45.84,
+   "peak_tensor_mb": 324,
+   "images_per_second": 87.3
+  },
+  "yolo11s_fp32_b8": {
+   "best_median_ms": 88.22,
+   "worst_median_ms": 88.23,
+   "peak_tensor_mb": 529,
+   "images_per_second": 90.7
+  },
+  "yolo11s_fp32_b16": {
+   "best_median_ms": 172.16,
+   "worst_median_ms": 172.18,
+   "peak_tensor_mb": 904,
+   "images_per_second": 92.9
+  },
+  "yolo11s_fp32_b32": {
+   "best_median_ms": 338.75,
+   "worst_median_ms": 339.4,
+   "peak_tensor_mb": 1614,
+   "images_per_second": 94.5
+  },
+  "yolo11s_fp16_b1": {
+   "best_median_ms": 12.97,
+   "worst_median_ms": 16.76,
+   "peak_tensor_mb": 71,
+   "images_per_second": 77.1
+  },
+  "yolo11s_fp16_b2": {
+   "best_median_ms": 14.17,
+   "worst_median_ms": 16.14,
+   "peak_tensor_mb": 110,
+   "images_per_second": 141.1
+  },
+  "yolo11s_fp16_b4": {
+   "best_median_ms": 25.26,
+   "worst_median_ms": 29.21,
+   "peak_tensor_mb": 172,
+   "images_per_second": 158.4
+  },
+  "yolo11s_fp16_b8": {
+   "best_median_ms": 54.44,
+   "worst_median_ms": 54.45,
+   "peak_tensor_mb": 275,
+   "images_per_second": 147.0
+  },
+  "yolo11s_fp16_b16": {
+   "best_median_ms": 105.46,
+   "worst_median_ms": 108.36,
+   "peak_tensor_mb": 462,
+   "images_per_second": 151.7
+  },
+  "yolo11s_fp16_b32": {
+   "best_median_ms": 211.45,
+   "worst_median_ms": 211.59,
+   "peak_tensor_mb": 818,
+   "images_per_second": 151.3
+  },
+  "yolo11m_fp32_b1": {
+   "best_median_ms": 31.25,
+   "worst_median_ms": 31.26,
+   "peak_tensor_mb": 301,
+   "images_per_second": 32.0
+  },
+  "yolo11m_fp32_b2": {
+   "best_median_ms": 59.01,
+   "worst_median_ms": 59.04,
+   "peak_tensor_mb": 458,
+   "images_per_second": 33.9
+  },
+  "yolo11m_fp32_b4": {
+   "best_median_ms": 111.89,
+   "worst_median_ms": 111.92,
+   "peak_tensor_mb": 428,
+   "images_per_second": 35.7
+  },
+  "yolo11m_fp32_b8": {
+   "best_median_ms": 217.34,
+   "worst_median_ms": 218.54,
+   "peak_tensor_mb": 824,
+   "images_per_second": 36.8
+  },
+  "yolo11m_fp32_b16": {
+   "best_median_ms": 439.87,
+   "worst_median_ms": 440.11,
+   "peak_tensor_mb": 1539,
+   "images_per_second": 36.4
+  },
+  "yolo11m_fp32_b32": {
+   "best_median_ms": 1707.31,
+   "worst_median_ms": 1708.25,
+   "peak_tensor_mb": 2891,
+   "images_per_second": 18.7
+  },
+  "yolo11m_fp16_b1": {
+   "best_median_ms": 18.51,
+   "worst_median_ms": 18.54,
+   "peak_tensor_mb": 422,
+   "images_per_second": 54.0
+  },
+  "yolo11m_fp16_b2": {
+   "best_median_ms": 35.45,
+   "worst_median_ms": 35.46,
+   "peak_tensor_mb": 500,
+   "images_per_second": 56.4
+  },
+  "yolo11m_fp16_b4": {
+   "best_median_ms": 64.91,
+   "worst_median_ms": 64.94,
+   "peak_tensor_mb": 619,
+   "images_per_second": 61.6
+  },
+  "yolo11m_fp16_b8": {
+   "best_median_ms": 123.17,
+   "worst_median_ms": 128.74,
+   "peak_tensor_mb": 390,
+   "images_per_second": 65.0
+  },
+  "yolo11m_fp16_b16": {
+   "best_median_ms": 252.65,
+   "worst_median_ms": 259.27,
+   "peak_tensor_mb": 748,
+   "images_per_second": 63.3
+  },
+  "yolo11m_fp16_b32": {
+   "best_median_ms": 508.0,
+   "worst_median_ms": 514.55,
+   "peak_tensor_mb": 1424,
+   "images_per_second": 63.0
+  }
+ }
+}

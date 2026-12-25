@@ -1,0 +1,52 @@
+{
+ "env": {
+  "opencv": "5.0.0",
+  "onnxruntime": "1.32.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Ryzen 5 4600H (6 cores / 12 threads)",
+  "cpu_busy_percent_before": 3.5
+ },
+ "note": "to 640x360, random pixels",
+ "results": {
+  "1080p_nearest": {
+   "best_median_ms": 0.131,
+   "worst_median_ms": 0.142
+  },
+  "1080p_linear": {
+   "best_median_ms": 0.217,
+   "worst_median_ms": 0.304
+  },
+  "1080p_area": {
+   "best_median_ms": 0.996,
+   "worst_median_ms": 1.057
+  },
+  "1080p_cubic": {
+   "best_median_ms": 0.409,
+   "worst_median_ms": 0.459
+  },
+  "1080p_lanczos": {
+   "best_median_ms": 2.633,
+   "worst_median_ms": 2.833
+  },
+  "4k_nearest": {
+   "best_median_ms": 0.167,
+   "worst_median_ms": 0.228
+  },
+  "4k_linear": {
+   "best_median_ms": 0.327,
+   "worst_median_ms": 0.436
+  },
+  "4k_area": {
+   "best_median_ms": 2.742,
+   "worst_median_ms": 2.81
+  },
+  "4k_cubic": {
+   "best_median_ms": 0.853,
+   "worst_median_ms": 0.896
+  },
+  "4k_lanczos": {
+   "best_median_ms": 4.678,
+   "worst_median_ms": 4.855
+  }
+ }
+}

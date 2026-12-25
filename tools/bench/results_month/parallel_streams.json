@@ -1,0 +1,47 @@
+{
+ "env": {
+  "opencv": "5.0.0",
+  "onnxruntime": "1.32.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Ryzen 5 4600H (6 cores / 12 threads)",
+  "cpu_busy_percent_before": 14.3
+ },
+ "clip": "testsrc2 1080p H.264, 500 frames, decoded with OpenCV in one thread per stream",
+ "results": {
+  "1": {
+   "seconds": 2.22,
+   "total_fps": 225,
+   "fps_per_stream": 225.1
+  },
+  "2": {
+   "seconds": 3.51,
+   "total_fps": 285,
+   "fps_per_stream": 142.6
+  },
+  "4": {
+   "seconds": 6.62,
+   "total_fps": 302,
+   "fps_per_stream": 75.5
+  },
+  "6": {
+   "seconds": 9.92,
+   "total_fps": 302,
+   "fps_per_stream": 50.4
+  },
+  "8": {
+   "seconds": 13.23,
+   "total_fps": 302,
+   "fps_per_stream": 37.8
+  },
+  "12": {
+   "seconds": 19.95,
+   "total_fps": 301,
+   "fps_per_stream": 25.1
+  },
+  "16": {
+   "seconds": 26.44,
+   "total_fps": 303,
+   "fps_per_stream": 18.9
+  }
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "env": {
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "driver": "566.07",
+  "torch": "2.14.1+cu126",
+  "cuda": "12.6",
+  "ultralytics": "8.4.214",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Ryzen 5 4600H",
+  "cpu_busy_percent_at_save": 20.3
+ },
+ "clips": "ffmpeg testsrc2, 500 frames at 25 fps; not camera footage",
+ "ffmpeg": "ffmpeg version 8.1.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+ "results": {
+  "1080p_h264_cpu_x1": {
+   "seconds": 0.59,
+   "total_fps": 849,
+   "failed": 0
+  },
+  "1080p_h264_cpu_x2": {
+   "seconds": 1.04,
+   "total_fps": 961,
+   "failed": 0
+  },
+  "1080p_h264_cpu_x4": {
+   "seconds": 1.95,
+   "total_fps": 1027,
+   "failed": 0
+  },
+  "1080p_h264_cpu_x8": {
+   "seconds": 3.87,
+   "total_fps": 1033,
+   "failed": 0
+  },
+  "1080p_h264_nvdec_x1": {
+   "seconds": 1.0,
+   "total_fps": 501,
+   "failed": 0
+  },
+  "1080p_h264_nvdec_x2": {
+   "seconds": 1.68,
+   "total_fps": 595,
+   "failed": 0
+  },
+  "1080p_h264_nvdec_x4": {
+   "seconds": 3.15,
+   "total_fps": 635,
+   "failed": 0
+  },
+  "1080p_h264_nvdec_x8": {
+   "seconds": 6.2,
+   "total_fps": 646,
+   "failed": 0
+  },
+  "4k_h264_cpu_x1": {
+   "seconds": 2.09,
+   "total_fps": 239,
+   "failed": 0
+  },
+  "4k_h264_cpu_x2": {
+   "seconds": 3.95,
+   "total_fps": 253,
+   "failed": 0
+  },
+  "4k_h264_cpu_x4": {
+   "seconds": 7.84,
+   "total_fps": 255,
+   "failed": 0
+  },
+  "4k_h264_cpu_x8": {
+   "seconds": 15.32,
+   "total_fps": 261,
+   "failed": 0
+  },
+  "4k_h264_nvdec_x1": {
+   "seconds": 2.96,
+   "total_fps": 169,
+   "failed": 0
+  },
+  "4k_h264_nvdec_x2": {
+   "seconds": 5.69,
+   "total_fps": 176,
+   "failed": 0
+  },
+  "4k_h264_nvdec_x4": {
+   "seconds": 11.3,
+   "total_fps": 177,
+   "failed": 0
+  },
+  "4k_h264_nvdec_x8": {
+   "seconds": 23.21,
+   "total_fps": 172,
+   "failed": 0
+  },
+  "1080p_h265_cpu_x1": {
+   "seconds": 1.72,
+   "total_fps": 291,
+   "failed": 0
+  },
+  "1080p_h265_cpu_x2": {
+   "seconds": 2.1,
+   "total_fps": 477,
+   "failed": 0
+  },
+  "1080p_h265_cpu_x4": {
+   "seconds": 3.15,
+   "total_fps": 635,
+   "failed": 0
+  },
+  "1080p_h265_cpu_x8": {
+   "seconds": 6.04,
+   "total_fps": 662,
+   "failed": 0
+  },
+  "1080p_h265_nvdec_x1": {
+   "seconds": 0.94,
+   "total_fps": 529,
+   "failed": 0
+  },
+  "1080p_h265_nvdec_x2": {
+   "seconds": 1.22,
+   "total_fps": 821,
+   "failed": 0
+  },
+  "1080p_h265_nvdec_x4": {
+   "seconds": 2.01,
+   "total_fps": 997,
+   "failed": 0
+  },
+  "1080p_h265_nvdec_x8": {
+   "seconds": 3.89,
+   "total_fps": 1029,
+   "failed": 0
+  },
+  "4k_h265_cpu_x1": {
+   "seconds": 3.57,
+   "total_fps": 140,
+   "failed": 0
+  },
+  "4k_h265_cpu_x2": {
+   "seconds": 5.66,
+   "total_fps": 177,
+   "failed": 0
+  },
+  "4k_h265_cpu_x4": {
+   "seconds": 11.32,
+   "total_fps": 177,
+   "failed": 0
+  },
+  "4k_h265_cpu_x8": {
+   "seconds": 22.74,
+   "total_fps": 176,
+   "failed": 0
+  },
+  "4k_h265_nvdec_x1": {
+   "seconds": 2.28,
+   "total_fps": 220,
+   "failed": 0
+  },
+  "4k_h265_nvdec_x2": {
+   "seconds": 3.41,
+   "total_fps": 293,
+   "failed": 0
+  },
+  "4k_h265_nvdec_x4": {
+   "seconds": 6.49,
+   "total_fps": 308,
+   "failed": 0
+  },
+  "4k_h265_nvdec_x8": {
+   "seconds": 12.85,
+   "total_fps": 311,
+   "failed": 0
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "env": {
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "driver": "566.07",
+  "torch": "2.14.1+cu126",
+  "cuda": "12.6",
+  "ultralytics": "8.4.214",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Ryzen 5 4600H",
+  "cpu_busy_percent_at_save": 10.1
+ },
+ "clip": "testsrc2 1080p H.264",
+ "results": {
+  "yolo11n_gpu_serial": {
+   "frames": 500,
+   "fps": 44.3,
+   "cpu_busy_percent": 33.2
+  },
+  "yolo11n_gpu_reader_thread": {
+   "frames": 500,
+   "fps": 44.4,
+   "cpu_busy_percent": 27.4
+  },
+  "yolo11n_cpu_serial": {
+   "frames": 150,
+   "fps": 20.0,
+   "cpu_busy_percent": 70.5
+  },
+  "yolo11n_cpu_reader_thread": {
+   "frames": 150,
+   "fps": 20.9,
+   "cpu_busy_percent": 74.9
+  },
+  "yolo11s_gpu_serial": {
+   "frames": 500,
+   "fps": 47.0,
+   "cpu_busy_percent": 26.3
+  },
+  "yolo11s_gpu_reader_thread": {
+   "frames": 500,
+   "fps": 52.5,
+   "cpu_busy_percent": 25.0
+  },
+  "yolo11s_cpu_serial": {
+   "frames": 150,
+   "fps": 11.3,
+   "cpu_busy_percent": 72.1
+  },
+  "yolo11s_cpu_reader_thread": {
+   "frames": 150,
+   "fps": 11.8,
+   "cpu_busy_percent": 71.4
+  },
+  "yolo11m_gpu_serial": {
+   "frames": 500,
+   "fps": 41.2,
+   "cpu_busy_percent": 21.8
+  },
+  "yolo11m_gpu_reader_thread": {
+   "frames": 500,
+   "fps": 45.0,
+   "cpu_busy_percent": 29.1
+  },
+  "yolo11m_cpu_serial": {
+   "frames": 150,
+   "fps": 4.8,
+   "cpu_busy_percent": 69.8
+  },
+  "yolo11m_cpu_reader_thread": {
+   "frames": 150,
+   "fps": 4.9,
+   "cpu_busy_percent": 72.8
+  }
+ }
+}

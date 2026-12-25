@@ -1,0 +1,72 @@
+{
+ "env": {
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "driver": "566.07",
+  "torch": "2.14.1+cu126",
+  "cuda": "12.6",
+  "ultralytics": "8.4.214",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Ryzen 5 4600H",
+  "cpu_busy_percent_at_save": 1.4
+ },
+ "image": "bus.jpg",
+ "imgsz": 640,
+ "results": {
+  "yolo11n_gpu": {
+   "preprocess_ms": 1.57,
+   "inference_ms": 12.72,
+   "postprocess_ms": 1.86,
+   "total_ms": 16.64,
+   "cpu_busy_percent": 4.9
+  },
+  "yolo11n_cpu": {
+   "preprocess_ms": 2.24,
+   "inference_ms": 48.47,
+   "postprocess_ms": 1.1,
+   "total_ms": 52.14,
+   "cpu_busy_percent": 25.5
+  },
+  "yolo11s_gpu": {
+   "preprocess_ms": 1.58,
+   "inference_ms": 13.06,
+   "postprocess_ms": 1.84,
+   "total_ms": 16.92,
+   "cpu_busy_percent": 14.4
+  },
+  "yolo11s_cpu": {
+   "preprocess_ms": 2.22,
+   "inference_ms": 100.73,
+   "postprocess_ms": 1.14,
+   "total_ms": 107.43,
+   "cpu_busy_percent": 28.0
+  },
+  "yolo11m_gpu": {
+   "preprocess_ms": 1.6,
+   "inference_ms": 22.12,
+   "postprocess_ms": 2.01,
+   "total_ms": 26.58,
+   "cpu_busy_percent": 2.6
+  },
+  "yolo11m_cpu": {
+   "preprocess_ms": 2.29,
+   "inference_ms": 254.67,
+   "postprocess_ms": 1.14,
+   "total_ms": 260.45,
+   "cpu_busy_percent": 23.8
+  },
+  "yolo11l_gpu": {
+   "preprocess_ms": 1.65,
+   "inference_ms": 29.51,
+   "postprocess_ms": 2.08,
+   "total_ms": 33.61,
+   "cpu_busy_percent": 3.1
+  },
+  "yolo11l_cpu": {
+   "preprocess_ms": 2.21,
+   "inference_ms": 332.51,
+   "postprocess_ms": 1.19,
+   "total_ms": 337.87,
+   "cpu_busy_percent": 23.6
+  }
+ }
+}

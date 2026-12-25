@@ -1,0 +1,100 @@
+{
+ "env": {
+  "opencv": "5.0.0",
+  "onnxruntime": "1.32.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Ryzen 5 4600H (6 cores / 12 threads)",
+  "cpu_busy_percent_before": 5.6
+ },
+ "frame": "1920x1080",
+ "results": {
+  "1": {
+   "copy_only": {
+    "best_median_ms": 1.43,
+    "worst_median_ms": 1.45
+   },
+   "boxes": {
+    "best_median_ms": 1.464,
+    "worst_median_ms": 1.501
+   },
+   "boxes_and_labels": {
+    "best_median_ms": 1.511,
+    "worst_median_ms": 1.52
+   },
+   "boxes_and_labels_antialiased": {
+    "best_median_ms": 1.519,
+    "worst_median_ms": 1.557
+   },
+   "filled_blend_per_box": {
+    "best_median_ms": 4.49,
+    "worst_median_ms": 4.49
+   }
+  },
+  "10": {
+   "copy_only": {
+    "best_median_ms": 1.428,
+    "worst_median_ms": 1.437
+   },
+   "boxes": {
+    "best_median_ms": 1.545,
+    "worst_median_ms": 1.561
+   },
+   "boxes_and_labels": {
+    "best_median_ms": 1.661,
+    "worst_median_ms": 1.67
+   },
+   "boxes_and_labels_antialiased": {
+    "best_median_ms": 1.943,
+    "worst_median_ms": 1.966
+   },
+   "filled_blend_per_box": {
+    "best_median_ms": 18.754,
+    "worst_median_ms": 18.754
+   }
+  },
+  "50": {
+   "copy_only": {
+    "best_median_ms": 1.424,
+    "worst_median_ms": 1.45
+   },
+   "boxes": {
+    "best_median_ms": 1.92,
+    "worst_median_ms": 1.938
+   },
+   "boxes_and_labels": {
+    "best_median_ms": 2.385,
+    "worst_median_ms": 2.395
+   },
+   "boxes_and_labels_antialiased": {
+    "best_median_ms": 3.721,
+    "worst_median_ms": 3.75
+   },
+   "filled_blend_per_box": {
+    "best_median_ms": 82.028,
+    "worst_median_ms": 82.028
+   }
+  },
+  "200": {
+   "copy_only": {
+    "best_median_ms": 1.402,
+    "worst_median_ms": 1.411
+   },
+   "boxes": {
+    "best_median_ms": 3.249,
+    "worst_median_ms": 3.267
+   },
+   "boxes_and_labels": {
+    "best_median_ms": 4.876,
+    "worst_median_ms": 4.916
+   },
+   "boxes_and_labels_antialiased": {
+    "best_median_ms": 9.941,
+    "worst_median_ms": 10.013
+   },
+   "filled_blend_per_box": {
+    "best_median_ms": 321.273,
+    "worst_median_ms": 321.273
+   }
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "env": {
+  "opencv": "5.0.0",
+  "onnxruntime": "1.32.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Ryzen 5 4600H (6 cores / 12 threads)",
+  "cpu_busy_percent_before": 20.3
+ },
+ "note": "resident memory in MB after each step, in that order",
+ "results": {
+  "yolo11s.onnx": {
+   "python": 18,
+   "numpy": 30,
+   "cv2": 37,
+   "onnxruntime": 59,
+   "torch": 520,
+   "ultralytics": 529,
+   "session": 579,
+   "after_first_run": 663
+  }
+ }
+}

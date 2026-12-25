@@ -78,3 +78,7 @@ It exports the model to ONNX, times both runtimes at 1, 2, 3, 4, 6, 8 and 12 thr
 ## Summary
 
 On a 6-core laptop CPU, YOLO11s in ONNX Runtime went from 367 ms with one thread to 117 ms with six and 99 ms with twelve, while PyTorch was best at eight threads and got worse at twelve. Match threads to physical cores, test a little above, and measure on your own machine before you decide.
+
+## Related reading
+
+- [RTX 3050 Laptop vs CPU for YOLO11: How Much Faster?](post:laptop-rtx-3050-vs-cpu-yolo11-speed)

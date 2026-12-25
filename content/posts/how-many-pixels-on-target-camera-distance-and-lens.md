@@ -3,7 +3,7 @@ title: "Pixels on Target: Camera Detection Distance and Lens Choice"
 description: "Work out how many pixels an object covers at a given distance from the lens, image width and field of view, and what happens to it when the model shrinks the frame."
 category: "Edge Hardware and Deployment"
 date: 2026-11-30
-updated: 2026-12-08
+updated: 2026-12-25
 tags: [cameras, lens, resolution, small-objects, planning]
 ---
 
@@ -53,6 +53,19 @@ So two checks matter, not one:
 
 This is why [input resolution can matter as much as model size](post:input-resolution-or-model-size). Running at a higher input size, or cutting the frame into tiles, keeps more of those pixels, at a cost in speed. The tiling approach and its side effects are covered in [Class Imbalance and Small Objects](post:class-imbalance-and-small-objects).
 
+## Measured: object size and input size
+
+COCO splits objects by area in the original image: small is under 32 x 32 pixels, medium is up to 96 x 96, and large is anything above that. This is YOLO11s on all 5,000 val2017 images:
+
+| Input size | AP small | AP medium | AP large |
+|---|---|---|---|
+| 320 | 0.133 | 0.406 | 0.613 |
+| 640 | 0.278 | 0.502 | 0.625 |
+| 896 | 0.313 | 0.520 | 0.578 |
+| 1280 | 0.343 | 0.506 | 0.422 |
+
+Going from 320 to 640 more than doubles the score on small objects. Above 640 small objects keep improving slowly while large ones eventually get worse, probably because they end up much bigger than what the model saw in training (that reason is my guess, I did not test it). The raw JSON files are in the [results folder](https://github.com/mh-masum6875/vision-field-notes/tree/main/tools/bench/results_month/acc).
+
 ## What size is enough?
 
 There is no universal number, and I would not trust one from a blog post. It depends on the model, the object, the background and the lighting. The way to find out for your case:
@@ -84,3 +97,7 @@ Mounting height and tilt also matter. A camera looking down from above sees peop
 ## Next steps
 
 If the numbers say the far end is not feasible, say so early. [Turning down a computer vision project](post:turning-down-a-computer-vision-project) covers how.
+
+## Related reading
+
+- [How Low Can Camera Resolution Go Before YOLO Suffers?](post:low-resolution-camera-yolo-accuracy)

@@ -80,3 +80,7 @@ python week_suite3_mjpeg_h264.py workdir results_folder
 ## Summary
 
 For a synthetic 720p25 clip, MJPEG files were 2.5 to 12 times the bitrate of the H.264 files (7.4 and 12.1 Mbit/s against 1.0 and 3.0) and decoded about half as fast in OpenCV (113 and 137 FPS against 223 and 232). Absolute speeds drifted by about 1.8 times between two runs, the ranking did not, and none of this covers live streams or latency.
+
+## Related reading
+
+- [How Many 1080p Streams Can One Laptop CPU Decode?](post:how-many-1080p-streams-can-a-cpu-decode)

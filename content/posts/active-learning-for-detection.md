@@ -70,3 +70,9 @@ Active learning is most valuable when the unlabelled pool is large and varied, a
 It is least valuable when the pool is small, when it is already well covered by what you have labelled, or when your real problem is label quality rather than label quantity. In that last case the budget is better spent re-labelling what you have with a clearer annotation guide.
 
 Diagnose which problem you have before building the loop. A model that is wrong because the labels disagree with each other will not be fixed by adding more of the same.
+
+## Related reading
+
+- [When Synthetic Data Helps a Detector and When It Wastes a Month](post:synthetic-data-for-detection)
+- [Deduplicating Video Frames Before Labelling](post:deduplicating-video-frames-before-labelling)
+- [YOLO Dataset Format: Labels, data.yaml and Common Mistakes](post:yolo-dataset-format-explained)

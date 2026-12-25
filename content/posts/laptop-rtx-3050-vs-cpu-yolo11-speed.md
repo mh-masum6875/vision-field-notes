@@ -34,3 +34,8 @@ One laptop, plugged in, single image. Exported formats such as TensorRT or ONNX 
 ## Raw numbers
 
 The script is [month_gpu.py](https://github.com/mh-masum6875/vision-field-notes/blob/main/tools/bench/month_gpu.py) and the JSON files it wrote are in the [results folder](https://github.com/mh-masum6875/vision-field-notes/tree/main/tools/bench/results_month), so you can check every figure here.
+
+## Related reading
+
+- [On a GPU, Smaller Input Did Not Make YOLO Faster](post:yolo-input-size-gpu-latency-rtx-3050)
+- [Is FP16 Faster Than FP32? Only for Bigger YOLO Models](post:fp16-vs-fp32-laptop-gpu-yolo)

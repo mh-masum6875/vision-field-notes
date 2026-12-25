@@ -82,3 +82,7 @@ Close other programs first, since it times CPU work.
 ## Summary
 
 On a Ryzen 5 4600H with 6 threads, OpenVINO was 17 percent faster than ONNX Runtime on YOLO11n at 640, 11 to 13 percent slower on YOLO11s and YOLO11m, and close to a tie on YOLO11s at 640. The OpenVINO numbers moved more between experiments than the ONNX Runtime ones. This is one AMD laptop, so say nothing about Intel from it. Time both on your own hardware before you decide.
+
+## Related reading
+
+- [Importing torch Costs More Memory Than the Model](post:python-import-memory-torch-opencv-onnxruntime)

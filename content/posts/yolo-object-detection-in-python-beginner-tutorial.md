@@ -175,3 +175,7 @@ If that prints `False` on a machine with an NVIDIA card, the usual cause is the 
 ## Try it without installing anything
 
 There is a free demo you can run in the browser at [mhmasum.dev/cv-test-bench](https://mhmasum.dev/cv-test-bench/). I also post short walkthroughs on the [Easiest Tech YouTube channel](https://www.youtube.com/@easiesttech6875).
+
+## Related reading
+
+- [YOLO11 n vs s vs m vs l: Accuracy Measured on All of COCO val](post:yolo11-n-s-m-l-coco-accuracy-compared)

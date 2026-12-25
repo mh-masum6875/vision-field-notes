@@ -77,3 +77,9 @@ Build the table before the meeting, with the assumptions visible: cameras per si
 Then show it to whoever is paying and let them challenge the assumptions. They will — usually the site visit cost and the hardware life — and that conversation is more productive than arguing about architecture in the abstract.
 
 The number itself matters less than having made the trade explicit. A decision with the assumptions written down can be revisited when one of them changes. One made on instinct cannot.
+
+## Related reading
+
+- [Export YOLO to the RDK X5 with format=rdk: What You Need](post:export-yolo-to-rdk-x5-ultralytics)
+- [PoE vs Wi-Fi IP Cameras for Video Analytics: What Works](post:poe-vs-wifi-ip-cameras-for-video-analytics)
+- [Raspberry Pi 5 Suspend to RAM: Setup, Power Draw and Limits](post:raspberry-pi-5-suspend-to-ram-edge-cameras)

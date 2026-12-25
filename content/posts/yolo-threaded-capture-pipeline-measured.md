@@ -74,3 +74,8 @@ The script is [week_suite.py in the blog's repository](https://github.com/mh-mas
 ## Summary
 
 On a 6-core laptop CPU, a capture thread feeding YOLO11s at 480 in ONNX Runtime gave about 10.0 FPS against 9.1 for a plain loop, a gain of about 9.5 percent that is close to the repeat noise. The likely reason is that decoding is only a small part of each frame and the threads share the same cores. The case for a capture thread is stronger on network streams, where it controls delay and survives stalls, and that is not what this test measured.
+
+## Related reading
+
+- [MJPEG vs H.264: File Size and Decode Cost, Measured](post:mjpeg-vs-h264-size-decode-cost)
+- [GPU Video Pipeline: Where the FPS Actually Goes](post:gpu-video-pipeline-fps-reader-thread)

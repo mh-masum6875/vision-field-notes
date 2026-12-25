@@ -66,3 +66,7 @@ The script is [`week_suite.py`](https://github.com/mh-masum6875/vision-field-not
 ## Summary
 
 On a 6-core laptop CPU, YOLO11s in ONNX Runtime took about 122 ms per image at batch 1 and 134 to 137 ms per image at batches of 8 and 16, which is 8.2 images per second falling to 7.3 to 7.4. Batching did not help on this CPU, and it added waiting time. It is a different story on GPUs, where NVIDIA documents larger batches as generally more efficient, but I did not test one.
+
+## Related reading
+
+- [Best YOLO Batch Size on a 4 GB GPU](post:yolo-gpu-batch-size-4gb-vram)

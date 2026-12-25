@@ -36,3 +36,7 @@ Photos already stored as JPEG, so sizes and PSNR differ from a raw camera frame.
 ## Raw numbers
 
 The script is [month_cpu.py](https://github.com/mh-masum6875/vision-field-notes/blob/main/tools/bench/month_cpu.py) and the JSON files it wrote are in the [results folder](https://github.com/mh-masum6875/vision-field-notes/tree/main/tools/bench/results_month), so you can check every figure here.
+
+## Related reading
+
+- [Your Debug Overlay May Be Slower Than You Think](post:opencv-drawing-cost-boxes-labels)

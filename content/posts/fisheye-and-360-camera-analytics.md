@@ -73,3 +73,9 @@ The floor-plane hybrid is right when the analytics are spatial — occupancy, zo
 If you are evaluating whether a fisheye deployment is viable at all, dewarp into four views and run your existing detector. It will be slower than the final system and good enough to answer the question.
 
 If the answer is yes and the project is going ahead, the floor-plane approach is usually where it ends up, because the analytics people actually want are spatial.
+
+## Related reading
+
+- [Detecting Model Drift in Production Without Labels](post:detecting-model-drift-in-production)
+- [IR-Cut Filter Day/Night Switching: Why Detections Change](post:day-night-switching-ir-cut-filter)
+- [Main Stream or Substream for Video Analytics?](post:main-stream-or-substream-for-analytics)

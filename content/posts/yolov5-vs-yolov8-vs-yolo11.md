@@ -125,3 +125,7 @@ Next steps: [Nano, Small, Medium: How to Choose a YOLO Model Size](post:choosing
 The newest step is covered separately in [YOLO11 vs YOLO26](post:yolo11-vs-yolo26-what-changed), and the next one in [what we know about YOLO27](post:yolo27-announced-what-to-do-before-it-ships).
 
 Primary reference: [Ultralytics YOLOv5 and YOLOv5u page](https://docs.ultralytics.com/models/yolov5/).
+
+## Related reading
+
+- [Bigger imgsz Helps Small Objects and Hurts Large Ones](post:yolo-input-size-vs-accuracy-on-coco)

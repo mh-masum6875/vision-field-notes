@@ -3,7 +3,7 @@ title: "How to Count People with YOLO and OpenCV (Beginner Guide)"
 description: "Count people with YOLO and OpenCV: detect, track, draw a counting line, show the count on the video, and avoid the mistakes that make counts drift."
 category: "Video Analytics"
 date: 2026-12-05
-updated: 2026-12-08
+updated: 2026-12-25
 tags: [people-counting, yolo, opencv, tracking, beginner, video-analytics]
 ---
 
@@ -55,6 +55,25 @@ Draw the line, the boxes and the running totals on the frame with OpenCV so you 
 ## Check it against reality
 
 A count is a measurement, so test it like one. Record a short clip, count the people by hand, and compare. Do it again in worse conditions: crowds, bright backlight, night. A counter that is right for an empty corridor can be 20 percent off in a crowd. The habit of checking against a hand count is explained in [Why Your Test Set Flatters You](post:why-your-test-set-flatters-you), and [Reduce False Alarms in Production](post:reduce-false-alarms-in-production) covers what to do once it runs all day.
+
+## How much image quality matters for the person class
+
+I scored the pretrained YOLO11s on COCO val2017 and pulled out the person class. AP is the COCO average over IoU 0.5 to 0.95, so it measures detection, not counting accuracy. On all 5,000 images, person AP was 0.469 at input size 320, 0.588 at 640 and 0.576 at 1280.
+
+Then I damaged the first 1,000 images in code and scored them again at 640:
+
+| Damage | Person AP | Person AP50 |
+|---|---|---|
+| No change | 0.585 | 0.813 |
+| Half resolution, scaled back up | 0.552 | 0.779 |
+| Quarter resolution, scaled back up | 0.472 | 0.701 |
+| Pixel values cut to 25% (simulated dark) | 0.570 | 0.800 |
+| Gaussian noise, sigma 20 | 0.502 | 0.732 |
+| JPEG quality 20 | 0.427 | 0.654 |
+| Motion blur, 9 px | 0.427 | 0.634 |
+| Motion blur, 25 px | 0.197 | 0.343 |
+
+In this test motion blur and heavy JPEG compression cost more than darkening the pixels. The darkening is only arithmetic on the pixels, so it has none of the sensor noise or slow shutter of a real night scene. Test your own night footage. The raw JSON files are in the [results folder](https://github.com/mh-masum6875/vision-field-notes/tree/main/tools/bench/results_month/acc).
 
 ## Camera and privacy basics
 

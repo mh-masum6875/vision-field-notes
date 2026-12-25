@@ -80,3 +80,9 @@ For a system you want to keep alive for years without a dedicated ML team, this 
 - A weekly sample frame archived from every camera
 
 That is a few hundred lines of code and a small database table. It will not tell you your mAP. It will tell you which of your forty cameras is the one that started lying to you, which is the question you will actually be asked.
+
+## Related reading
+
+- [Detecting a Dirty, Blocked or Moved Camera Automatically](post:detect-dirty-blocked-moved-camera)
+- [Reducing False Alarms in Production Video Analytics](post:reduce-false-alarms-in-production)
+- [Metrics and Logging for a Vision Service](post:metrics-and-logging-for-vision-services)

@@ -104,3 +104,7 @@ I will not tell you whether your specific use is allowed. The answer depends on 
 Next steps: [YOLOv5 vs YOLOv8 vs YOLO11](post:yolov5-vs-yolov8-vs-yolo11) for the technical differences, and [How YOLOv7 Gets Real-Time Speed with Re-parameterization](post:yolov7-reparameterization) for the GPL-licensed alternative.
 
 Primary reference: [Ultralytics licensing page](https://www.ultralytics.com/license).
+
+## Related reading
+
+- [Single-Class or Multi-Class Detection: Merge or Split?](post:merge-or-split-detection-classes)

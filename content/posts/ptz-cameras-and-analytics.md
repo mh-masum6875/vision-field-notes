@@ -65,3 +65,9 @@ If the security team needs to drive it manually, accept that analytics coverage 
 Often the better answer is a fixed camera for the analytics and a PTZ alongside it for the humans. It is more hardware and it removes an entire category of problem. If the budget allows it, propose it — the cost of the second camera is usually less than the engineering cost of making PTZ analytics reliable.
 
 If it does not allow it, the preset approach with explicit suspension is the honest middle ground. Just make sure the gaps are visible in whatever reporting the client sees, so that a quiet period reads as "camera was being driven" rather than "nothing happened".
+
+## Related reading
+
+- [IR-Cut Filter Day/Night Switching: Why Detections Change](post:day-night-switching-ir-cut-filter)
+- [The EU AI Act Delay: What Camera Analytics Teams Should Know](post:eu-ai-act-delay-camera-analytics)
+- [Following a Person Across Cameras: Handover and Re-ID](post:multi-camera-handover-and-reid)

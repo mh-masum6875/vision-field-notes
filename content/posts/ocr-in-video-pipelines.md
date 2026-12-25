@@ -75,3 +75,9 @@ Then track two numbers separately. **Miss rate** — the subject passed and you 
 If you are estimating this kind of project, the recognition model is rarely the long pole. Expect the time to go into camera placement and exposure tuning, the tracking and aggregation layer, the format-aware post-processing, and the test set that tells you whether any of it worked.
 
 Budget for a site visit. Read rates vary enormously between installations that look identical on paper, and the only way to know is to collect footage from the actual camera in the actual position.
+
+## Related reading
+
+- [PoE vs Wi-Fi IP Cameras for Video Analytics: What Works](post:poe-vs-wifi-ip-cameras-for-video-analytics)
+- [Computer Vision Testing Checklist Before You Deploy](post:pre-deployment-testing-checklist)
+- [The EU AI Act Delay: What Camera Analytics Teams Should Know](post:eu-ai-act-delay-camera-analytics)

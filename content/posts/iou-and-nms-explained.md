@@ -164,3 +164,7 @@ Standard NMS runs per class, so a "car" box and a "truck" box on the same vehicl
 - Tune on footage that includes your crowded cases.
 
 Next steps: [Confidence Thresholds: Tuning a Detector to Cut False Alarms](post:confidence-threshold-tuning), [mAP, Precision and Recall](post:map-precision-recall-explained) and [Anchor-Free vs Anchor-Based Object Detectors](post:anchor-free-vs-anchor-based-detectors).
+
+## Related reading
+
+- [Does the NMS IoU Threshold Matter? YOLO11s on COCO](post:nms-iou-threshold-effect-on-accuracy)

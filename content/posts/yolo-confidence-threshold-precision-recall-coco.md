@@ -40,3 +40,7 @@ Photos, not video. COCO labelling misses some people, which can count a correct 
 ## Raw numbers
 
 The script is [month_accuracy.py](https://github.com/mh-masum6875/vision-field-notes/blob/main/tools/bench/month_accuracy.py) and the JSON files it wrote are in the [results folder](https://github.com/mh-masum6875/vision-field-notes/tree/main/tools/bench/results_month/acc), so you can check every figure here.
+
+## Related reading
+
+- [How to Choose a YOLO Confidence Threshold From Data](post:choose-confidence-threshold-precision-recall-ppe)

@@ -97,3 +97,7 @@ Add this comparison to your automated tests, so a future refactor cannot reintro
 Next steps: [Export YOLO to ONNX and Run It with ONNX Runtime](post:export-yolo-to-onnx) and [Comparing Two Detectors Fairly](post:comparing-two-detectors-fairly).
 
 Primary reference: the [Ultralytics predict page](https://docs.ultralytics.com/modes/predict/).
+
+## Related reading
+
+- [Letterbox or Stretch? Measuring the Resize Choice for YOLO](post:letterbox-vs-stretch-resize-yolo)

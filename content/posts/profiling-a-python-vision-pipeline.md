@@ -113,3 +113,7 @@ After each change, re-run the end-to-end measurement from step 1 and the stage t
 Next steps: [Hardware Video Decoding on Edge Devices](post:hardware-video-decoding-on-edge) and [Preprocessing Mismatches That Silently Cost Accuracy](post:preprocessing-mismatches-that-cost-accuracy).
 
 Primary reference: [Python documentation on profilers](https://docs.python.org/3/library/profile.html).
+
+## Related reading
+
+- [Your Debug Overlay May Be Slower Than You Think](post:opencv-drawing-cost-boxes-labels)

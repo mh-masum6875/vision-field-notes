@@ -146,3 +146,7 @@ Next steps: [Running Object Detection in the Browser with ONNX Runtime Web](post
 If the two names are still blurry, start with [ONNX vs OpenVINO](post:onnx-vs-openvino).
 
 Primary reference: the [Ultralytics OpenVINO page](https://docs.ultralytics.com/integrations/openvino/).
+
+## Related reading
+
+- [How Many CPU Threads Does YOLO Need? A Measured Sweep](post:yolo-cpu-threads-how-many)

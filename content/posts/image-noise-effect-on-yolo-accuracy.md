@@ -35,3 +35,9 @@ COCO photos are not camera footage, and 1,000 of them is a sample. I would not r
 ## Raw numbers
 
 The script is [month_accuracy.py](https://github.com/mh-masum6875/vision-field-notes/blob/main/tools/bench/month_accuracy.py) and the JSON files it wrote are in the [results folder](https://github.com/mh-masum6875/vision-field-notes/tree/main/tools/bench/results_month/acc), so you can check every figure here.
+
+## Related reading
+
+- [What Blur, Noise and Darkness Do to a PPE Detector](post:what-image-damage-does-to-a-ppe-detector)
+- [Blur and Motion Blur: How Fast YOLO Accuracy Falls](post:blur-and-motion-blur-yolo-accuracy)
+- [YOLO in the Dark: Accuracy as Brightness Drops](post:low-light-and-overexposure-yolo-accuracy)

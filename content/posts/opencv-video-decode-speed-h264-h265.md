@@ -64,3 +64,8 @@ The script is [week_suite.py in the blog's repository](https://github.com/mh-mas
 ## Summary
 
 On this laptop, `cv2.VideoCapture` read 1080p H.264 test clips at about 194 FPS, 720p at about 402 and 360p at about 2,131. H.265 at 1080p was about 10 percent slower than H.264 when only reading. Resizing a 1080p frame to 640 x 360 added about 1.4 ms. Next to a YOLO forward pass of 100 ms or more on a CPU, decoding was a small part of the frame time here. Live streams will behave differently, so check your own source before you rely on these numbers.
+
+## Related reading
+
+- [NVDEC Was Not Always Faster Than the CPU](post:nvdec-vs-cpu-video-decode-rtx-3050)
+- [MJPEG vs H.264: File Size and Decode Cost, Measured](post:mjpeg-vs-h264-size-decode-cost)

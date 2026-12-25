@@ -76,3 +76,7 @@ Close other programs first. To add the missing control, set the same `INFERENCE_
 ## Summary
 
 On a Ryzen 5 4600H, OpenVINO's throughput hint made one YOLO11s image about 25 percent slower (164 ms against 131 ms) and a stream of 60 images about 1.5 times faster (11.6 to 12.2 against 7.5 to 8.2 images per second). Use the latency hint when each frame matters on its own and the throughput hint when you can keep several requests in flight and only the total rate counts.
+
+## Related reading
+
+- [A Laptop GPU Is 20% Slower After One Minute of YOLO](post:laptop-gpu-thermal-throttling-yolo)

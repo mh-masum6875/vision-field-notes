@@ -73,3 +73,9 @@ If the answer is "examples of a configuration we cannot photograph", synthetic d
 If the answer is "enough data from our cameras", synthetic data is the wrong tool. Collect more real footage, or use hard negative mining on production frames, or label more of what you already have.
 
 If the answer is "any data at all, we have none", be careful. A system trained entirely on synthetic data with no real validation is not a system you can make claims about, and that is a commercial risk as much as a technical one.
+
+## Related reading
+
+- [YOLO Dataset Format: Labels, data.yaml and Common Mistakes](post:yolo-dataset-format-explained)
+- [Data Augmentation for Object Detection: What Helps](post:data-augmentation-for-detection)
+- [Pseudo-Labelling with a Larger Model: Does It Help?](post:pseudo-labelling-with-a-larger-model)

@@ -75,3 +75,9 @@ If the cameras do not overlap, the population is large, the clothing is uniform,
 Often what they actually need is flow counts: how many people went from zone A to zone B, rather than which specific person did. That is a counting problem across a boundary, it is far more robust, and it answers the business question just as well.
 
 Ask what decision the output will drive. If the answer is "we want to understand customer flow", aggregate counts will do it. If the answer is "we need to follow a specific individual", you are in a different and much more expensive conversation, and one worth having before the quote rather than after.
+
+## Related reading
+
+- [Dwell Time in Video Analytics: How to Measure It Correctly](post:dwell-time-in-video-analytics)
+- [Frame Skipping: What It Does to Tracking and Counts](post:frame-skipping-and-tracking)
+- [BoT-SORT vs ByteTrack: Choosing a Tracker in Ultralytics](post:botsort-vs-bytetrack)

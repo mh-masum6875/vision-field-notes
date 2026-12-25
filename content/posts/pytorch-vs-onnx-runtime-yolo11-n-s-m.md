@@ -74,3 +74,7 @@ The PyTorch comparison writes `torch_vs_ort.json`. Close other programs first if
 ## Summary
 
 On a 6-core laptop CPU at 640 with 6 threads, ONNX Runtime ran YOLO11n, s and m about 2.1, 2.8 and 1.8 times faster than PyTorch (81 against 171 ms, 156 against 429 ms, 369 against 654 ms). PyTorch's worst repeat was up to 37% slower than its best, against up to 16% for ONNX Runtime. The ratios are the part to trust, because the same model measured quite differently in another experiment on the same laptop.
+
+## Related reading
+
+- [Why the First YOLO Inference Takes Seconds](post:yolo-first-inference-is-slow-warmup)

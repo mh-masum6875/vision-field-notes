@@ -80,3 +80,7 @@ Then time both files with the same session settings. For the export step see [ex
 ## Summary
 
 Dynamic INT8 quantization of YOLO11s with ONNX Runtime shrank the file from 36.3 to 9.4 MB and made inference about 11.7 times slower on a Ryzen 5 4600H (134 ms to 1569 ms). The official documentation recommends static quantization for CNNs, and I used dynamic, which fits the result but is not a proven cause. The outputs also differ from the FP32 model, and I did not measure accuracy. Treat INT8 as something to time and validate on your own device, not as a free speed-up.
+
+## Related reading
+
+- [FP16, ONNX and INT8: What Happens to YOLO Accuracy](post:fp16-onnx-int8-accuracy-yolo11)

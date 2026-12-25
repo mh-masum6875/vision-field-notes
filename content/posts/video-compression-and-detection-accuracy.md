@@ -72,3 +72,9 @@ If you have inherited a system and want to know whether this is costing you:
 - Compare detection recall on a handful of frames captured from the live stream against the same scene captured at high quality
 
 That last check takes an hour and occasionally explains a problem people have been attributing to the model for months.
+
+## Related reading
+
+- [How Far Can You Compress JPEG Before YOLO Gets Worse?](post:jpeg-quality-effect-on-yolo-accuracy)
+- [Main Stream or Substream for Video Analytics?](post:main-stream-or-substream-for-analytics)
+- [Running Analytics on Fisheye and 360 Cameras](post:fisheye-and-360-camera-analytics)

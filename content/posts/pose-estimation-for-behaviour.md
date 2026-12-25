@@ -74,3 +74,9 @@ Pose estimation has a genuine deployment benefit worth raising with clients: the
 If the behaviour analytics run on keypoints, you can discard the frames and keep coordinate streams, which are far less sensitive. In workplaces, healthcare and anywhere with a works council, that difference is sometimes what makes a project approvable at all.
 
 It is worth designing for from the start rather than retrofitting, because it affects where in the pipeline you drop the pixels.
+
+## Related reading
+
+- [Alerts at the Wrong Time: Time Zones, DST and Camera Clocks](post:alerts-at-the-wrong-time-of-day)
+- [Designing Alert Rules: Schedules, Cooldowns and Escalation](post:designing-alert-rules)
+- [Measuring Video Analytics by Events, Not Frames](post:evaluate-video-analytics-by-events)

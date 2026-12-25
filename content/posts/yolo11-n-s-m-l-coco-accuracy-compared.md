@@ -36,3 +36,8 @@ COCO photos are not camera footage. A model fine-tuned on your own classes can r
 ## Raw numbers
 
 The script is [month_accuracy.py](https://github.com/mh-masum6875/vision-field-notes/blob/main/tools/bench/month_accuracy.py) and the JSON files it wrote are in the [results folder](https://github.com/mh-masum6875/vision-field-notes/tree/main/tools/bench/results_month/acc), so you can check every figure here.
+
+## Related reading
+
+- [How Far Can You Compress JPEG Before YOLO Gets Worse?](post:jpeg-quality-effect-on-yolo-accuracy)
+- [Does the NMS IoU Threshold Matter? YOLO11s on COCO](post:nms-iou-threshold-effect-on-accuracy)

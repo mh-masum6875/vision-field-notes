@@ -78,3 +78,7 @@ The script is [month_accuracy.py](https://github.com/mh-masum6875/vision-field-n
 ## Summary
 
 For this detector: compression mild, moderate darkness tolerable, blur, heavy noise and loss of colour serious. Test your own model the same way; it takes a few minutes.
+
+## Related reading
+
+- [YOLO in the Dark: Accuracy as Brightness Drops](post:low-light-and-overexposure-yolo-accuracy)

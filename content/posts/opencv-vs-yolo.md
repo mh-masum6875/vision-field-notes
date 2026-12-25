@@ -129,3 +129,7 @@ If you are new to this, learn the OpenCV basics first (see [OpenCV Essentials Ev
 OpenCV and YOLO sit at different layers. OpenCV is the toolkit around the images; YOLO is the model that finds objects in them. Start with the simplest tool that works for your scene, and add a trained detector when rules stop being reliable.
 
 Primary reference: [OpenCV `xobjdetect` module (OpenCV 5)](https://github.com/opencv/opencv_contrib/tree/5.x/modules/xobjdetect).
+
+## Related reading
+
+- [What a BGR and RGB Mix-up Costs a YOLO Model](post:grayscale-and-swapped-rgb-yolo-accuracy)

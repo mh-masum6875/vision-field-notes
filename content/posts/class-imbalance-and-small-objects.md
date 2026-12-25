@@ -119,3 +119,7 @@ Strong downscaling and blur can erase small objects entirely, leaving a box arou
 Next steps: read [How Many Images Do You Need to Train an Object Detector?](post:how-many-images-do-you-need) to plan targeted collection, and [Confidence Thresholds: Tuning a Detector to Cut False Alarms](post:confidence-threshold-tuning) to set per-class thresholds.
 
 Primary reference: [Ultralytics configuration reference](https://docs.ultralytics.com/usage/cfg/).
+
+## Related reading
+
+- [Tiling Helped Small Objects Slightly and Broke Large Ones](post:tiled-inference-on-coco-small-objects)

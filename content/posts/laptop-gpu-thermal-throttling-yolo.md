@@ -36,3 +36,7 @@ One laptop on a desk with its default fan profile. Another chassis will behave d
 ## Raw numbers
 
 The script is [month_gpu.py](https://github.com/mh-masum6875/vision-field-notes/blob/main/tools/bench/month_gpu.py) and the JSON files it wrote are in the [results folder](https://github.com/mh-masum6875/vision-field-notes/tree/main/tools/bench/results_month), so you can check every figure here.
+
+## Related reading
+
+- [Best YOLO Batch Size on a 4 GB GPU](post:yolo-gpu-batch-size-4gb-vram)

@@ -135,3 +135,8 @@ Next steps: [Confidence Thresholds: Tuning a Detector to Cut False Alarms](post:
 Scores also move with inference tricks such as [test-time augmentation](post:test-time-augmentation-for-detection).
 
 Primary reference: the [COCO detection evaluation](https://cocodataset.org/#detection-eval) and [Ultralytics' metrics guide](https://docs.ultralytics.com/guides/yolo-performance-metrics/).
+
+## Related reading
+
+- [How to Choose a YOLO Confidence Threshold From Data](post:choose-confidence-threshold-precision-recall-ppe)
+- [YOLO Person Detection: Precision and Recall by Threshold](post:yolo-confidence-threshold-precision-recall-coco)

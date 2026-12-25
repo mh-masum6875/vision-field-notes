@@ -108,3 +108,8 @@ The same release also changes a few other things, including refreshed splits for
 - Whether independent tests will match the vendor's scores. I found none yet.
 
 The licence has not become simpler: Ultralytics code is offered under AGPL-3.0 or a paid Enterprise licence. See [YOLO Licenses Explained](post:yolo-licenses-explained) before putting it in a closed product.
+
+## Related reading
+
+- [What Blur, Noise and Darkness Do to a PPE Detector](post:what-image-damage-does-to-a-ppe-detector)
+- [ByteTrack vs BoT-SORT: Tracker Speed by Object Count, Measured](post:bytetrack-vs-botsort-speed-by-object-count)

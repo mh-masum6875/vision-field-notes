@@ -67,3 +67,7 @@ Either way, do not switch on the strength of a COCO table. Train both on your ow
 ## Try it quickly
 
 You can look at detection behaviour on sample clips in the free [CV Test Bench demo](https://mhmasum.dev/cv-test-bench/). More short practical explanations are on the [Easiest Tech YouTube channel](https://www.youtube.com/@easiesttech6875).
+
+## Related reading
+
+- [YOLO11 n vs s vs m vs l: Accuracy Measured on All of COCO val](post:yolo11-n-s-m-l-coco-accuracy-compared)

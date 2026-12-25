@@ -75,3 +75,9 @@ The cold-start part writes `cold_start.json`. The same script also runs the PyTo
 ## Summary
 
 In fresh ONNX Runtime processes on a 6-core laptop CPU, creating a session took about 0.16 s for YOLO11n, 0.23 s for s, 0.47 s for m and 0.67 s for l, and memory after warm-up was 156, 257, 438 and 427 MB against 60 MB before loading. The first run was not clearly slower than the second, and memory for l was not higher than for m, which I cannot explain. For services that restart or scale to zero, plan for load time plus Python start-up, warm the model before taking traffic, and budget memory for each process separately.
+
+## Related reading
+
+- [Why the First YOLO Inference Takes Seconds](post:yolo-first-inference-is-slow-warmup)
+- [OpenCV dnn vs ONNX Runtime for YOLO11](post:opencv-dnn-vs-onnx-runtime-yolo)
+- [Importing torch Costs More Memory Than the Model](post:python-import-memory-torch-opencv-onnxruntime)

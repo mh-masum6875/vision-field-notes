@@ -80,3 +80,7 @@ Streams can be taken directly from the camera or re-streamed by the video record
 Next steps: [Reading RTSP Streams with OpenCV and FFmpeg](post:read-rtsp-streams-with-opencv) and [Scaling Video Analytics to Hundreds of Camera Streams](post:scaling-to-hundreds-of-camera-streams).
 
 Primary reference: [Raspberry Pi processor documentation](https://www.raspberrypi.com/documentation/computers/processors.html), for what the Pi 5 decodes in hardware.
+
+## Related reading
+
+- [How Low Can Camera Resolution Go Before YOLO Suffers?](post:low-resolution-camera-yolo-accuracy)

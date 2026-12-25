@@ -71,3 +71,9 @@ Thermal does the detection — reliable in all conditions, immune to lighting. V
 The engineering cost is the registration between them: a transform that maps a detection in the thermal frame to the corresponding region in the visible frame. With fixed cameras this is a one-off calibration and it is worth doing properly, because every downstream feature depends on it.
 
 If you are specifying a system and the requirement is "detect intrusion at night and tell us who it was", one sensor will not do both well. Say so during the specification rather than after the install.
+
+## Related reading
+
+- [Running Analytics on Fisheye and 360 Cameras](post:fisheye-and-360-camera-analytics)
+- [RF-DETR 1.13.0: Test-Time Augmentation and Other Changes](post:rf-detr-1-13-release-test-time-augmentation)
+- [A Laptop GPU Is 20% Slower After One Minute of YOLO](post:laptop-gpu-thermal-throttling-yolo)

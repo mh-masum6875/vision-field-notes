@@ -64,3 +64,7 @@ The script is [month_accuracy.py](https://github.com/mh-masum6875/vision-field-n
 ## Summary
 
 0.25 is where Ultralytics starts, not where you have to stay. For this model F1 peaked at 0.4.
+
+## Related reading
+
+- [YOLO Person Detection: Precision and Recall by Threshold](post:yolo-confidence-threshold-precision-recall-coco)

@@ -76,3 +76,7 @@ It exports the four models and writes `model_sizes.json`. Run it with nothing el
 ## Summary
 
 On a 6-core laptop CPU in ONNX Runtime at 640, YOLO11 n, s, m and l took about 68, 154, 376 and 489 ms per frame, a ratio of roughly 1 : 2.3 : 5.6 : 7.2, with ONNX files of 10, 36, 77 and 97 MB. Use the ratios to plan, time one model on your own hardware, and treat the single millisecond values as one laptop in one session.
+
+## Related reading
+
+- [OpenCV dnn vs ONNX Runtime for YOLO11](post:opencv-dnn-vs-onnx-runtime-yolo)

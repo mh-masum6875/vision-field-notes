@@ -3,6 +3,7 @@ title: "How to Count Vehicles with YOLO and OpenCV: Traffic Basics"
 description: "Count vehicles with YOLO and OpenCV: pick the classes, track each vehicle, count by lane and direction, and avoid the camera and tracking mistakes that skew counts."
 category: "Video Analytics"
 date: 2027-01-12
+updated: 2026-12-25
 tags: [vehicle-counting, traffic-counting, yolo, opencv, tracking, video-analytics]
 ---
 
@@ -50,6 +51,19 @@ Two details avoid trouble:
 ## Night, rain and glare
 
 Headlights, wet roads and lens glare create the worst cases. A headlight can look like a separate object, and wet reflections can produce ghost boxes. Check your counter on night and rain clips before you rely on it, not only on a sunny clip. [Reduce False Alarms in Production](post:reduce-false-alarms-in-production) lists practical ways to cut ghost detections.
+
+## What the pretrained model scores on vehicle classes
+
+These are per-class AP values for YOLO11s on all 5,000 COCO val2017 images at three input sizes. AP is the COCO average over IoU 0.5 to 0.95.
+
+| Class | Input 320 | Input 640 | Input 1280 |
+|---|---|---|---|
+| Car | 0.308 | 0.449 | 0.503 |
+| Motorcycle | 0.414 | 0.505 | 0.423 |
+| Bus | 0.613 | 0.711 | 0.523 |
+| Truck | 0.262 | 0.355 | 0.318 |
+
+Truck is the weakest of the four at 320 and 640, so merge the vehicle classes for a total and be careful with a truck count on its own. Going to 1280 helped cars a little and hurt the other three, so bigger is not always better. These are everyday photographs rather than road cameras, and AP measures detection, not counting. The raw JSON files are in the [results folder](https://github.com/mh-masum6875/vision-field-notes/tree/main/tools/bench/results_month/acc).
 
 ## Check the count against a hand count
 

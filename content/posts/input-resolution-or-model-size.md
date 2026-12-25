@@ -98,3 +98,7 @@ Next steps: [Class Imbalance and Small Objects](post:class-imbalance-and-small-o
 Another way to spend pixels better is to [crop to the region that matters](post:crop-to-roi-before-inference).
 
 Primary reference: Ultralytics' [YOLOv8 model page](https://docs.ultralytics.com/models/yolov8/), for the compute cost of each size.
+
+## Related reading
+
+- [Bigger imgsz Helps Small Objects and Hurts Large Ones](post:yolo-input-size-vs-accuracy-on-coco)

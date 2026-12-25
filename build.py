@@ -150,6 +150,12 @@ def render_body(p):
         if slug not in slugs:
             return text
         return f"[{text}]({BP}/posts/{slug}/)"
+    # "Related reading" lists only what is live; a link to a scheduled post appears on its date
+    def related(m):
+        items = [l for l in m.group(1).splitlines()
+                 if (x := re.search(r"\(post:([a-z0-9-]+)\)", l)) and x.group(1) in slugs]
+        return "## Related reading\n\n" + "\n".join(items) + "\n" if items else ""
+    body = re.sub(r"## Related reading\n\n((?:- .*(?:\n|$))+)", related, body)
     body = re.sub(r"\[([^\]]+)\]\(post:([a-z0-9-]+)\)", link, body)
     p["images"] = re.findall(r"\]\(img:([A-Za-z0-9_.-]+)", body)
     body = re.sub(r"\]\(img:([A-Za-z0-9_.-]+)", lambda m: f"]({BP}/images/{m.group(1)}", body)
@@ -493,11 +499,20 @@ page("index.html", S["name"] + ": " + "computer vision and edge AI in practice",
      jsonld=home_ld)
 
 # categories
+CAT_DESC = {
+    "YOLO and Detection Basics": "How object detection works and how YOLO models behave, with measured accuracy and speed and plain explanations of the metrics.",
+    "Datasets and Training": "Collecting, labelling and training for object detection: dataset checks, label errors, augmentation and fair evaluation.",
+    "Edge Hardware and Deployment": "Running detection on small devices and laptops: export formats, latency measurements, memory, heat and video decoding.",
+    "Video Analytics": "Counting, tracking, dwell time and zone alerts on real cameras, and the mistakes that make the numbers drift.",
+    "Tools and Workflow": "Python tools and habits for computer vision work: libraries, profiling, testing and keeping pipelines reliable.",
+    "AI Tools": "AI models and coding tools from a developer's chair: what changed, what it costs and what to check before switching.",
+    "Career and Freelancing": "Working as a computer vision engineer or freelancer: scoping projects, clients, portfolios and learning paths.",
+}
 for c in catlist:
     cp = cats[c["name"]]
     body = (f'<div class="wrap"><section class="hero" style="padding-bottom:10px"><h1>{html.escape(c["name"])}</h1>'
             f'<p>{len(cp)} articles</p></section><div class="grid" style="margin-top:20px">' + "".join(card(p) for p in cp) + "</div></div>")
-    page(f"category/{c['slug']}/index.html", c["name"], f"Articles about {c['name'].lower()} on {S['name']}.", body, f"/category/{c['slug']}/")
+    page(f"category/{c['slug']}/index.html", c["name"], CAT_DESC[c["name"]], body, f"/category/{c['slug']}/")
 
 # posts
 by_cat_order = {c["name"]: cats[c["name"]] for c in catlist}
@@ -536,7 +551,7 @@ for p in posts:
                      "author": AUTHOR_LD, "inLanguage": "en", "wordCount": p["words"],
                      "publisher": {"@type": "Organization", "name": S["name"], "url": BASE + "/", "sameAs": S.get("same_as", [])},
                      "mainEntityOfPage": f'{BASE}/posts/{p["slug"]}/',
-                     "image": f"{BASE}/images/{p['images'][0]}" if p["images"] else None,
+                     "image": f"{BASE}/images/{p['images'][0]}" if p["images"] else DEFAULT_OG,
                      "articleSection": p["category"], "keywords": ", ".join(map(str, p.get("tags", [])))})
     # a clip on the page needs its own VideoObject, or Google indexes no video
     # at all: it will not infer one from a <video> tag and a poster

@@ -97,3 +97,7 @@ Where possible, consider adding visible lighting so the camera stays in colour m
 Next steps: [When the Camera Changes Its Frame Rate at Night](post:variable-frame-rate-at-night) and [Building a Night and Bad-Weather Test Set](post:night-and-bad-weather-test-set).
 
 Primary reference: [Axis white paper, IR in surveillance](https://whitepapers.axis.com/en-us/ir-in-surveillance).
+
+## Related reading
+
+- [How Much Does Sensor Noise Hurt YOLO?](post:image-noise-effect-on-yolo-accuracy)

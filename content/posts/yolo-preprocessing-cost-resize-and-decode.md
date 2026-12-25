@@ -78,3 +78,10 @@ The script is [week_suite.py](https://github.com/mh-masum6875/vision-field-notes
 ## Summary
 
 On a Ryzen 5 4600H, resizing to 640x360 cost under 1 ms for nearest and linear at every size, but `INTER_AREA` grew from 0.37 ms at 720p to 4.56 ms at 1080p and 13.0 ms at 4K. JPEG decoding of a 1080p frame took about 10 ms and PNG about 40 ms, though my test frames were upscaled and decode times are indicative only. Float conversion at 640x640 took 5.9 ms. Together, preprocessing can add roughly 17 ms to a frame that costs 122 to 155 ms in the model, so time it before you tune the model.
+
+## Related reading
+
+- [What a BGR and RGB Mix-up Costs a YOLO Model](post:grayscale-and-swapped-rgb-yolo-accuracy)
+- [JPEG vs PNG vs WebP in OpenCV: Speed and File Size](post:jpeg-png-webp-speed-and-size-opencv)
+- [Letterbox or Stretch? Measuring the Resize Choice for YOLO](post:letterbox-vs-stretch-resize-yolo)
+- [Which OpenCV Resize Interpolation Should Feed YOLO?](post:resize-interpolation-effect-on-yolo)

@@ -91,3 +91,7 @@ A hardware decoder has a maximum throughput, often given as a number of streams 
 Next steps: [Reading RTSP Streams with OpenCV and FFmpeg](post:read-rtsp-streams-with-opencv) and [Memory Budgets on Small Boards](post:memory-budgets-on-small-boards).
 
 Primary reference: NVIDIA's [Accelerated GStreamer guide for Jetson](https://docs.nvidia.com/jetson/archives/r39.2.1/DeveloperGuide/SD/Multimedia/AcceleratedGstreamer.html).
+
+## Related reading
+
+- [NVDEC Was Not Always Faster Than the CPU](post:nvdec-vs-cpu-video-decode-rtx-3050)

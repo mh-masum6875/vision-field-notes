@@ -99,3 +99,7 @@ Whatever you choose, test it on the real cameras with real failures: unplug the 
 - Test with network loss, camera reboots and long runs.
 
 Next steps: [Reading RTSP Streams with OpenCV and FFmpeg](post:read-rtsp-streams-with-opencv) and [Scaling Video Analytics to Hundreds of Camera Streams](post:scaling-to-hundreds-of-camera-streams).
+
+## Related reading
+
+- [JPEG vs PNG vs WebP in OpenCV: Speed and File Size](post:jpeg-png-webp-speed-and-size-opencv)

@@ -106,3 +106,7 @@ For deeper analysis, label tracks on a short clip and compute standard multi-obj
 - Measure counts against manual counts per interval, day and night.
 
 Next steps: [BoT-SORT vs ByteTrack: Choosing a Tracker in Ultralytics](post:botsort-vs-bytetrack), [People Counting with Line Crossing: A Practical Tutorial](post:people-counting-line-crossing) and [Measuring Video Analytics by Events, Not Frames](post:evaluate-video-analytics-by-events).
+
+## Related reading
+
+- [Do Tracker IDs Split at Higher Speeds? ByteTrack vs BoT-SORT Test](post:tracker-id-stability-simulated-speed-test)

@@ -1,6 +1,6 @@
 ---
-title: "Computer Vision Tips for Freelancers: Win Your First Jobs"
-description: "How to start freelancing in computer vision: positioning, scoping projects, choosing a pricing model, writing proposals and avoiding low-value work."
+title: "Computer Vision Freelancing Tips: Win Your First Jobs"
+description: "Practical tips for computer vision freelancers: what to offer first, where clients come from, how to scope and price, and which projects to turn down."
 category: "Career and Freelancing"
 date: 2026-10-24
 updated: 2026-12-08

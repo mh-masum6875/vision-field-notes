@@ -3,7 +3,7 @@ title: "Input Resolution or Model Size for Small Objects?"
 description: "When a detector misses small objects, a bigger model and a bigger input both cost compute. Why input size usually helps more, and when it does not."
 category: "YOLO and Detection Basics"
 date: 2026-11-05
-updated: 2026-12-08
+updated: 2026-12-27
 tags: [small-objects, input-size, yolo, model-size, performance]
 ---
 
@@ -53,6 +53,21 @@ A bigger model helps when the objects are already visible but the decisions are 
 - **Large variation** in appearance, pose or lighting across sites.
 
 If your misses are large, clear objects that the model gets wrong, resolution will not help. Capacity might. See [Nano, Small, Medium: How to Choose a YOLO Model Size](post:choosing-yolo-model-size).
+
+## What I measured on COCO
+
+I ran YOLO11n and YOLO11s with pretrained weights over the 5,000 COCO validation images at three input sizes (Ultralytics 8.4.214, confidence 0.001, NMS IoU 0.7). The numbers are AP at IoU 0.5 to 0.95, times 100.
+
+| Model | imgsz | All objects | Small objects | Large objects |
+|---|---|---|---|---|
+| YOLO11n | 320 | 28.4 | 6.8 | 51.9 |
+| YOLO11n | 640 | 38.7 | 19.5 | 56.1 |
+| YOLO11n | 1280 | 33.7 | 27.4 | 34.9 |
+| YOLO11s | 320 | 36.8 | 13.3 | 61.3 |
+| YOLO11s | 640 | 45.7 | 27.8 | 62.5 |
+| YOLO11s | 1280 | 41.1 | 34.3 | 42.3 |
+
+Three things stand out for this choice. The small model at 640 beat the nano model at 1280 overall, on small objects and on large ones. Going above the training size of 640 helped small objects but lost much more on large ones. And if your objects are large, the small model at 320 still did better on them than the nano model at 640. COCO is not your camera, so treat this as a starting point and repeat it on your own test set.
 
 ## Cheaper than both
 

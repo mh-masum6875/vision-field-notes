@@ -511,7 +511,7 @@ CAT_DESC = {
 for c in catlist:
     cp = cats[c["name"]]
     body = (f'<div class="wrap"><section class="hero" style="padding-bottom:10px"><h1>{html.escape(c["name"])}</h1>'
-            f'<p>{len(cp)} articles</p></section><div class="grid" style="margin-top:20px">' + "".join(card(p) for p in cp) + "</div></div>")
+            f'<p>{html.escape(CAT_DESC[c["name"]])}</p><p>{len(cp)} articles</p></section><div class="grid" style="margin-top:20px">' + "".join(card(p) for p in cp) + "</div></div>")
     page(f"category/{c['slug']}/index.html", c["name"], CAT_DESC[c["name"]], body, f"/category/{c['slug']}/")
 
 # posts

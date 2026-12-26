@@ -7,7 +7,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Input Resolution or Model Size for Small Objects?"><meta property="og:description" content="When a detector misses small objects, a bigger model and a bigger input both cost compute. Why input size usually helps more, and when it does not.">
 <meta property="og:url" content="https://blog.mhmasum.dev/posts/input-resolution-or-model-size/"><meta property="og:site_name" content="Vision Field Notes"><meta property="og:locale" content="en_US">
-<meta property="article:published_time" content="2026-11-05"><meta property="article:modified_time" content="2026-12-08"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="YOLO and Detection Basics"><meta property="article:tag" content="small-objects"><meta property="article:tag" content="input-size"><meta property="article:tag" content="yolo"><meta property="article:tag" content="model-size"><meta property="article:tag" content="performance">
+<meta property="article:published_time" content="2026-11-05"><meta property="article:modified_time" content="2026-12-27"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="YOLO and Detection Basics"><meta property="article:tag" content="small-objects"><meta property="article:tag" content="input-size"><meta property="article:tag" content="yolo"><meta property="article:tag" content="model-size"><meta property="article:tag" content="performance">
 <link rel="alternate" type="application/atom+xml" title="Vision Field Notes" href="https://blog.mhmasum.dev/feed.xml">
 
 <meta property="og:image" content="https://blog.mhmasum.dev/images/input-resolution-or-model-size-scaling.png"><meta name="twitter:card" content="summary_large_image">
@@ -115,7 +115,7 @@ h2[id],h3[id]{scroll-margin-top:76px}
 nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px}.tools{margin-left:auto}.search{order:4}.prevnext{grid-template-columns:1fr}.prevnext .nx{grid-column:1;text-align:left}
 .featured{padding:18px}.featured h3{font-size:22px}}
 </style>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Input Resolution or Model Size for Small Objects?", "description": "When a detector misses small objects, a bigger model and a bigger input both cost compute. Why input size usually helps more, and when it does not.", "datePublished": "2026-11-05", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1248, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/input-resolution-or-model-size/", "image": "https://blog.mhmasum.dev/images/input-resolution-or-model-size-scaling.png", "articleSection": "YOLO and Detection Basics", "keywords": "small-objects, input-size, yolo, model-size, performance"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "YOLO and Detection Basics", "item": "https://blog.mhmasum.dev/category/yolo-and-detection-basics/"}, {"@type": "ListItem", "position": 3, "name": "Input Resolution or Model Size for Small Objects?"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Input Resolution or Model Size for Small Objects?", "description": "When a detector misses small objects, a bigger model and a bigger input both cost compute. Why input size usually helps more, and when it does not.", "datePublished": "2026-11-05", "dateModified": "2026-12-27", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1437, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/input-resolution-or-model-size/", "image": "https://blog.mhmasum.dev/images/input-resolution-or-model-size-scaling.png", "articleSection": "YOLO and Detection Basics", "keywords": "small-objects, input-size, yolo, model-size, performance"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "YOLO and Detection Basics", "item": "https://blog.mhmasum.dev/category/yolo-and-detection-basics/"}, {"@type": "ListItem", "position": 3, "name": "Input Resolution or Model Size for Small Objects?"}]}]</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
@@ -124,7 +124,7 @@ nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px
 <div class="tools"><button class="iconbtn menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button><button class="iconbtn" id="themebtn" type="button" aria-label="Switch between light and dark mode">Theme</button></div>
 <div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
 </div></header>
-<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/yolo-and-detection-basics/">YOLO and Detection Basics</a> / <span aria-current="page">Input Resolution or Model Size for Small Objects?</span></nav><h1>Input Resolution or Model Size for Small Objects?</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-11-05">Published 2026-11-05</time> · <time datetime="2026-12-08">Updated 2026-12-08</time> · 6 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
+<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/yolo-and-detection-basics/">YOLO and Detection Basics</a> / <span aria-current="page">Input Resolution or Model Size for Small Objects?</span></nav><h1>Input Resolution or Model Size for Small Objects?</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-11-05">Published 2026-11-05</time> · <time datetime="2026-12-27">Updated 2026-12-27</time> · 7 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
 <script>
 (function(){var S=window.speechSynthesis,box=document.getElementById('listen');
 if(!box||!S||!window.SpeechSynthesisUtterance)return;
@@ -157,7 +157,7 @@ else{state='playing';label();speak()}});
 stop.addEventListener('click',function(){state='idle';S.cancel();reset()});
 window.addEventListener('pagehide',function(){S.cancel()});
 S.cancel();box.hidden=false})();
-</script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#what-the-model-actually-sees">What the model actually sees</a></li><li><a href="#the-compute-cost-of-each">The compute cost of each</a></li><li><a href="#when-input-size-helps">When input size helps</a></li><li><a href="#when-model-size-helps">When model size helps</a></li><li><a href="#cheaper-than-both">Cheaper than both</a></li><li><a href="#how-to-decide-with-data">How to decide with data</a></li><li><a href="#watch-the-side-effects">Watch the side effects</a></li><li><a href="#checklist">Checklist</a></li></ul></details></nav><p>A detector misses people at the far end of a car park. You have compute to spare, and two obvious ways to spend it: move from the nano model to the small or medium one, or raise the input size from 640 to 960 or 1280. Both cost speed. They do not fix the same problem.</p>
+</script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#what-the-model-actually-sees">What the model actually sees</a></li><li><a href="#the-compute-cost-of-each">The compute cost of each</a></li><li><a href="#when-input-size-helps">When input size helps</a></li><li><a href="#when-model-size-helps">When model size helps</a></li><li><a href="#what-i-measured-on-coco">What I measured on COCO</a></li><li><a href="#cheaper-than-both">Cheaper than both</a></li><li><a href="#how-to-decide-with-data">How to decide with data</a></li><li><a href="#watch-the-side-effects">Watch the side effects</a></li><li><a href="#checklist">Checklist</a></li></ul></details></nav><p>A detector misses people at the far end of a car park. You have compute to spare, and two obvious ways to spend it: move from the nano model to the small or medium one, or raise the input size from 640 to 960 or 1280. Both cost speed. They do not fix the same problem.</p>
 <p>This article explains what each change does, why input size is usually the first thing to try for small objects, and how to test both properly.</p>
 <h2 id="what-the-model-actually-sees">What the model actually sees</h2>
 <p>Before the network sees a frame, the frame is resized to the input size. A 1920 × 1080 frame resized to a 640-pixel input is shrunk by a factor of three. A person who is 60 pixels tall in the camera image is about 20 pixels tall at the model's input.</p>
@@ -190,6 +190,64 @@ S.cancel();box.hidden=false})();
 <li><strong>Large variation</strong> in appearance, pose or lighting across sites.</li>
 </ul>
 <p>If your misses are large, clear objects that the model gets wrong, resolution will not help. Capacity might. See <a href="/posts/choosing-yolo-model-size/">Nano, Small, Medium: How to Choose a YOLO Model Size</a>.</p>
+<h2 id="what-i-measured-on-coco">What I measured on COCO</h2>
+<p>I ran YOLO11n and YOLO11s with pretrained weights over the 5,000 COCO validation images at three input sizes (Ultralytics 8.4.214, confidence 0.001, NMS IoU 0.7). The numbers are AP at IoU 0.5 to 0.95, times 100.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>imgsz</th>
+<th>All objects</th>
+<th>Small objects</th>
+<th>Large objects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>YOLO11n</td>
+<td>320</td>
+<td>28.4</td>
+<td>6.8</td>
+<td>51.9</td>
+</tr>
+<tr>
+<td>YOLO11n</td>
+<td>640</td>
+<td>38.7</td>
+<td>19.5</td>
+<td>56.1</td>
+</tr>
+<tr>
+<td>YOLO11n</td>
+<td>1280</td>
+<td>33.7</td>
+<td>27.4</td>
+<td>34.9</td>
+</tr>
+<tr>
+<td>YOLO11s</td>
+<td>320</td>
+<td>36.8</td>
+<td>13.3</td>
+<td>61.3</td>
+</tr>
+<tr>
+<td>YOLO11s</td>
+<td>640</td>
+<td>45.7</td>
+<td>27.8</td>
+<td>62.5</td>
+</tr>
+<tr>
+<td>YOLO11s</td>
+<td>1280</td>
+<td>41.1</td>
+<td>34.3</td>
+<td>42.3</td>
+</tr>
+</tbody>
+</table>
+<p>Three things stand out for this choice. The small model at 640 beat the nano model at 1280 overall, on small objects and on large ones. Going above the training size of 640 helped small objects but lost much more on large ones. And if your objects are large, the small model at 320 still did better on them than the nano model at 640. COCO is not your camera, so treat this as a starting point and repeat it on your own test set.</p>
 <h2 id="cheaper-than-both">Cheaper than both</h2>
 <p>Before paying for either, check the options that add pixels without adding much compute everywhere:</p>
 <ul>
@@ -228,7 +286,7 @@ S.cancel();box.hidden=false})();
 </ul>
 <p>Next steps: <a href="/posts/class-imbalance-and-small-objects/">Class Imbalance and Small Objects</a> and <a href="/posts/preprocessing-mismatches-that-cost-accuracy/">Preprocessing Mismatches That Silently Cost Accuracy</a>.</p>
 <p>Another way to spend pixels better is to <a href="/posts/crop-to-roi-before-inference/">crop to the region that matters</a>.</p>
-<p>Primary reference: Ultralytics' <a href="https://docs.ultralytics.com/models/yolov8/">YOLOv8 model page</a>, for the compute cost of each size.</p><aside class="author"><div class="av" aria-hidden="true">MM</div><div><b>About the author</b><p><a href="https://mhmasum.dev">Maidul Hasan Masum</a> is an AI engineer who builds and runs computer vision on live camera feeds. He writes this blog from that work. Read more <a href="/about/">about him</a> and how articles are written in the <a href="/editorial-policy/">editorial policy</a>, or see his <a href="https://mhmasum.dev">portfolio</a>.</p></div></aside><nav class="prevnext" aria-label="More articles"><a href="/posts/variable-frame-rate-at-night/"><small>Previous</small>When the Camera Changes Its Frame Rate at Night</a><a class="nx" href="/posts/versioning-datasets-and-models/"><small>Next</small>Versioning Datasets and Models Together</a></nav><section class="comments"><h2>Comments</h2><p class="hint">Sign in with GitHub to leave a comment or a question.</p><script src="https://giscus.app/client.js" data-repo="mh-masum6875/vision-field-notes" data-repo-id="R_kgDOVWFgTQ" data-category="Announcements" data-category-id="DIC_kwDOVWFgTc4DLvHo" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script></section></article><div class="related"><h2 class="sec">Related articles</h2><div class="grid"><a class="card" href="/posts/choosing-yolo-model-size/"><div class="cat">YOLO and Detection Basics</div><h3>YOLO n, s, m, l, x: Which Model Size Should You Use?</h3><p>YOLO nano, small, medium, large and extra large compared: official YOLO26 accuracy, speed and parameter figures, plus a method for choosing size and resolution.</p><div class="meta">8 min read</div></a><a class="card" href="/posts/yolo11-n-s-m-l-coco-accuracy-compared/"><div class="cat">YOLO and Detection Basics</div><h3>YOLO11 n vs s vs m vs l: Accuracy Measured on All of COCO val</h3><p>I scored four YOLO11 sizes on all 5,000 COCO val images. AP goes 0.387, 0.457, 0.506, 0.523. The last step buys very little.</p><div class="meta">2 min read</div></a><a class="card" href="/posts/yolo-object-detection-in-python-beginner-tutorial/"><div class="cat">YOLO and Detection Basics</div><h3>YOLO Object Detection in Python: A Beginner Tutorial</h3><p>Run YOLO object detection in Python with Ultralytics: install, load yolo11n.pt, detect on images, video and webcam, read boxes, filter people, fix common errors.</p><div class="meta">6 min read</div></a></div></div></main>
+<p>Primary reference: Ultralytics' <a href="https://docs.ultralytics.com/models/yolov8/">YOLOv8 model page</a>, for the compute cost of each size.</p><aside class="author"><div class="av" aria-hidden="true">MM</div><div><b>About the author</b><p><a href="https://mhmasum.dev">Maidul Hasan Masum</a> is an AI engineer who builds and runs computer vision on live camera feeds. He writes this blog from that work. Read more <a href="/about/">about him</a> and how articles are written in the <a href="/editorial-policy/">editorial policy</a>, or see his <a href="https://mhmasum.dev">portfolio</a>.</p></div></aside><nav class="prevnext" aria-label="More articles"><a href="/posts/variable-frame-rate-at-night/"><small>Previous</small>When the Camera Changes Its Frame Rate at Night</a><a class="nx" href="/posts/versioning-datasets-and-models/"><small>Next</small>Versioning Datasets and Models Together</a></nav><section class="comments"><h2>Comments</h2><p class="hint">Sign in with GitHub to leave a comment or a question.</p><script src="https://giscus.app/client.js" data-repo="mh-masum6875/vision-field-notes" data-repo-id="R_kgDOVWFgTQ" data-category="Announcements" data-category-id="DIC_kwDOVWFgTc4DLvHo" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script></section></article><div class="related"><h2 class="sec">Related articles</h2><div class="grid"><a class="card" href="/posts/choosing-yolo-model-size/"><div class="cat">YOLO and Detection Basics</div><h3>YOLO n vs s vs m vs l vs x: Which Model Size to Use?</h3><p>Nano to extra large in one table: official YOLO26 accuracy, speed and parameter figures, plus a way to pick a model size and input resolution for your camera.</p><div class="meta">8 min read</div></a><a class="card" href="/posts/yolo11-n-s-m-l-coco-accuracy-compared/"><div class="cat">YOLO and Detection Basics</div><h3>YOLO11 n vs s vs m vs l: Accuracy Measured on All of COCO val</h3><p>I scored four YOLO11 sizes on all 5,000 COCO val images. AP goes 0.387, 0.457, 0.506, 0.523. The last step buys very little.</p><div class="meta">2 min read</div></a><a class="card" href="/posts/yolo-object-detection-in-python-beginner-tutorial/"><div class="cat">YOLO and Detection Basics</div><h3>YOLO Object Detection in Python: A Beginner Tutorial</h3><p>Run YOLO object detection in Python with Ultralytics: install, load yolo11n.pt, detect on images, video and webcam, read boxes, filter people, fix common errors.</p><div class="meta">6 min read</div></a></div></div></main>
 <footer class="site"><div class="wrap">
 <div><div>© 2026 Maidul Hasan Masum</div><nav class="footgrid" aria-label="Site information"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/editorial-policy/">Editorial policy</a><a href="/privacy/">Privacy policy</a><a href="/disclaimer/">Disclaimer</a><a href="/disclosure/">Affiliate disclosure</a><a href="/feed.xml">Feed</a></nav></div>
 <div><a href="https://mhmasum.dev">Portfolio</a> · <a href="https://github.com/mh-masum6875">GitHub</a> · <a href="https://easiesttech.tech">Easiest Tech</a> · <a href="https://www.youtube.com/@easiesttech6875" rel="me">YouTube</a> · <a href="https://www.instagram.com/easiesttech/" rel="me">Instagram</a> · <a href="https://www.tiktok.com/@easiesttech" rel="me">TikTok</a> · <a href="https://www.facebook.com/easiesttech/" rel="me">Facebook</a></div>

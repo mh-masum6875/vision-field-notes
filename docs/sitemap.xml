@@ -104,7 +104,7 @@
 <url><loc>https://blog.mhmasum.dev/posts/handover-documentation-for-cv-systems/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/yolo27-announced-what-to-do-before-it-ships/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/versioning-datasets-and-models/</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/posts/input-resolution-or-model-size/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/posts/input-resolution-or-model-size/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/variable-frame-rate-at-night/</loc><lastmod>2026-11-04</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/memory-budgets-on-small-boards/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/customer-footage-does-not-match-the-demo/</loc><lastmod>2026-11-03</lastmod></url>
@@ -124,10 +124,10 @@
 <url><loc>https://blog.mhmasum.dev/posts/choosing-yolo-model-size/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/yolo-licenses-explained/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/what-is-yolo/</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/posts/train-on-google-colab/</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/posts/train-val-test-split-video-frames/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/train-yolo-on-a-custom-dataset/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/posts/train-on-google-colab/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/tensorrt-speedup-guide/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/posts/train-val-test-split-video-frames/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/python-environment-for-computer-vision/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/scaling-to-hundreds-of-camera-streams/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/onnx-runtime-web-in-the-browser/</loc><lastmod>2026-12-11</lastmod></url>
@@ -139,11 +139,12 @@
 <url><loc>https://blog.mhmasum.dev/posts/people-counting-line-crossing/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/opencv-essentials-for-cv-engineers/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/object-tracking-bytetrack-explained/</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/posts/measuring-fps-and-latency-correctly/</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/posts/iou-and-nms-explained/</loc><lastmod>2026-10-24</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/posts/measuring-fps-and-latency-correctly/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/posts/iou-and-nms-explained/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/int8-quantization-explained/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/spotting-overfitting-in-detection/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/books-and-courses-for-computer-vision/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/posts/computer-vision-engineer-roadmap/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/yolov7-reparameterization/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/how-many-images-do-you-need/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/host-cv-demos-free-on-github-pages/</loc><lastmod>2026-12-08</lastmod></url>
@@ -155,9 +156,8 @@
 <url><loc>https://blog.mhmasum.dev/posts/designing-alert-rules/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/data-augmentation-for-detection/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/confidence-threshold-tuning/</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/posts/freelancing-in-computer-vision/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/pre-deployment-testing-checklist/</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://blog.mhmasum.dev/posts/computer-vision-engineer-roadmap/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://blog.mhmasum.dev/posts/freelancing-in-computer-vision/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/cloud-gpus-for-training-compared/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/classification-vs-detection-vs-segmentation/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://blog.mhmasum.dev/posts/class-imbalance-and-small-objects/</loc><lastmod>2026-12-26</lastmod></url>

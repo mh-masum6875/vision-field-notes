@@ -7,7 +7,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="IoU and Non-Maximum Suppression, Explained with Examples"><meta property="og:description" content="Intersection over Union and non-maximum suppression explained step by step, with worked examples, code, and typical threshold choices for detectors.">
 <meta property="og:url" content="https://blog.mhmasum.dev/posts/iou-and-nms-explained/"><meta property="og:site_name" content="Vision Field Notes"><meta property="og:locale" content="en_US">
-<meta property="article:published_time" content="2026-10-24"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="YOLO and Detection Basics"><meta property="article:tag" content="iou"><meta property="article:tag" content="nms"><meta property="article:tag" content="object-detection"><meta property="article:tag" content="post-processing">
+<meta property="article:published_time" content="2026-10-24"><meta property="article:modified_time" content="2026-12-27"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="YOLO and Detection Basics"><meta property="article:tag" content="iou"><meta property="article:tag" content="nms"><meta property="article:tag" content="object-detection"><meta property="article:tag" content="post-processing">
 <link rel="alternate" type="application/atom+xml" title="Vision Field Notes" href="https://blog.mhmasum.dev/feed.xml">
 
 <meta property="og:image" content="https://blog.mhmasum.dev/images/iou-and-nms-explained-iou-examples.png"><meta name="twitter:card" content="summary_large_image">
@@ -115,7 +115,7 @@ h2[id],h3[id]{scroll-margin-top:76px}
 nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px}.tools{margin-left:auto}.search{order:4}.prevnext{grid-template-columns:1fr}.prevnext .nx{grid-column:1;text-align:left}
 .featured{padding:18px}.featured h3{font-size:22px}}
 </style>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "IoU and Non-Maximum Suppression, Explained with Examples", "description": "Intersection over Union and non-maximum suppression explained step by step, with worked examples, code, and typical threshold choices for detectors.", "datePublished": "2026-10-24", "dateModified": "2026-10-24", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1572, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/iou-and-nms-explained/", "image": "https://blog.mhmasum.dev/images/iou-and-nms-explained-iou-examples.png", "articleSection": "YOLO and Detection Basics", "keywords": "iou, nms, object-detection, post-processing"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "YOLO and Detection Basics", "item": "https://blog.mhmasum.dev/category/yolo-and-detection-basics/"}, {"@type": "ListItem", "position": 3, "name": "IoU and Non-Maximum Suppression, Explained with Examples"}]}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "Watch: why detectors draw double boxes", "description": "Intersection over Union and non-maximum suppression explained step by step, with worked examples, code, and typical threshold choices for detectors.", "thumbnailUrl": "https://i.ytimg.com/vi/tJzHRhVH3dw/hqdefault.jpg", "uploadDate": "2026-10-24", "embedUrl": "https://www.youtube.com/embed/tJzHRhVH3dw", "contentUrl": "https://www.youtube.com/shorts/tJzHRhVH3dw", "isFamilyFriendly": true}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "IoU and Non-Maximum Suppression, Explained with Examples", "description": "Intersection over Union and non-maximum suppression explained step by step, with worked examples, code, and typical threshold choices for detectors.", "datePublished": "2026-10-24", "dateModified": "2026-12-27", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1730, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/iou-and-nms-explained/", "image": "https://blog.mhmasum.dev/images/iou-and-nms-explained-iou-examples.png", "articleSection": "YOLO and Detection Basics", "keywords": "iou, nms, object-detection, post-processing"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "YOLO and Detection Basics", "item": "https://blog.mhmasum.dev/category/yolo-and-detection-basics/"}, {"@type": "ListItem", "position": 3, "name": "IoU and Non-Maximum Suppression, Explained with Examples"}]}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "Watch: why detectors draw double boxes", "description": "Intersection over Union and non-maximum suppression explained step by step, with worked examples, code, and typical threshold choices for detectors.", "thumbnailUrl": "https://i.ytimg.com/vi/tJzHRhVH3dw/hqdefault.jpg", "uploadDate": "2026-12-27", "embedUrl": "https://www.youtube.com/embed/tJzHRhVH3dw", "contentUrl": "https://www.youtube.com/shorts/tJzHRhVH3dw", "isFamilyFriendly": true}]</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
@@ -124,7 +124,7 @@ nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px
 <div class="tools"><button class="iconbtn menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button><button class="iconbtn" id="themebtn" type="button" aria-label="Switch between light and dark mode">Theme</button></div>
 <div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
 </div></header>
-<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/yolo-and-detection-basics/">YOLO and Detection Basics</a> / <span aria-current="page">IoU and Non-Maximum Suppression, Explained with Examples</span></nav><h1>IoU and Non-Maximum Suppression, Explained with Examples</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-10-24">Published 2026-10-24</time> · 7 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
+<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/yolo-and-detection-basics/">YOLO and Detection Basics</a> / <span aria-current="page">IoU and Non-Maximum Suppression, Explained with Examples</span></nav><h1>IoU and Non-Maximum Suppression, Explained with Examples</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-10-24">Published 2026-10-24</time> · <time datetime="2026-12-27">Updated 2026-12-27</time> · 8 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
 <script>
 (function(){var S=window.speechSynthesis,box=document.getElementById('listen');
 if(!box||!S||!window.SpeechSynthesisUtterance)return;
@@ -157,7 +157,7 @@ else{state='playing';label();speak()}});
 stop.addEventListener('click',function(){state='idle';S.cancel();reset()});
 window.addEventListener('pagehide',function(){S.cancel()});
 S.cancel();box.hidden=false})();
-</script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#intersection-over-union">Intersection over Union</a></li><li><a href="#why-nms-is-needed">Why NMS is needed</a></li><li><a href="#nms-step-by-step">NMS step by step</a></li><li><a href="#choosing-the-nms-iou-threshold">Choosing the NMS IoU threshold</a></li><li><a href="#running-nms-in-practice">Running NMS in practice</a></li><li><a href="#class-aware-versus-class-agnostic">Class-aware versus class-agnostic</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#key-points">Key points</a></li></ul></details></nav><p>Two small ideas sit behind almost every object detector: Intersection over Union (IoU) and non-maximum suppression (NMS). IoU measures how much two boxes overlap. NMS uses that measure to remove duplicate detections. Once you understand both, many odd behaviours become easy to explain: why two people standing together become one box, why a single object gets two boxes, and why a metric changes when you change a threshold.</p>
+</script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#intersection-over-union">Intersection over Union</a></li><li><a href="#why-nms-is-needed">Why NMS is needed</a></li><li><a href="#nms-step-by-step">NMS step by step</a></li><li><a href="#choosing-the-nms-iou-threshold">Choosing the NMS IoU threshold</a></li><li><a href="#running-nms-in-practice">Running NMS in practice</a></li><li><a href="#class-aware-versus-class-agnostic">Class-aware versus class-agnostic</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#how-much-the-nms-threshold-changed-my-results">How much the NMS threshold changed my results</a></li><li><a href="#key-points">Key points</a></li></ul></details></nav><p>Two small ideas sit behind almost every object detector: Intersection over Union (IoU) and non-maximum suppression (NMS). IoU measures how much two boxes overlap. NMS uses that measure to remove duplicate detections. Once you understand both, many odd behaviours become easy to explain: why two people standing together become one box, why a single object gets two boxes, and why a metric changes when you change a threshold.</p>
 <figure style="max-width:315px;margin:1.5rem auto;text-align:center"><iframe width="315" height="560" src="https://www.youtube-nocookie.com/embed/tJzHRhVH3dw" title="Watch: why detectors draw double boxes" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;max-width:100%"></iframe><figcaption>Watch: why detectors draw double boxes. <a href="https://www.youtube.com/@easiesttech6875">More on YouTube</a> or <a href="https://www.facebook.com/easiesttech/">follow Easiest Tech on Facebook</a></figcaption></figure>
 
 <h2 id="intersection-over-union">Intersection over Union</h2>
@@ -303,6 +303,51 @@ print(np.array(keep).flatten())
 <li><strong>Forgetting that NMS adds time.</strong> With many candidate boxes it costs something. A sensible confidence threshold first reduces the work.</li>
 <li><strong>Ignoring crowded scenes in testing.</strong> A threshold that works on sparse test images can merge people in a crowd.</li>
 </ul>
+<h2 id="how-much-the-nms-threshold-changed-my-results">How much the NMS threshold changed my results</h2>
+<p>I ran YOLO11s on 1,000 COCO validation images (every fifth one), changing only the NMS IoU threshold (imgsz 640, confidence 0.001, at most 300 boxes per image).</p>
+<table>
+<thead>
+<tr>
+<th>NMS IoU</th>
+<th>Boxes kept</th>
+<th>AP (0.5 to 0.95)</th>
+<th>Recall at 100 boxes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.30</td>
+<td>54,367</td>
+<td>44.2</td>
+<td>54.7</td>
+</tr>
+<tr>
+<td>0.45</td>
+<td>71,047</td>
+<td>45.1</td>
+<td>57.0</td>
+</tr>
+<tr>
+<td>0.60</td>
+<td>92,954</td>
+<td>45.6</td>
+<td>59.1</td>
+</tr>
+<tr>
+<td>0.80</td>
+<td>129,781</td>
+<td>45.7</td>
+<td>61.5</td>
+</tr>
+<tr>
+<td>0.90</td>
+<td>156,438</td>
+<td>44.4</td>
+<td>62.4</td>
+</tr>
+</tbody>
+</table>
+<p>From 0.45 to 0.8, AP moved by less than one point while the number of boxes almost doubled. A lower threshold removes more overlapping boxes, so you lose a little recall. A very high one keeps duplicates, and AP drops at 0.9. In a counting system those extra boxes matter more than the AP figure suggests, so check the count on your own footage.</p>
 <h2 id="key-points">Key points</h2>
 <ul>
 <li>IoU is overlap divided by union, from 0 to 1.</li>

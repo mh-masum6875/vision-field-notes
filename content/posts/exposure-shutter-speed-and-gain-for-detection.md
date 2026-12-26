@@ -3,7 +3,7 @@ title: "Camera Exposure, Shutter Speed and Gain for Detection"
 description: "How exposure time causes motion blur, why gain adds noise, and how to choose camera settings for detection instead of leaving everything on auto."
 category: "Edge Hardware and Deployment"
 date: 2026-11-30
-updated: 2026-12-08
+updated: 2026-12-26
 tags: [cameras, exposure, motion-blur, low-light, settings]
 ---
 
@@ -54,6 +54,24 @@ If the scene is slow, such as a parked-vehicle check or a sleeping-area monitor,
 - **Day and night switching.** When the camera changes mode, exposure and colour change suddenly. See [Day/Night Switching and the IR-Cut Filter](post:day-night-switching-ir-cut-filter) and [Variable Frame Rate at Night](post:variable-frame-rate-at-night).
 - **Noise reduction.** Strong in-camera noise reduction can smear moving objects and remove detail. Try lower settings and compare frames.
 - **Compression.** Dark, noisy frames compress badly, and heavy compression adds its own artefacts.
+
+## Measured: blur, noise and darkness
+
+This is the pretrained YOLO11s on the first 1,000 COCO val2017 images at input 640. AP is the COCO average over IoU 0.5 to 0.95. I applied each effect in code and scored the images again.
+
+| Setting | AP | AP small | AP large |
+|---|---|---|---|
+| No change | 0.458 | 0.303 | 0.669 |
+| Motion blur, 5 px | 0.408 | 0.211 | 0.659 |
+| Motion blur, 9 px | 0.311 | 0.110 | 0.591 |
+| Motion blur, 15 px | 0.191 | 0.052 | 0.422 |
+| Noise, sigma 10 | 0.432 | 0.277 | 0.656 |
+| Noise, sigma 20 | 0.374 | 0.202 | 0.579 |
+| Noise, sigma 40 | 0.228 | 0.107 | 0.361 |
+| Pixel values cut to 40% | 0.454 | 0.293 | 0.661 |
+| Pixel values cut to 15% | 0.417 | 0.245 | 0.631 |
+
+Blur from a slow shutter costs far more than the darker image a fast shutter gives, as long as the dark image stays clean. In a real camera it does not stay clean, because raising the gain adds noise. The blur here is a straight horizontal line and the noise is plain Gaussian, so treat the table as a direction and not as a prediction for your camera. The raw JSON files are in the [results folder](https://github.com/mh-masum6875/vision-field-notes/tree/main/tools/bench/results_month/acc).
 
 ## How to test settings properly
 

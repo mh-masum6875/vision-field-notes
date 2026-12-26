@@ -34,6 +34,23 @@ That is why this is hard to catch. Anyone checking the system looks at the frame
 
 **Rate control** decides how the encoder behaves when the scene gets busy. Constant bitrate holds the bitrate and lets quality collapse when a lorry drives through. Variable bitrate holds quality and lets the bitrate spike. For analytics, VBR with a sensible cap is usually the better trade, because the moments when the scene is busy are the moments you care about.
 
+## Measured: still-image compression
+
+I have not measured H.264 or H.265 yet. What I have measured is JPEG, which shows the same kind of loss on single frames. This is the pretrained YOLO11s on the first 1,000 COCO val2017 images at input 640. AP is the COCO average over IoU 0.5 to 0.95.
+
+| Setting | AP | AP small | AP large |
+|---|---|---|---|
+| No change | 0.458 | 0.303 | 0.669 |
+| JPEG quality 90 | 0.454 | 0.297 | 0.671 |
+| JPEG quality 70 | 0.435 | 0.261 | 0.658 |
+| JPEG quality 50 | 0.413 | 0.234 | 0.643 |
+| JPEG quality 30 | 0.369 | 0.197 | 0.566 |
+| JPEG quality 20 | 0.286 | 0.130 | 0.438 |
+| JPEG quality 10 | 0.124 | 0.063 | 0.172 |
+| JPEG quality 5 | 0.024 | 0.012 | 0.038 |
+
+The drop is small at high quality and steepens quickly below the middle of the scale. Small objects suffer too. A video codec also uses motion between frames, so do not read these numbers as bitrate advice. The raw JSON files are in the [results folder](https://github.com/mh-masum6875/vision-field-notes/tree/main/tools/bench/results_month/acc).
+
 ## Find your own cliff
 
 Do not take anyone's recommended bitrate, including mine. Measure it.

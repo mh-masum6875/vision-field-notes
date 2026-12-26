@@ -3,7 +3,7 @@ title: "Class Imbalance and Small Objects: Practical Fixes"
 description: "Fixes for class imbalance and small objects in detection: more data, tiling, higher resolution, sampling and the right metrics to judge progress."
 category: "Datasets and Training"
 date: 2026-10-24
-updated: 2026-12-08
+updated: 2026-12-26
 tags: [class-imbalance, small-objects, tiling, training]
 ---
 
@@ -96,6 +96,19 @@ Tiny objects are easy to label loosely or skip. A box that is two pixels too wid
 ### Step 6: be careful with augmentation
 
 Strong downscaling and blur can erase small objects entirely, leaving a box around nothing. Keep scale augmentation moderate when targets are tiny.
+
+## Measured: what tiling did on COCO
+
+This is the pretrained YOLO11s on the first 1,000 COCO val2017 images at input 640. AP is the COCO average over IoU 0.5 to 0.95.
+
+| Setting | AP | AP small | AP large |
+|---|---|---|---|
+| Whole image | 0.458 | 0.303 | 0.669 |
+| 2 x 2 tiles only | 0.228 | 0.301 | 0.218 |
+| 2 x 2 tiles plus whole image | 0.327 | 0.317 | 0.455 |
+| 3 x 3 tiles plus whole image | 0.306 | 0.288 | 0.459 |
+
+On these photographs tiling did not pay off overall: small objects moved only from 0.303 to 0.317 in the best case, while large objects fell a long way. My guess is that COCO images are too small to need it, and that the cuts split large objects. Tiling is meant for large frames with tiny objects, and you should compare it against a plain run on your own footage before keeping it. The raw JSON files are in the [results folder](https://github.com/mh-masum6875/vision-field-notes/tree/main/tools/bench/results_month/acc).
 
 ## Measuring progress honestly
 

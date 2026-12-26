@@ -7,7 +7,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Class Imbalance and Small Objects: Practical Fixes"><meta property="og:description" content="Fixes for class imbalance and small objects in detection: more data, tiling, higher resolution, sampling and the right metrics to judge progress.">
 <meta property="og:url" content="https://blog.mhmasum.dev/posts/class-imbalance-and-small-objects/"><meta property="og:site_name" content="Vision Field Notes"><meta property="og:locale" content="en_US">
-<meta property="article:published_time" content="2026-10-24"><meta property="article:modified_time" content="2026-12-08"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Datasets and Training"><meta property="article:tag" content="class-imbalance"><meta property="article:tag" content="small-objects"><meta property="article:tag" content="tiling"><meta property="article:tag" content="training">
+<meta property="article:published_time" content="2026-10-24"><meta property="article:modified_time" content="2026-12-26"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Datasets and Training"><meta property="article:tag" content="class-imbalance"><meta property="article:tag" content="small-objects"><meta property="article:tag" content="tiling"><meta property="article:tag" content="training">
 <link rel="alternate" type="application/atom+xml" title="Vision Field Notes" href="https://blog.mhmasum.dev/feed.xml">
 
 <meta property="og:image" content="https://blog.mhmasum.dev/images/class-imbalance-and-small-objects-class-counts.png"><meta name="twitter:card" content="summary_large_image">
@@ -115,7 +115,7 @@ h2[id],h3[id]{scroll-margin-top:76px}
 nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px}.tools{margin-left:auto}.search{order:4}.prevnext{grid-template-columns:1fr}.prevnext .nx{grid-column:1;text-align:left}
 .featured{padding:18px}.featured h3{font-size:22px}}
 </style>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Class Imbalance and Small Objects: Practical Fixes", "description": "Fixes for class imbalance and small objects in detection: more data, tiling, higher resolution, sampling and the right metrics to judge progress.", "datePublished": "2026-10-24", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1638, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/class-imbalance-and-small-objects/", "image": "https://blog.mhmasum.dev/images/class-imbalance-and-small-objects-class-counts.png", "articleSection": "Datasets and Training", "keywords": "class-imbalance, small-objects, tiling, training"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Datasets and Training", "item": "https://blog.mhmasum.dev/category/datasets-and-training/"}, {"@type": "ListItem", "position": 3, "name": "Class Imbalance and Small Objects: Practical Fixes"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Class Imbalance and Small Objects: Practical Fixes", "description": "Fixes for class imbalance and small objects in detection: more data, tiling, higher resolution, sampling and the right metrics to judge progress.", "datePublished": "2026-10-24", "dateModified": "2026-12-26", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1820, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/class-imbalance-and-small-objects/", "image": "https://blog.mhmasum.dev/images/class-imbalance-and-small-objects-class-counts.png", "articleSection": "Datasets and Training", "keywords": "class-imbalance, small-objects, tiling, training"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Datasets and Training", "item": "https://blog.mhmasum.dev/category/datasets-and-training/"}, {"@type": "ListItem", "position": 3, "name": "Class Imbalance and Small Objects: Practical Fixes"}]}]</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
@@ -124,7 +124,7 @@ nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px
 <div class="tools"><button class="iconbtn menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button><button class="iconbtn" id="themebtn" type="button" aria-label="Switch between light and dark mode">Theme</button></div>
 <div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
 </div></header>
-<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/datasets-and-training/">Datasets and Training</a> / <span aria-current="page">Class Imbalance and Small Objects: Practical Fixes</span></nav><h1>Class Imbalance and Small Objects: Practical Fixes</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-10-24">Published 2026-10-24</time> · <time datetime="2026-12-08">Updated 2026-12-08</time> · 7 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
+<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/datasets-and-training/">Datasets and Training</a> / <span aria-current="page">Class Imbalance and Small Objects: Practical Fixes</span></nav><h1>Class Imbalance and Small Objects: Practical Fixes</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-10-24">Published 2026-10-24</time> · <time datetime="2026-12-26">Updated 2026-12-26</time> · 8 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
 <script>
 (function(){var S=window.speechSynthesis,box=document.getElementById('listen');
 if(!box||!S||!window.SpeechSynthesisUtterance)return;
@@ -157,7 +157,7 @@ else{state='playing';label();speak()}});
 stop.addEventListener('click',function(){state='idle';S.cancel();reset()});
 window.addEventListener('pagehide',function(){S.cancel()});
 S.cancel();box.hidden=false})();
-</script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#class-imbalance">Class imbalance</a></li><li><a href="#small-objects">Small objects</a></li><li><a href="#measuring-progress-honestly">Measuring progress honestly</a></li><li><a href="#checklist">Checklist</a></li></ul></details></nav><p>Two problems appear in almost every real detection project. Some classes have far fewer examples than others, and some objects are tiny in the frame. Both make a model look fine on average while failing at the cases you care about. The rare class is often the important one, such as a safety violation, and the tiny object is often a distant person or vehicle.</p>
+</script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#class-imbalance">Class imbalance</a></li><li><a href="#small-objects">Small objects</a></li><li><a href="#measured-what-tiling-did-on-coco">Measured: what tiling did on COCO</a></li><li><a href="#measuring-progress-honestly">Measuring progress honestly</a></li><li><a href="#checklist">Checklist</a></li></ul></details></nav><p>Two problems appear in almost every real detection project. Some classes have far fewer examples than others, and some objects are tiny in the frame. Both make a model look fine on average while failing at the cases you care about. The rare class is often the important one, such as a safety violation, and the tiny object is often a distant person or vehicle.</p>
 <p>This article explains why each problem happens and gives fixes in a sensible order.</p>
 <h2 id="class-imbalance">Class imbalance</h2>
 <h3 id="why-it-hurts">Why it hurts</h3>
@@ -209,6 +209,45 @@ S.cancel();box.hidden=false})();
 <p>Tiny objects are easy to label loosely or skip. A box that is two pixels too wide matters when the object is ten pixels wide. Set a rule for the minimum size to label and apply it consistently. See <a href="/posts/annotation-mistakes-that-hurt-models/">Annotation Mistakes That Quietly Ruin Your Model</a>.</p>
 <h3 id="step-6-be-careful-with-augmentation">Step 6: be careful with augmentation</h3>
 <p>Strong downscaling and blur can erase small objects entirely, leaving a box around nothing. Keep scale augmentation moderate when targets are tiny.</p>
+<h2 id="measured-what-tiling-did-on-coco">Measured: what tiling did on COCO</h2>
+<p>This is the pretrained YOLO11s on the first 1,000 COCO val2017 images at input 640. AP is the COCO average over IoU 0.5 to 0.95.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>AP</th>
+<th>AP small</th>
+<th>AP large</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whole image</td>
+<td>0.458</td>
+<td>0.303</td>
+<td>0.669</td>
+</tr>
+<tr>
+<td>2 x 2 tiles only</td>
+<td>0.228</td>
+<td>0.301</td>
+<td>0.218</td>
+</tr>
+<tr>
+<td>2 x 2 tiles plus whole image</td>
+<td>0.327</td>
+<td>0.317</td>
+<td>0.455</td>
+</tr>
+<tr>
+<td>3 x 3 tiles plus whole image</td>
+<td>0.306</td>
+<td>0.288</td>
+<td>0.459</td>
+</tr>
+</tbody>
+</table>
+<p>On these photographs tiling did not pay off overall: small objects moved only from 0.303 to 0.317 in the best case, while large objects fell a long way. My guess is that COCO images are too small to need it, and that the cuts split large objects. Tiling is meant for large frames with tiny objects, and you should compare it against a plain run on your own footage before keeping it. The raw JSON files are in the <a href="https://github.com/mh-masum6875/vision-field-notes/tree/main/tools/bench/results_month/acc">results folder</a>.</p>
 <h2 id="measuring-progress-honestly">Measuring progress honestly</h2>
 <ul>
 <li>Report metrics <strong>per class</strong> and, if your tooling allows, <strong>by object size</strong>, so improvements on small objects are visible.</li>

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading Text from Video: Plates, Containers and Hull Numbers</title>
+<meta name="description" content="OCR on a still scan is solved. OCR on a moving subject through a camera outdoors is not. What changes, and how to get a usable read rate.">
+<link rel="canonical" href="https://blog.mhmasum.dev/posts/ocr-in-video-pipelines/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reading Text from Video: Plates, Containers and Hull Numbers"><meta property="og:description" content="OCR on a still scan is solved. OCR on a moving subject through a camera outdoors is not. What changes, and how to get a usable read rate.">
+<meta property="og:url" content="https://blog.mhmasum.dev/posts/ocr-in-video-pipelines/"><meta property="og:site_name" content="Vision Field Notes"><meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-27"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Video Analytics"><meta property="article:tag" content="ocr"><meta property="article:tag" content="anpr"><meta property="article:tag" content="text-recognition"><meta property="article:tag" content="video-analytics"><meta property="article:tag" content="deployment">
+<link rel="alternate" type="application/atom+xml" title="Vision Field Notes" href="https://blog.mhmasum.dev/feed.xml">
+
+<meta property="og:image" content="https://blog.mhmasum.dev/images/ocr-in-video-pipelines-voting-across-frames.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6b5c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='white'/%3E%3C/svg%3E">
+<meta name="google-adsense-account" content="ca-pub-8216694597567079">
+<meta name="google-site-verification" content="B1rDBY5iKrbjTB8G4hetNb5K8bocBC1Rum9hT_1gCEc">
+<meta name="msvalidate.01" content="BA0AE5B7490FE459B84FB28AE503E3D1">
+<script>try{var t=localStorage.getItem("vfn-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+:root{--bg:#fbfbf9;--fg:#1c1f23;--mut:#5b6470;--line:#e3e4df;--card:#fff;--acc:#0b6b5c;--acc2:#e8f3f0;--code:#f1f2ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101315;--fg:#e6e8e6;--mut:#9aa3aa;--line:#262b2f;--card:#171b1e;--acc:#5fd0b9;--acc2:#16282a;--code:#1b2023}}
+:root[data-theme=dark]{--bg:#101315;--fg:#e6e8e6;--mut:#9aa3aa;--line:#262b2f;--card:#171b1e;--acc:#5fd0b9;--acc2:#16282a;--code:#1b2023}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+header.site .wrap{display:flex;align-items:center;gap:20px;min-height:58px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;color:var(--fg);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--acc)}
+nav.main{display:flex;gap:16px;flex:1;flex-wrap:wrap}
+nav.main a{color:var(--mut);text-decoration:none;font-size:15px}nav.main a:hover{color:var(--fg)}
+.search{position:relative}
+.search input{font:inherit;font-size:15px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);width:210px;max-width:100%}
+#results{position:absolute;right:0;top:42px;width:min(420px,92vw);background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.12);display:none;max-height:60vh;overflow:auto}
+#results a{display:block;padding:10px 14px;text-decoration:none;color:var(--fg);border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+#results a small{display:block;color:var(--mut)}#results a:last-child{border:0}#results a:hover{background:var(--acc2)}
+.hero{padding:56px 0 30px}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0 0 14px;letter-spacing:-.025em}
+.hero p{font-size:19px;color:var(--mut);max-width:640px;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 8px}
+.chips a{font-size:14px;padding:6px 13px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--fg);background:var(--card)}
+.chips a:hover{border-color:var(--acc);color:var(--acc)}
+h2.sec{font-size:22px;margin:42px 0 16px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;text-decoration:none;color:var(--fg);transition:border-color .15s}
+.card:hover{border-color:var(--acc)}
+.card .cat{font-size:12.5px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+.card h3{font-size:18px;line-height:1.3;margin:8px 0 8px}
+.card p{font-size:15px;color:var(--mut);margin:0 0 10px;line-height:1.55}
+.card .meta{font-size:13px;color:var(--mut)}
+article{max-width:720px;margin:0 auto;padding:40px 20px 30px}
+article h1{font-size:clamp(28px,4.4vw,40px);line-height:1.15;margin:8px 0 14px;letter-spacing:-.025em}
+.byline{color:var(--mut);font-size:14.5px;margin-bottom:26px}
+.crumb{font-size:14px;color:var(--mut)}.crumb a{color:var(--mut)}
+article h2{font-size:25px;margin:2.1em 0 .5em;line-height:1.25;letter-spacing:-.015em}
+article h3{font-size:20px;margin:1.7em 0 .4em}
+article p,article li{margin:0 0 1em}article ul,article ol{padding-left:1.3em}
+article img{max-width:100%}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:14.5px;line-height:1.55}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--code);padding:.1em .35em;border-radius:5px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:1.2em 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}th{background:var(--acc2)}
+blockquote{margin:1.2em 0;padding:.2em 1.1em;border-left:3px solid var(--acc);color:var(--mut)}
+.toc{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 18px;margin:0 0 28px;font-size:15px}
+.toc b{display:block;margin-bottom:4px}.toc ul{margin:0;padding-left:1.1em}.toc li{margin:2px 0}
+.note{background:var(--acc2);border-radius:10px;padding:11px 15px;font-size:14.5px;margin:0 0 26px;color:var(--fg)}
+.ad{margin:30px 0;min-height:90px;text-align:center}
+.related{max-width:1040px;margin:10px auto 0;padding:0 20px}
+footer.site{margin-top:70px;border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);font-size:14.5px}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer.site a{color:var(--mut)}
+.cookie{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.15);display:none;z-index:9}
+.cookie button{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;margin-right:8px}
+.cookie button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.listen{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-10px 0 26px}.listen[hidden],.listen [hidden]{display:none}.listen button{font:inherit;font-size:14.5px;padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}.listen button:hover{border-color:var(--acc)}.listen button.p{background:var(--acc);border-color:var(--acc);color:var(--bg)}.listen-note{color:var(--mut);font-size:13.5px}
+.comments{margin:40px 0 0}.comments h2{margin:0 0 4px}.comments .hint{color:var(--mut);font-size:14.5px;margin:0 0 14px}
+.author{margin:40px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15.5px}
+.author p{margin:6px 0 0}
+figure{margin:1.8em 0}figure img,figure video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.5}
+form.contact{display:grid;gap:14px;max-width:560px;margin:10px 0 26px}
+form.contact label{display:grid;gap:5px;font-size:15px;font-weight:600}
+form.contact input,form.contact select,form.contact textarea{font:inherit;font-weight:400;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+form.contact button{justify-self:start;font:inherit;font-weight:600;padding:9px 20px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+form.contact button:disabled{opacity:.6}.form-status{margin:0;font-size:15px}.hp{display:none}
+.pager{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}
+@media (max-width:700px){body{font-size:16.5px}header.site{position:static}header.site .wrap{gap:8px 14px;padding-top:10px;padding-bottom:10px}
+.search{order:2;flex:1;min-width:140px}.search input{width:100%}nav.main{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px;padding-bottom:2px;scrollbar-width:none}
+nav.main a{white-space:nowrap}}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:20}.skip:focus{left:8px}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+h2[id],h3[id]{scroll-margin-top:76px}
+.tools{display:flex;gap:8px;align-items:center}
+.iconbtn{font:inherit;font-size:14px;line-height:1;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}
+.iconbtn:hover{border-color:var(--acc)}.menubtn{display:none}
+.hero .lead{font-size:20px;color:var(--fg);max-width:680px;margin:0 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--fg)}
+.tile:hover{border-color:var(--acc)}.tile b{display:block;font-size:17px}.tile span{color:var(--mut);font-size:14px}
+.featured{display:block;background:var(--acc2);border:1px solid var(--line);border-radius:14px;padding:24px 26px;text-decoration:none;color:var(--fg)}
+.featured:hover{border-color:var(--acc)}.featured h3{font-size:26px;line-height:1.2;margin:8px 0;letter-spacing:-.015em}.featured p{margin:0 0 8px;color:var(--mut)}
+.path{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.path li{counter-increment:p;margin:0}.path a{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--fg);line-height:1.4;height:100%}
+.path a:hover{border-color:var(--acc)}.path a:before{content:counter(p);flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--bg);font-weight:700;font-size:14px;display:grid;place-items:center}
+.byline a{color:var(--mut)}
+.toc summary{cursor:pointer;font-weight:700}.toc details[open] summary{margin-bottom:6px}.featured .cat{font-size:12.5px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}.featured .meta{font-size:13px;color:var(--mut)}
+.author{display:flex;gap:16px;align-items:flex-start}.author .av{flex:none;width:48px;height:48px;border-radius:50%;background:var(--acc);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:18px}
+.author p{margin:4px 0 0}
+.prevnext{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 0}
+.prevnext a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--fg);background:var(--card);font-size:15px;line-height:1.4}
+.prevnext a:hover{border-color:var(--acc)}.prevnext small{display:block;color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}.prevnext .nx{text-align:right;grid-column:2}
+.footgrid{display:flex;flex-wrap:wrap;gap:6px 18px}
+@media (max-width:700px){.menubtn{display:inline-block}nav.main{display:none!important}nav.main.open{display:flex!important;flex-direction:column;flex-basis:100%;gap:0;order:5;overflow:visible}
+nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px}.tools{margin-left:auto}.search{order:4}.prevnext{grid-template-columns:1fr}.prevnext .nx{grid-column:1;text-align:left}
+.featured{padding:18px}.featured h3{font-size:22px}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Reading Text from Video: Plates, Containers and Hull Numbers", "description": "OCR on a still scan is solved. OCR on a moving subject through a camera outdoors is not. What changes, and how to get a usable read rate.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1275, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/ocr-in-video-pipelines/", "image": "https://blog.mhmasum.dev/images/ocr-in-video-pipelines-voting-across-frames.png", "articleSection": "Video Analytics", "keywords": "ocr, anpr, text-recognition, video-analytics, deployment"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Video Analytics", "item": "https://blog.mhmasum.dev/category/video-analytics/"}, {"@type": "ListItem", "position": 3, "name": "Reading Text from Video: Plates, Containers and Hull Numbers"}]}]</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">Vision <span>Field Notes</span></a>
+<nav class="main" id="mainnav" aria-label="Main"><a href="/category/yolo-and-detection-basics/">YOLO Basics</a><a href="/category/datasets-and-training/">Training</a><a href="/category/edge-hardware-and-deployment/">Edge</a><a href="/category/video-analytics/">Video</a><a href="/category/tools-and-workflow/">Tools</a><a href="/category/ai-tools/">AI Tools</a><a href="/category/career-and-freelancing/">Career</a><a href="/start-here/">Start here</a><a href="/about/">About</a></nav>
+<div class="tools"><button class="iconbtn menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button><button class="iconbtn" id="themebtn" type="button" aria-label="Switch between light and dark mode">Theme</button></div>
+<div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
+</div></header>
+<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/video-analytics/">Video Analytics</a> / <span aria-current="page">Reading Text from Video: Plates, Containers and Hull Numbers</span></nav><h1>Reading Text from Video: Plates, Containers and Hull Numbers</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-12-27">Published 2026-12-27</time> · 6 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
+<script>
+(function(){var S=window.speechSynthesis,box=document.getElementById('listen');
+if(!box||!S||!window.SpeechSynthesisUtterance)return;
+var play=document.getElementById('listen-play'),stop=document.getElementById('listen-stop'),note=document.getElementById('listen-note');
+var parts=[],i=0,state='idle',SKIP='.toc,.author,.comments,.note,.ad,.crumb,.byline,.listen,.related,pre,table,script';
+function collect(){var a=box.closest('article'),out=[],h=a.querySelector('h1');
+if(h)out.push(h.textContent.trim()+'.');
+a.querySelectorAll('h2,h3,p,li,figcaption').forEach(function(el){
+if(el.closest(SKIP))return;
+if(el.tagName==='P'&&el.closest('li'))return;
+if(el.tagName==='LI'&&el.parentElement.closest('li'))return;
+var c=el.cloneNode(true);c.querySelectorAll('pre,table,script').forEach(function(x){x.remove()});
+var t=c.textContent.replace(/\s+/g,' ').trim();if(!t)return;
+if(/^H[23]$/.test(el.tagName)){out.push(t+'.');return}
+t.replace(/([.!?]["')\]]*)\s+(?=[A-Z0-9"'(])/g,'$1|~|').split('|~|').forEach(function(x){x=x.trim();if(x)out.push(x)})});
+return out}
+function label(){play.innerHTML=state==='playing'?'&#10073;&#10073; Pause':state==='paused'?'&#9654; Resume':'&#9654; Listen to this article';
+stop.hidden=state==='idle';
+note.textContent=state==='idle'?'':"Read by your device's voice. Code and tables are skipped."}
+function reset(){state='idle';i=0;label()}
+function speak(){if(state!=='playing')return;if(i>=parts.length){reset();return}
+var u=new SpeechSynthesisUtterance(parts[i]);u.lang=document.documentElement.lang||'en';
+u.onend=function(){if(state!=='playing')return;i++;speak()};
+u.onerror=function(e){if(state!=='playing'||e.error==='interrupted'||e.error==='canceled')return;reset()};
+S.speak(u)}
+play.addEventListener('click',function(){
+if(state==='idle'){S.cancel();parts=collect();i=0;state='playing';label();speak()}
+else if(state==='playing'){state='paused';S.cancel();label()}
+else{state='playing';label();speak()}});
+stop.addEventListener('click',function(){state='idle';S.cancel();reset()});
+window.addEventListener('pagehide',function(){S.cancel()});
+S.cancel();box.hidden=false})();
+</script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#detect-then-crop-then-read">Detect, then crop, then read</a></li><li><a href="#never-read-once">Never read once</a></li><li><a href="#use-the-format">Use the format</a></li><li><a href="#geometry-is-worth-more-than-a-better-model">Geometry is worth more than a better model</a></li><li><a href="#exposure-for-text-not-for-the-scene">Exposure for text, not for the scene</a></li><li><a href="#measure-read-rate-not-character-accuracy">Measure read rate, not character accuracy</a></li><li><a href="#where-the-time-actually-goes">Where the time actually goes</a></li><li><a href="#related-reading">Related reading</a></li></ul></details></nav><p>Reading a number plate off a clean, flat, well-lit photograph is close to solved. Reading the same plate off a camera at the entrance to a yard, at night, on a vehicle doing 30 km/h, at an angle, through rain, is a different problem — and it is the one you are usually asked to solve.</p>
+<p>The same gap shows up with shipping container codes, hull numbers on vessels, wagon numbers on rail, and serial plates on equipment. The text is standardised and the OCR model is not the hard part. Everything around it is.</p>
+<h2 id="detect-then-crop-then-read">Detect, then crop, then read</h2>
+<p>The single biggest mistake is running OCR on the full frame. Modern text recognisers want a tight crop of a single text region at a reasonable resolution. Give one a 4K frame with a plate occupying 60 by 20 pixels and it will fail, slowly.</p>
+<p>The pipeline that works is almost always three stages:</p>
+<ol>
+<li>Detect the object — the vehicle, the container, the vessel</li>
+<li>Detect the text region within it — the plate, the code panel</li>
+<li>Recognise the characters in that crop</li>
+</ol>
+<p>Stage two matters more than people expect. Going straight from vehicle to OCR means the recogniser has to find the text itself, inside a crop full of bumper, headlights and reflections. A dedicated text-region detector is small, fast and dramatically improves what the recogniser sees.</p>
+<h2 id="never-read-once">Never read once</h2>
+<p>This is the part that separates a demo from a system.</p>
+<p>A single frame gives you one reading, with whatever motion blur, glare and occlusion that frame happened to have. A moving subject gives you twenty frames. Read as many as you can and aggregate.</p>
+<p>Track the object so you know which readings belong to the same subject. Then combine them. Per-character voting across frames works well: for each character position, take the most frequent prediction weighted by its confidence. A plate where frame 3 says <code>B</code> and frames 4 through 11 say <code>8</code> resolves correctly, where any single frame might not.</p>
+<p>Aggregation is also what lets you report a confidence you can act on. "Nine of eleven frames agree" is a far more useful signal than one softmax score.</p>
+<figure><img alt="Two panels. Left, a line chart of whole plates read correctly against the number of frames combined by majority vote, for three single-frame accuracies. The 80% line rises from 21% at one frame to 77% at twenty-one; the 90% line from 48% to 95%; the 95% line from 70% to 98%. All three climb steeply over the first five frames, then flatten below 100%. Right, a bar chart comparing one frame against fifteen voted frames at each accuracy: 21 against 75, 47 against 94, and 70 against 98." src="/images/ocr-in-video-pipelines-voting-across-frames.png" width="2320" height="984" loading="lazy"><figcaption>Simulated, not measured. Each plate gets its own per-character difficulty that holds across the whole pass, so a digit the camera renders badly reads the same wrong way every frame. Those are the reads voting cannot rescue, which is why the curves flatten short of 100% rather than reaching it.</figcaption></figure>
+<p>The shape of that is worth internalising. Most of the gain arrives in the first five frames, and a recogniser at 90% per character goes from reading half the plates to reading almost all of them. But the curves flatten below 100%, and the gap that remains is systematic: a character that is dirty, clipped or badly angled reads the same wrong way in every frame, and fifty votes for the wrong answer is still the wrong answer. Voting fixes noise. It does not fix geometry, and that is the next section.</p>
+<h2 id="use-the-format">Use the format</h2>
+<p>These codes are not arbitrary strings. They have structure, and ignoring it throws away free accuracy.</p>
+<p>ISO 6346 container codes are four letters, six digits, and a check digit computed from the rest. If your read fails the check digit, you know it is wrong before anyone downstream does — and you can often repair it, because the common confusions are predictable.</p>
+<p>Number plates follow national formats. A UK plate has a fixed letter-digit pattern. If position three must be a digit, then an <code>O</code> there is an <code>0</code>, and a <code>B</code> is an <code>8</code>.</p>
+<p>Build the format into the post-processing as a constraint, not as a validation step at the end. The classic confusion pairs — <code>0</code>/<code>O</code>, <code>1</code>/<code>I</code>/<code>l</code>, <code>5</code>/<code>S</code>, <code>8</code>/<code>B</code>, <code>2</code>/<code>Z</code> — resolve almost completely once you know which positions must be numeric.</p>
+<h2 id="geometry-is-worth-more-than-a-better-model">Geometry is worth more than a better model</h2>
+<p>A plate photographed at 40 degrees off-axis is hard for any recogniser. The fix is not a bigger model; it is a perspective correction before the crop reaches it.</p>
+<p>If your text detector gives you a quadrilateral rather than an axis-aligned box, you can warp it to a rectangle with a four-point transform. This is cheap, it is deterministic, and it tends to improve read rates more than swapping recognition models.</p>
+<p>Mounting geometry matters even more. A camera positioned to see plates close to head-on will outperform a better algorithm on a badly-placed camera, every time. If you are consulted before installation, that is where your influence is worth most.</p>
+<h2 id="exposure-for-text-not-for-the-scene">Exposure for text, not for the scene</h2>
+<p>A camera exposed so the whole scene looks pleasant will usually blow out a retroreflective number plate at night, because the plate returns the IR illuminator straight back at the lens.</p>
+<p>Dedicated ANPR cameras solve this with a short shutter and strong IR, which makes the plate readable and the rest of the frame nearly black. That looks wrong to a human reviewing footage and is exactly right for the machine.</p>
+<p>If you are stuck with a general-purpose camera, a second stream with different exposure settings is often available and worth asking for. Trying to recover a saturated plate in software is a losing battle.</p>
+<h2 id="measure-read-rate-not-character-accuracy">Measure read rate, not character accuracy</h2>
+<p>Character accuracy sounds like the right metric and is nearly useless operationally. 95% character accuracy on a seven-character plate means roughly a third of plates have at least one wrong character.</p>
+<p>The metric that matters is the proportion of subjects for which you produced a fully correct code. Measure it on real footage, per site, and break it down by the conditions you expect: day, night, rain, and whatever is specific to your environment.</p>
+<p>Then track two numbers separately. <strong>Miss rate</strong> — the subject passed and you produced nothing — and <strong>error rate</strong> — you produced a code and it was wrong. These have very different consequences. A miss usually means a human checks manually. A confident wrong read can open a barrier for the wrong vehicle, or bill the wrong customer. Tune your confidence threshold with that asymmetry in mind rather than optimising a single number.</p>
+<h2 id="where-the-time-actually-goes">Where the time actually goes</h2>
+<p>If you are estimating this kind of project, the recognition model is rarely the long pole. Expect the time to go into camera placement and exposure tuning, the tracking and aggregation layer, the format-aware post-processing, and the test set that tells you whether any of it worked.</p>
+<p>Budget for a site visit. Read rates vary enormously between installations that look identical on paper, and the only way to know is to collect footage from the actual camera in the actual position.</p>
+<h2 id="related-reading">Related reading</h2>
+<ul>
+<li><a href="/posts/poe-vs-wifi-ip-cameras-for-video-analytics/">PoE vs Wi-Fi IP Cameras for Video Analytics: What Works</a></li>
+<li><a href="/posts/pre-deployment-testing-checklist/">Computer Vision Testing Checklist Before You Deploy</a></li>
+<li><a href="/posts/eu-ai-act-delay-camera-analytics/">The EU AI Act Delay: What Camera Analytics Teams Should Know</a></li>
+</ul><aside class="author"><div class="av" aria-hidden="true">MM</div><div><b>About the author</b><p><a href="https://mhmasum.dev">Maidul Hasan Masum</a> is an AI engineer who builds and runs computer vision on live camera feeds. He writes this blog from that work. Read more <a href="/about/">about him</a> and how articles are written in the <a href="/editorial-policy/">editorial policy</a>, or see his <a href="https://mhmasum.dev">portfolio</a>.</p></div></aside><nav class="prevnext" aria-label="More articles"><a href="/posts/jpeg-quality-effect-on-yolo-accuracy/"><small>Previous</small>How Far Can You Compress JPEG Before YOLO Gets Worse?</a></nav><section class="comments"><h2>Comments</h2><p class="hint">Sign in with GitHub to leave a comment or a question.</p><script src="https://giscus.app/client.js" data-repo="mh-masum6875/vision-field-notes" data-repo-id="R_kgDOVWFgTQ" data-category="Announcements" data-category-id="DIC_kwDOVWFgTc4DLvHo" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script></section></article><div class="related"><h2 class="sec">Related articles</h2><div class="grid"><a class="card" href="/posts/poe-vs-wifi-ip-cameras-for-video-analytics/"><div class="cat">Edge Hardware and Deployment</div><h3>PoE vs Wi-Fi IP Cameras for Video Analytics: What Works</h3><p>PoE or Wi-Fi for IP cameras running video analytics? Compare power, bandwidth, latency, range, install effort and cost, with a checklist for choosing.</p><div class="meta">7 min read</div></a><a class="card" href="/posts/pre-deployment-testing-checklist/"><div class="cat">Tools and Workflow</div><h3>Computer Vision Testing Checklist Before You Deploy</h3><p>A pre-deployment testing checklist for computer vision models: real footage, edge cases, day and night, latency, alerts, monitoring and rollback.</p><div class="meta">8 min read</div></a><a class="card" href="/posts/multi-camera-handover-and-reid/"><div class="cat">Video Analytics</div><h3>Following a Person Across Cameras: Handover and Re-ID</h3><p>Tracking within one view is routine. Matching the same person across non-overlapping cameras is a different problem with different failure modes.</p><div class="meta">6 min read</div></a></div></div></main>
+<footer class="site"><div class="wrap">
+<div><div>© 2026 Maidul Hasan Masum</div><nav class="footgrid" aria-label="Site information"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/editorial-policy/">Editorial policy</a><a href="/privacy/">Privacy policy</a><a href="/disclaimer/">Disclaimer</a><a href="/disclosure/">Affiliate disclosure</a><a href="/feed.xml">Feed</a></nav></div>
+<div><a href="https://mhmasum.dev">Portfolio</a> · <a href="https://github.com/mh-masum6875">GitHub</a> · <a href="https://easiesttech.tech">Easiest Tech</a> · <a href="https://www.youtube.com/@easiesttech6875" rel="me">YouTube</a> · <a href="https://www.instagram.com/easiesttech/" rel="me">Instagram</a> · <a href="https://www.tiktok.com/@easiesttech" rel="me">TikTok</a> · <a href="https://www.facebook.com/easiesttech/" rel="me">Facebook</a></div>
+</div></footer>
+
+<script>window.BP="";
+(function(){var i=document.getElementById('q'),r=document.getElementById('results'),d=null;
+function load(){if(d)return Promise.resolve(d);return fetch(window.BP+'/search.json').then(function(x){return x.json()}).then(function(j){d=j;return j})}
+i.addEventListener('focus',load);
+i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();if(q.length<2){r.style.display='none';return}
+load().then(function(a){var t=q.split(/\s+/);var m=a.map(function(p){var h=(p.t+' '+p.d+' '+p.g).toLowerCase(),s=0;t.forEach(function(w){if(p.t.toLowerCase().indexOf(w)>-1)s+=3;if(h.indexOf(w)>-1)s+=1;else s-=10});return[s,p]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]}).slice(0,8);
+r.innerHTML=m.length?m.map(function(x){return'<a href="'+window.BP+'/posts/'+x[1].s+'/">'+x[1].t+'<small>'+x[1].c+'</small></a>'}).join(''):'<a>No matches</a>';r.style.display='block'})});
+document.addEventListener('click',function(e){if(!e.target.closest('.search'))r.style.display='none'})})();
+
+(function(){var m=document.getElementById('menubtn'),n=document.getElementById('mainnav'),t=document.getElementById('themebtn');
+m.addEventListener('click',function(){var o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)});
+t.addEventListener('click',function(){var d=document.documentElement,c=d.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),x=c==='dark'?'light':'dark';d.setAttribute('data-theme',x);try{localStorage.setItem('vfn-theme',x)}catch(e){}})})();</script>
+
+<script data-goatcounter="https://mhmasum6875.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+</body></html>

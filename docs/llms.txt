@@ -89,7 +89,9 @@ Written by Maidul Hasan Masum (https://mhmasum.dev). Guides on object detection,
 - [Watchdogs and Self-Recovery for Unattended Edge Boxes](https://blog.mhmasum.dev/posts/watchdogs-for-unattended-edge-boxes/): An edge box nobody can reach must recover on its own. Hardware watchdogs, systemd restarts, application health checks and remote alerts, layered.
 - [How Many FPS Does YOLO Get on a CPU? Measured on a Laptop](https://blog.mhmasum.dev/posts/yolo-cpu-fps-measured-on-a-laptop/): YOLO11s timed on a Ryzen 5 4600H, CPU only: 6 FPS at 640, 10 at 480, 18 at 320, plus where the time per frame goes and how to repeat the test.
 - [How Many CPU Threads Does YOLO Need? A Measured Sweep](https://blog.mhmasum.dev/posts/yolo-cpu-threads-how-many/): YOLO11s timed on a 6-core laptop CPU with 1 to 12 threads, in ONNX Runtime and PyTorch: where adding threads stops helping and when it starts to hurt.
+- [YOLO Input Size and CPU Latency: 320 to 1280, Measured](https://blog.mhmasum.dev/posts/yolo-input-size-cpu-latency-measured/): YOLO11s in ONNX Runtime on a laptop CPU at seven input sizes from 320 to 1280: latency, the ratio to 640, and how it compares with simple pixel counting.
 - [YOLO26 on Raspberry Pi 5: FPS by Export Format and Setup](https://blog.mhmasum.dev/posts/yolo-on-raspberry-pi-5/): How fast is YOLO on a Raspberry Pi 5? Published YOLO26 timings for NCNN, ONNX, OpenVINO and PyTorch, plus setup, cooling and how to measure your own FPS.
+- [YOLO11n, s, m and l on a CPU: Measured Latency and Size](https://blog.mhmasum.dev/posts/yolo11-n-s-m-l-cpu-latency-measured/): YOLO11n, s, m and l timed in ONNX Runtime on a 6-core laptop CPU: 68, 154, 376 and 489 ms per frame, file sizes, parameters and what the ratios mean.
 
 ## Video Analytics
 

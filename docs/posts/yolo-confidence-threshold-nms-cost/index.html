@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does a Low Confidence Threshold Slow YOLO Down? NMS Cost Measured</title>
+<meta name="description" content="I lowered the YOLO11s confidence threshold from 0.5 to 0.001 on a CPU. Boxes went from 5 to 94, but postprocessing stayed near 1.5 ms of about 125 ms.">
+<link rel="canonical" href="https://blog.mhmasum.dev/posts/yolo-confidence-threshold-nms-cost/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Does a Low Confidence Threshold Slow YOLO Down? NMS Cost Measured"><meta property="og:description" content="I lowered the YOLO11s confidence threshold from 0.5 to 0.001 on a CPU. Boxes went from 5 to 94, but postprocessing stayed near 1.5 ms of about 125 ms.">
+<meta property="og:url" content="https://blog.mhmasum.dev/posts/yolo-confidence-threshold-nms-cost/"><meta property="og:site_name" content="Vision Field Notes"><meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-30"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Edge Hardware and Deployment"><meta property="article:tag" content="yolo"><meta property="article:tag" content="cpu"><meta property="article:tag" content="benchmark"><meta property="article:tag" content="nms"><meta property="article:tag" content="confidence-threshold"><meta property="article:tag" content="postprocessing"><meta property="article:tag" content="latency">
+<link rel="alternate" type="application/atom+xml" title="Vision Field Notes" href="https://blog.mhmasum.dev/feed.xml">
+
+<meta property="og:image" content="https://blog.mhmasum.dev/images/yolo-confidence-threshold-nms-cost.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6b5c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='white'/%3E%3C/svg%3E">
+<meta name="google-adsense-account" content="ca-pub-8216694597567079">
+<meta name="google-site-verification" content="B1rDBY5iKrbjTB8G4hetNb5K8bocBC1Rum9hT_1gCEc">
+<meta name="msvalidate.01" content="BA0AE5B7490FE459B84FB28AE503E3D1">
+<script>try{var t=localStorage.getItem("vfn-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+:root{--bg:#fbfbf9;--fg:#1c1f23;--mut:#5b6470;--line:#e3e4df;--card:#fff;--acc:#0b6b5c;--acc2:#e8f3f0;--code:#f1f2ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101315;--fg:#e6e8e6;--mut:#9aa3aa;--line:#262b2f;--card:#171b1e;--acc:#5fd0b9;--acc2:#16282a;--code:#1b2023}}
+:root[data-theme=dark]{--bg:#101315;--fg:#e6e8e6;--mut:#9aa3aa;--line:#262b2f;--card:#171b1e;--acc:#5fd0b9;--acc2:#16282a;--code:#1b2023}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+header.site .wrap{display:flex;align-items:center;gap:20px;min-height:58px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;color:var(--fg);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--acc)}
+nav.main{display:flex;gap:16px;flex:1;flex-wrap:wrap}
+nav.main a{color:var(--mut);text-decoration:none;font-size:15px}nav.main a:hover{color:var(--fg)}
+.search{position:relative}
+.search input{font:inherit;font-size:15px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);width:210px;max-width:100%}
+#results{position:absolute;right:0;top:42px;width:min(420px,92vw);background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.12);display:none;max-height:60vh;overflow:auto}
+#results a{display:block;padding:10px 14px;text-decoration:none;color:var(--fg);border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+#results a small{display:block;color:var(--mut)}#results a:last-child{border:0}#results a:hover{background:var(--acc2)}
+.hero{padding:56px 0 30px}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0 0 14px;letter-spacing:-.025em}
+.hero p{font-size:19px;color:var(--mut);max-width:640px;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 8px}
+.chips a{font-size:14px;padding:6px 13px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--fg);background:var(--card)}
+.chips a:hover{border-color:var(--acc);color:var(--acc)}
+h2.sec{font-size:22px;margin:42px 0 16px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;text-decoration:none;color:var(--fg);transition:border-color .15s}
+.card:hover{border-color:var(--acc)}
+.card .cat{font-size:12.5px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+.card h3{font-size:18px;line-height:1.3;margin:8px 0 8px}
+.card p{font-size:15px;color:var(--mut);margin:0 0 10px;line-height:1.55}
+.card .meta{font-size:13px;color:var(--mut)}
+article{max-width:720px;margin:0 auto;padding:40px 20px 30px}
+article h1{font-size:clamp(28px,4.4vw,40px);line-height:1.15;margin:8px 0 14px;letter-spacing:-.025em}
+.byline{color:var(--mut);font-size:14.5px;margin-bottom:26px}
+.crumb{font-size:14px;color:var(--mut)}.crumb a{color:var(--mut)}
+article h2{font-size:25px;margin:2.1em 0 .5em;line-height:1.25;letter-spacing:-.015em}
+article h3{font-size:20px;margin:1.7em 0 .4em}
+article p,article li{margin:0 0 1em}article ul,article ol{padding-left:1.3em}
+article img{max-width:100%}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:14.5px;line-height:1.55}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--code);padding:.1em .35em;border-radius:5px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:1.2em 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}th{background:var(--acc2)}
+blockquote{margin:1.2em 0;padding:.2em 1.1em;border-left:3px solid var(--acc);color:var(--mut)}
+.toc{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 18px;margin:0 0 28px;font-size:15px}
+.toc b{display:block;margin-bottom:4px}.toc ul{margin:0;padding-left:1.1em}.toc li{margin:2px 0}
+.note{background:var(--acc2);border-radius:10px;padding:11px 15px;font-size:14.5px;margin:0 0 26px;color:var(--fg)}
+.ad{margin:30px 0;min-height:90px;text-align:center}
+.related{max-width:1040px;margin:10px auto 0;padding:0 20px}
+footer.site{margin-top:70px;border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);font-size:14.5px}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer.site a{color:var(--mut)}
+.cookie{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.15);display:none;z-index:9}
+.cookie button{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;margin-right:8px}
+.cookie button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.listen{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-10px 0 26px}.listen[hidden],.listen [hidden]{display:none}.listen button{font:inherit;font-size:14.5px;padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}.listen button:hover{border-color:var(--acc)}.listen button.p{background:var(--acc);border-color:var(--acc);color:var(--bg)}.listen-note{color:var(--mut);font-size:13.5px}
+.comments{margin:40px 0 0}.comments h2{margin:0 0 4px}.comments .hint{color:var(--mut);font-size:14.5px;margin:0 0 14px}
+.author{margin:40px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15.5px}
+.author p{margin:6px 0 0}
+figure{margin:1.8em 0}figure img,figure video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.5}
+form.contact{display:grid;gap:14px;max-width:560px;margin:10px 0 26px}
+form.contact label{display:grid;gap:5px;font-size:15px;font-weight:600}
+form.contact input,form.contact select,form.contact textarea{font:inherit;font-weight:400;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+form.contact button{justify-self:start;font:inherit;font-weight:600;padding:9px 20px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+form.contact button:disabled{opacity:.6}.form-status{margin:0;font-size:15px}.hp{display:none}
+.pager{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}
+@media (max-width:700px){body{font-size:16.5px}header.site{position:static}header.site .wrap{gap:8px 14px;padding-top:10px;padding-bottom:10px}
+.search{order:2;flex:1;min-width:140px}.search input{width:100%}nav.main{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px;padding-bottom:2px;scrollbar-width:none}
+nav.main a{white-space:nowrap}}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:20}.skip:focus{left:8px}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+h2[id],h3[id]{scroll-margin-top:76px}
+.tools{display:flex;gap:8px;align-items:center}
+.iconbtn{font:inherit;font-size:14px;line-height:1;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}
+.iconbtn:hover{border-color:var(--acc)}.menubtn{display:none}
+.hero .lead{font-size:20px;color:var(--fg);max-width:680px;margin:0 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--fg)}
+.tile:hover{border-color:var(--acc)}.tile b{display:block;font-size:17px}.tile span{color:var(--mut);font-size:14px}
+.featured{display:block;background:var(--acc2);border:1px solid var(--line);border-radius:14px;padding:24px 26px;text-decoration:none;color:var(--fg)}
+.featured:hover{border-color:var(--acc)}.featured h3{font-size:26px;line-height:1.2;margin:8px 0;letter-spacing:-.015em}.featured p{margin:0 0 8px;color:var(--mut)}
+.path{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.path li{counter-increment:p;margin:0}.path a{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--fg);line-height:1.4;height:100%}
+.path a:hover{border-color:var(--acc)}.path a:before{content:counter(p);flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--bg);font-weight:700;font-size:14px;display:grid;place-items:center}
+.byline a{color:var(--mut)}
+.toc summary{cursor:pointer;font-weight:700}.toc details[open] summary{margin-bottom:6px}.featured .cat{font-size:12.5px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}.featured .meta{font-size:13px;color:var(--mut)}
+.author{display:flex;gap:16px;align-items:flex-start}.author .av{flex:none;width:48px;height:48px;border-radius:50%;background:var(--acc);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:18px}
+.author p{margin:4px 0 0}
+.prevnext{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 0}
+.prevnext a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--fg);background:var(--card);font-size:15px;line-height:1.4}
+.prevnext a:hover{border-color:var(--acc)}.prevnext small{display:block;color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}.prevnext .nx{text-align:right;grid-column:2}
+.footgrid{display:flex;flex-wrap:wrap;gap:6px 18px}
+@media (max-width:700px){.menubtn{display:inline-block}nav.main{display:none!important}nav.main.open{display:flex!important;flex-direction:column;flex-basis:100%;gap:0;order:5;overflow:visible}
+nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px}.tools{margin-left:auto}.search{order:4}.prevnext{grid-template-columns:1fr}.prevnext .nx{grid-column:1;text-align:left}
+.featured{padding:18px}.featured h3{font-size:22px}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Does a Low Confidence Threshold Slow YOLO Down? NMS Cost Measured", "description": "I lowered the YOLO11s confidence threshold from 0.5 to 0.001 on a CPU. Boxes went from 5 to 94, but postprocessing stayed near 1.5 ms of about 125 ms.", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1300, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/yolo-confidence-threshold-nms-cost/", "image": "https://blog.mhmasum.dev/images/yolo-confidence-threshold-nms-cost.png", "articleSection": "Edge Hardware and Deployment", "keywords": "yolo, cpu, benchmark, nms, confidence-threshold, postprocessing, latency"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Edge Hardware and Deployment", "item": "https://blog.mhmasum.dev/category/edge-hardware-and-deployment/"}, {"@type": "ListItem", "position": 3, "name": "Does a Low Confidence Threshold Slow YOLO Down? NMS Cost Measured"}]}]</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">Vision <span>Field Notes</span></a>
+<nav class="main" id="mainnav" aria-label="Main"><a href="/category/yolo-and-detection-basics/">YOLO Basics</a><a href="/category/datasets-and-training/">Training</a><a href="/category/edge-hardware-and-deployment/">Edge</a><a href="/category/video-analytics/">Video</a><a href="/category/tools-and-workflow/">Tools</a><a href="/category/ai-tools/">AI Tools</a><a href="/category/career-and-freelancing/">Career</a><a href="/start-here/">Start here</a><a href="/about/">About</a></nav>
+<div class="tools"><button class="iconbtn menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button><button class="iconbtn" id="themebtn" type="button" aria-label="Switch between light and dark mode">Theme</button></div>
+<div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
+</div></header>
+<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/edge-hardware-and-deployment/">Edge Hardware and Deployment</a> / <span aria-current="page">Does a Low Confidence Threshold Slow YOLO Down? NMS Cost Measured</span></nav><h1>Does a Low Confidence Threshold Slow YOLO Down? NMS Cost Measured</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2026-12-30">Published 2026-12-30</time> · 6 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
+<script>
+(function(){var S=window.speechSynthesis,box=document.getElementById('listen');
+if(!box||!S||!window.SpeechSynthesisUtterance)return;
+var play=document.getElementById('listen-play'),stop=document.getElementById('listen-stop'),note=document.getElementById('listen-note');
+var parts=[],i=0,state='idle',SKIP='.toc,.author,.comments,.note,.ad,.crumb,.byline,.listen,.related,pre,table,script';
+function collect(){var a=box.closest('article'),out=[],h=a.querySelector('h1');
+if(h)out.push(h.textContent.trim()+'.');
+a.querySelectorAll('h2,h3,p,li,figcaption').forEach(function(el){
+if(el.closest(SKIP))return;
+if(el.tagName==='P'&&el.closest('li'))return;
+if(el.tagName==='LI'&&el.parentElement.closest('li'))return;
+var c=el.cloneNode(true);c.querySelectorAll('pre,table,script').forEach(function(x){x.remove()});
+var t=c.textContent.replace(/\s+/g,' ').trim();if(!t)return;
+if(/^H[23]$/.test(el.tagName)){out.push(t+'.');return}
+t.replace(/([.!?]["')\]]*)\s+(?=[A-Z0-9"'(])/g,'$1|~|').split('|~|').forEach(function(x){x=x.trim();if(x)out.push(x)})});
+return out}
+function label(){play.innerHTML=state==='playing'?'&#10073;&#10073; Pause':state==='paused'?'&#9654; Resume':'&#9654; Listen to this article';
+stop.hidden=state==='idle';
+note.textContent=state==='idle'?'':"Read by your device's voice. Code and tables are skipped."}
+function reset(){state='idle';i=0;label()}
+function speak(){if(state!=='playing')return;if(i>=parts.length){reset();return}
+var u=new SpeechSynthesisUtterance(parts[i]);u.lang=document.documentElement.lang||'en';
+u.onend=function(){if(state!=='playing')return;i++;speak()};
+u.onerror=function(e){if(state!=='playing'||e.error==='interrupted'||e.error==='canceled')return;reset()};
+S.speak(u)}
+play.addEventListener('click',function(){
+if(state==='idle'){S.cancel();parts=collect();i=0;state='playing';label();speak()}
+else if(state==='playing'){state='paused';S.cancel();label()}
+else{state='playing';label();speak()}});
+stop.addEventListener('click',function(){state='idle';S.cancel();reset()});
+window.addEventListener('pagehide',function(){S.cancel()});
+S.cancel();box.hidden=false})();
+</script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#what-i-measured">What I measured</a></li><li><a href="#results">Results</a></li><li><a href="#what-it-shows">What it shows</a></li><li><a href="#what-to-do-with-this">What to do with this</a></li><li><a href="#limits-of-this-test">Limits of this test</a></li><li><a href="#run-it-yourself">Run it yourself</a></li><li><a href="#summary">Summary</a></li></ul></details></nav><p>A common worry goes like this: "If I lower the confidence threshold, the detector keeps more boxes, non-maximum suppression (NMS) has more work to do, and the whole thing gets slow." It sounds reasonable. So I measured it. On my laptop CPU, the answer for this model and this image is no. Postprocessing was about 1 percent of the frame time, even at a threshold of 0.001.</p>
+<p>That does not mean the threshold is free in every situation, and I will say where it could matter. But speed should not be the reason you raise your threshold.</p>
+<h2 id="what-i-measured">What I measured</h2>
+<ul>
+<li><strong>Machine:</strong> AMD Ryzen 5 4600H laptop, 6 cores and 12 threads, Windows 11, CPU only (the laptop's RTX 3050 was not used). I used the laptop for other things during the run, so absolute times drift between experiments. The same YOLO11s forward pass measured about 122 ms in one experiment and about 147 to 155 ms in others. Trust ratios and shapes more than single numbers.</li>
+<li><strong>Software:</strong> Ultralytics 8.4.214, PyTorch 2.14.1 (CPU), OpenCV 5.0.0. This test uses PyTorch through Ultralytics, not ONNX Runtime.</li>
+<li><strong>Model:</strong> YOLO11s, stock weights, <code>imgsz=640</code>, <code>device="cpu"</code>.</li>
+<li><strong>Image:</strong> the single picture bus.jpg, predicted again and again.</li>
+<li><strong>Method:</strong> for each confidence value (0.5, 0.25, 0.1, 0.01, 0.001), 5 warm-up predictions and then 40 timed ones. I read the timings Ultralytics reports on each result. The Ultralytics <a href="https://docs.ultralytics.com/modes/predict/">predict documentation</a> describes the <code>speed</code> dictionary as "a dictionary of preprocess, inference, and postprocess speeds in milliseconds per image". I report the median postprocess time, the slowest of the 40 runs, the median inference time, and the median number of boxes returned.</li>
+</ul>
+<p>One thing I did not separate: the "postprocess" figure is what Ultralytics measures for everything after the network, which includes NMS but may include other steps too. So it is an upper bound on the NMS cost itself.</p>
+<h2 id="results">Results</h2>
+<figure><img alt="Bar chart of median postprocess time for YOLO11s at confidence 0.5, 0.25, 0.1, 0.01 and 0.001: 1.51, 1.37, 1.35, 1.50 and 1.75 ms. Dots mark the slowest of 40 runs: 3.98, 4.08, 6.61, 2.53 and 2.44 ms. Labels under each bar give the box count (5, 5, 5, 25, 94) and the median inference time (124, 125, 128, 125, 126 ms)." src="/images/yolo-confidence-threshold-nms-cost.png" width="2895" height="1866" loading="lazy"><figcaption>Median of 40 predictions on bus.jpg per threshold. One laptop, one image, one model.</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Confidence</th>
+<th>Boxes (median)</th>
+<th>Postprocess median (ms)</th>
+<th>Postprocess slowest (ms)</th>
+<th>Inference median (ms)</th>
+<th>Postprocess as share of inference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.5</td>
+<td>5</td>
+<td>1.51</td>
+<td>3.98</td>
+<td>123.8</td>
+<td>1.2%</td>
+</tr>
+<tr>
+<td>0.25</td>
+<td>5</td>
+<td>1.37</td>
+<td>4.08</td>
+<td>124.8</td>
+<td>1.1%</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>5</td>
+<td>1.35</td>
+<td>6.61</td>
+<td>127.8</td>
+<td>1.1%</td>
+</tr>
+<tr>
+<td>0.01</td>
+<td>25</td>
+<td>1.50</td>
+<td>2.53</td>
+<td>125.0</td>
+<td>1.2%</td>
+</tr>
+<tr>
+<td>0.001</td>
+<td>94</td>
+<td>1.75</td>
+<td>2.44</td>
+<td>126.1</td>
+<td>1.4%</td>
+</tr>
+</tbody>
+</table>
+<p>The percentages are postprocess median divided by inference median, for example 1.51 divided by 123.8 is 1.2 percent.</p>
+<h2 id="what-it-shows">What it shows</h2>
+<p><strong>The cost is real but tiny.</strong> Going from 5 boxes to 94 boxes moved the median postprocess time from about 1.4 ms to 1.75 ms. Comparing the extremes in the table, 1.75 divided by 1.35 is 1.3, so about 30 percent more postprocessing time, which is 0.4 ms in absolute terms.</p>
+<p><strong>Inference did not change.</strong> The network does the same work whatever the threshold is, and the medians (123.8 to 127.8 ms) differ by amounts I would expect from noise on a busy laptop. The threshold is applied after the forward pass, which is why the result looks the way it does. Lowering it cannot make the network itself slower.</p>
+<p><strong>The one big number is a spike, not a trend.</strong> At 0.1 the slowest postprocess was 6.61 ms, yet at 0.001, with 94 boxes, it was 2.44 ms. If the cost grew with box count, the slowest run would not be larger at the middle value. This looks like occasional noise from other programs. I did not investigate it further.</p>
+<p><strong>Where the time goes.</strong> The frame is dominated by the forward pass. If you want to make a CPU pipeline faster, the model size, input size and threads matter far more. See <a href="/posts/yolo-cpu-fps-measured-on-a-laptop/">how many FPS YOLO gets on a CPU</a> for where the time per frame goes.</p>
+<h2 id="what-to-do-with-this">What to do with this</h2>
+<ul>
+<li><strong>Pick the threshold for accuracy reasons.</strong> Choose it from the precision-recall trade-off on your own data, as in <a href="/posts/confidence-threshold-tuning/">confidence thresholds: tuning a detector to cut false alarms</a>. Speed is not a good reason to raise it, based on this test.</li>
+<li><strong>Keep the low-score boxes if you need them.</strong> For evaluation, a very low threshold is the usual way to compute mAP, because the precision-recall curve needs the low-scoring boxes too. The idea is explained in <a href="/posts/map-precision-recall-explained/">mAP, precision and recall</a>. This test suggests that cost is not a reason to avoid it.</li>
+<li><strong>Know what NMS does.</strong> It removes overlapping boxes of the same object using an IoU threshold; see <a href="/posts/iou-and-nms-explained/">IoU and NMS explained</a>. The <code>iou</code> and <code>max_det</code> options in the Ultralytics docs also limit how many boxes survive.</li>
+<li><strong>Remember what the number does not cover.</strong> A low threshold produces many low-quality boxes. Your tracker, alert logic or database writes then have more to handle, and that cost is not in this test. Measure the full loop, as described in <a href="/posts/measuring-fps-and-latency-correctly/">measuring FPS and latency correctly</a>.</li>
+<li><strong>Related timing tests:</strong> <a href="/posts/yolo-cpu-threads-how-many/">how many CPU threads YOLO needs</a> and <a href="/posts/yolo-preprocessing-cost-resize-and-decode/">what the preprocessing steps cost</a> show other parts of the frame budget.</li>
+</ul>
+<h2 id="limits-of-this-test">Limits of this test</h2>
+<ul>
+<li><strong>One image.</strong> bus.jpg is a fairly simple scene with 5 boxes at the usual threshold. A crowded scene, with hundreds of overlapping candidates, might behave differently. I did not test one.</li>
+<li><strong>Even at 0.001 only 94 boxes were returned.</strong> A busier scene could push NMS much higher. I did not test that.</li>
+<li><strong>PyTorch only.</strong> Exported models (ONNX, OpenVINO and so on) may do NMS in different code, and in some exports it is part of the model graph. I did not time those.</li>
+<li><strong>The postprocess figure may include steps other than NMS</strong>, as noted above.</li>
+<li><strong>One laptop, other programs running.</strong> Single milliseconds near 1 to 2 ms are within the noise of a busy machine. The conclusion rests on the postprocess figure being about 1 percent of the frame at every threshold, not on the small differences between thresholds.</li>
+</ul>
+<h2 id="run-it-yourself">Run it yourself</h2>
+<p>The script is <a href="https://github.com/mh-masum6875/vision-field-notes/blob/main/tools/bench/week_suite.py">week_suite.py</a> (the <code>nms_cost</code> experiment), and the raw numbers are in the <a href="https://github.com/mh-masum6875/vision-field-notes/tree/main/tools/bench/results_2026-12-25">results folder</a> as <code>nms_cost.json</code>. The core loop is:</p>
+<pre><code>r = model.predict(img, conf=conf, device=&quot;cpu&quot;, imgsz=640, verbose=False)[0]
+r.speed[&quot;postprocess&quot;], r.speed[&quot;inference&quot;], len(r.boxes)
+</code></pre>
+<p>Use a few of your own images, including your busiest one, to see if your answer matches mine.</p>
+<h2 id="summary">Summary</h2>
+<p>On a Ryzen 5 4600H with YOLO11s in PyTorch, lowering the confidence threshold from 0.5 to 0.001 raised the number of boxes from 5 to 94 and the median postprocess time from 1.51 to 1.75 ms, while inference stayed near 124 to 128 ms. Postprocessing was about 1 percent of the frame at every setting. Choose the threshold for accuracy, and test your own busiest scene before you assume the same on your data.</p><aside class="author"><div class="av" aria-hidden="true">MM</div><div><b>About the author</b><p><a href="https://mhmasum.dev">Maidul Hasan Masum</a> is an AI engineer who builds and runs computer vision on live camera feeds. He writes this blog from that work. Read more <a href="/about/">about him</a> and how articles are written in the <a href="/editorial-policy/">editorial policy</a>, or see his <a href="https://mhmasum.dev">portfolio</a>.</p></div></aside><nav class="prevnext" aria-label="More articles"><a href="/posts/synthetic-data-for-detection/"><small>Previous</small>When Synthetic Data Helps a Detector and When It Wastes a Month</a><a class="nx" href="/posts/yolo-preprocessing-cost-resize-and-decode/"><small>Next</small>Resize, Decode and Convert: YOLO Preprocessing Cost on a CPU</a></nav><section class="comments"><h2>Comments</h2><p class="hint">Sign in with GitHub to leave a comment or a question.</p><script src="https://giscus.app/client.js" data-repo="mh-masum6875/vision-field-notes" data-repo-id="R_kgDOVWFgTQ" data-category="Announcements" data-category-id="DIC_kwDOVWFgTc4DLvHo" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script></section></article><div class="related"><h2 class="sec">Related articles</h2><div class="grid"><a class="card" href="/posts/yolo-preprocessing-cost-resize-and-decode/"><div class="cat">Edge Hardware and Deployment</div><h3>Resize, Decode and Convert: YOLO Preprocessing Cost on a CPU</h3><p>Measured on a laptop CPU: OpenCV resize by interpolation at 720p, 1080p and 4K, JPEG vs PNG decode, BGR to RGB and float conversion, against a ~125 ms YOLO pass.</p><div class="meta">7 min read</div></a><a class="card" href="/posts/yolo-int8-dynamic-quantization-slower-on-cpu/"><div class="cat">Edge Hardware and Deployment</div><h3>I Quantized YOLO11s to INT8 and It Got 11 Times Slower on a CPU</h3><p>ONNX Runtime dynamic INT8 quantization cut YOLO11s from 36.3 to 9.4 MB but took a laptop CPU from 134 ms to 1569 ms per frame. What I measured and why.</p><div class="meta">7 min read</div></a><a class="card" href="/posts/yolo-batch-size-cpu-throughput/"><div class="cat">Edge Hardware and Deployment</div><h3>Does Batching Help YOLO on a CPU? Measured From Batch 1 to 16</h3><p>YOLO11s in ONNX Runtime on a laptop CPU at batch 1, 2, 4, 8 and 16: time per image did not improve, it got slightly worse. Plus when batching does help.</p><div class="meta">6 min read</div></a></div></div></main>
+<footer class="site"><div class="wrap">
+<div><div>© 2026 Maidul Hasan Masum</div><nav class="footgrid" aria-label="Site information"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/editorial-policy/">Editorial policy</a><a href="/privacy/">Privacy policy</a><a href="/disclaimer/">Disclaimer</a><a href="/disclosure/">Affiliate disclosure</a><a href="/feed.xml">Feed</a></nav></div>
+<div><a href="https://mhmasum.dev">Portfolio</a> · <a href="https://github.com/mh-masum6875">GitHub</a> · <a href="https://easiesttech.tech">Easiest Tech</a> · <a href="https://www.youtube.com/@easiesttech6875" rel="me">YouTube</a> · <a href="https://www.instagram.com/easiesttech/" rel="me">Instagram</a> · <a href="https://www.tiktok.com/@easiesttech" rel="me">TikTok</a> · <a href="https://www.facebook.com/easiesttech/" rel="me">Facebook</a></div>
+</div></footer>
+
+<script>window.BP="";
+(function(){var i=document.getElementById('q'),r=document.getElementById('results'),d=null;
+function load(){if(d)return Promise.resolve(d);return fetch(window.BP+'/search.json').then(function(x){return x.json()}).then(function(j){d=j;return j})}
+i.addEventListener('focus',load);
+i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();if(q.length<2){r.style.display='none';return}
+load().then(function(a){var t=q.split(/\s+/);var m=a.map(function(p){var h=(p.t+' '+p.d+' '+p.g).toLowerCase(),s=0;t.forEach(function(w){if(p.t.toLowerCase().indexOf(w)>-1)s+=3;if(h.indexOf(w)>-1)s+=1;else s-=10});return[s,p]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]}).slice(0,8);
+r.innerHTML=m.length?m.map(function(x){return'<a href="'+window.BP+'/posts/'+x[1].s+'/">'+x[1].t+'<small>'+x[1].c+'</small></a>'}).join(''):'<a>No matches</a>';r.style.display='block'})});
+document.addEventListener('click',function(e){if(!e.target.closest('.search'))r.style.display='none'})})();
+
+(function(){var m=document.getElementById('menubtn'),n=document.getElementById('mainnav'),t=document.getElementById('themebtn');
+m.addEventListener('click',function(){var o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)});
+t.addEventListener('click',function(){var d=document.documentElement,c=d.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),x=c==='dark'?'light':'dark';d.setAttribute('data-theme',x);try{localStorage.setItem('vfn-theme',x)}catch(e){}})})();</script>
+
+<script data-goatcounter="https://mhmasum6875.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+</body></html>

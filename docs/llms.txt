@@ -28,7 +28,7 @@ Written by Maidul Hasan Masum (https://mhmasum.dev). Guides on object detection,
 - [YOLO11 n vs s vs m vs l: Accuracy Measured on All of COCO val](https://blog.mhmasum.dev/posts/yolo11-n-s-m-l-coco-accuracy-compared/): I scored four YOLO11 sizes on all 5,000 COCO val images. AP goes 0.387, 0.457, 0.506, 0.523. The last step buys very little.
 - [YOLO11 vs YOLO26: What Actually Changed and Whether to Switch](https://blog.mhmasum.dev/posts/yolo11-vs-yolo26-what-changed/): YOLO11 vs YOLO26 on official Ultralytics numbers: NMS-free head, DFL removal, COCO accuracy, CPU speed, export, licence and when to switch.
 - [YOLO26 vs RF-DETR: Accuracy, Latency and Licence Compared](https://blog.mhmasum.dev/posts/yolo26-vs-rf-detr/): YOLO26 vs RF-DETR side by side: published COCO accuracy, T4 latency, parameter counts and licences for each size, and how to decide which to test first.
-- [YOLO27 Release Date: Now Expected in Early 2027](https://blog.mhmasum.dev/posts/yolo27-announced-what-to-do-before-it-ships/): Is YOLO27 out yet? No. As of December 2026 Ultralytics expects it in early 2027, with no exact date. What is published so far and how to evaluate it.
+- [YOLO27 Release Date: Now Expected in Early 2027](https://blog.mhmasum.dev/posts/yolo27-announced-what-to-do-before-it-ships/): Is YOLO27 out yet? No. As of January 2027 Ultralytics expects it in early 2027, with no exact date. What is published so far and how to evaluate it.
 - [YOLOv5 vs YOLOv8 vs YOLO11 vs YOLO26: Which Should You Use?](https://blog.mhmasum.dev/posts/yolov5-vs-yolov8-vs-yolo11/): YOLOv5 vs YOLOv8 vs YOLO11, and where YOLO26 fits: workflow, speed and accuracy trade-offs, export, licence and how to decide.
 - [How YOLOv7 Gets Real-Time Speed with Re-parameterization](https://blog.mhmasum.dev/posts/yolov7-reparameterization/): How YOLOv7 uses re-parameterization: training-time and inference-time structure, how layers merge, and what it means when you export and deploy the model.
 
@@ -146,6 +146,7 @@ Written by Maidul Hasan Masum (https://mhmasum.dev). Guides on object detection,
 - [Reproducible Training Runs: Seeds, Versions and What Still Varies](https://blog.mhmasum.dev/posts/reproducible-training-runs/): Setting a seed is not enough to reproduce a detector. What else to pin, which differences remain even then, and how to work with the variation.
 - [Train YOLO on Google Colab Free: Limits and Resuming Runs](https://blog.mhmasum.dev/posts/train-on-google-colab/): How far the free Colab tier gets a YOLO training run: session limits, saving checkpoints to Drive, resuming after a disconnect and when to move on.
 - [Versioning Datasets and Models Together](https://blog.mhmasum.dev/posts/versioning-datasets-and-models/): When a deployed model misbehaves, you need to know exactly which data, labels, code and settings made it. A light system for tracing every model back.
+- [YOLO Not Using the GPU? How to Check and Fix It](https://blog.mhmasum.dev/posts/yolo-not-using-gpu/): YOLO running on the CPU although you have an NVIDIA card? Four quick checks, the usual fix for a CPU-only PyTorch install, and timings from my laptop.
 
 ## Career and Freelancing
 

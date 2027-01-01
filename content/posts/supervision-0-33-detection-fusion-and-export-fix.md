@@ -5,6 +5,7 @@ category: "Tools and Workflow"
 date: 2026-12-10
 updated: 2026-12-17
 tags: [news, supervision, roboflow, python, video-analytics]
+retired: true
 ---
 
 If you use Roboflow's `supervision` library, upgrade to 0.33.2, released on 10 December 2026. The 0.33 line arrived in three steps: 0.33.0 on 6 December added detection fusion and a few new tools, 0.33.1 on 9 December stopped video writing from silently producing broken files, and 0.33.2 closed a path traversal bug in classification export. There are no breaking changes in the usual sense, but a handful of calls that used to pass quietly now raise errors, so read the list below before you bump the version in a production pipeline.

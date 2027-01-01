@@ -5,6 +5,7 @@ category: "Edge Hardware and Deployment"
 date: 2026-11-06
 updated: 2026-12-08
 tags: [news, hailo, edge-ai, accelerators, vendor-risk]
+retired: true
 ---
 
 Hailo, the company behind the Hailo-8 accelerators and the chips on the Raspberry Pi AI Kit and AI HAT+ boards, is now part of Microchip Technology. Microchip announced the agreement in late July 2026 and completed the acquisition on 21 September 2026. Terms were not disclosed.

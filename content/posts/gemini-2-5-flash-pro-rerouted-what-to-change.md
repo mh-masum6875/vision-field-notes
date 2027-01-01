@@ -4,6 +4,7 @@ description: "Since 1 December 2026, Gemini API calls to 2.5 Flash and 2.5 Pro g
 category: "AI Tools"
 date: 2026-12-08
 tags: [news, gemini, llm-api, migration, developer-tools]
+retired: true
 ---
 
 If your code still calls `gemini-2.5-flash` or `gemini-2.5-pro` on the Gemini API, you are no longer getting those models. Since 1 December 2026, Google routes `gemini-2.5-flash` to `gemini-3.5-flash-lite` and `gemini-2.5-pro` to `gemini-3.8-flash`, and bills the request at the new model's rate. Change the model string yourself, then check the parameters and the output.

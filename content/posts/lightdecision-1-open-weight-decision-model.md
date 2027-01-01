@@ -5,6 +5,7 @@ category: "Tools and Workflow"
 date: 2026-11-30
 updated: 2026-12-08
 tags: [news, multimodal, decision-model, open-weights, edge-ai]
+retired: true
 ---
 
 A new paper and open model, LightDecision-1, was published on 30 November 2026. It is not a detector, and it does not draw boxes. It takes a visual state, a question and a list of options written in plain language, and returns a probability for each option in one forward pass. This article covers what the authors report and what that could mean for a camera-based project. I have not run the model myself, so everything below comes from the paper, the model card and the repository.

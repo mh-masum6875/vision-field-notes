@@ -4,6 +4,7 @@ description: "Google released Nano Banana 3 on 8 December 2026. Who gets it free
 category: "AI Tools"
 date: 2026-12-08
 tags: [news, gemini, nano-banana, image-generation, llm-api]
+retired: true
 ---
 
 You can use Nano Banana 3, Google's new image model, in the Gemini app without paying, if you are 18 or older. Your limits depend on your subscription. The Gemini API is different: `gemini-nano-banana-3` has no free tier, and every image is billed. Google released it on 8 December 2026.

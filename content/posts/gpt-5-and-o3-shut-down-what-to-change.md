@@ -4,6 +4,7 @@ description: "OpenAI shut down GPT-5 and o3 model IDs on 11 December 2026. Repla
 category: "AI Tools"
 date: 2026-12-13
 tags: [news, openai, llm-api, migration, developer-tools]
+retired: true
 ---
 
 If your code calls `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro`, `o3` or `o3-pro` on the OpenAI API, it needs a new model ID. OpenAI's shutdown date for those IDs and their dated snapshots was 11 December 2026, and a shut down model no longer accepts requests through the standard API. Changing the name is only the first step, because prices and some parameters differ.

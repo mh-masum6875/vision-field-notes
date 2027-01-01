@@ -5,6 +5,7 @@ category: "AI Tools"
 date: 2026-12-06
 updated: 2026-12-23
 tags: [free-ai-tools, student-offers, gemini, chatgpt, claude, perplexity, github-copilot]
+retired: true
 ---
 
 Search for free AI tools for students and you will find many posts with old offers that have already ended. This one separates what is open now from what has closed, and it says what each offer costs once the free period is over. Terms change fast and differ by country, so open the official page before you rely on any item.

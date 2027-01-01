@@ -5,6 +5,7 @@ category: "Video Analytics"
 date: 2026-11-07
 updated: 2026-12-08
 tags: [news, eu-ai-act, regulation, privacy, video-analytics]
+retired: true
 ---
 
 In July 2026 the EU adopted the "Digital Omnibus on AI", an amending regulation that postpones the main obligations for high-risk AI systems under the AI Act. Several clients and colleagues have read the headlines as "the AI Act has been delayed". It has, in part. Some of what matters most for camera analytics was not delayed at all.

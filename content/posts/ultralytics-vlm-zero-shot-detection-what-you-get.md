@@ -5,6 +5,7 @@ category: "YOLO and Detection Basics"
 date: 2026-12-07
 updated: 2026-12-08
 tags: [news, ultralytics, vlm, annotation, zero-shot, detection]
+retired: true
 ---
 
 Ultralytics VLM is a hosted model that draws bounding boxes from class names, with no training data. You give it names such as "forklift" or "safety helmet" and it returns boxes. It was announced on 2 December 2026 (US time), it is free for a limited time on Ultralytics Platform plans, and you cannot download it. It is mainly useful for making first-pass labels, not for running on your camera or edge box.

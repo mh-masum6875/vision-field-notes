@@ -5,6 +5,7 @@ category: "AI Tools"
 date: 2026-12-08
 updated: 2026-12-23
 tags: [google-ai-studio, gemini-api, notebooklm, google-cloud, free-ai-tools, free-llm-api]
+retired: true
 ---
 
 Google has many free AI offers, and pages about them mix up old and new facts. This post sorts them by what you can do, and gives the numbers that the official pages state. Where a page gives no number, I say so instead of guessing.

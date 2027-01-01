@@ -4,6 +4,7 @@ description: "Google will charge for Gemini 4 prompt cache writes from 12 Januar
 category: "AI Tools"
 date: 2026-12-12
 tags: [news, gemini, llm-api, pricing, prompt-caching, developer-tools]
+retired: true
 ---
 
 From 12 January 2027, Gemini 4 models on the Gemini API will bill tokens written to the prompt cache at 1.25 times the normal input rate. Reading from the cache stays at 0.05 times, which is a 95% discount. If your requests reuse a long prefix soon afterwards, you still come out ahead. If every prompt is different, you pay up to 25% more on cacheable input unless you turn cache writes off.

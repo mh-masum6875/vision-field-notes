@@ -5,6 +5,7 @@ category: "YOLO and Detection Basics"
 date: 2026-12-07
 updated: 2026-12-08
 tags: [news, ultralytics, yolo, export, segmentation]
+retired: true
 ---
 
 Ultralytics 8.4.228, released on 6 December 2026, changes two defaults. Prediction, tracking and most exports now keep up to 1000 detections per image instead of 300. Segmentation masks now come back at the original image size, because `retina_masks` is `True` unless you say otherwise. To get the old behaviour, pass `max_det=300` and `retina_masks=False`.

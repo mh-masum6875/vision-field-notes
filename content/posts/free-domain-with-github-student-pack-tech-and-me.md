@@ -5,6 +5,7 @@ category: "AI Tools"
 date: 2026-12-08
 updated: 2026-12-23
 tags: [free-domain, github-student-pack, github-pages, tech-domain, students, free-ai-tools]
+retired: true
 ---
 
 A custom domain makes a portfolio look like a real business. The [GitHub Student Developer Pack offers page](https://education.github.com/pack/offers) lists three domain offers at the time of writing: a standard .TECH domain free for one year, a .me domain registration for one year through Namecheap (plus a separate free SSL certificate for one year), and a "select free domain" from Name.com with endings such as .live, .studio, .software, .app and .dev. Offers can change, so read the page before you plan around one.

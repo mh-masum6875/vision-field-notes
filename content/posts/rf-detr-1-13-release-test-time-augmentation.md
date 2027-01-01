@@ -5,6 +5,7 @@ category: "YOLO and Detection Basics"
 date: 2026-12-07
 updated: 2026-12-12
 tags: [news, rf-detr, detection, inference, training]
+retired: true
 ---
 
 RF-DETR 1.13.0, released on 4 December 2026, changes three things most users will notice. You can now switch on test-time augmentation (TTA) at prediction time. A plain `pip install rfdetr` no longer pulls in `transformers`. And photos with a camera orientation tag are now read upright. The last two can affect code or labels you already have, so read them before you upgrade.

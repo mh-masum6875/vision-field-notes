@@ -4,6 +4,7 @@ description: "Copilot now has decision models on all plans. They return probabil
 category: "AI Tools"
 date: 2026-12-13
 tags: [news, github-copilot, decision-model, developer-tools, students, llm-api]
+retired: true
 ---
 
 GitHub added decision models to Copilot on 12 December 2026, in public preview, on all Copilot plans. A decision model does not chat. You give it some text and a question with a fixed kind of answer, and it returns that answer with probabilities. You can only call them from code or from the command line. They do not show up in the model picker.

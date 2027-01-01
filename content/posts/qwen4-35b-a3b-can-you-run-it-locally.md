@@ -4,6 +4,7 @@ description: "Qwen4-35B-A3B is Apache 2.0 and reads images and video, but common
 category: "AI Tools"
 date: 2026-12-08
 tags: [news, qwen, vlm, local-llm, video]
+retired: true
 ---
 
 Qwen4-35B-A3B is an open-weight model from Alibaba's Qwen team that takes text, images and video, released under Apache 2.0. You can run it yourself, but not on a small machine. The default download in [Ollama's library](https://ollama.com/library/qwen4/tags) is listed at about 36 GB. The "3B" in the name does not mean it fits where a 3B model fits.

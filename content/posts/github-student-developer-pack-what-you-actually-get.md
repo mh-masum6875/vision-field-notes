@@ -5,6 +5,7 @@ category: "AI Tools"
 date: 2026-12-06
 updated: 2026-12-08
 tags: [github-student-pack, free-tools, github-copilot, students, free-ai, developer-tools]
+retired: true
 ---
 
 The GitHub Student Developer Pack is one of the few student offers that is both real and large. If you are a student, it can save you hundreds of dollars a year on tools you would otherwise pay for. This post lists what is in it, how to apply, and how to get the most out of it for AI and computer vision work.

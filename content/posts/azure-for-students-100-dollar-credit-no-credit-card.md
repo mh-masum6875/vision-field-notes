@@ -5,6 +5,7 @@ category: "AI Tools"
 date: 2026-12-07
 updated: 2026-12-23
 tags: [azure-for-students, github-student-pack, free-cloud, cloud-credit, students, free-ai-tools]
+retired: true
 ---
 
 Cloud credit is one of the most useful student perks, because a real deployment teaches more than a tutorial. Azure for Students gives you $100 in credit, no credit card, and a list of free services. It also has rules that catch people out: the credit runs for 12 months, it can be used up fast, and when it is gone your resources go with it. This post covers the offer as Microsoft describes it, step by step, with the limits.

@@ -117,11 +117,14 @@ def slugify(s):
 
 TODAY = date.fromisoformat(os.environ["BUILD_DATE"]) if os.environ.get("BUILD_DATE") else date.today()
 
-posts, slugs = [], set()
+posts, slugs, retired = [], set(), []
 for f in sorted((ROOT / "content/posts").glob("*.md")):
     fm, body = split_fm(f.read_text())
     if date.fromisoformat(str(fm["date"])) > TODAY:
         continue  # scheduled, published automatically on its date
+    if fm.get("retired"):
+        retired.append(f.stem)  # kept in the repo, not on the site
+        continue
     fm["slug"] = f.stem
     fm["body"] = body
     fm["date"] = str(fm["date"])
@@ -600,7 +603,9 @@ page("404.html", "Page not found", "Page not found.",
      noindex=True)
 
 # old addresses that were live once
-for old, new in {"category/free-ai-tools": "/category/ai-tools/"}.items():
+moved = {"category/free-ai-tools": "/", "category/ai-tools": "/"}
+moved.update({f"posts/{x}": "/" for x in retired})
+for old, new in moved.items():
     f = OUT / old / "index.html"
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(f'<!doctype html><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex">'

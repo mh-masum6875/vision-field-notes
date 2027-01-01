@@ -4,6 +4,7 @@ description: "GPT-6.3 Astra can now read video and audio. Who gets it, what a cl
 category: "AI Tools"
 date: 2026-12-12
 tags: [news, openai, gpt-6-3-astra, video-understanding, llm-api, video-analytics]
+retired: true
 ---
 
 GPT-6.3 Astra can watch a video file and listen to its sound, but you need a paid ChatGPT plan, an eligible work or school account, or API credit to use it. OpenAI released it on 11 December 2026. In the API it costs $8 per million input tokens, and every frame it looks at is billed. That suits questions about short clips. It does not suit watching a camera all day.

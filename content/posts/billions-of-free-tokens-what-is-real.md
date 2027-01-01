@@ -5,6 +5,7 @@ category: "AI Tools"
 date: 2026-12-09
 updated: 2026-12-23
 tags: [free-tokens, free-llm-api, openrouter, mistral, gemini-api, free-ai-tools]
+retired: true
 ---
 
 Headlines say you can get billions of free AI tokens a month. Some of that is real, and some is a trick of adding things up. This post shows how the big numbers are made, what the main providers actually publish, and how to plan a project so a free limit does not stop it halfway.

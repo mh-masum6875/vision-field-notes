@@ -4,6 +4,7 @@ description: "OpenVINO 2026.5 drops Python 3.10, speeds up RF-DETR on GPU and li
 category: "Edge Hardware and Deployment"
 date: 2026-12-10
 tags: [news, openvino, inference, edge-ai, yolo]
+retired: true
 ---
 
 If you run detectors on Intel hardware, check three things before moving to OpenVINO 2026.5. You need Python 3.11 or newer. One YOLO26 model (the small oriented-box one, in INT8) may fail on some Intel GPUs. And you should install the patch release, 2026.5.1, which came out on 9 December 2026, rather than 2026.5.0 from 30 November.

@@ -5,6 +5,7 @@ category: "AI Tools"
 date: 2026-12-09
 updated: 2026-12-23
 tags: [github-codespaces, github-student-pack, cloud-ide, free-ai-tools, students, python]
+retired: true
 ---
 
 Codespaces gives you a code editor in your browser with a real Linux machine behind it. You open a repository, wait a minute, and you are coding with the tools installed. The [Student Developer Pack offers page](https://education.github.com/pack/offers) lists "Free Pro level access to Codespaces to use anywhere in your account." It does not say how long that lasts, so check your benefits at github.com/settings/education/benefits.

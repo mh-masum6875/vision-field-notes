@@ -5,6 +5,7 @@ category: "Video Analytics"
 date: 2026-12-10
 updated: 2026-12-17
 tags: [ultralytics, tracking, bytetrack, botsort, reid, yolo]
+retired: true
 ---
 
 Since Ultralytics 8.4.231, released on 8 December 2026, `model.track()` uses a new tracker called Ultralytics Tracker unless you name another one. The company's tracking solutions, such as object counting, default to it too. If you upgrade and your code never set the `tracker` argument, your track IDs and counts can change. The previous default was TrackTrack, so pass `tracker="tracktrack.yaml"` if you want the old behaviour back.

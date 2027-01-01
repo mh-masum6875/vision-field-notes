@@ -5,6 +5,7 @@ category: "AI Tools"
 date: 2026-12-06
 updated: 2026-12-23
 tags: [free-llm-api, gemini-api, groq, openrouter, free-ai, developer-tools]
+retired: true
 ---
 
 Many LLM providers let you call a model for free. It is enough to learn, build a prototype or add a small feature to a project. It is not enough for a product with real traffic. This post explains what is on offer, what the limits mean, and what to do when you hit them.

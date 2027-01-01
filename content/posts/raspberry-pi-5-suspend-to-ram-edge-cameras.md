@@ -5,6 +5,7 @@ category: "Edge Hardware and Deployment"
 date: 2026-12-08
 updated: 2026-12-12
 tags: [raspberry-pi, edge-ai, power, deployment, low-power]
+retired: true
 ---
 
 The Raspberry Pi 5 can now sleep. On 7 December 2026, Raspberry Pi [announced a preview of suspend to RAM](https://www.raspberrypi.com/news/suspend-to-ram-comes-to-raspberry-pi-5/) for the Pi 5, Compute Module 5, Pi 500 and Pi 500+. The company reports 230 to 370 mW on a Pi 5 while suspended. The board keeps your programs in memory and carries on where it stopped when it wakes. It is opt-in, it needs beta software, and the Pi cannot run your detector while it is asleep.

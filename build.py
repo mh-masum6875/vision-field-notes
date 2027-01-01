@@ -477,6 +477,7 @@ if (ROOT / "content/videos").exists():
 # home
 START = ["what-is-yolo", "iou-and-nms-explained", "map-precision-recall-explained",
          "how-many-images-do-you-need", "train-yolo-on-a-custom-dataset", "export-yolo-to-onnx"]
+GUIDES = ["export-yolo-to-onnx", "onnx-runtime-web-in-the-browser", "train-val-test-split-video-frames", "choosing-yolo-model-size", "computer-vision-engineer-roadmap", "cpu-only-inference-openvino-onnx-runtime", "train-on-google-colab", "int8-quantization-explained", "yolo-cpu-fps-measured-on-a-laptop", "detector-confidence-is-not-a-probability"]
 start_posts = [by_slug[x] for x in START if x in by_slug]
 feat = posts[0]
 tiles = "".join(f'<a class="tile" href="{BP}/category/{c["slug"]}/"><b>{html.escape(c["name"])}</b><span>{len(cats[c["name"]])} articles</span></a>' for c in catlist)
@@ -488,6 +489,8 @@ home = (f'<div class="wrap"><section class="hero"><h1>{html.escape(S["tagline"])
         f'<h3>{html.escape(feat["title"])}</h3><p>{html.escape(feat["description"])}</p><div class="meta">{feat["minutes"]} min read</div></a>'
         f'<h2 class="sec">Start here</h2><p style="margin-top:-6px;color:var(--mut)">New to this? Read these six in order. <a href="{BP}/start-here/">More reading paths</a></p><ol class="path">{path}</ol>'
         f'<h2 class="sec">Browse by topic</h2><div class="tiles">{tiles}</div>')
+guides = "".join(f'<li><a href="{BP}/posts/{x}/">{html.escape(by_slug[x]["title"])}</a></li>' for x in GUIDES if x in by_slug)
+home += f'<h2 class="sec">Practical guides</h2><ul>{guides}</ul>'
 home += '<h2 class="sec">Latest articles</h2><div class="grid">' + "".join(card(q) for q in posts[1:10]) + "</div>"
 home += f'<p style="margin-top:20px"><a href="{BP}/start-here/">Reading paths</a> · <a href="{BP}/about/">About the author</a> · <a href="{BP}/editorial-policy/">How articles are written</a></p></div>'
 home_ld = json.dumps([

@@ -82,4 +82,4 @@ The number itself matters less than having made the trade explicit. A decision w
 
 - [Export YOLO to the RDK X5 with format=rdk: What You Need](post:export-yolo-to-rdk-x5-ultralytics)
 - [PoE vs Wi-Fi IP Cameras for Video Analytics: What Works](post:poe-vs-wifi-ip-cameras-for-video-analytics)
-- [Raspberry Pi 5 Suspend to RAM: Setup, Power Draw and Limits](post:raspberry-pi-5-suspend-to-ram-edge-cameras)
+- [Hardware Video Decoding: The Hidden Edge Bottleneck](post:hardware-video-decoding-on-edge)

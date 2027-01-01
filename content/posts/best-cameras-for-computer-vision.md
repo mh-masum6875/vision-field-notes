@@ -1,5 +1,5 @@
 ---
-title: "Choosing a Camera for Computer Vision Projects"
+title: "Best Camera for Computer Vision: USB, CSI, IP or Depth"
 description: "How to choose a camera for computer vision: USB, CSI, IP/RTSP and depth cameras compared, with advice on shutter, lens, lighting and what really matters."
 category: "Edge Hardware and Deployment"
 date: 2026-10-24

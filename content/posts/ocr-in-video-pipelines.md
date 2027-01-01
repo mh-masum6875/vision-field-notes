@@ -80,4 +80,4 @@ Budget for a site visit. Read rates vary enormously between installations that l
 
 - [PoE vs Wi-Fi IP Cameras for Video Analytics: What Works](post:poe-vs-wifi-ip-cameras-for-video-analytics)
 - [Computer Vision Testing Checklist Before You Deploy](post:pre-deployment-testing-checklist)
-- [The EU AI Act Delay: What Camera Analytics Teams Should Know](post:eu-ai-act-delay-camera-analytics)
+- [How Far Can You Compress JPEG Before YOLO Gets Worse?](post:jpeg-quality-effect-on-yolo-accuracy)

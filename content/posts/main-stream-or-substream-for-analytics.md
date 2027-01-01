@@ -1,5 +1,5 @@
 ---
-title: "Main Stream or Substream for Video Analytics?"
+title: "Main Stream vs Substream: Which IP Camera Feed to Analyse"
 description: "IP cameras offer a full-quality main stream and a lighter substream. Which to analyse depends on object size, model input and decode budget."
 category: "Video Analytics"
 date: 2026-11-19
@@ -84,3 +84,4 @@ Primary reference: [Raspberry Pi processor documentation](https://www.raspberryp
 ## Related reading
 
 - [How Low Can Camera Resolution Go Before YOLO Suffers?](post:low-resolution-camera-yolo-accuracy)
+- [Edge or Cloud: Building the Cost Model Before You Choose](post:edge-vs-cloud-cost-model)

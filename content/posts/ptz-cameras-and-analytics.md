@@ -69,5 +69,5 @@ If it does not allow it, the preset approach with explicit suspension is the hon
 ## Related reading
 
 - [IR-Cut Filter Day/Night Switching: Why Detections Change](post:day-night-switching-ir-cut-filter)
-- [The EU AI Act Delay: What Camera Analytics Teams Should Know](post:eu-ai-act-delay-camera-analytics)
+- [Detecting a Dirty, Blocked or Moved Camera Automatically](post:detect-dirty-blocked-moved-camera)
 - [Following a Person Across Cameras: Handover and Re-ID](post:multi-camera-handover-and-reid)

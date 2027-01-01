@@ -87,3 +87,9 @@ You do not have to skip evenly. Run the detector on every Nth frame and let the 
 - Compare counts on a replay set before and after.
 
 Primary reference: [Ultralytics predict mode documentation](https://docs.ultralytics.com/modes/predict/).
+
+- [ByteTrack vs BoT-SORT: Tracker Speed by Object Count, Measured](post:bytetrack-vs-botsort-speed-by-object-count)
+
+## Related reading
+
+

@@ -75,5 +75,5 @@ If you are specifying a system and the requirement is "detect intrusion at night
 ## Related reading
 
 - [Running Analytics on Fisheye and 360 Cameras](post:fisheye-and-360-camera-analytics)
-- [RF-DETR 1.13.0: Test-Time Augmentation and Other Changes](post:rf-detr-1-13-release-test-time-augmentation)
+- [YOLO in the Dark: Accuracy as Brightness Drops](post:low-light-and-overexposure-yolo-accuracy)
 - [A Laptop GPU Is 20% Slower After One Minute of YOLO](post:laptop-gpu-thermal-throttling-yolo)

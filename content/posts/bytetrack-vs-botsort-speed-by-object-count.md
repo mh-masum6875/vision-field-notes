@@ -62,7 +62,7 @@ Appearance matching (`with_reid`) is off by default and I did not test it.
 - Nothing about accuracy was judged here. A cheaper tracker can still be worse on your footage.
 - The simulated camera never moves, so the motion compensation had nothing to correct. It cost time and gave no visible benefit, which is exactly why this test cannot judge it fairly.
 - One CPU, one library version, and other programs were running.
-- The newer default tracker in recent Ultralytics versions is not tested here; see [Ultralytics Tracker Is Now the Default](post:ultralytics-tracker-new-default-8-4-231).
+- The newer default tracker in recent Ultralytics versions is not tested here.
 
 ## Run it yourself
 

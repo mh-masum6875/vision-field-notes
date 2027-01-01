@@ -1,5 +1,5 @@
 ---
-title: "Hardware Video Decoding: The Hidden Edge Bottleneck"
+title: "Hardware Video Decoding on Jetson, NVIDIA GPUs and Intel CPUs"
 description: "Every stream is decoded at full resolution before the model sees it. Why decoding can cost more than inference, and how to use hardware decoders."
 category: "Edge Hardware and Deployment"
 date: 2026-11-08
@@ -95,3 +95,4 @@ Primary reference: NVIDIA's [Accelerated GStreamer guide for Jetson](https://doc
 ## Related reading
 
 - [NVDEC Was Not Always Faster Than the CPU](post:nvdec-vs-cpu-video-decode-rtx-3050)
+- [Edge or Cloud: Building the Cost Model Before You Choose](post:edge-vs-cloud-cost-model)

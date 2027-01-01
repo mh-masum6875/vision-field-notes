@@ -1,19 +1,19 @@
 ---
 title: "YOLO27 Release Date: Now Expected in Early 2027"
-description: "Is YOLO27 out yet? No. As of December 2026 Ultralytics expects it in early 2027, with no exact date. What is published so far and how to evaluate it."
+description: "Is YOLO27 out yet? No. As of January 2027 Ultralytics expects it in early 2027, with no exact date. What is published so far and how to evaluate it."
 category: "YOLO and Detection Basics"
 date: 2026-11-05
-updated: 2026-12-08
+updated: 2026-12-31
 tags: [news, yolo27, ultralytics, model-selection, yolo]
 ---
 
 Ultralytics announced YOLO27 at its YOLO Vision 2026 event on 13 September 2026. Every new YOLO generation brings the same question from clients and colleagues: should we switch? This post summarises what was announced, separates claims from things that are still unknown, and sets out how to decide once the models are actually available.
 
-Last checked on 7 December 2026. Details may change before release, so check the sources at the end.
+Last checked on 1 January 2027. Details may change before release, so check the sources at the end.
 
 ## Is YOLO27 released, and what is the release date?
 
-Not yet. As of 7 December 2026, YOLO27 has not been released. Ultralytics now says it expects to launch in early 2027, and no exact date has been set.
+Not yet. As of 1 January 2027, YOLO27 has not been released. Ultralytics now says it expects to launch in early 2027, and no exact date has been set.
 
 The Ultralytics documentation now has a YOLO27 page marked "Coming Soon". It says the models are in final R&D with a launch "anticipated in early 2027" (in late November it still said "later this year"), that no launch date has been set, and that model weights, configurations and code are not being released at this time. The code examples on that page will not run with the current public package. The latest `ultralytics` releases on GitHub do not mention YOLO27, and the documentation still calls YOLO26 the latest release and recommends it for current projects.
 

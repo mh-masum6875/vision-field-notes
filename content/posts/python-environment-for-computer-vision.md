@@ -130,3 +130,5 @@ Keep a small `check_env.py` in the repo that prints the Python version, imports 
 Next steps: [training on Google Colab](post:train-on-google-colab), [dockerize a computer vision app](post:dockerize-a-computer-vision-app).
 
 Primary reference: [PyTorch Get Started page](https://pytorch.org/get-started/locally/).
+
+Running on the CPU when you expected the GPU? See [YOLO not using the GPU](post:yolo-not-using-gpu).

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ONNX Runtime Graph Optimization and Threads on YOLO11s, Measured</title>
+<meta name="description" content="YOLO11s on a laptop CPU: ONNX Runtime graph optimization off 215 ms, default 140 ms, plus parallel execution mode and spinning off, with the noise shown.">
+<link rel="canonical" href="https://blog.mhmasum.dev/posts/onnx-runtime-graph-optimization-options-measured/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ONNX Runtime Graph Optimization and Threads on YOLO11s, Measured"><meta property="og:description" content="YOLO11s on a laptop CPU: ONNX Runtime graph optimization off 215 ms, default 140 ms, plus parallel execution mode and spinning off, with the noise shown.">
+<meta property="og:url" content="https://blog.mhmasum.dev/posts/onnx-runtime-graph-optimization-options-measured/"><meta property="og:site_name" content="Vision Field Notes"><meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2027-01-01"><meta property="article:author" content="https://mhmasum.dev"><meta property="article:section" content="Edge Hardware and Deployment"><meta property="article:tag" content="onnx-runtime"><meta property="article:tag" content="yolo"><meta property="article:tag" content="cpu"><meta property="article:tag" content="benchmark"><meta property="article:tag" content="graph-optimization"><meta property="article:tag" content="threads"><meta property="article:tag" content="latency">
+<link rel="alternate" type="application/atom+xml" title="Vision Field Notes" href="https://blog.mhmasum.dev/feed.xml">
+
+<meta property="og:image" content="https://blog.mhmasum.dev/images/onnx-runtime-graph-optimization-options-measured.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6b5c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='white'/%3E%3C/svg%3E">
+<meta name="google-adsense-account" content="ca-pub-8216694597567079">
+<meta name="google-site-verification" content="B1rDBY5iKrbjTB8G4hetNb5K8bocBC1Rum9hT_1gCEc">
+<meta name="msvalidate.01" content="BA0AE5B7490FE459B84FB28AE503E3D1">
+<script>try{var t=localStorage.getItem("vfn-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+:root{--bg:#fbfbf9;--fg:#1c1f23;--mut:#5b6470;--line:#e3e4df;--card:#fff;--acc:#0b6b5c;--acc2:#e8f3f0;--code:#f1f2ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101315;--fg:#e6e8e6;--mut:#9aa3aa;--line:#262b2f;--card:#171b1e;--acc:#5fd0b9;--acc2:#16282a;--code:#1b2023}}
+:root[data-theme=dark]{--bg:#101315;--fg:#e6e8e6;--mut:#9aa3aa;--line:#262b2f;--card:#171b1e;--acc:#5fd0b9;--acc2:#16282a;--code:#1b2023}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+header.site .wrap{display:flex;align-items:center;gap:20px;min-height:58px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;color:var(--fg);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--acc)}
+nav.main{display:flex;gap:16px;flex:1;flex-wrap:wrap}
+nav.main a{color:var(--mut);text-decoration:none;font-size:15px}nav.main a:hover{color:var(--fg)}
+.search{position:relative}
+.search input{font:inherit;font-size:15px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);width:210px;max-width:100%}
+#results{position:absolute;right:0;top:42px;width:min(420px,92vw);background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.12);display:none;max-height:60vh;overflow:auto}
+#results a{display:block;padding:10px 14px;text-decoration:none;color:var(--fg);border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+#results a small{display:block;color:var(--mut)}#results a:last-child{border:0}#results a:hover{background:var(--acc2)}
+.hero{padding:56px 0 30px}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0 0 14px;letter-spacing:-.025em}
+.hero p{font-size:19px;color:var(--mut);max-width:640px;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 8px}
+.chips a{font-size:14px;padding:6px 13px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--fg);background:var(--card)}
+.chips a:hover{border-color:var(--acc);color:var(--acc)}
+h2.sec{font-size:22px;margin:42px 0 16px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;text-decoration:none;color:var(--fg);transition:border-color .15s}
+.card:hover{border-color:var(--acc)}
+.card .cat{font-size:12.5px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+.card h3{font-size:18px;line-height:1.3;margin:8px 0 8px}
+.card p{font-size:15px;color:var(--mut);margin:0 0 10px;line-height:1.55}
+.card .meta{font-size:13px;color:var(--mut)}
+article{max-width:720px;margin:0 auto;padding:40px 20px 30px}
+article h1{font-size:clamp(28px,4.4vw,40px);line-height:1.15;margin:8px 0 14px;letter-spacing:-.025em}
+.byline{color:var(--mut);font-size:14.5px;margin-bottom:26px}
+.crumb{font-size:14px;color:var(--mut)}.crumb a{color:var(--mut)}
+article h2{font-size:25px;margin:2.1em 0 .5em;line-height:1.25;letter-spacing:-.015em}
+article h3{font-size:20px;margin:1.7em 0 .4em}
+article p,article li{margin:0 0 1em}article ul,article ol{padding-left:1.3em}
+article img{max-width:100%}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:14.5px;line-height:1.55}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--code);padding:.1em .35em;border-radius:5px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:1.2em 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}th{background:var(--acc2)}
+blockquote{margin:1.2em 0;padding:.2em 1.1em;border-left:3px solid var(--acc);color:var(--mut)}
+.toc{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 18px;margin:0 0 28px;font-size:15px}
+.toc b{display:block;margin-bottom:4px}.toc ul{margin:0;padding-left:1.1em}.toc li{margin:2px 0}
+.note{background:var(--acc2);border-radius:10px;padding:11px 15px;font-size:14.5px;margin:0 0 26px;color:var(--fg)}
+.ad{margin:30px 0;min-height:90px;text-align:center}
+.related{max-width:1040px;margin:10px auto 0;padding:0 20px}
+footer.site{margin-top:70px;border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);font-size:14.5px}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer.site a{color:var(--mut)}
+.cookie{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.15);display:none;z-index:9}
+.cookie button{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;margin-right:8px}
+.cookie button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.listen{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-10px 0 26px}.listen[hidden],.listen [hidden]{display:none}.listen button{font:inherit;font-size:14.5px;padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}.listen button:hover{border-color:var(--acc)}.listen button.p{background:var(--acc);border-color:var(--acc);color:var(--bg)}.listen-note{color:var(--mut);font-size:13.5px}
+.comments{margin:40px 0 0}.comments h2{margin:0 0 4px}.comments .hint{color:var(--mut);font-size:14.5px;margin:0 0 14px}
+.author{margin:40px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15.5px}
+.author p{margin:6px 0 0}
+figure{margin:1.8em 0}figure img,figure video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.5}
+form.contact{display:grid;gap:14px;max-width:560px;margin:10px 0 26px}
+form.contact label{display:grid;gap:5px;font-size:15px;font-weight:600}
+form.contact input,form.contact select,form.contact textarea{font:inherit;font-weight:400;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+form.contact button{justify-self:start;font:inherit;font-weight:600;padding:9px 20px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+form.contact button:disabled{opacity:.6}.form-status{margin:0;font-size:15px}.hp{display:none}
+.pager{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}
+@media (max-width:700px){body{font-size:16.5px}header.site{position:static}header.site .wrap{gap:8px 14px;padding-top:10px;padding-bottom:10px}
+.search{order:2;flex:1;min-width:140px}.search input{width:100%}nav.main{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px;padding-bottom:2px;scrollbar-width:none}
+nav.main a{white-space:nowrap}}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:20}.skip:focus{left:8px}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+h2[id],h3[id]{scroll-margin-top:76px}
+.tools{display:flex;gap:8px;align-items:center}
+.iconbtn{font:inherit;font-size:14px;line-height:1;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}
+.iconbtn:hover{border-color:var(--acc)}.menubtn{display:none}
+.hero .lead{font-size:20px;color:var(--fg);max-width:680px;margin:0 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--fg)}
+.tile:hover{border-color:var(--acc)}.tile b{display:block;font-size:17px}.tile span{color:var(--mut);font-size:14px}
+.featured{display:block;background:var(--acc2);border:1px solid var(--line);border-radius:14px;padding:24px 26px;text-decoration:none;color:var(--fg)}
+.featured:hover{border-color:var(--acc)}.featured h3{font-size:26px;line-height:1.2;margin:8px 0;letter-spacing:-.015em}.featured p{margin:0 0 8px;color:var(--mut)}
+.path{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.path li{counter-increment:p;margin:0}.path a{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--fg);line-height:1.4;height:100%}
+.path a:hover{border-color:var(--acc)}.path a:before{content:counter(p);flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--bg);font-weight:700;font-size:14px;display:grid;place-items:center}
+.byline a{color:var(--mut)}
+.toc summary{cursor:pointer;font-weight:700}.toc details[open] summary{margin-bottom:6px}.featured .cat{font-size:12.5px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}.featured .meta{font-size:13px;color:var(--mut)}
+.author{display:flex;gap:16px;align-items:flex-start}.author .av{flex:none;width:48px;height:48px;border-radius:50%;background:var(--acc);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:18px}
+.author p{margin:4px 0 0}
+.prevnext{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 0}
+.prevnext a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--fg);background:var(--card);font-size:15px;line-height:1.4}
+.prevnext a:hover{border-color:var(--acc)}.prevnext small{display:block;color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}.prevnext .nx{text-align:right;grid-column:2}
+.footgrid{display:flex;flex-wrap:wrap;gap:6px 18px}
+@media (max-width:700px){.menubtn{display:inline-block}nav.main{display:none!important}nav.main.open{display:flex!important;flex-direction:column;flex-basis:100%;gap:0;order:5;overflow:visible}
+nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px}.tools{margin-left:auto}.search{order:4}.prevnext{grid-template-columns:1fr}.prevnext .nx{grid-column:1;text-align:left}
+.featured{padding:18px}.featured h3{font-size:22px}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "ONNX Runtime Graph Optimization and Threads on YOLO11s, Measured", "description": "YOLO11s on a laptop CPU: ONNX Runtime graph optimization off 215 ms, default 140 ms, plus parallel execution mode and spinning off, with the noise shown.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Person", "name": "Maidul Hasan Masum", "url": "https://mhmasum.dev", "sameAs": ["https://mhmasum.dev", "https://github.com/mh-masum6875", "https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "inLanguage": "en", "wordCount": 1621, "publisher": {"@type": "Organization", "name": "Vision Field Notes", "url": "https://blog.mhmasum.dev/", "sameAs": ["https://www.youtube.com/@easiesttech6875", "https://www.facebook.com/easiesttech/", "https://www.instagram.com/easiesttech/", "https://www.tiktok.com/@easiesttech", "https://easiesttech.tech"]}, "mainEntityOfPage": "https://blog.mhmasum.dev/posts/onnx-runtime-graph-optimization-options-measured/", "image": "https://blog.mhmasum.dev/images/onnx-runtime-graph-optimization-options-measured.png", "articleSection": "Edge Hardware and Deployment", "keywords": "onnx-runtime, yolo, cpu, benchmark, graph-optimization, threads, latency"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://blog.mhmasum.dev/"}, {"@type": "ListItem", "position": 2, "name": "Edge Hardware and Deployment", "item": "https://blog.mhmasum.dev/category/edge-hardware-and-deployment/"}, {"@type": "ListItem", "position": 3, "name": "ONNX Runtime Graph Optimization and Threads on YOLO11s, Measured"}]}]</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">Vision <span>Field Notes</span></a>
+<nav class="main" id="mainnav" aria-label="Main"><a href="/category/yolo-and-detection-basics/">YOLO Basics</a><a href="/category/datasets-and-training/">Training</a><a href="/category/edge-hardware-and-deployment/">Edge</a><a href="/category/video-analytics/">Video</a><a href="/category/tools-and-workflow/">Tools</a><a href="/category/ai-tools/">AI Tools</a><a href="/category/career-and-freelancing/">Career</a><a href="/start-here/">Start here</a><a href="/about/">About</a></nav>
+<div class="tools"><button class="iconbtn menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button><button class="iconbtn" id="themebtn" type="button" aria-label="Switch between light and dark mode">Theme</button></div>
+<div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
+</div></header>
+<main id="main"><article><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/edge-hardware-and-deployment/">Edge Hardware and Deployment</a> / <span aria-current="page">ONNX Runtime Graph Optimization and Threads on YOLO11s, Measured</span></nav><h1>ONNX Runtime Graph Optimization and Threads on YOLO11s, Measured</h1><div class="byline">By <a href="/about/">Maidul Hasan Masum</a> · <time datetime="2027-01-01">Published 2027-01-01</time> · 7 min read</div><div class="listen" id="listen" hidden><button type="button" class="p" id="listen-play" aria-label="Listen to this article">&#9654; Listen to this article</button><button type="button" id="listen-stop" hidden>Stop</button><span class="listen-note" id="listen-note" role="status"></span></div>
+<script>
+(function(){var S=window.speechSynthesis,box=document.getElementById('listen');
+if(!box||!S||!window.SpeechSynthesisUtterance)return;
+var play=document.getElementById('listen-play'),stop=document.getElementById('listen-stop'),note=document.getElementById('listen-note');
+var parts=[],i=0,state='idle',SKIP='.toc,.author,.comments,.note,.ad,.crumb,.byline,.listen,.related,pre,table,script';
+function collect(){var a=box.closest('article'),out=[],h=a.querySelector('h1');
+if(h)out.push(h.textContent.trim()+'.');
+a.querySelectorAll('h2,h3,p,li,figcaption').forEach(function(el){
+if(el.closest(SKIP))return;
+if(el.tagName==='P'&&el.closest('li'))return;
+if(el.tagName==='LI'&&el.parentElement.closest('li'))return;
+var c=el.cloneNode(true);c.querySelectorAll('pre,table,script').forEach(function(x){x.remove()});
+var t=c.textContent.replace(/\s+/g,' ').trim();if(!t)return;
+if(/^H[23]$/.test(el.tagName)){out.push(t+'.');return}
+t.replace(/([.!?]["')\]]*)\s+(?=[A-Z0-9"'(])/g,'$1|~|').split('|~|').forEach(function(x){x=x.trim();if(x)out.push(x)})});
+return out}
+function label(){play.innerHTML=state==='playing'?'&#10073;&#10073; Pause':state==='paused'?'&#9654; Resume':'&#9654; Listen to this article';
+stop.hidden=state==='idle';
+note.textContent=state==='idle'?'':"Read by your device's voice. Code and tables are skipped."}
+function reset(){state='idle';i=0;label()}
+function speak(){if(state!=='playing')return;if(i>=parts.length){reset();return}
+var u=new SpeechSynthesisUtterance(parts[i]);u.lang=document.documentElement.lang||'en';
+u.onend=function(){if(state!=='playing')return;i++;speak()};
+u.onerror=function(e){if(state!=='playing'||e.error==='interrupted'||e.error==='canceled')return;reset()};
+S.speak(u)}
+play.addEventListener('click',function(){
+if(state==='idle'){S.cancel();parts=collect();i=0;state='playing';label();speak()}
+else if(state==='playing'){state='paused';S.cancel();label()}
+else{state='playing';label();speak()}});
+stop.addEventListener('click',function(){state='idle';S.cancel();reset()});
+window.addEventListener('pagehide',function(){S.cancel()});
+S.cancel();box.hidden=false})();
+</script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#what-i-measured">What I measured</a></li><li><a href="#results">Results</a></li><li><a href="#what-it-shows">What it shows</a></li><li><a href="#what-the-options-do-from-the-documentation">What the options do, from the documentation</a></li><li><a href="#what-to-do-with-it">What to do with it</a></li><li><a href="#limits-of-this-test">Limits of this test</a></li><li><a href="#run-it-yourself">Run it yourself</a></li><li><a href="#summary">Summary</a></li></ul></details></nav><p>ONNX Runtime has a handful of session options that people copy from tutorials: the graph optimization level, the execution mode, and a setting called spinning. I wanted to see what each one does to a YOLO model on a CPU, so I timed them on the same model on the same machine. The result is a worked example. One laptop, one model, and the numbers are noisy, which I will show.</p>
+<h2 id="what-i-measured">What I measured</h2>
+<ul>
+<li><strong>Machine:</strong> AMD Ryzen 5 4600H laptop (6 cores, 12 threads), Windows 11, CPU only (the laptop's RTX 3050 was not used).</li>
+<li><strong>Software:</strong> Ultralytics 8.4.214 (used for the export), ONNX Runtime 1.32.0, PyTorch 2.14.1 (CPU build).</li>
+<li><strong>Model and input:</strong> YOLO11s exported to ONNX at 640 x 640 (opset 17, no simplification), batch 1, random input, forward pass only.</li>
+<li><strong>Common settings:</strong> 6 intra-op threads, <code>inter_op_num_threads</code> set to 1, CPU execution provider.</li>
+<li><strong>Configurations:</strong> graph optimization level <code>ORT_DISABLE_ALL</code>, <code>ORT_ENABLE_BASIC</code>, <code>ORT_ENABLE_EXTENDED</code> and <code>ORT_ENABLE_ALL</code> (the default); then <code>ORT_PARALLEL</code> execution mode, and <code>session.intra_op.allow_spinning</code> set to <code>"0"</code>. The last two were run with the default optimization level.</li>
+<li><strong>Method:</strong> for each configuration, 5 warm-up runs and then 20 timed runs, repeated 3 times. I report the median of each repeat, as the best repeat and the worst repeat.</li>
+<li><strong>Caveat, and it matters here:</strong> other programs were running on the laptop, and this experiment ran in a noisier period than my other ones. Absolute times moved between experiments hours apart: the same YOLO11s forward pass at 640 measured about 154 ms in the model size test, about 156 ms in the PyTorch comparison, and 140 ms here for the default settings. Trust ratios and shapes more than single numbers.</li>
+</ul>
+<h2 id="results">Results</h2>
+<figure><img alt="Bar chart of the best median forward pass latency of YOLO11s in ONNX Runtime: 215 ms with optimization off, 204 ms basic, 188 ms extended, 140 ms all (default), 182 ms in parallel execution mode and 176 ms with spinning off. Whiskers reach the worst repeat: 231, 308, 253, 180, 195 and 183 ms." src="/images/onnx-runtime-graph-optimization-options-measured.png" width="3062" height="1828" loading="lazy"><figcaption>Bar is the best median of three repeats, the whisker reaches the worst. One laptop with other programs running, a noisier period than my other experiments.</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>Best median (ms)</th>
+<th>Worst median (ms)</th>
+<th>Worst vs best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Optimization off</td>
+<td>214.7</td>
+<td>231.1</td>
+<td>+8%</td>
+</tr>
+<tr>
+<td>Basic</td>
+<td>204.5</td>
+<td>308.0</td>
+<td>+51%</td>
+</tr>
+<tr>
+<td>Extended</td>
+<td>188.1</td>
+<td>252.7</td>
+<td>+34%</td>
+</tr>
+<tr>
+<td>All (default)</td>
+<td>140.1</td>
+<td>179.7</td>
+<td>+28%</td>
+</tr>
+<tr>
+<td>Parallel execution mode</td>
+<td>181.9</td>
+<td>194.8</td>
+<td>+7%</td>
+</tr>
+<tr>
+<td>Spinning off</td>
+<td>176.0</td>
+<td>183.0</td>
+<td>+4%</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-it-shows">What it shows</h2>
+<p><strong>The default optimization level was the fastest, by a clear margin in the best case.</strong> 214.7 ms with optimization off against 140.1 ms with the default is a ratio of 1.53, or about 35 percent less time per frame. Nothing here suggests turning optimization off for speed.</p>
+<p><strong>The steps in between were smaller.</strong> Basic was about 5 percent faster than off in the best case (204.5 against 214.7), extended about 12 percent (188.1), and the last step to the default level was the largest, from 188.1 to 140.1 ms. I did not inspect the optimized graphs, so I cannot say which rewrites account for which part. What the documentation says about each level is below.</p>
+<p><strong>The spreads are large.</strong> The worst repeat for basic was 308 ms, 51 percent above its best, and extended and the default were 34 and 28 percent above theirs. That is far more than I saw in other experiments, and it is why I mention the noisier period. With spreads like this, the gap between off and basic (215 against 204, with off worst at 231 and basic worst at 308) is not something I would act on. The gap between the default and everything else in the best case is bigger than the noise I saw, but note that the default's worst repeat (179.7) is about the same as the best of parallel mode (181.9) and spinning off (176.0). So in a bad repeat, the default looked no better than the other two.</p>
+<p><strong>Parallel mode and spinning off were both slower than the default in this test.</strong> 181.9 ms against 140.1 for parallel mode is 1.30 times, and 176.0 against 140.1 for spinning off is 1.26 times. Their spreads were the smallest in the table (7 and 4 percent), which makes those two results less noisy than the others, but they were also run after the optimization levels, so I cannot rule out a drift in background load. I did not alternate the order.</p>
+<h2 id="what-the-options-do-from-the-documentation">What the options do, from the documentation</h2>
+<ul>
+<li><strong>Graph optimization levels.</strong> The <a href="https://onnxruntime.ai/docs/performance/model-optimizations/graph-optimizations.html">ONNX Runtime graph optimization page</a> describes them. <em>Basic</em> does semantics-preserving rewrites such as constant folding, removing redundant nodes and simple fusions such as Conv with Add, Mul or BatchNorm. <em>Extended</em> adds more complex fusions; for the CPU it lists GEMM with activation, MatMul with Add and Conv with activation. <em>All</em> adds layout optimizations, currently NCHWc, which changes the memory layout for CPU nodes. Per the page, all optimizations are enabled by default. A model optimized offline in the NCHWc layout needs a CPU with the same instruction set, so keep that in mind before saving an optimized model for another machine.</li>
+<li><strong>Execution mode.</strong> The <a href="https://onnxruntime.ai/docs/performance/tune-performance/threading.html">thread management page</a> says sequential mode (the default) runs operators one after another, and parallel mode runs independent operators at the same time. It says parallel mode usually helps models with many branches and can hurt models without them. Inter-op threads, the ones that run separate operators, are only used in parallel mode.</li>
+<li><strong>Spinning.</strong> The same page says <code>allow_spinning</code> (on by default) makes idle threads busy-wait for work instead of sleeping, which "provides faster inference but consumes more CPU cycles, resources, and power." It suggests turning it off for power-constrained devices or when sessions share a machine. My result, slower with spinning off, fits that description.</li>
+</ul>
+<p>Two cautions on my own test. First, I did not check which fusions applied to YOLO11s, so connecting the 188 to 140 ms step to the NCHWc layout is a likely explanation that I did not test. Second, I set <code>inter_op_num_threads</code> to 1 for every configuration, including parallel mode. Because inter-op threads are what parallel mode uses, my parallel result is for a restricted setup and says little about what a tuned inter-op count could do. YOLO is mostly a chain of layers with a few branches, so I would not expect a big win, but I did not test it.</p>
+<h2 id="what-to-do-with-it">What to do with it</h2>
+<ul>
+<li><strong>Leave the optimization level at the default</strong> unless you have a measured reason. On this model that was the best setting.</li>
+<li><strong>Leave spinning on for a dedicated inference machine.</strong> Consider turning it off when several sessions or other programs share the CPU, or when power matters. Test it, because here it cost about 26 percent in a single-session case.</li>
+<li><strong>Do not turn on parallel execution mode for YOLO by default.</strong> If you want to try it, also set an inter-op thread count above 1 and time it.</li>
+<li><strong>Set the intra-op thread count deliberately.</strong> How many threads to use is covered in <a href="/posts/yolo-cpu-threads-how-many/">How Many CPU Threads Does YOLO Need?</a>. The choice of runtime is in <a href="/posts/cpu-only-inference-openvino-onnx-runtime/">CPU-Only Inference: OpenVINO and ONNX Runtime</a>.</li>
+<li><strong>Repeat before you trust a small gap.</strong> For how to do it, see <a href="/posts/measuring-fps-and-latency-correctly/">Measuring FPS and Latency Correctly</a>. For where a whole pipeline spends its time, see <a href="/posts/yolo-cpu-fps-measured-on-a-laptop/">how many FPS YOLO gets on a CPU</a>. Startup behaviour of the same runtime is in the cold start and memory test.</li>
+</ul>
+<h2 id="limits-of-this-test">Limits of this test</h2>
+<ul>
+<li>One model (YOLO11s), one input size (640), 6 intra-op threads, one CPU.</li>
+<li>Random input and the forward pass only. No decoding of boxes, no NMS.</li>
+<li>Three repeats of 20 runs, with large worst-to-best spreads in some configurations, in a noisier period than the others.</li>
+<li>The configurations ran in the order in the table. I did not alternate.</li>
+<li>Parallel mode was tested only with one inter-op thread.</li>
+<li>I did not inspect the optimized graphs and I did not measure accuracy. Optimization levels are meant to preserve results, but I did not check the outputs here.</li>
+<li>This ran only on the CPU execution provider. The documentation says some fusions apply to other providers, which I did not test.</li>
+</ul>
+<h2 id="run-it-yourself">Run it yourself</h2>
+<p>The script is <a href="https://github.com/mh-masum6875/vision-field-notes/blob/main/tools/bench/week_suite2.py">week_suite2.py in the blog's repository</a>, and the raw numbers are in <a href="https://github.com/mh-masum6875/vision-field-notes/tree/main/tools/bench/results_2026-12-25">the results folder</a> as <code>graph_opt.json</code>. The function <code>graph_opt</code> builds one session per configuration from the same ONNX file. It expects the YOLO11s export made by <code>week_suite.py</code> to exist in the work folder.</p>
+<h2 id="summary">Summary</h2>
+<p>On a 6-core laptop CPU, YOLO11s in ONNX Runtime took 215 ms per frame with graph optimization off and 140 ms with the default level, about 35 percent less. Parallel execution mode (181.9 ms, with one inter-op thread) and spinning off (176.0 ms) were both slower than the default here. The repeat spreads were large in this noisier experiment, so I would trust the default-versus-off result and treat the small gaps as unproven.</p><aside class="author"><div class="av" aria-hidden="true">MM</div><div><b>About the author</b><p><a href="https://mhmasum.dev">Maidul Hasan Masum</a> is an AI engineer who builds and runs computer vision on live camera feeds. He writes this blog from that work. Read more <a href="/about/">about him</a> and how articles are written in the <a href="/editorial-policy/">editorial policy</a>, or see his <a href="https://mhmasum.dev">portfolio</a>.</p></div></aside><nav class="prevnext" aria-label="More articles"><a href="/posts/yolo-input-size-vs-accuracy-on-coco/"><small>Previous</small>Bigger imgsz Helps Small Objects and Hurts Large Ones</a></nav><section class="comments"><h2>Comments</h2><p class="hint">Sign in with GitHub to leave a comment or a question.</p><script src="https://giscus.app/client.js" data-repo="mh-masum6875/vision-field-notes" data-repo-id="R_kgDOVWFgTQ" data-category="Announcements" data-category-id="DIC_kwDOVWFgTc4DLvHo" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script></section></article><div class="related"><h2 class="sec">Related articles</h2><div class="grid"><a class="card" href="/posts/yolo-cpu-threads-how-many/"><div class="cat">Edge Hardware and Deployment</div><h3>How Many CPU Threads Does YOLO Need? A Measured Sweep</h3><p>YOLO11s timed on a 6-core laptop CPU with 1 to 12 threads, in ONNX Runtime and PyTorch: where adding threads stops helping and when it starts to hurt.</p><div class="meta">6 min read</div></a><a class="card" href="/posts/yolo-int8-dynamic-quantization-slower-on-cpu/"><div class="cat">Edge Hardware and Deployment</div><h3>I Quantized YOLO11s to INT8 and It Got 11 Times Slower on a CPU</h3><p>ONNX Runtime dynamic INT8 quantization cut YOLO11s from 36.3 to 9.4 MB but took a laptop CPU from 134 ms to 1569 ms per frame. What I measured and why.</p><div class="meta">7 min read</div></a><a class="card" href="/posts/yolo-batch-size-cpu-throughput/"><div class="cat">Edge Hardware and Deployment</div><h3>Does Batching Help YOLO on a CPU? Measured From Batch 1 to 16</h3><p>YOLO11s in ONNX Runtime on a laptop CPU at batch 1, 2, 4, 8 and 16: time per image did not improve, it got slightly worse. Plus when batching does help.</p><div class="meta">6 min read</div></a></div></div></main>
+<footer class="site"><div class="wrap">
+<div><div>© 2027 Maidul Hasan Masum</div><nav class="footgrid" aria-label="Site information"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/editorial-policy/">Editorial policy</a><a href="/privacy/">Privacy policy</a><a href="/disclaimer/">Disclaimer</a><a href="/disclosure/">Affiliate disclosure</a><a href="/feed.xml">Feed</a></nav></div>
+<div><a href="https://mhmasum.dev">Portfolio</a> · <a href="https://github.com/mh-masum6875">GitHub</a> · <a href="https://easiesttech.tech">Easiest Tech</a> · <a href="https://www.youtube.com/@easiesttech6875" rel="me">YouTube</a> · <a href="https://www.instagram.com/easiesttech/" rel="me">Instagram</a> · <a href="https://www.tiktok.com/@easiesttech" rel="me">TikTok</a> · <a href="https://www.facebook.com/easiesttech/" rel="me">Facebook</a></div>
+</div></footer>
+
+<script>window.BP="";
+(function(){var i=document.getElementById('q'),r=document.getElementById('results'),d=null;
+function load(){if(d)return Promise.resolve(d);return fetch(window.BP+'/search.json').then(function(x){return x.json()}).then(function(j){d=j;return j})}
+i.addEventListener('focus',load);
+i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();if(q.length<2){r.style.display='none';return}
+load().then(function(a){var t=q.split(/\s+/);var m=a.map(function(p){var h=(p.t+' '+p.d+' '+p.g).toLowerCase(),s=0;t.forEach(function(w){if(p.t.toLowerCase().indexOf(w)>-1)s+=3;if(h.indexOf(w)>-1)s+=1;else s-=10});return[s,p]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]}).slice(0,8);
+r.innerHTML=m.length?m.map(function(x){return'<a href="'+window.BP+'/posts/'+x[1].s+'/">'+x[1].t+'<small>'+x[1].c+'</small></a>'}).join(''):'<a>No matches</a>';r.style.display='block'})});
+document.addEventListener('click',function(e){if(!e.target.closest('.search'))r.style.display='none'})})();
+
+(function(){var m=document.getElementById('menubtn'),n=document.getElementById('mainnav'),t=document.getElementById('themebtn');
+m.addEventListener('click',function(){var o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)});
+t.addEventListener('click',function(){var d=document.documentElement,c=d.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),x=c==='dark'?'light':'dark';d.setAttribute('data-theme',x);try{localStorage.setItem('vfn-theme',x)}catch(e){}})})();</script>
+
+<script data-goatcounter="https://mhmasum6875.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+</body></html>

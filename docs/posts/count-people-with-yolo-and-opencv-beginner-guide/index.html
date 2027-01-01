@@ -120,7 +120,7 @@ nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="brand" href="/">Vision <span>Field Notes</span></a>
-<nav class="main" id="mainnav" aria-label="Main"><a href="/category/yolo-and-detection-basics/">YOLO Basics</a><a href="/category/datasets-and-training/">Training</a><a href="/category/edge-hardware-and-deployment/">Edge</a><a href="/category/video-analytics/">Video</a><a href="/category/tools-and-workflow/">Tools</a><a href="/category/ai-tools/">AI Tools</a><a href="/category/career-and-freelancing/">Career</a><a href="/start-here/">Start here</a><a href="/about/">About</a></nav>
+<nav class="main" id="mainnav" aria-label="Main"><a href="/category/yolo-and-detection-basics/">YOLO Basics</a><a href="/category/datasets-and-training/">Training</a><a href="/category/edge-hardware-and-deployment/">Edge</a><a href="/category/video-analytics/">Video</a><a href="/category/tools-and-workflow/">Tools</a><a href="/category/career-and-freelancing/">Career</a><a href="/start-here/">Start here</a><a href="/about/">About</a></nav>
 <div class="tools"><button class="iconbtn menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button><button class="iconbtn" id="themebtn" type="button" aria-label="Switch between light and dark mode">Theme</button></div>
 <div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
 </div></header>
@@ -186,7 +186,7 @@ S.cancel();box.hidden=false})();
 <li><strong>Add a small margin</strong> around the line so a person jittering across it does not count twice.</li>
 </ul>
 <h2 id="step-4-show-and-store-the-count">Step 4: show and store the count</h2>
-<p>Draw the line, the boxes and the running totals on the frame with OpenCV so you can see what the system sees. For a real deployment, also write counts to a file or database with a timestamp. A number on a screen cannot be checked later. If you use the supervision library for this, see <a href="/posts/supervision-0-33-detection-fusion-and-export-fix/">which Supervision 0.33 patch to install</a>.</p>
+<p>Draw the line, the boxes and the running totals on the frame with OpenCV so you can see what the system sees. For a real deployment, also write counts to a file or database with a timestamp. A number on a screen cannot be checked later. If you use the supervision library for this, see which Supervision 0.33 patch to install.</p>
 <h2 id="check-it-against-reality">Check it against reality</h2>
 <p>A count is a measurement, so test it like one. Record a short clip, count the people by hand, and compare. Do it again in worse conditions: crowds, bright backlight, night. A counter that is right for an empty corridor can be 20 percent off in a crowd. The habit of checking against a hand count is explained in <a href="/posts/why-your-test-set-flatters-you/">Why Your Test Set Flatters You</a>, and <a href="/posts/reduce-false-alarms-in-production/">Reduce False Alarms in Production</a> covers what to do once it runs all day.</p>
 <h2 id="how-much-image-quality-matters-for-the-person-class">How much image quality matters for the person class</h2>

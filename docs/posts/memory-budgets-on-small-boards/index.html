@@ -120,7 +120,7 @@ nav.main.open a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="brand" href="/">Vision <span>Field Notes</span></a>
-<nav class="main" id="mainnav" aria-label="Main"><a href="/category/yolo-and-detection-basics/">YOLO Basics</a><a href="/category/datasets-and-training/">Training</a><a href="/category/edge-hardware-and-deployment/">Edge</a><a href="/category/video-analytics/">Video</a><a href="/category/tools-and-workflow/">Tools</a><a href="/category/ai-tools/">AI Tools</a><a href="/category/career-and-freelancing/">Career</a><a href="/start-here/">Start here</a><a href="/about/">About</a></nav>
+<nav class="main" id="mainnav" aria-label="Main"><a href="/category/yolo-and-detection-basics/">YOLO Basics</a><a href="/category/datasets-and-training/">Training</a><a href="/category/edge-hardware-and-deployment/">Edge</a><a href="/category/video-analytics/">Video</a><a href="/category/tools-and-workflow/">Tools</a><a href="/category/career-and-freelancing/">Career</a><a href="/start-here/">Start here</a><a href="/about/">About</a></nav>
 <div class="tools"><button class="iconbtn menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button><button class="iconbtn" id="themebtn" type="button" aria-label="Switch between light and dark mode">Theme</button></div>
 <div class="search"><input id="q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><div id="results"></div></div>
 </div></header>
@@ -158,7 +158,7 @@ stop.addEventListener('click',function(){state='idle';S.cancel();reset()});
 window.addEventListener('pagehide',function(){S.cancel()});
 S.cancel();box.hidden=false})();
 </script><nav class="toc" aria-label="Table of contents"><details open><summary>In this article</summary><ul><li><a href="#know-what-you-have">Know what you have</a></li><li><a href="#where-the-memory-goes">Where the memory goes</a></li><li><a href="#how-to-measure">How to measure</a></li><li><a href="#swap-is-not-a-plan">Swap is not a plan</a></li><li><a href="#ways-to-cut-memory-roughly-in-order-of-effect">Ways to cut memory, roughly in order of effect</a></li><li><a href="#checklist">Checklist</a></li></ul></details></nav><p>On a small board, the first limit you hit is often memory, not speed. The pipeline runs fine with two cameras, then with the fourth the process is killed without a Python traceback, or the board starts swapping and everything slows to a crawl. The model itself is rarely the culprit. Frames, buffers and libraries usually are.</p>
-<p>This article goes through where memory goes in a detection pipeline on a device such as a Raspberry Pi or a Jetson, how to measure it, and how to bring it down. Local language models run into the same limit; see <a href="/posts/qwen4-35b-a3b-can-you-run-it-locally/">Qwen4-35B-A3B on your own machine</a> for a model whose common downloads are about 36 GB.</p>
+<p>This article goes through where memory goes in a detection pipeline on a device such as a Raspberry Pi or a Jetson, how to measure it, and how to bring it down. Local language models run into the same limit; see Qwen4-35B-A3B on your own machine for a model whose common downloads are about 36 GB.</p>
 <h2 id="know-what-you-have">Know what you have</h2>
 <p>Start with the total and what is left for you:</p>
 <ul>

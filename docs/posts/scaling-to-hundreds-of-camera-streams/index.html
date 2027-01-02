@@ -167,7 +167,7 @@ S.cancel();box.hidden=false})();
 <li>Post-processing, tracking and rule cost.</li>
 <li>Network bandwidth per stream.</li>
 </ul>
-<p>Multiply by the number of streams and compare with what one machine can do. You get the machine count, and you learn which resource is the constraint. Measure each cost on your real hardware with a proper method; see <a href="/posts/measuring-fps-and-latency-correctly/">Measuring FPS and Latency Correctly</a>. A common surprise is that video decoding of many streams consumes a large part of the CPU before the GPU is even busy. For the cloud-or-edge question, building the cost model puts these costs side by side.</p>
+<p>Multiply by the number of streams and compare with what one machine can do. You get the machine count, and you learn which resource is the constraint. Measure each cost on your real hardware with a proper method; see <a href="/posts/measuring-fps-and-latency-correctly/">Measuring FPS and Latency Correctly</a>. A common surprise is that video decoding of many streams consumes a large part of the CPU before the GPU is even busy. For the cloud-or-edge question, <a href="/posts/edge-vs-cloud-cost-model/">building the cost model</a> puts these costs side by side.</p>
 <h2 id="reduce-the-work-before-adding-hardware">Reduce the work before adding hardware</h2>
 <p>The cheapest scaling is doing less:</p>
 <ol>
